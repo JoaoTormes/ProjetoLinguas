@@ -122,6 +122,18 @@ def test_site_e_servido_na_raiz(cliente):
     assert "LINGUAS" in resposta.text
 
 
+def test_rotas_do_site_devolvem_o_index(cliente):
+    # /calendario não é arquivo: o servidor entrega o index.html e o React Router desenha a tela.
+    resposta = cliente.get("/calendario")
+    assert resposta.status_code == 200
+    assert "LINGUAS" in resposta.text
+
+
+def test_api_e_arquivos_inexistentes_continuam_404(cliente):
+    assert cliente.get("/api/nao-existe").status_code == 404
+    assert cliente.get("/assets/nao-existe.js").status_code == 404
+
+
 # ---------- Fase 4: vocabulário e metas ----------
 
 SEMANA_PASSADA = (date.today() - timedelta(days=7)).isoformat()

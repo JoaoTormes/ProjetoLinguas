@@ -15,6 +15,7 @@ Site local para acompanhar meu estudo de idiomas: checklist diário e contador d
 - [x] 3. PostgreSQL + Docker Compose
 - [x] 4. Metas de palavras e vocabulário
 - [x] 5. Automação: GitHub Actions e backup do banco
+- [x] 6. Site novo em React + TypeScript (Vite, Tailwind, TanStack Query, React Router)
 
 O escopo completo está em [docs/escopo.md](docs/escopo.md).
 
@@ -36,7 +37,9 @@ Depois abra http://localhost:8000 (o site) ou http://localhost:8000/docs (a docu
 | `docker compose down -v` | idem, **e apaga os dados** (o volume) |
 | `docker compose up -d --build` | sobe de novo; o `--build` refaz a imagem se o código mudou |
 
-Os dados ficam no PostgreSQL, num volume do Docker chamado `dados_pg`. Use **Exportar JSON** de vez em quando para ter um backup.
+Os dados ficam no PostgreSQL, num volume do Docker chamado `dados_pg`. Em **Ajustes → Exportar backup** dá para baixar tudo em JSON.
+
+A imagem é montada em dois estágios: um com Node compila o React (`frontend/`) e o final, com Python, leva só o site pronto (`frontend/dist`) junto com a API.
 
 Senhas: sem configurar nada, usuário e senha do banco são `linguas`. Para trocar, copie `.env.example` para `.env` antes da primeira subida.
 
@@ -56,6 +59,18 @@ python -m uvicorn api.main:app --reload
 ```
 
 > No Windows 11 com Smart App Control, programas como `pip.exe` e `uvicorn.exe` podem ser bloqueados. Por isso os comandos usam `python -m ...`.
+
+## Desenvolvimento do site (React)
+
+Com os containers de pé (a API em http://localhost:8000), em outro terminal:
+
+```powershell
+cd frontend
+npm install        # só na primeira vez (ou quando o package.json mudar)
+npm run dev        # abre em http://localhost:5173 e atualiza a cada Ctrl+S
+```
+
+O Vite repassa tudo que começa com `/api` para a porta 8000 (veja `frontend/vite.config.ts`). Outros comandos: `npm run lint` (revisão automática) e `npm run build` (checa os tipos do TypeScript e compila para `frontend/dist`). Para o site da porta 8000 refletir as mudanças: `docker compose up -d --build`.
 
 ## Testes
 
@@ -87,7 +102,8 @@ docker compose exec db sh -c 'pg_restore -U "$POSTGRES_USER" -d linguas --clean 
 A cada `git push` e a cada pull request, o GitHub roda o `.github/workflows/ci.yml`:
 
 1. **testes:** sobe um PostgreSQL e roda o `pytest`;
-2. **docker:** se os testes passarem, sobe o `docker compose` inteiro e confere se a API e o site respondem.
+2. **frontend:** `npm ci`, lint, checagem de tipos e build do React (roda junto com os testes);
+3. **docker:** se os dois passarem, sobe o `docker compose` inteiro e confere se a API e o site React respondem.
 
 O resultado aparece na aba **Actions** do repositório e como ✓ ou ✗ no pull request.
 
@@ -97,7 +113,7 @@ O resultado aparece na aba **Actions** do repositório e como ✓ ou ✗ no pull
 .github/workflows/  CI do GitHub Actions
 scripts/backup.ps1  backup do banco
 docker-compose.yml  sobe o banco (db) e a API (api)
-Dockerfile          como a imagem da API é montada
+Dockerfile          a imagem: estágio Node (compila o React) + estágio Python (roda)
 .env.example        modelo de senhas
 db/init.sql         cria o banco de testes na 1ª subida
 docs/               escopo do projeto
@@ -108,9 +124,13 @@ api/                a API
   streak.py         regras do streak
   metas.py          semana atual e progresso da meta de palavras
   tests/            testes do pytest
-web/                o site
-  index.html
-  style.css
-  datas.js          ajudantes de data do calendário
-  app.js            telas e chamadas à API
+frontend/           o site em React + TypeScript (Vite)
+  vite.config.ts    plugins e proxy /api → porta 8000
+  src/main.tsx      ponto de entrada: rotas e cache das consultas
+  src/api.ts        tipos das respostas e chamadas à API
+  src/datas.ts      ajudantes de data (sempre no horário local)
+  src/index.css     paleta e fontes (tema do Tailwind)
+  src/components/   peças reaproveitadas (layout, checklist, carimbo, revisão...)
+  src/pages/        uma tela por arquivo: Hoje, Calendário, Vocabulário, Estatísticas, Ajustes
+web/                o site antigo (HTML/CSS/JS), usado só se frontend/dist não existir
 ```

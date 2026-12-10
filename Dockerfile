@@ -1,6 +1,24 @@
-# Imagem da API do LINGUAS. Cada linha é uma "camada"; o Docker reaproveita as que não mudaram.
+# Imagem do LINGUAS em dois estágios ("multi-stage build").
+# Cada linha é uma "camada"; o Docker reaproveita as que não mudaram.
 
-# Ponto de partida: Linux enxuto com Python 3.12 já instalado.
+# ---------- Estágio 1: compilar o site React ----------
+# Imagem com Node só para gerar o frontend/dist. Nada deste estágio vai para a imagem final,
+# a não ser a pasta dist que copiamos lá embaixo (o node_modules fica para trás).
+FROM node:24-slim AS front
+WORKDIR /front
+
+# Primeiro só package.json e package-lock.json: enquanto eles não mudarem,
+# o Docker reaproveita a camada do npm ci (a mais demorada).
+COPY frontend/package.json frontend/package-lock.json ./
+# npm ci: instala exatamente as versões do package-lock.json (reprodutível)
+RUN npm ci
+
+COPY frontend/ ./
+RUN npm run build
+
+
+# ---------- Estágio 2: a imagem que roda de verdade (API + site pronto) ----------
+# Linux enxuto com Python 3.12 já instalado.
 FROM python:3.12-slim
 
 # Pasta de trabalho dentro do container.
@@ -13,7 +31,8 @@ RUN pip install --no-cache-dir -r api/requirements.txt
 
 # Depois o código (muda com frequência, por isso vem por último).
 COPY api/ api/
-COPY web/ web/
+# Só o resultado do estágio 1: HTML, CSS e JS já compilados.
+COPY --from=front /front/dist frontend/dist
 
 # Não rodar como root dentro do container (boa prática de segurança).
 RUN useradd --create-home linguas

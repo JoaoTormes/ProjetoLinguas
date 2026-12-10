@@ -6,3 +6,6 @@
 *.db
 .env
 docs
+# O frontend é instalado e compilado dentro do estágio 1 do Dockerfile
+frontend/node_modules
+frontend/dist
