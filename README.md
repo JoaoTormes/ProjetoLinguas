@@ -135,5 +135,4 @@ frontend/           o site em React + TypeScript (Vite)
   src/carimbos.ts   texto, formato, inclinação e data de cada carimbo
   src/components/   peças reaproveitadas (layout, checklist, carimbo, revisão...)
   src/pages/        uma tela por arquivo: Hoje, Calendário, Vocabulário, Estatísticas, Ajustes
-web/                o site antigo (HTML/CSS/JS), usado só se frontend/dist não existir
 ```
