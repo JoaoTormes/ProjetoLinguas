@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+/* Paleta e fontes do LINGUAS. Cada variável vira classe do Tailwind:
+   --color-coral → bg-coral, text-coral, border-coral; --font-titulo → font-titulo. */
+@theme {
+  --color-creme: #FAF6EF;
+  --color-areia: #f1ebe0;
+  --color-borda: #e4dccd;
+  --color-marinho: #263B5B;
+  --color-nevoa: #d6deea;
+  --color-coral: #E66B5B;
+  --color-coral-escuro: #c4483a;
+  --color-tinta: #1d2a40;
+  --color-cinza: #5b6475;
+
+  --font-titulo: Archivo, system-ui, sans-serif;
+  --font-texto: "Source Sans 3", system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: var(--color-creme);
+  color: var(--color-tinta);
+  font-family: var(--font-texto);
+  line-height: 1.5;
+}
+
+/* Contorno visível para quem navega pelo teclado */
+:focus-visible {
+  outline: 3px solid var(--color-coral);
+  outline-offset: 2px;
+}
