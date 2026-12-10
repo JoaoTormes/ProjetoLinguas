@@ -1,22 +1,25 @@
--- Tabelas do LINGUAS (mesmo modelo do docs/escopo.md).
--- IF NOT EXISTS: pode rodar várias vezes sem apagar nada.
+-- Tabelas do LINGUAS no PostgreSQL (mesmo modelo do docs/escopo.md).
+-- IF NOT EXISTS: pode rodar toda vez que a API sobe, sem apagar nada.
 
 CREATE TABLE IF NOT EXISTS idioma (
-    id    INTEGER PRIMARY KEY AUTOINCREMENT,
-    nome  TEXT    NOT NULL UNIQUE COLLATE NOCASE,  -- "Inglês" e "inglês" contam como o mesmo
-    cor   TEXT    NOT NULL DEFAULT '#263B5B',
-    ativo INTEGER NOT NULL DEFAULT 1 CHECK (ativo IN (0, 1))  -- SQLite não tem BOOLEAN: 0 ou 1
+    id    INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,  -- o banco numera sozinho
+    nome  TEXT    NOT NULL CHECK (length(nome) BETWEEN 1 AND 30),
+    cor   TEXT    NOT NULL DEFAULT '#263B5B' CHECK (cor ~ '^#[0-9a-fA-F]{6}$'),  -- ~ é expressão regular
+    ativo BOOLEAN NOT NULL DEFAULT TRUE
 );
 
+-- "Inglês" e "inglês" contam como o mesmo idioma: o índice único é sobre o nome em minúsculas.
+CREATE UNIQUE INDEX IF NOT EXISTS idioma_nome_unico ON idioma (lower(nome));
+
 CREATE TABLE IF NOT EXISTS atividade (
-    id    INTEGER PRIMARY KEY AUTOINCREMENT,
+    id    INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     nome  TEXT    NOT NULL UNIQUE,
     ordem INTEGER NOT NULL
 );
 
 CREATE TABLE IF NOT EXISTS registro (
-    id           INTEGER PRIMARY KEY AUTOINCREMENT,
-    data         TEXT    NOT NULL CHECK (data GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'),
+    id           INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    data         DATE    NOT NULL,  -- tipo de data de verdade (no SQLite era texto)
     idioma_id    INTEGER NOT NULL REFERENCES idioma (id),
     atividade_id INTEGER NOT NULL REFERENCES atividade (id),
     minutos      INTEGER CHECK (minutos IS NULL OR minutos BETWEEN 0 AND 600),
@@ -25,12 +28,16 @@ CREATE TABLE IF NOT EXISTS registro (
 );
 
 -- Acelera as buscas por data (calendário e streak).
-CREATE INDEX IF NOT EXISTS idx_registro_data ON registro (data);
+CREATE INDEX IF NOT EXISTS registro_data ON registro (data);
 
--- Atividades padrão. OR IGNORE: se já existirem, não faz nada.
-INSERT OR IGNORE INTO atividade (id, nome, ordem) VALUES
-    (1, 'Vocabulário', 1),
-    (2, 'Ouvir áudio ou podcast', 2),
-    (3, 'Ler um texto curto', 3),
-    (4, 'Escrever frases', 4),
-    (5, 'Falar em voz alta', 5);
+-- Atividades padrão, só se a tabela estiver vazia (um backup importado pode ter as suas).
+INSERT INTO atividade (nome, ordem)
+SELECT nome, ordem
+FROM (VALUES
+    ('Vocabulário', 1),
+    ('Ouvir áudio ou podcast', 2),
+    ('Ler um texto curto', 3),
+    ('Escrever frases', 4),
+    ('Falar em voz alta', 5)
+) AS padrao (nome, ordem)
+WHERE NOT EXISTS (SELECT 1 FROM atividade);

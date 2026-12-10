@@ -1,0 +1,36 @@
+# Sobe o banco e a API juntos:  docker compose up --build
+# Para parar:                    Ctrl+C  (ou docker compose down)
+# Senhas: copie .env.example para .env e troque. Sem .env, valem os padrões depois do ":-".
+
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-linguas}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-linguas}
+      POSTGRES_DB: linguas
+    volumes:
+      - dados_pg:/var/lib/postgresql/data       # os dados vivem no volume, não no container
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro  # roda só na 1ª vez (cria o banco de testes)
+    ports:
+      - "5433:5432"  # PC:container. 5433 para não brigar com um Postgres instalado no Windows
+    healthcheck:     # a API só sobe quando o banco responder
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-linguas} -d linguas"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+  api:
+    build: .
+    environment:
+      # "db" é o nome do serviço acima: dentro da rede do compose, ele vira o endereço do banco.
+      DATABASE_URL: postgresql://${POSTGRES_USER:-linguas}:${POSTGRES_PASSWORD:-linguas}@db:5432/linguas
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  dados_pg:
