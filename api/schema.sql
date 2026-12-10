@@ -30,6 +30,27 @@ CREATE TABLE IF NOT EXISTS registro (
 -- Acelera as buscas por data (calendário e streak).
 CREATE INDEX IF NOT EXISTS registro_data ON registro (data);
 
+-- ---------- Fase 4: vocabulário e metas ----------
+
+-- Migração: acrescenta a coluna em bancos que já existiam, sem apagar nada.
+-- Meta de palavras novas por semana (0 = sem meta).
+ALTER TABLE idioma ADD COLUMN IF NOT EXISTS meta_semanal INTEGER NOT NULL DEFAULT 0
+    CHECK (meta_semanal BETWEEN 0 AND 500);
+
+CREATE TABLE IF NOT EXISTS palavra (
+    id        INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    idioma_id INTEGER NOT NULL REFERENCES idioma (id),
+    termo     TEXT    NOT NULL CHECK (length(termo) BETWEEN 1 AND 80),
+    traducao  TEXT    NOT NULL DEFAULT '' CHECK (length(traducao) <= 200),
+    nota      TEXT    NOT NULL DEFAULT '',
+    criada_em DATE    NOT NULL  -- sem DEFAULT CURRENT_DATE: a data vem da API, no fuso certo
+);
+
+-- A mesma palavra não entra duas vezes no mesmo idioma ("Hello" e "hello" contam como iguais).
+CREATE UNIQUE INDEX IF NOT EXISTS palavra_unica ON palavra (idioma_id, lower(termo));
+-- Acelera a contagem de palavras da semana.
+CREATE INDEX IF NOT EXISTS palavra_criada_em ON palavra (criada_em);
+
 -- Atividades padrão, só se a tabela estiver vazia (um backup importado pode ter as suas).
 INSERT INTO atividade (nome, ordem)
 SELECT nome, ordem

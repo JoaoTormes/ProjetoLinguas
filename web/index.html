@@ -41,6 +41,40 @@
       </div>
     </section>
 
+    <section class="bloco" id="vocabulario">
+      <h2>Vocabulário</h2>
+      <p class="vazio-msg" id="vocab-vazio" hidden>Adicione um idioma para começar a sua lista de palavras.</p>
+      <div id="vocab-corpo">
+        <div class="abas" id="abas-vocab"></div>
+
+        <div class="meta">
+          <div class="meta-linha">
+            <p class="meta-texto"><b id="meta-feitas">0</b> <span id="meta-legenda">palavras novas nesta semana</span></p>
+            <form id="form-meta" class="form-linha">
+              <label for="meta-valor">Meta semanal</label>
+              <input id="meta-valor" type="number" min="0" max="500" inputmode="numeric">
+              <button type="submit" class="botao secundario">Salvar meta</button>
+            </form>
+          </div>
+          <div class="barra" role="progressbar" aria-label="Progresso da meta semanal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="barra-cheia" id="meta-barra"></div>
+          </div>
+        </div>
+
+        <form id="form-palavra" class="form-linha form-palavra">
+          <label for="palavra-termo" class="so-leitor">Palavra</label>
+          <input id="palavra-termo" type="text" maxlength="80" placeholder="Palavra ou expressão" required>
+          <label for="palavra-traducao" class="so-leitor">Tradução</label>
+          <input id="palavra-traducao" type="text" maxlength="200" placeholder="Tradução">
+          <button type="submit" class="botao">Adicionar palavra</button>
+        </form>
+
+        <label for="palavra-busca" class="so-leitor">Buscar palavra</label>
+        <input id="palavra-busca" class="busca" type="search" placeholder="Buscar na lista">
+        <ul class="lista-palavras" id="lista-palavras"></ul>
+      </div>
+    </section>
+
     <section class="bloco">
       <h2>Idiomas</h2>
       <form id="form-idioma" class="form-linha">

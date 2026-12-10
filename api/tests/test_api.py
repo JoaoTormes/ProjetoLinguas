@@ -20,7 +20,7 @@ def cliente():
     """Cada teste começa com as tabelas apagadas e recriadas (banco vazio)."""
     try:
         with psycopg.connect(URL_TESTE, autocommit=True, connect_timeout=3) as conn:
-            conn.execute("DROP TABLE IF EXISTS registro, idioma, atividade CASCADE")
+            conn.execute("DROP TABLE IF EXISTS registro, palavra, idioma, atividade CASCADE")
     except psycopg.OperationalError:
         pytest.skip("Postgres de teste fora do ar. Rode: docker compose up -d db")
     with TestClient(criar_app(URL_TESTE)) as c:
@@ -101,7 +101,7 @@ def test_importar_backup_do_site_antigo(cliente):
         ],
     }
     resultado = cliente.post("/api/importar", json=backup).json()
-    assert resultado == {"idiomas": 1, "registros": 2, "ignorados": 1}
+    assert resultado == {"idiomas": 1, "registros": 2, "palavras": 0, "ignorados": 1}
     assert cliente.get("/api/streak").json()["atual"] == 2
 
 
@@ -118,3 +118,80 @@ def test_site_e_servido_na_raiz(cliente):
     resposta = cliente.get("/")
     assert resposta.status_code == 200
     assert "LINGUAS" in resposta.text
+
+
+# ---------- Fase 4: vocabulário e metas ----------
+
+SEMANA_PASSADA = (date.today() - timedelta(days=7)).isoformat()
+
+
+def nova_palavra(cliente, idioma_id, termo, **extra):
+    return cliente.post("/api/palavras", json={"idioma_id": idioma_id, "termo": termo, **extra})
+
+
+def test_adicionar_palavra_usa_hoje(cliente):
+    idioma = criar_ingles(cliente)
+    palavra = nova_palavra(cliente, idioma["id"], "hello", traducao="olá").json()
+    assert palavra["criada_em"] == HOJE
+    assert palavra["traducao"] == "olá"
+
+
+def test_palavra_repetida_no_mesmo_idioma_da_409(cliente):
+    idioma = criar_ingles(cliente)
+    nova_palavra(cliente, idioma["id"], "Hello")
+    assert nova_palavra(cliente, idioma["id"], " hello ").status_code == 409
+
+
+def test_mesma_palavra_em_idiomas_diferentes_pode(cliente):
+    ingles = criar_ingles(cliente)
+    espanhol = cliente.post("/api/idiomas", json={"nome": "Espanhol"}).json()
+    nova_palavra(cliente, ingles["id"], "no")
+    assert nova_palavra(cliente, espanhol["id"], "no").status_code == 201
+
+
+def test_palavra_em_dia_futuro_da_400(cliente):
+    idioma = criar_ingles(cliente)
+    assert nova_palavra(cliente, idioma["id"], "tomorrow", criada_em=AMANHA).status_code == 400
+
+
+def test_buscar_editar_e_apagar_palavra(cliente):
+    idioma = criar_ingles(cliente)
+    palavra = nova_palavra(cliente, idioma["id"], "apple", traducao="maçã").json()
+    nova_palavra(cliente, idioma["id"], "house", traducao="casa")
+
+    achadas = cliente.get("/api/palavras", params={"busca": "MAÇ"}).json()
+    assert [p["termo"] for p in achadas] == ["apple"]
+
+    editada = cliente.patch(f"/api/palavras/{palavra['id']}", json={"nota": "fruta"}).json()
+    assert editada["nota"] == "fruta" and editada["termo"] == "apple"
+
+    assert cliente.delete(f"/api/palavras/{palavra['id']}").status_code == 204
+    assert len(cliente.get("/api/palavras").json()) == 1
+
+
+def test_meta_conta_so_palavras_desta_semana(cliente):
+    idioma = criar_ingles(cliente)
+    cliente.patch(f"/api/idiomas/{idioma['id']}", json={"meta_semanal": 4})
+    nova_palavra(cliente, idioma["id"], "one")
+    nova_palavra(cliente, idioma["id"], "two")
+    nova_palavra(cliente, idioma["id"], "old", criada_em=SEMANA_PASSADA)  # não conta
+
+    meta = cliente.get("/api/metas").json()["idiomas"][0]
+    assert meta == {"idioma_id": idioma["id"], "meta_semanal": 4, "feitas": 2, "progresso": 50}
+
+
+def test_meta_negativa_da_422(cliente):
+    idioma = criar_ingles(cliente)
+    assert cliente.patch(f"/api/idiomas/{idioma['id']}", json={"meta_semanal": -1}).status_code == 422
+
+
+def test_backup_leva_palavras_e_meta(cliente):
+    idioma = criar_ingles(cliente)
+    cliente.patch(f"/api/idiomas/{idioma['id']}", json={"meta_semanal": 10})
+    nova_palavra(cliente, idioma["id"], "book", traducao="livro")
+    exportado = cliente.get("/api/exportar").json()
+
+    resultado = cliente.post("/api/importar", json=exportado).json()
+    assert resultado["palavras"] == 1
+    assert cliente.get("/api/idiomas").json()[0]["meta_semanal"] == 10
+    assert cliente.get("/api/palavras").json()[0]["traducao"] == "livro"
