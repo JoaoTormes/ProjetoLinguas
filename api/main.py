@@ -17,6 +17,7 @@ import psycopg
 from fastapi import APIRouter, Depends, FastAPI, HTTPException, Request, Response
 from pydantic import BaseModel, ConfigDict, Field
 from fastapi.staticfiles import StaticFiles
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from api.db import conectar, criar_tabelas
 from api.metas import progresso, semana_de
@@ -378,12 +379,36 @@ async def ciclo_de_vida(app: FastAPI):
     yield
 
 
+class SiteReact(StaticFiles):
+    """Serve os arquivos do site e, para rotas do React (ex.: /calendario), devolve o index.html.
+
+    No React, /calendario não é um arquivo: quem decide o que desenhar é o React Router,
+    que roda no navegador. Sem isso, apertar F5 em /calendario daria 404.
+    """
+
+    async def get_response(self, path: str, scope):
+        try:
+            return await super().get_response(path, scope)
+        except StarletteHTTPException as erro:
+            ultimo_trecho = path.rsplit("/", 1)[-1]
+            eh_rota_do_site = not path.startswith("api") and "." not in ultimo_trecho
+            if erro.status_code == 404 and eh_rota_do_site:
+                return await super().get_response("index.html", scope)
+            raise  # /api/... inexistente ou arquivo que não existe (ex.: /assets/x.js): 404 de verdade
+
+
+def pasta_do_site() -> Path:
+    """O React compilado (frontend/dist) se existir; senão o site antigo (web/)."""
+    react = RAIZ / "frontend" / "dist"
+    return react if (react / "index.html").exists() else RAIZ / "web"
+
+
 def criar_app(url_db: str | None = None) -> FastAPI:
     app = FastAPI(title="LINGUAS API", lifespan=ciclo_de_vida)
     app.state.url_db = url_db or os.environ.get("DATABASE_URL", URL_PADRAO)
     app.include_router(rotas)
-    # O site (pasta web/) é servido na raiz: http://localhost:8000
-    app.mount("/", StaticFiles(directory=RAIZ / "web", html=True), name="web")
+    # O site é servido na raiz: http://localhost:8000 (a API fica em /api, registrada antes)
+    app.mount("/", SiteReact(directory=pasta_do_site(), html=True), name="site")
     return app
 
 
