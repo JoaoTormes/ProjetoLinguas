@@ -31,6 +31,8 @@ RUN pip install --no-cache-dir -r api/requirements.txt
 
 # Depois o código (muda com frequência, por isso vem por último).
 COPY api/ api/
+# Dados de referência (catálogo do HSK), lidos pela API quando ela sobe.
+COPY dados/ dados/
 # Só o resultado do estágio 1: HTML, CSS e JS já compilados.
 COPY --from=front /front/dist frontend/dist
 

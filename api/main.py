@@ -14,11 +14,12 @@ from datetime import date
 from pathlib import Path
 
 import psycopg
-from fastapi import APIRouter, Depends, FastAPI, HTTPException, Request, Response
+from fastapi import APIRouter, Depends, FastAPI, HTTPException, Query, Request, Response
 from pydantic import BaseModel, ConfigDict, Field
 from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from api import frances, hsk
 from api.db import conectar, criar_tabelas
 from api.metas import progresso, semana_de
 from api.streak import calcular_streak
@@ -241,6 +242,23 @@ def ver_streak(db: psycopg.Connection = Depends(obter_db)):
     return resultado
 
 
+@rotas.get("/hsk")
+def listar_hsk(nivel: int = Query(1, ge=1, le=6), db: psycopg.Connection = Depends(obter_db)):
+    """Catálogo do HSK (dado de referência). Não conta para a meta: isso é só a tabela palavra."""
+    return db.execute(
+        "SELECT hanzi, pinyin, traducao, nivel FROM hsk WHERE nivel = %s ORDER BY pinyin, hanzi", [nivel]
+    ).fetchall()
+
+
+@rotas.get("/frances")
+def listar_frances(nivel: str = Query("A1", pattern="^(A1|A2|B1|B2|C1|C2)$"),
+                   db: psycopg.Connection = Depends(obter_db)):
+    """Lista de francês do nível pedido (referência; não conta para a meta)."""
+    return db.execute(
+        "SELECT termo, traducao, tema, nivel FROM lista_frances WHERE nivel = %s ORDER BY id", [nivel]
+    ).fetchall()
+
+
 @rotas.get("/palavras")
 def listar_palavras(idioma_id: int | None = None, busca: str | None = None,
                     db: psycopg.Connection = Depends(obter_db)):
@@ -380,6 +398,9 @@ def importar(backup: Backup, db: psycopg.Connection = Depends(obter_db)):
 @asynccontextmanager
 async def ciclo_de_vida(app: FastAPI):
     criar_tabelas(app.state.url_db)  # roda uma vez, quando o servidor sobe
+    with conectar(app.state.url_db) as conn:
+        hsk.carregar(conn)  # catálogos (HSK e francês): idempotentes, podem rodar a cada subida
+        frances.carregar(conn)
     yield
 
 

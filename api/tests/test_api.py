@@ -25,7 +25,7 @@ def cliente(tmp_path):
     (tmp_path / "index.html").write_text("<!DOCTYPE html><title>LINGUAS</title>", encoding="utf-8")
     try:
         with psycopg.connect(URL_TESTE, autocommit=True, connect_timeout=3) as conn:
-            conn.execute("DROP TABLE IF EXISTS registro, palavra, idioma, atividade CASCADE")
+            conn.execute("DROP TABLE IF EXISTS registro, palavra, idioma, atividade, hsk, lista_frances CASCADE")
     except psycopg.OperationalError:
         if os.environ.get("CI"):  # o GitHub Actions define CI=true: lá, banco fora do ar é erro
             pytest.fail("Postgres de teste fora do ar no CI.")
@@ -137,6 +137,62 @@ def test_rotas_do_site_devolvem_o_index(cliente):
 def test_api_e_arquivos_inexistentes_continuam_404(cliente):
     assert cliente.get("/api/nao-existe").status_code == 404
     assert cliente.get("/assets/nao-existe.js").status_code == 404
+
+
+# ---------- Fase 8: catálogo do HSK ----------
+
+def test_catalogo_hsk1_tem_150_palavras(cliente):
+    palavras = cliente.get("/api/hsk", params={"nivel": 1}).json()
+    assert len(palavras) == 150
+    assert len({p["hanzi"] for p in palavras}) == 150  # nenhuma repetida
+    assert all(p["pinyin"] and p["traducao"] for p in palavras)
+
+
+def test_correcoes_manuais_do_hsk(cliente):
+    por_hanzi = {p["hanzi"]: p for p in cliente.get("/api/hsk").json()}
+    assert por_hanzi["了"]["pinyin"] == "le"
+    assert por_hanzi["都"]["pinyin"] == "dōu"  # a regra automática fugiu do sobrenome "Dū"
+    assert por_hanzi["钱"]["traducao"] == "money"
+    assert por_hanzi["爸爸"]["pinyin"] == "bàba"  # sílabas juntas
+
+
+def test_carregar_hsk_de_novo_nao_duplica(cliente):
+    from api import hsk
+    from api.db import conectar
+    with conectar(URL_TESTE) as conn:
+        hsk.carregar(conn)  # a API já carregou ao subir; esta é a segunda vez
+    assert len(cliente.get("/api/hsk").json()) == 150
+
+
+def test_catalogo_nao_conta_para_a_meta(cliente):
+    cliente.post("/api/idiomas", json={"nome": "Mandarim"})
+    metas = cliente.get("/api/metas").json()
+    assert metas["idiomas"][0]["feitas"] == 0
+    assert cliente.get("/api/palavras").json() == []
+
+
+def test_nivel_do_hsk_invalido(cliente):
+    assert cliente.get("/api/hsk", params={"nivel": 9}).status_code == 422
+
+
+def test_lista_frances_a1(cliente):
+    palavras = cliente.get("/api/frances", params={"nivel": "A1"}).json()
+    assert len(palavras) == 160
+    assert len({p["termo"].lower() for p in palavras}) == 160  # nenhuma repetida
+    assert all(p["traducao"] and p["tema"] for p in palavras)
+    assert {"termo": "le livre", "traducao": "o livro", "tema": "casa e objetos", "nivel": "A1"} in palavras
+
+
+def test_carregar_frances_de_novo_nao_duplica(cliente):
+    from api import frances
+    from api.db import conectar
+    with conectar(URL_TESTE) as conn:
+        frances.carregar(conn)
+    assert len(cliente.get("/api/frances").json()) == 160
+
+
+def test_nivel_do_frances_invalido(cliente):
+    assert cliente.get("/api/frances", params={"nivel": "Z9"}).status_code == 422
 
 
 # ---------- Fase 4: vocabulário e metas ----------

@@ -46,6 +46,11 @@ export type Metas = {
   idiomas: MetaIdioma[]
 }
 
+// Palavra do catálogo do HSK (referência; não conta para a meta)
+export type PalavraHsk = { hanzi: string; pinyin: string; traducao: string; nivel: number }
+// Palavra da lista de francês (referência, com tema; tradução em português)
+export type PalavraFrances = { termo: string; traducao: string; tema: string; nivel: string }
+
 export type Palavra = {
   id: number
   idioma_id: number
@@ -97,6 +102,8 @@ export const api = {
 
   palavras: (idiomaId: number) => pedir<Palavra[]>(`/palavras?idioma_id=${idiomaId}`),
   todasPalavras: () => pedir<Palavra[]>('/palavras'),
+  hsk: (nivel: number) => pedir<PalavraHsk[]>(`/hsk?nivel=${nivel}`),
+  frances: (nivel: string) => pedir<PalavraFrances[]>(`/frances?nivel=${nivel}`),
   criarPalavra: (nova: { idioma_id: number; termo: string; traducao: string; nota: string }) =>
     pedir<Palavra>('/palavras', enviar('POST', nova)),
   alterarPalavra: (id: number, mudancas: { termo?: string; traducao?: string; nota?: string }) =>

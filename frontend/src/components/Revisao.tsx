@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { Link } from 'react-router'
 import { useQuery } from '@tanstack/react-query'
 import { api, type Idioma } from '../api'
+import { linguaDoIdioma } from '../catalogos'
+import BotaoAudio from './BotaoAudio'
 import { Botao } from './ui'
 
 // Cartão de revisão: mostra a palavra, você tenta lembrar, revela a tradução e passa para a próxima.
@@ -12,6 +14,7 @@ export default function Revisao({ idioma }: { idioma: Idioma }) {
   const [revelado, setRevelado] = useState(false)
 
   const lista = palavras.data ?? []
+  const lingua = linguaDoIdioma(idioma)
   const atual = lista.length ? lista[posicao % lista.length] : null
   const proxima = () => {
     setRevelado(false)
@@ -37,7 +40,12 @@ export default function Revisao({ idioma }: { idioma: Idioma }) {
       {atual && (
         <>
           <div className="flex min-h-44 flex-col items-center justify-center gap-1 rounded-2xl bg-creme p-6 text-center text-tinta">
-            <span className="text-titulo font-bold">{atual.termo}</span>
+            <span className="text-titulo font-bold" lang={lingua ?? undefined}>{atual.termo}</span>
+            {lingua && (
+              <span className="my-1">
+                <BotaoAudio texto={atual.termo} lingua={lingua} tamanho="g" />
+              </span>
+            )}
             {atual.nota && <span className="text-cinza">{atual.nota}</span>}
             {revelado && (
               <span className="mt-3 border-t border-dashed border-borda pt-3 font-titulo text-secao font-bold text-coral-escuro">
