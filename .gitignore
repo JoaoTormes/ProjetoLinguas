@@ -20,3 +20,6 @@ __pycache__/
 *.sqlite3
 *.db
 .env
+
+# Backups gerados pelo scripts/backup.ps1 (têm os seus dados)
+backups/

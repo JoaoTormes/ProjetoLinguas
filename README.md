@@ -14,7 +14,7 @@ Site local para acompanhar meu estudo de idiomas: checklist diário e contador d
 - [x] 2. API em Python (FastAPI + SQLite + pytest)
 - [x] 3. PostgreSQL + Docker Compose
 - [x] 4. Metas de palavras e vocabulário
-- [ ] 5. Automação: GitHub Actions (e Airflow, opcional)
+- [x] 5. Automação: GitHub Actions e backup do banco
 
 O escopo completo está em [docs/escopo.md](docs/escopo.md).
 
@@ -65,9 +65,37 @@ Precisam do banco rodando (`docker compose up -d db`). Usam um banco separado, `
 python -m pytest -v
 ```
 
+## Backup do banco
+
+Com o Docker Desktop aberto, na pasta do projeto:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\backup.ps1
+```
+
+Gera `backups/linguas-AAAA-MM-DD_HHMM.dump` (fora do Git) e guarda só os 14 mais recentes.
+
+Para restaurar um backup (**substitui os dados atuais**):
+
+```powershell
+docker compose cp backups\ARQUIVO.dump db:/tmp/restore.dump
+docker compose exec db sh -c 'pg_restore -U "$POSTGRES_USER" -d linguas --clean --if-exists /tmp/restore.dump'
+```
+
+## CI (GitHub Actions)
+
+A cada `git push` e a cada pull request, o GitHub roda o `.github/workflows/ci.yml`:
+
+1. **testes:** sobe um PostgreSQL e roda o `pytest`;
+2. **docker:** se os testes passarem, sobe o `docker compose` inteiro e confere se a API e o site respondem.
+
+O resultado aparece na aba **Actions** do repositório e como ✓ ou ✗ no pull request.
+
 ## Estrutura
 
 ```
+.github/workflows/  CI do GitHub Actions
+scripts/backup.ps1  backup do banco
 docker-compose.yml  sobe o banco (db) e a API (api)
 Dockerfile          como a imagem da API é montada
 .env.example        modelo de senhas
