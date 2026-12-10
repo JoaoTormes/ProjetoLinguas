@@ -12,7 +12,7 @@ ONTEM = (date.today() - timedelta(days=1)).isoformat()
 AMANHA = (date.today() + timedelta(days=1)).isoformat()
 
 # Banco só para testes (criado pelo db/init.sql). Precisa do Postgres rodando: docker compose up -d db
-URL_TESTE = os.environ.get("DATABASE_URL_TESTE", "postgresql://linguas:linguas@localhost:5433/linguas_teste")
+URL_TESTE = os.environ.get("DATABASE_URL_TESTE", "postgresql://linguas:linguas@127.0.0.1:5433/linguas_teste")
 
 
 @pytest.fixture

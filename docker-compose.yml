@@ -13,7 +13,9 @@ services:
       - dados_pg:/var/lib/postgresql/data       # os dados vivem no volume, não no container
       - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro  # roda só na 1ª vez (cria o banco de testes)
     ports:
-      - "5433:5432"  # PC:container. 5433 para não brigar com um Postgres instalado no Windows
+      # 127.0.0.1: só o próprio PC acessa (sem isso, o Docker abre para toda a rede, ex.: Wi-Fi da faculdade).
+      # 5433 no PC para não brigar com um Postgres instalado no Windows.
+      - "127.0.0.1:5433:5432"
     healthcheck:     # a API só sobe quando o banco responder
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-linguas} -d linguas"]
       interval: 2s
@@ -29,7 +31,8 @@ services:
       # a API acharia que "hoje" já é amanhã.
       TZ: ${TZ:-America/Sao_Paulo}
     ports:
-      - "8000:8000"
+      # Só o próprio PC: a API não tem login, então não pode ficar aberta para a rede.
+      - "127.0.0.1:8000:8000"
     depends_on:
       db:
         condition: service_healthy
