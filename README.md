@@ -17,7 +17,7 @@ Site local para acompanhar meu estudo de idiomas: checklist diário e contador d
 - [x] 5. Automação: GitHub Actions e backup do banco
 - [x] 6. Site novo em React + TypeScript (Vite, Tailwind, TanStack Query, React Router)
 - [x] 7. Visual de "passaporte": carimbos em SVG com símbolo por idioma (ex.: 中), gráficos revisados e ajustes para celular
-- [ ] 8. Estudo: catálogos HSK 1 (mandarim) e A1 (francês), áudio com a voz do navegador e abas de pinyin e radicais (feitos); dicionário CC-CEDICT com sugestões ao digitar (feito); depois ordem dos traços e revisão espaçada
+- [ ] 8. Estudo: catálogos HSK 1 (mandarim) e A1 (francês), áudio com a voz do navegador e abas de pinyin e radicais (feitos); dicionário CC-CEDICT com sugestões ao digitar (feito); russo: alfabeto cirílico, dicionário OpenRussian e catálogo das 1000 palavras mais usadas (feitos); depois ordem dos traços e revisão espaçada
 
 O escopo completo está em [docs/escopo.md](docs/escopo.md).
 
@@ -59,6 +59,21 @@ python -m api.cedict
 
 O script baixa o arquivo para `dados/cedict/` (ignorado pelo Git) e grava no PostgreSQL em poucos segundos.
 Rodar de novo atualiza o dicionário. Enquanto ele não for carregado, a busca só devolve lista vazia.
+
+## Dicionário russo (OpenRussian)
+
+O mesmo para o russo: ~46 mil verbetes do [OpenRussian.org](https://github.com/Badestrand/russian-dictionary)
+(CC BY-SA 4.0), com acento tônico, classe gramatical, gênero e aspecto. Cada palavra ganha uma posição
+de frequência, calculada somando as formas flexionadas ("знаю", "знал" contam para "знать") numa lista
+feita de legendas de filmes ([FrequencyWords](https://github.com/hermitdave/FrequencyWords), CC BY-SA 4.0).
+
+```powershell
+python -m api.openrussian
+```
+
+Os arquivos vão para `dados/openrussian/` (ignorado pelo Git). O mesmo comando gera o catálogo
+`dados/russo/top1000.json` (as 1000 palavras mais usadas), que **vai** para o Git e é carregado quando a API sobe:
+o catálogo funciona mesmo sem rodar a carga do dicionário. Detalhes e créditos em `dados/russo/FONTE.md`.
 
 ## Desenvolvimento sem Docker na API
 
@@ -141,9 +156,12 @@ api/                a API
   hsk.py            ETL do catálogo do HSK (python -m api.hsk mostra o resultado)
   frances.py        carga da lista A1 de francês (python -m api.frances mostra o resultado)
   cedict.py         ETL do dicionário CC-CEDICT (python -m api.cedict baixa e carrega)
+  openrussian.py    ETL do dicionário russo com frequência (python -m api.openrussian)
+  russo.py          carga do catálogo Top 1000 do russo (python -m api.russo mostra a lista)
   tests/            testes do pytest
 dados/hsk/          lista do HSK (arquivo bruto + FONTE.md com origem e licenças)
 dados/frances/      lista A1 de francês (escrita para o projeto, não oficial)
+dados/russo/        top 1000 do russo (gerado pelo api/openrussian.py + FONTE.md com créditos)
 frontend/           o site em React + TypeScript (Vite)
   vite.config.ts    plugins e proxy /api → porta 8000
   src/main.tsx      ponto de entrada: rotas e cache das consultas

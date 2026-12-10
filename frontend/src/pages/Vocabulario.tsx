@@ -1,16 +1,17 @@
 import { useState, type FormEvent } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { api, type Idioma, type MetaIdioma, type VerbeteZh } from '../api'
-import { CatalogoFrances, CatalogoHsk } from '../components/Catalogo'
+import { api, type Idioma, type MetaIdioma } from '../api'
+import { CatalogoFrances, CatalogoHsk, CatalogoRusso } from '../components/Catalogo'
 import LinhaPalavra from '../components/LinhaPalavra'
 import { Pinyin, Radicais } from '../components/Sons'
-import SugestoesDicionario from '../components/SugestoesDicionario'
-import { ehChines, ehFrances, linguaDoIdioma } from '../catalogos'
+import Cirilico from '../components/Cirilico'
+import SugestoesDicionario, { type LinguaDicionario, type Preenchimento } from '../components/SugestoesDicionario'
+import { ehChines, ehFrances, ehRusso, linguaDoIdioma } from '../catalogos'
 import Revisao from '../components/Revisao'
 import { BarraProgresso, Botao, Carregando, Erro, MensagemErro, SeletorIdioma } from '../components/ui'
 import { classeCampo } from '../estilos'
 
-type Aba = 'minhas' | 'catalogo' | 'pinyin' | 'radicais'
+type Aba = 'minhas' | 'catalogo' | 'pinyin' | 'radicais' | 'alfabeto'
 
 const dataCurta = (iso: string) => iso.slice(8) + '/' + iso.slice(5, 7)
 
@@ -56,12 +57,21 @@ export default function Vocabulario() {
   const meta = metas.data.idiomas.find((m) => m.idioma_id === idioma.id)
   // Cada idioma com catálogo ganha a aba; os outros só têm "Minhas palavras".
   const chines = ehChines(idioma)
-  const catalogo = chines ? 'HSK 1' : ehFrances(idioma) ? 'Francês A1' : null
+  const russo = ehRusso(idioma)
+  // Idiomas com dicionário local (sugestões ao digitar no campo Palavra).
+  const dicionario: LinguaDicionario | null = chines ? 'zh' : russo ? 'ru' : null
+  const catalogo = chines ? 'HSK 1' : ehFrances(idioma) ? 'Francês A1' : russo ? 'Top 1000' : null
   // As abas que este idioma tem; Pinyin e Radicais só existem no chinês.
   const abas: { id: Aba; rotulo: string; curto?: string }[] = [
     { id: 'minhas', rotulo: 'Minhas palavras', curto: 'Minhas' },
     ...(catalogo ? [{ id: 'catalogo' as const, rotulo: `Catálogo ${catalogo}`, curto: catalogo }] : []),
-    ...(chines ? [{ id: 'pinyin' as const, rotulo: 'Pinyin' }, { id: 'radicais' as const, rotulo: 'Radicais' }] : []),
+    ...(chines
+      ? [
+          { id: 'pinyin' as const, rotulo: 'Pinyin' },
+          { id: 'radicais' as const, rotulo: 'Radicais' },
+        ]
+      : []),
+    ...(russo ? [{ id: 'alfabeto' as const, rotulo: 'Alfabeto cirílico', curto: 'Alfabeto' }] : []),
   ]
   // Se a aba guardada não existe neste idioma, volta para "Minhas palavras".
   const abaAtual: Aba = abas.some((a) => a.id === aba) ? aba : 'minhas'
@@ -75,12 +85,11 @@ export default function Vocabulario() {
     if (termo.trim()) adicionar.mutate(idioma.id)
   }
   // Clicou numa sugestão do dicionário: preenche os três campos de uma vez.
-  const usarVerbete = (v: VerbeteZh) => {
-    setTermo(v.simplificado)
-    setNota(v.pinyin)
-    // Os 3 primeiros sentidos bastam (o campo tradução aceita até 200 caracteres).
-    setTraducao(v.significados.split('; ').slice(0, 3).join('; ').slice(0, 200))
-    setPreenchidoPor(v.simplificado)
+  const usarVerbete = (p: Preenchimento) => {
+    setTermo(p.termo)
+    setTraducao(p.traducao)
+    setNota(p.nota)
+    setPreenchidoPor(p.termo)
   }
   const trocarIdioma = (id: number) => {
     setIdiomaEscolhido(id)
@@ -134,11 +143,19 @@ export default function Vocabulario() {
             </div>
           )}
           {abaAtual === 'catalogo' ? (
-            chines ? <CatalogoHsk idioma={idioma} minhas={doIdioma} /> : <CatalogoFrances idioma={idioma} minhas={doIdioma} />
+            chines ? (
+              <CatalogoHsk idioma={idioma} minhas={doIdioma} />
+            ) : russo ? (
+              <CatalogoRusso idioma={idioma} minhas={doIdioma} />
+            ) : (
+              <CatalogoFrances idioma={idioma} minhas={doIdioma} />
+            )
           ) : abaAtual === 'pinyin' ? (
             <Pinyin />
           ) : abaAtual === 'radicais' ? (
             <Radicais />
+          ) : abaAtual === 'alfabeto' ? (
+            <Cirilico />
           ) : (
             <>
               <form onSubmit={enviar} className="grid grid-cols-[minmax(0,1fr)] gap-2.5 sm:grid-cols-2 xl:grid-cols-[1.2fr_1fr_1fr_auto]">
@@ -146,7 +163,13 @@ export default function Vocabulario() {
                   id="nova-palavra"
                   aria-label="Palavra"
                   className={classeCampo}
-                  placeholder={chines ? 'Palavra (hanzi, pinyin ou inglês)' : 'Palavra ou expressão'}
+                  placeholder={
+                    chines
+                      ? 'Palavra (hanzi, pinyin ou inglês)'
+                      : dicionario === 'ru'
+                        ? 'Palavra (cirílico ou inglês)'
+                        : 'Palavra ou expressão'
+                  }
                   value={termo}
                   maxLength={80}
                   required
@@ -155,9 +178,9 @@ export default function Vocabulario() {
                 {/* Sugestões do dicionário. No celular ficam logo abaixo do campo "Palavra";
                     a partir de sm, order-last + col-span as jogam para uma faixa larga embaixo da linha.
                     Somem depois de escolher uma sugestão e voltam se você mudar a palavra. */}
-                {chines && termo !== preenchidoPor && (
+                {dicionario && termo !== preenchidoPor && (
                   <div className="min-w-0 sm:order-last sm:col-span-2 xl:col-span-4">
-                    <SugestoesDicionario texto={termo} onEscolher={usarVerbete} />
+                    <SugestoesDicionario lingua={dicionario} texto={termo} onEscolher={usarVerbete} />
                   </div>
                 )}
                 <input
@@ -219,7 +242,12 @@ export default function Vocabulario() {
 
               <ul className="m-0 list-none p-0">
                 {lista.map((p) => (
-                  <LinhaPalavra key={p.id} palavra={p} daSemana={p.criada_em >= inicio && p.criada_em <= fim} lingua={linguaDoIdioma(idioma)} />
+                  <LinhaPalavra
+                    key={p.id}
+                    palavra={p}
+                    daSemana={p.criada_em >= inicio && p.criada_em <= fim}
+                    lingua={linguaDoIdioma(idioma)}
+                  />
                 ))}
               </ul>
               {doIdioma.length === 0 && (

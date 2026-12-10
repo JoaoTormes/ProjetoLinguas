@@ -1,0 +1,7002 @@
+[
+ {
+  "posicao": 1,
+  "palavra": "я",
+  "acentuada": "я",
+  "classe": "outro",
+  "traducao": "I"
+ },
+ {
+  "posicao": 2,
+  "palavra": "не",
+  "acentuada": "не",
+  "classe": "outro",
+  "traducao": "not"
+ },
+ {
+  "posicao": 3,
+  "palavra": "что",
+  "acentuada": "что",
+  "classe": "outro",
+  "traducao": "what"
+ },
+ {
+  "posicao": 4,
+  "palavra": "в",
+  "acentuada": "в",
+  "classe": "outro",
+  "traducao": "in; at"
+ },
+ {
+  "posicao": 5,
+  "palavra": "и",
+  "acentuada": "и",
+  "classe": "outro",
+  "traducao": "and"
+ },
+ {
+  "posicao": 6,
+  "palavra": "ты",
+  "acentuada": "ты",
+  "classe": "outro",
+  "traducao": "you"
+ },
+ {
+  "posicao": 7,
+  "palavra": "это",
+  "acentuada": "э́то",
+  "classe": "outro",
+  "traducao": "this is; that is"
+ },
+ {
+  "posicao": 8,
+  "palavra": "на",
+  "acentuada": "на",
+  "classe": "outro",
+  "traducao": "on (place); on (day/week)"
+ },
+ {
+  "posicao": 9,
+  "palavra": "с",
+  "acentuada": "с",
+  "classe": "outro",
+  "traducao": "with; from"
+ },
+ {
+  "posicao": 10,
+  "palavra": "быть",
+  "acentuada": "быть",
+  "classe": "verbo",
+  "traducao": "be"
+ },
+ {
+  "posicao": 11,
+  "palavra": "он",
+  "acentuada": "он",
+  "classe": "outro",
+  "traducao": "he; it (masculine inanimate nouns)"
+ },
+ {
+  "posicao": 12,
+  "palavra": "этот",
+  "acentuada": "э́тот",
+  "classe": "adjetivo",
+  "traducao": "this"
+ },
+ {
+  "posicao": 13,
+  "palavra": "мы",
+  "acentuada": "мы",
+  "classe": "outro",
+  "traducao": "we"
+ },
+ {
+  "posicao": 14,
+  "palavra": "как",
+  "acentuada": "как",
+  "classe": "adjetivo",
+  "traducao": "how"
+ },
+ {
+  "posicao": 15,
+  "palavra": "вы",
+  "acentuada": "вы",
+  "classe": "outro",
+  "traducao": "you (plural); you (formal)"
+ },
+ {
+  "posicao": 16,
+  "palavra": "мочь",
+  "acentuada": "мочь",
+  "classe": "verbo / substantivo",
+  "traducao": "be able, can / power, might"
+ },
+ {
+  "posicao": 17,
+  "palavra": "да",
+  "acentuada": "да",
+  "classe": "outro",
+  "traducao": "yes"
+ },
+ {
+  "posicao": 18,
+  "palavra": "мне",
+  "acentuada": "мне",
+  "classe": "outro",
+  "traducao": "dative of \"I\""
+ },
+ {
+  "posicao": 19,
+  "palavra": "у",
+  "acentuada": "у",
+  "classe": "outro",
+  "traducao": "(possession); by, at (place)"
+ },
+ {
+  "posicao": 20,
+  "palavra": "нет",
+  "acentuada": "нет",
+  "classe": "outro",
+  "traducao": "no; not"
+ },
+ {
+  "posicao": 21,
+  "palavra": "меня",
+  "acentuada": "меня́",
+  "classe": "outro",
+  "traducao": "genitive of I"
+ },
+ {
+  "posicao": 22,
+  "palavra": "так",
+  "acentuada": "так",
+  "classe": "outro",
+  "traducao": "so, thus, like this, this way, then"
+ },
+ {
+  "posicao": 23,
+  "palavra": "но",
+  "acentuada": "но",
+  "classe": "outro",
+  "traducao": "but"
+ },
+ {
+  "posicao": 24,
+  "palavra": "знать",
+  "acentuada": "знать",
+  "classe": "verbo / substantivo",
+  "traducao": "know, be aware, be acquainted, have a knowledge, aristocracy, nobility, the elite, evidently, it seems / nobility, noble people"
+ },
+ {
+  "posicao": 25,
+  "palavra": "а",
+  "acentuada": "а",
+  "classe": "outro",
+  "traducao": "and; but, yet"
+ },
+ {
+  "posicao": 26,
+  "palavra": "хотеть",
+  "acentuada": "хоте́ть",
+  "classe": "verbo",
+  "traducao": "want; to feel like"
+ },
+ {
+  "posicao": 27,
+  "palavra": "мой",
+  "acentuada": "мой",
+  "classe": "adjetivo",
+  "traducao": "my, mine, my people"
+ },
+ {
+  "posicao": 28,
+  "palavra": "его",
+  "acentuada": "его́",
+  "classe": "outro",
+  "traducao": "genetive of \"he\"; genetive of \"it\""
+ },
+ {
+  "posicao": 29,
+  "palavra": "она",
+  "acentuada": "она́",
+  "classe": "outro",
+  "traducao": "she, it, he, she, it, he, she"
+ },
+ {
+  "posicao": 30,
+  "palavra": "тебя",
+  "acentuada": "тебя́",
+  "classe": "outro",
+  "traducao": "genetive of \"you\""
+ },
+ {
+  "posicao": 31,
+  "palavra": "о",
+  "acentuada": "о",
+  "classe": "outro",
+  "traducao": "about; of"
+ },
+ {
+  "posicao": 32,
+  "palavra": "если",
+  "acentuada": "е́сли",
+  "classe": "outro",
+  "traducao": "if"
+ },
+ {
+  "posicao": 33,
+  "palavra": "сказать",
+  "acentuada": "сказа́ть",
+  "classe": "verbo",
+  "traducao": "say, tell, speak, talk"
+ },
+ {
+  "posicao": 34,
+  "palavra": "за",
+  "acentuada": "за",
+  "classe": "outro",
+  "traducao": "behind; at (location)"
+ },
+ {
+  "posicao": 35,
+  "palavra": "бы",
+  "acentuada": "бы",
+  "classe": "outro",
+  "traducao": "would"
+ },
+ {
+  "posicao": 36,
+  "palavra": "тебе",
+  "acentuada": "тебе́",
+  "classe": "outro",
+  "traducao": "dative of \"you\""
+ },
+ {
+  "posicao": 37,
+  "palavra": "всё",
+  "acentuada": "всё",
+  "classe": "outro",
+  "traducao": "always, all the time, the whole time, still, only, all, all the same, however, nevertheless / everybody"
+ },
+ {
+  "posicao": 38,
+  "palavra": "они",
+  "acentuada": "они́",
+  "classe": "outro",
+  "traducao": "they"
+ },
+ {
+  "posicao": 39,
+  "palavra": "думать",
+  "acentuada": "ду́мать",
+  "classe": "verbo",
+  "traducao": "think, consider, reflect, ponder, believe, intend"
+ },
+ {
+  "posicao": 40,
+  "palavra": "чтобы",
+  "acentuada": "что́бы",
+  "classe": "outro",
+  "traducao": "so that; in order to"
+ },
+ {
+  "posicao": 41,
+  "palavra": "твой",
+  "acentuada": "твой",
+  "classe": "adjetivo",
+  "traducao": "your, yours, thy, thine, your people"
+ },
+ {
+  "posicao": 42,
+  "palavra": "же",
+  "acentuada": "же",
+  "classe": "outro",
+  "traducao": "and, as for, but"
+ },
+ {
+  "posicao": 43,
+  "palavra": "свой",
+  "acentuada": "свой",
+  "classe": "adjetivo",
+  "traducao": "my; your"
+ },
+ {
+  "posicao": 44,
+  "palavra": "просто",
+  "acentuada": "про́сто",
+  "classe": "outro",
+  "traducao": "it is simple, it is easy, simply; just, just only, only"
+ },
+ {
+  "posicao": 45,
+  "palavra": "ещё",
+  "acentuada": "ещё",
+  "classe": "outro",
+  "traducao": "still, yet, as far back as, as long ago as, only, some more"
+ },
+ {
+  "posicao": 46,
+  "palavra": "из",
+  "acentuada": "из",
+  "classe": "outro",
+  "traducao": "from; out of"
+ },
+ {
+  "posicao": 47,
+  "palavra": "должный",
+  "acentuada": "до́лжный",
+  "classe": "adjetivo",
+  "traducao": "must"
+ },
+ {
+  "posicao": 48,
+  "palavra": "к",
+  "acentuada": "к",
+  "classe": "outro",
+  "traducao": "towards, to; visit someone"
+ },
+ {
+  "posicao": 49,
+  "palavra": "её",
+  "acentuada": "её",
+  "classe": "outro",
+  "traducao": "genetive of \"she\""
+ },
+ {
+  "posicao": 50,
+  "palavra": "говорить",
+  "acentuada": "говори́ть",
+  "classe": "verbo",
+  "traducao": "speak, talk gapirish"
+ },
+ {
+  "posicao": 51,
+  "palavra": "для",
+  "acentuada": "для",
+  "classe": "outro",
+  "traducao": "for"
+ },
+ {
+  "posicao": 52,
+  "palavra": "ну",
+  "acentuada": "ну",
+  "classe": "outro",
+  "traducao": "well"
+ },
+ {
+  "posicao": 53,
+  "palavra": "когда",
+  "acentuada": "когда́",
+  "classe": "outro",
+  "traducao": "when, while, as"
+ },
+ {
+  "posicao": 54,
+  "palavra": "хорошо",
+  "acentuada": "хорошо́",
+  "classe": "outro",
+  "traducao": "it is good, it is pleasant, well, good"
+ },
+ {
+  "posicao": 55,
+  "palavra": "тот",
+  "acentuada": "тот",
+  "classe": "adjetivo",
+  "traducao": "that, the other, the right"
+ },
+ {
+  "posicao": 56,
+  "palavra": "здесь",
+  "acentuada": "здесь",
+  "classe": "outro",
+  "traducao": "here, with us, in this country, about it, in it, at this point"
+ },
+ {
+  "posicao": 57,
+  "palavra": "такой",
+  "acentuada": "тако́й",
+  "classe": "adjetivo",
+  "traducao": "such, so, that sort of"
+ },
+ {
+  "posicao": 58,
+  "palavra": "по",
+  "acentuada": "по",
+  "classe": "outro",
+  "traducao": "along, down; on the subject of"
+ },
+ {
+  "posicao": 59,
+  "palavra": "который",
+  "acentuada": "кото́рый",
+  "classe": "adjetivo",
+  "traducao": "which, that; who"
+ },
+ {
+  "posicao": 60,
+  "palavra": "то",
+  "acentuada": "то",
+  "classe": "outro",
+  "traducao": "then"
+ },
+ {
+  "posicao": 61,
+  "palavra": "только",
+  "acentuada": "то́лько",
+  "classe": "outro",
+  "traducao": "only; just, simply"
+ },
+ {
+  "posicao": 62,
+  "palavra": "сделать",
+  "acentuada": "сде́лать",
+  "classe": "verbo",
+  "traducao": "make; do"
+ },
+ {
+  "posicao": 63,
+  "palavra": "вас",
+  "acentuada": "вас",
+  "classe": "outro",
+  "traducao": "you; you"
+ },
+ {
+  "posicao": 64,
+  "palavra": "человек",
+  "acentuada": "челове́к",
+  "classe": "substantivo",
+  "traducao": "person, people; man"
+ },
+ {
+  "posicao": 65,
+  "palavra": "нас",
+  "acentuada": "нас",
+  "classe": "outro",
+  "traducao": "genetive of \"we\""
+ },
+ {
+  "posicao": 66,
+  "palavra": "делать",
+  "acentuada": "де́лать",
+  "classe": "verbo",
+  "traducao": "make, do"
+ },
+ {
+  "posicao": 67,
+  "palavra": "вот",
+  "acentuada": "вот",
+  "classe": "outro",
+  "traducao": "there, here, there is"
+ },
+ {
+  "posicao": 68,
+  "palavra": "от",
+  "acentuada": "от",
+  "classe": "outro",
+  "traducao": "from (away); from (part of a whole)"
+ },
+ {
+  "posicao": 69,
+  "palavra": "весь",
+  "acentuada": "весь",
+  "classe": "adjetivo",
+  "traducao": "all, the whole of, everything, everybody, everyone, no more left"
+ },
+ {
+  "posicao": 70,
+  "palavra": "чём",
+  "acentuada": "чём",
+  "classe": "outro",
+  "traducao": "Prepositional of 'что'; than"
+ },
+ {
+  "posicao": 71,
+  "palavra": "кто",
+  "acentuada": "кто",
+  "classe": "outro",
+  "traducao": "who"
+ },
+ {
+  "posicao": 72,
+  "palavra": "видеть",
+  "acentuada": "ви́деть",
+  "classe": "verbo",
+  "traducao": "see"
+ },
+ {
+  "posicao": 73,
+  "palavra": "почему",
+  "acentuada": "почему́",
+  "classe": "outro",
+  "traducao": "why"
+ },
+ {
+  "posicao": 74,
+  "palavra": "вам",
+  "acentuada": "вам",
+  "classe": "outro",
+  "traducao": "dative of \"you (plural)\"; dative of \"you (formal)\""
+ },
+ {
+  "posicao": 75,
+  "palavra": "их",
+  "acentuada": "их",
+  "classe": "outro",
+  "traducao": "their, them"
+ },
+ {
+  "posicao": 76,
+  "palavra": "очень",
+  "acentuada": "о́чень",
+  "classe": "outro",
+  "traducao": "very, very much, greatly"
+ },
+ {
+  "posicao": 77,
+  "palavra": "уже",
+  "acentuada": "уже́",
+  "classe": "outro",
+  "traducao": "already, by this time, by now, now, no longer"
+ },
+ {
+  "posicao": 78,
+  "palavra": "время",
+  "acentuada": "вре́мя",
+  "classe": "substantivo",
+  "traducao": "time, times, tense"
+ },
+ {
+  "posicao": 79,
+  "palavra": "спасибо",
+  "acentuada": "спаси́бо",
+  "classe": "outro",
+  "traducao": "thanks, thank you"
+ },
+ {
+  "posicao": 80,
+  "palavra": "или",
+  "acentuada": "и́ли",
+  "classe": "outro",
+  "traducao": "or"
+ },
+ {
+  "posicao": 81,
+  "palavra": "нам",
+  "acentuada": "нам",
+  "classe": "outro",
+  "traducao": "dative of \"we\""
+ },
+ {
+  "posicao": 82,
+  "palavra": "там",
+  "acentuada": "там",
+  "classe": "outro",
+  "traducao": "there, later, by and by"
+ },
+ {
+  "posicao": 83,
+  "palavra": "нужно",
+  "acentuada": "ну́жно",
+  "classe": "outro",
+  "traducao": "it is necessary, must, one should, one ought, you should, you ought, should"
+ },
+ {
+  "posicao": 84,
+  "palavra": "сейчас",
+  "acentuada": "сейча́с",
+  "classe": "outro",
+  "traducao": "now; soon"
+ },
+ {
+  "posicao": 85,
+  "palavra": "где",
+  "acentuada": "где",
+  "classe": "outro",
+  "traducao": "where"
+ },
+ {
+  "posicao": 86,
+  "palavra": "дело",
+  "acentuada": "де́ло",
+  "classe": "substantivo",
+  "traducao": "business; matter"
+ },
+ {
+  "posicao": 87,
+  "palavra": "есть",
+  "acentuada": "есть",
+  "classe": "verbo / outro",
+  "traducao": "eat / there is, there are"
+ },
+ {
+  "posicao": 88,
+  "palavra": "идти",
+  "acentuada": "идти́",
+  "classe": "verbo",
+  "traducao": "go, walk"
+ },
+ {
+  "posicao": 89,
+  "palavra": "ничего",
+  "acentuada": "ничего́",
+  "classe": "substantivo",
+  "traducao": "not badly, passably, so-so, not bad, never mind, all right; nothing"
+ },
+ {
+  "posicao": 90,
+  "palavra": "ладно",
+  "acentuada": "ла́дно",
+  "classe": "outro",
+  "traducao": "well, all right, okay"
+ },
+ {
+  "posicao": 91,
+  "palavra": "до",
+  "acentuada": "до",
+  "classe": "outro",
+  "traducao": "to (direction); to (distance)"
+ },
+ {
+  "posicao": 92,
+  "palavra": "потому",
+  "acentuada": "потому́",
+  "classe": "outro",
+  "traducao": "because"
+ },
+ {
+  "posicao": 93,
+  "palavra": "теперь",
+  "acentuada": "тепе́рь",
+  "classe": "outro",
+  "traducao": "now, nowadays, today"
+ },
+ {
+  "posicao": 94,
+  "palavra": "какой",
+  "acentuada": "како́й",
+  "classe": "adjetivo",
+  "traducao": "which, what, what kind of"
+ },
+ {
+  "posicao": 95,
+  "palavra": "раз",
+  "acentuada": "раз",
+  "classe": "substantivo",
+  "traducao": "time; one"
+ },
+ {
+  "posicao": 96,
+  "palavra": "найти",
+  "acentuada": "найти́",
+  "classe": "verbo",
+  "traducao": "find"
+ },
+ {
+  "posicao": 97,
+  "palavra": "больше",
+  "acentuada": "бо́льше",
+  "classe": "outro",
+  "traducao": "bigger, larger, greater, more"
+ },
+ {
+  "posicao": 98,
+  "palavra": "день",
+  "acentuada": "день",
+  "classe": "substantivo",
+  "traducao": "day, afternoon"
+ },
+ {
+  "posicao": 99,
+  "palavra": "друг",
+  "acentuada": "друг",
+  "classe": "substantivo",
+  "traducao": "friend"
+ },
+ {
+  "posicao": 100,
+  "palavra": "пойти",
+  "acentuada": "пойти́",
+  "classe": "verbo",
+  "traducao": "go; walk"
+ },
+ {
+  "posicao": 101,
+  "palavra": "сам",
+  "acentuada": "сам",
+  "classe": "adjetivo",
+  "traducao": "ourselves, yourself, thyself, yourselves, himself, herself, itself, themselves"
+ },
+ {
+  "posicao": 102,
+  "palavra": "ему",
+  "acentuada": "ему́",
+  "classe": "outro",
+  "traducao": "dative of \"he\"; dative of \"it\""
+ },
+ {
+  "posicao": 103,
+  "palavra": "жизнь",
+  "acentuada": "жизнь",
+  "classe": "substantivo",
+  "traducao": "life, existence"
+ },
+ {
+  "posicao": 104,
+  "palavra": "надо",
+  "acentuada": "на́до",
+  "classe": "outro",
+  "traducao": "it is necessary; need"
+ },
+ {
+  "posicao": 105,
+  "palavra": "правда",
+  "acentuada": "пра́вда",
+  "classe": "substantivo",
+  "traducao": "truth"
+ },
+ {
+  "posicao": 106,
+  "palavra": "другой",
+  "acentuada": "друго́й",
+  "classe": "adjetivo",
+  "traducao": "other, another, different, another thing, something else, others, the rest"
+ },
+ {
+  "posicao": 107,
+  "palavra": "ли",
+  "acentuada": "ли",
+  "classe": "outro",
+  "traducao": "whether, if"
+ },
+ {
+  "posicao": 108,
+  "palavra": "пока",
+  "acentuada": "пока́",
+  "classe": "outro",
+  "traducao": "bye (informal); while"
+ },
+ {
+  "posicao": 109,
+  "palavra": "даже",
+  "acentuada": "да́же",
+  "classe": "outro",
+  "traducao": "even"
+ },
+ {
+  "posicao": 110,
+  "palavra": "привет",
+  "acentuada": "приве́т",
+  "classe": "substantivo",
+  "traducao": "hello (informal), hi (informal)"
+ },
+ {
+  "posicao": 111,
+  "palavra": "себя",
+  "acentuada": "себя́",
+  "classe": "outro",
+  "traducao": "ourselves, yourselves, himself, herself, itself, yourself, myself, themselves"
+ },
+ {
+  "posicao": 112,
+  "palavra": "тоже",
+  "acentuada": "то́же",
+  "classe": "outro",
+  "traducao": "also, as well, too"
+ },
+ {
+  "posicao": 113,
+  "palavra": "давай",
+  "acentuada": "дава́й",
+  "classe": "outro",
+  "traducao": "let us"
+ },
+ {
+  "posicao": 114,
+  "palavra": "понимать",
+  "acentuada": "понима́ть",
+  "classe": "verbo",
+  "traducao": "understand, comprehend, realize"
+ },
+ {
+  "posicao": 115,
+  "palavra": "что-то",
+  "acentuada": "что́-то",
+  "classe": "outro",
+  "traducao": "something, somehow, it looks as if"
+ },
+ {
+  "posicao": 116,
+  "palavra": "ребёнок",
+  "acentuada": "ребёнок",
+  "classe": "substantivo",
+  "traducao": "child, kid"
+ },
+ {
+  "posicao": 117,
+  "palavra": "никогда",
+  "acentuada": "никогда́",
+  "classe": "outro",
+  "traducao": "never, ever"
+ },
+ {
+  "posicao": 118,
+  "palavra": "эй",
+  "acentuada": "эй",
+  "classe": "outro",
+  "traducao": "hey, hi"
+ },
+ {
+  "posicao": 119,
+  "palavra": "любить",
+  "acentuada": "люби́ть",
+  "classe": "verbo",
+  "traducao": "love; like"
+ },
+ {
+  "posicao": 120,
+  "palavra": "парень",
+  "acentuada": "па́рень",
+  "classe": "substantivo",
+  "traducao": "boy, guy, fellow, lad, chap, bloke"
+ },
+ {
+  "posicao": 121,
+  "palavra": "тогда",
+  "acentuada": "тогда́",
+  "classe": "outro",
+  "traducao": "then"
+ },
+ {
+  "posicao": 122,
+  "palavra": "дать",
+  "acentuada": "дать",
+  "classe": "verbo",
+  "traducao": "give"
+ },
+ {
+  "posicao": 123,
+  "palavra": "ни",
+  "acentuada": "ни",
+  "classe": "outro",
+  "traducao": "neither; no"
+ },
+ {
+  "posicao": 124,
+  "palavra": "конечно",
+  "acentuada": "коне́чно",
+  "classe": "outro",
+  "traducao": "certainly; of course"
+ },
+ {
+  "posicao": 125,
+  "palavra": "об",
+  "acentuada": "об",
+  "classe": "outro",
+  "traducao": "about, concerning"
+ },
+ {
+  "posicao": 126,
+  "palavra": "работа",
+  "acentuada": "рабо́та",
+  "classe": "substantivo",
+  "traducao": "work, working, job"
+ },
+ {
+  "posicao": 127,
+  "palavra": "нужный",
+  "acentuada": "ну́жный",
+  "classe": "adjetivo",
+  "traducao": "necessary, needed"
+ },
+ {
+  "posicao": 128,
+  "palavra": "место",
+  "acentuada": "ме́сто",
+  "classe": "substantivo",
+  "traducao": "place, spot, site, locality; region, area"
+ },
+ {
+  "posicao": 129,
+  "palavra": "отец",
+  "acentuada": "оте́ц",
+  "classe": "substantivo",
+  "traducao": "father"
+ },
+ {
+  "posicao": 130,
+  "palavra": "взять",
+  "acentuada": "взять",
+  "classe": "verbo",
+  "traducao": "take, hire"
+ },
+ {
+  "posicao": 131,
+  "palavra": "мама",
+  "acentuada": "ма́ма",
+  "classe": "substantivo",
+  "traducao": "mom, mama, mommy, mummy"
+ },
+ {
+  "posicao": 132,
+  "palavra": "пожалуйста",
+  "acentuada": "пожа́луйста",
+  "classe": "outro",
+  "traducao": "please; you are welcome"
+ },
+ {
+  "posicao": 133,
+  "palavra": "иметь",
+  "acentuada": "име́ть",
+  "classe": "verbo",
+  "traducao": "have"
+ },
+ {
+  "posicao": 134,
+  "palavra": "вернуться",
+  "acentuada": "верну́ться",
+  "classe": "verbo",
+  "traducao": "return"
+ },
+ {
+  "posicao": 135,
+  "palavra": "том",
+  "acentuada": "том",
+  "classe": "substantivo",
+  "traducao": "volume"
+ },
+ {
+  "posicao": 136,
+  "palavra": "сегодня",
+  "acentuada": "сего́дня",
+  "classe": "outro",
+  "traducao": "today"
+ },
+ {
+  "posicao": 137,
+  "palavra": "прийти",
+  "acentuada": "прийти́",
+  "classe": "verbo",
+  "traducao": "come, arrive"
+ },
+ {
+  "posicao": 138,
+  "palavra": "хороший",
+  "acentuada": "хоро́ший",
+  "classe": "adjetivo",
+  "traducao": "good, beautiful, handsome"
+ },
+ {
+  "posicao": 139,
+  "palavra": "один",
+  "acentuada": "оди́н",
+  "classe": "outro",
+  "traducao": "one, 1; alone"
+ },
+ {
+  "posicao": 140,
+  "palavra": "убить",
+  "acentuada": "уби́ть",
+  "classe": "verbo",
+  "traducao": "kill, murder, assassinate, slay"
+ },
+ {
+  "posicao": 141,
+  "palavra": "работать",
+  "acentuada": "рабо́тать",
+  "classe": "verbo",
+  "traducao": "work, operate"
+ },
+ {
+  "posicao": 142,
+  "palavra": "значить",
+  "acentuada": "зна́чить",
+  "classe": "verbo",
+  "traducao": "mean, signify"
+ },
+ {
+  "posicao": 143,
+  "palavra": "лучше",
+  "acentuada": "лу́чше",
+  "classe": "outro",
+  "traducao": "better, it is better"
+ },
+ {
+  "posicao": 144,
+  "palavra": "порядок",
+  "acentuada": "поря́док",
+  "classe": "substantivo",
+  "traducao": "In order, sequence, procedure, array, usages, customs"
+ },
+ {
+  "posicao": 145,
+  "palavra": "сюда",
+  "acentuada": "сюда́",
+  "classe": "outro",
+  "traducao": "here"
+ },
+ {
+  "posicao": 146,
+  "palavra": "самый",
+  "acentuada": "са́мый",
+  "classe": "adjetivo",
+  "traducao": "the most"
+ },
+ {
+  "posicao": 147,
+  "palavra": "помочь",
+  "acentuada": "помо́чь",
+  "classe": "verbo / substantivo",
+  "traducao": "help, assist, aid / help, assist, aid"
+ },
+ {
+  "posicao": 148,
+  "palavra": "всегда",
+  "acentuada": "всегда́",
+  "classe": "outro",
+  "traducao": "always"
+ },
+ {
+  "posicao": 149,
+  "palavra": "понять",
+  "acentuada": "поня́ть",
+  "classe": "verbo",
+  "traducao": "understand, comprehend, realize"
+ },
+ {
+  "posicao": 150,
+  "palavra": "ей",
+  "acentuada": "ей",
+  "classe": "outro",
+  "traducao": "dative of \"she\""
+ },
+ {
+  "posicao": 151,
+  "palavra": "смотреть",
+  "acentuada": "смотре́ть",
+  "classe": "verbo",
+  "traducao": "look, watch"
+ },
+ {
+  "posicao": 152,
+  "palavra": "стать",
+  "acentuada": "стать",
+  "classe": "verbo / substantivo",
+  "traducao": "begin to do sth; become / figure; character, type"
+ },
+ {
+  "posicao": 153,
+  "palavra": "можно",
+  "acentuada": "мо́жно",
+  "classe": "outro",
+  "traducao": "one can, it is possible; may I, can I"
+ },
+ {
+  "posicao": 154,
+  "palavra": "мистер",
+  "acentuada": "ми́стер",
+  "classe": "substantivo",
+  "traducao": "mister"
+ },
+ {
+  "posicao": 155,
+  "palavra": "смочь",
+  "acentuada": "смочь",
+  "classe": "verbo",
+  "traducao": "be able, power, might"
+ },
+ {
+  "posicao": 156,
+  "palavra": "без",
+  "acentuada": "без",
+  "classe": "outro",
+  "traducao": "without; to (time)"
+ },
+ {
+  "posicao": 157,
+  "palavra": "посмотреть",
+  "acentuada": "посмотре́ть",
+  "classe": "verbo",
+  "traducao": "look, watch"
+ },
+ {
+  "posicao": 158,
+  "palavra": "слышать",
+  "acentuada": "слы́шать",
+  "classe": "verbo",
+  "traducao": "hear"
+ },
+ {
+  "posicao": 159,
+  "palavra": "слушать",
+  "acentuada": "слу́шать",
+  "classe": "verbo",
+  "traducao": "listen, hear, attend, examine chest, auscultate, obey"
+ },
+ {
+  "posicao": 160,
+  "palavra": "собираться",
+  "acentuada": "собира́ться",
+  "classe": "verbo",
+  "traducao": "be going to, intend to"
+ },
+ {
+  "posicao": 161,
+  "palavra": "деньги",
+  "acentuada": "де́ньги",
+  "classe": "substantivo",
+  "traducao": "money, funds, cash"
+ },
+ {
+  "posicao": 162,
+  "palavra": "чего",
+  "acentuada": "чего́",
+  "classe": "outro",
+  "traducao": "what"
+ },
+ {
+  "posicao": 163,
+  "palavra": "нравиться",
+  "acentuada": "нра́виться",
+  "classe": "verbo",
+  "traducao": "like, enjoy"
+ },
+ {
+  "posicao": 164,
+  "palavra": "много",
+  "acentuada": "мно́го",
+  "classe": "outro",
+  "traducao": "a lot of, many"
+ },
+ {
+  "posicao": 165,
+  "palavra": "после",
+  "acentuada": "по́сле",
+  "classe": "outro",
+  "traducao": "after, afterwards, later"
+ },
+ {
+  "posicao": 166,
+  "palavra": "новый",
+  "acentuada": "но́вый",
+  "classe": "adjetivo",
+  "traducao": "new, novel"
+ },
+ {
+  "posicao": 167,
+  "palavra": "рука",
+  "acentuada": "рука́",
+  "classe": "substantivo",
+  "traducao": "hand; arm"
+ },
+ {
+  "posicao": 168,
+  "palavra": "всего",
+  "acentuada": "всего́",
+  "classe": "outro",
+  "traducao": "in all, only"
+ },
+ {
+  "posicao": 169,
+  "palavra": "случиться",
+  "acentuada": "случи́ться",
+  "classe": "verbo",
+  "traducao": "happen"
+ },
+ {
+  "posicao": 170,
+  "palavra": "ночь",
+  "acentuada": "ночь",
+  "classe": "substantivo",
+  "traducao": "night"
+ },
+ {
+  "posicao": 171,
+  "palavra": "первый",
+  "acentuada": "пе́рвый",
+  "classe": "adjetivo",
+  "traducao": "first, front, former, earliest"
+ },
+ {
+  "posicao": 172,
+  "palavra": "поговорить",
+  "acentuada": "поговори́ть",
+  "classe": "verbo",
+  "traducao": "have a talk, talk"
+ },
+ {
+  "posicao": 173,
+  "palavra": "сэр",
+  "acentuada": "сэр",
+  "classe": "substantivo",
+  "traducao": "sir"
+ },
+ {
+  "posicao": 174,
+  "palavra": "каждый",
+  "acentuada": "ка́ждый",
+  "classe": "adjetivo",
+  "traducao": "each, every, everyone"
+ },
+ {
+  "posicao": 175,
+  "palavra": "уверенный",
+  "acentuada": "уве́ренный",
+  "classe": "adjetivo",
+  "traducao": "assured, sure, confident, positive, certain"
+ },
+ {
+  "posicao": 176,
+  "palavra": "лёт",
+  "acentuada": "лёт",
+  "classe": "substantivo",
+  "traducao": "flight"
+ },
+ {
+  "posicao": 177,
+  "palavra": "боже",
+  "acentuada": "бо́же",
+  "classe": "outro",
+  "traducao": "my god; god"
+ },
+ {
+  "posicao": 178,
+  "palavra": "получить",
+  "acentuada": "получи́ть",
+  "classe": "verbo",
+  "traducao": "receive, get, obtain"
+ },
+ {
+  "posicao": 179,
+  "palavra": "ведь",
+  "acentuada": "ведь",
+  "classe": "outro",
+  "traducao": "you know; after all"
+ },
+ {
+  "posicao": 180,
+  "palavra": "просить",
+  "acentuada": "проси́ть",
+  "classe": "verbo",
+  "traducao": "request, ask for"
+ },
+ {
+  "posicao": 181,
+  "palavra": "давать",
+  "acentuada": "дава́ть",
+  "classe": "verbo",
+  "traducao": "give"
+ },
+ {
+  "posicao": 182,
+  "palavra": "дом",
+  "acentuada": "дом",
+  "classe": "substantivo",
+  "traducao": "house, home, house-hold"
+ },
+ {
+  "posicao": 183,
+  "palavra": "потом",
+  "acentuada": "пото́м",
+  "classe": "outro",
+  "traducao": "afterwards, then, later on, later"
+ },
+ {
+  "posicao": 184,
+  "palavra": "пытаться",
+  "acentuada": "пыта́ться",
+  "classe": "verbo",
+  "traducao": "try to"
+ },
+ {
+  "posicao": 185,
+  "palavra": "машина",
+  "acentuada": "маши́на",
+  "classe": "substantivo",
+  "traducao": "car; machine, machinery, engine, mechanism"
+ },
+ {
+  "posicao": 186,
+  "palavra": "через",
+  "acentuada": "че́рез",
+  "classe": "outro",
+  "traducao": "across, over; through"
+ },
+ {
+  "posicao": 187,
+  "palavra": "проблема",
+  "acentuada": "пробле́ма",
+  "classe": "substantivo",
+  "traducao": "problem"
+ },
+ {
+  "posicao": 188,
+  "palavra": "им",
+  "acentuada": "им",
+  "classe": "outro",
+  "traducao": "dative of \"they\""
+ },
+ {
+  "posicao": 189,
+  "palavra": "возможно",
+  "acentuada": "возмо́жно",
+  "classe": "outro",
+  "traducao": "it is possible, it may be, it is not unlikely, possibly, perhaps"
+ },
+ {
+  "posicao": 190,
+  "palavra": "казаться",
+  "acentuada": "каза́ться",
+  "classe": "verbo",
+  "traducao": "seem, appear, strike as, look"
+ },
+ {
+  "posicao": 191,
+  "palavra": "женщина",
+  "acentuada": "же́нщина",
+  "classe": "substantivo",
+  "traducao": "woman, women, womanfolk, womankind"
+ },
+ {
+  "posicao": 192,
+  "palavra": "немного",
+  "acentuada": "немно́го",
+  "classe": "outro",
+  "traducao": "a little, some, somewhat, slightly"
+ },
+ {
+  "posicao": 193,
+  "palavra": "чёрт",
+  "acentuada": "чёрт",
+  "classe": "substantivo",
+  "traducao": "devil, deuce"
+ },
+ {
+  "posicao": 194,
+  "palavra": "остаться",
+  "acentuada": "оста́ться",
+  "classe": "verbo",
+  "traducao": "remain, stay, be left"
+ },
+ {
+  "posicao": 195,
+  "palavra": "жить",
+  "acentuada": "жить",
+  "classe": "verbo",
+  "traducao": "live"
+ },
+ {
+  "posicao": 196,
+  "palavra": "слишком",
+  "acentuada": "сли́шком",
+  "classe": "outro",
+  "traducao": "too (much)"
+ },
+ {
+  "posicao": 197,
+  "palavra": "последний",
+  "acentuada": "после́дний",
+  "classe": "adjetivo",
+  "traducao": "last, latest, latter, recent"
+ },
+ {
+  "posicao": 198,
+  "palavra": "увидеть",
+  "acentuada": "уви́деть",
+  "classe": "verbo",
+  "traducao": "see"
+ },
+ {
+  "posicao": 199,
+  "palavra": "зачем",
+  "acentuada": "зачем",
+  "classe": "outro",
+  "traducao": "what for, why"
+ },
+ {
+  "posicao": 200,
+  "palavra": "год",
+  "acentuada": "год",
+  "classe": "substantivo",
+  "traducao": "year"
+ },
+ {
+  "posicao": 201,
+  "palavra": "доктор",
+  "acentuada": "до́ктор",
+  "classe": "substantivo",
+  "traducao": "doctor of Philosophy, doctor, physician"
+ },
+ {
+  "posicao": 202,
+  "palavra": "папа",
+  "acentuada": "па́па",
+  "classe": "substantivo",
+  "traducao": "dad; Pope"
+ },
+ {
+  "posicao": 203,
+  "palavra": "рассказать",
+  "acentuada": "рассказа́ть",
+  "classe": "verbo",
+  "traducao": "say, tell"
+ },
+ {
+  "posicao": 204,
+  "palavra": "пора",
+  "acentuada": "пора́",
+  "classe": "substantivo",
+  "traducao": "time; it is time to"
+ },
+ {
+  "posicao": 205,
+  "palavra": "ждать",
+  "acentuada": "ждать",
+  "classe": "verbo",
+  "traducao": "wait, expect, await"
+ },
+ {
+  "posicao": 206,
+  "palavra": "узнать",
+  "acentuada": "узна́ть",
+  "classe": "verbo",
+  "traducao": "know, recognize, discover; learn, find out"
+ },
+ {
+  "posicao": 207,
+  "palavra": "уйти",
+  "acentuada": "уйти́",
+  "classe": "verbo",
+  "traducao": "leave, depart"
+ },
+ {
+  "posicao": 208,
+  "palavra": "точно",
+  "acentuada": "то́чно",
+  "classe": "outro",
+  "traducao": "exact"
+ },
+ {
+  "posicao": 209,
+  "palavra": "оставить",
+  "acentuada": "оста́вить",
+  "classe": "verbo",
+  "traducao": "leave"
+ },
+ {
+  "posicao": 210,
+  "palavra": "под",
+  "acentuada": "под",
+  "classe": "outro",
+  "traducao": "under; below"
+ },
+ {
+  "posicao": 211,
+  "palavra": "умереть",
+  "acentuada": "умере́ть",
+  "classe": "verbo",
+  "traducao": "die, pass away"
+ },
+ {
+  "posicao": 212,
+  "palavra": "назад",
+  "acentuada": "наза́д",
+  "classe": "outro",
+  "traducao": "ago; back, backwards"
+ },
+ {
+  "posicao": 213,
+  "palavra": "из-за",
+  "acentuada": "из-за",
+  "classe": "outro",
+  "traducao": "because of, due to; from, from behind"
+ },
+ {
+  "posicao": 214,
+  "palavra": "имя",
+  "acentuada": "и́мя",
+  "classe": "substantivo",
+  "traducao": "name, first name; reputation"
+ },
+ {
+  "posicao": 215,
+  "palavra": "вместе",
+  "acentuada": "вме́сте",
+  "classe": "outro",
+  "traducao": "together"
+ },
+ {
+  "posicao": 216,
+  "palavra": "простить",
+  "acentuada": "прости́ть",
+  "classe": "verbo",
+  "traducao": "to excuse, to forgive, to pardon"
+ },
+ {
+  "posicao": 217,
+  "palavra": "куда",
+  "acentuada": "куда́",
+  "classe": "outro",
+  "traducao": "wherever"
+ },
+ {
+  "posicao": 218,
+  "palavra": "подождать",
+  "acentuada": "подожда́ть",
+  "classe": "verbo",
+  "traducao": "wait"
+ },
+ {
+  "posicao": 219,
+  "palavra": "никто",
+  "acentuada": "никто́",
+  "classe": "outro",
+  "traducao": "nobody, no one"
+ },
+ {
+  "posicao": 220,
+  "palavra": "большой",
+  "acentuada": "большо́й",
+  "classe": "adjetivo",
+  "traducao": "big, large, great, important, grown-up"
+ },
+ {
+  "posicao": 221,
+  "palavra": "вопрос",
+  "acentuada": "вопро́с",
+  "classe": "substantivo",
+  "traducao": "question, issue"
+ },
+ {
+  "posicao": 222,
+  "palavra": "поэтому",
+  "acentuada": "поэ́тому",
+  "classe": "outro",
+  "traducao": "so, therefore, that is why"
+ },
+ {
+  "posicao": 223,
+  "palavra": "слово",
+  "acentuada": "сло́во",
+  "classe": "substantivo",
+  "traducao": "word; speech"
+ },
+ {
+  "posicao": 224,
+  "palavra": "подумать",
+  "acentuada": "поду́мать",
+  "classe": "verbo",
+  "traducao": "think a little, for a while"
+ },
+ {
+  "posicao": 225,
+  "palavra": "тут",
+  "acentuada": "тут",
+  "classe": "outro / substantivo",
+  "traducao": "here; now / mulberry fruit; mulberry tree"
+ },
+ {
+  "posicao": 226,
+  "palavra": "быль",
+  "acentuada": "быль",
+  "classe": "substantivo",
+  "traducao": "fact, true story"
+ },
+ {
+  "posicao": 227,
+  "palavra": "два",
+  "acentuada": "два",
+  "classe": "outro",
+  "traducao": "two, 2"
+ },
+ {
+  "posicao": 228,
+  "palavra": "чувствовать",
+  "acentuada": "чу́вствовать",
+  "classe": "verbo",
+  "traducao": "feel, have a sensation, sense"
+ },
+ {
+  "posicao": 229,
+  "palavra": "сколько",
+  "acentuada": "ско́лько",
+  "classe": "outro",
+  "traducao": "how much, how many"
+ },
+ {
+  "posicao": 230,
+  "palavra": "начать",
+  "acentuada": "нача́ть",
+  "classe": "verbo",
+  "traducao": "begin, start, commence"
+ },
+ {
+  "posicao": 231,
+  "palavra": "помнить",
+  "acentuada": "по́мнить",
+  "classe": "verbo",
+  "traducao": "remember, keep in mind"
+ },
+ {
+  "posicao": 232,
+  "palavra": "снова",
+  "acentuada": "сно́ва",
+  "classe": "outro",
+  "traducao": "again"
+ },
+ {
+  "posicao": 233,
+  "palavra": "сын",
+  "acentuada": "сын",
+  "classe": "substantivo",
+  "traducao": "son"
+ },
+ {
+  "posicao": 234,
+  "palavra": "стоить",
+  "acentuada": "сто́ить",
+  "classe": "verbo",
+  "traducao": "cost, be worth, should be"
+ },
+ {
+  "posicao": 235,
+  "palavra": "стоять",
+  "acentuada": "стоя́ть",
+  "classe": "verbo",
+  "traducao": "stand"
+ },
+ {
+  "posicao": 236,
+  "palavra": "забыть",
+  "acentuada": "забы́ть",
+  "classe": "verbo",
+  "traducao": "forget"
+ },
+ {
+  "posicao": 237,
+  "palavra": "жена",
+  "acentuada": "жена́",
+  "classe": "substantivo",
+  "traducao": "wife, woman"
+ },
+ {
+  "posicao": 238,
+  "palavra": "готовый",
+  "acentuada": "гото́вый",
+  "classe": "adjetivo",
+  "traducao": "ready, prepared, willing, on the point, finished, ready-made"
+ },
+ {
+  "posicao": 239,
+  "palavra": "лучший",
+  "acentuada": "лу́чший",
+  "classe": "adjetivo",
+  "traducao": "better, best, the best, the better"
+ },
+ {
+  "posicao": 240,
+  "palavra": "кто-то",
+  "acentuada": "кто́-то",
+  "classe": "outro",
+  "traducao": "somebody"
+ },
+ {
+  "posicao": 241,
+  "palavra": "отлично",
+  "acentuada": "отли́чно",
+  "classe": "outro",
+  "traducao": "excellently"
+ },
+ {
+  "posicao": 242,
+  "palavra": "похоже",
+  "acentuada": "похо́же",
+  "classe": "outro",
+  "traducao": "probably; it seems"
+ },
+ {
+  "posicao": 243,
+  "palavra": "домой",
+  "acentuada": "домо́й",
+  "classe": "outro",
+  "traducao": "homeward, to ones home"
+ },
+ {
+  "posicao": 244,
+  "palavra": "девушка",
+  "acentuada": "де́вушка",
+  "classe": "substantivo",
+  "traducao": "girl, lass, miss"
+ },
+ {
+  "posicao": 245,
+  "palavra": "конец",
+  "acentuada": "коне́ц",
+  "classe": "substantivo",
+  "traducao": "end, ending"
+ },
+ {
+  "posicao": 246,
+  "palavra": "никакой",
+  "acentuada": "никако́й",
+  "classe": "adjetivo",
+  "traducao": "no...at all, no...whatsoever, none"
+ },
+ {
+  "posicao": 247,
+  "palavra": "выйти",
+  "acentuada": "вы́йти",
+  "classe": "verbo",
+  "traducao": "leave, go out, get out; be published, be issued"
+ },
+ {
+  "posicao": 248,
+  "palavra": "выглядеть",
+  "acentuada": "вы́глядеть",
+  "classe": "verbo",
+  "traducao": "look like, look, find, discover, spy out"
+ },
+ {
+  "posicao": 249,
+  "palavra": "брат",
+  "acentuada": "брат",
+  "classe": "substantivo",
+  "traducao": "brother"
+ },
+ {
+  "posicao": 250,
+  "palavra": "надеяться",
+  "acentuada": "наде́яться",
+  "classe": "verbo",
+  "traducao": "to hope, rely"
+ },
+ {
+  "posicao": 251,
+  "palavra": "вид",
+  "acentuada": "вид",
+  "classe": "substantivo",
+  "traducao": "appearance, look, aspect, semblance; sight, view, views"
+ },
+ {
+  "posicao": 252,
+  "palavra": "послушать",
+  "acentuada": "послу́шать",
+  "classe": "verbo",
+  "traducao": "listen"
+ },
+ {
+  "posicao": 253,
+  "palavra": "дома",
+  "acentuada": "до́ма",
+  "classe": "outro",
+  "traducao": "at home"
+ },
+ {
+  "posicao": 254,
+  "palavra": "именно",
+  "acentuada": "и́менно",
+  "classe": "outro",
+  "traducao": "exactly, namely, to wit, that is, just"
+ },
+ {
+  "posicao": 255,
+  "palavra": "неделя",
+  "acentuada": "неде́ля",
+  "classe": "substantivo",
+  "traducao": "week"
+ },
+ {
+  "posicao": 256,
+  "palavra": "искать",
+  "acentuada": "иска́ть",
+  "classe": "verbo",
+  "traducao": "look for, search, seek"
+ },
+ {
+  "posicao": 257,
+  "palavra": "прямо",
+  "acentuada": "пря́мо",
+  "classe": "outro",
+  "traducao": "straight, frankly, openly, bluntly, real, really, exactly, downright"
+ },
+ {
+  "posicao": 258,
+  "palavra": "разве",
+  "acentuada": "ра́зве",
+  "classe": "outro",
+  "traducao": "perhaps, unless; indeed, really"
+ },
+ {
+  "posicao": 259,
+  "palavra": "лишь",
+  "acentuada": "лишь",
+  "classe": "outro",
+  "traducao": "only, as soon as"
+ },
+ {
+  "posicao": 260,
+  "palavra": "добрый",
+  "acentuada": "до́брый",
+  "classe": "adjetivo",
+  "traducao": "good; kind"
+ },
+ {
+  "posicao": 261,
+  "palavra": "голова",
+  "acentuada": "голова́",
+  "classe": "substantivo",
+  "traducao": "head, mind, brains, chief, master"
+ },
+ {
+  "posicao": 262,
+  "palavra": "ага",
+  "acentuada": "а́га",
+  "classe": "substantivo",
+  "traducao": "cane toad"
+ },
+ {
+  "posicao": 263,
+  "palavra": "мать",
+  "acentuada": "мать",
+  "classe": "substantivo",
+  "traducao": "mother"
+ },
+ {
+  "posicao": 264,
+  "palavra": "простите",
+  "acentuada": "прости́те",
+  "classe": "outro",
+  "traducao": "forgive me, excuse me, sorry"
+ },
+ {
+  "posicao": 265,
+  "palavra": "бояться",
+  "acentuada": "боя́ться",
+  "classe": "verbo",
+  "traducao": "be afraid, dread, fear"
+ },
+ {
+  "posicao": 266,
+  "palavra": "позвонить",
+  "acentuada": "позвони́ть",
+  "classe": "verbo",
+  "traducao": "ring, clang; call"
+ },
+ {
+  "posicao": 267,
+  "palavra": "дорогой",
+  "acentuada": "дорого́й",
+  "classe": "adjetivo",
+  "traducao": "expensive, costly; dear, darling"
+ },
+ {
+  "posicao": 268,
+  "palavra": "что-нибудь",
+  "acentuada": "что́-нибудь",
+  "classe": "outro",
+  "traducao": "anything, something"
+ },
+ {
+  "posicao": 269,
+  "palavra": "тем",
+  "acentuada": "тем",
+  "classe": "outro",
+  "traducao": "the, so much the"
+ },
+ {
+  "posicao": 270,
+  "palavra": "решить",
+  "acentuada": "реши́ть",
+  "classe": "verbo",
+  "traducao": "decide, determine, resolve, be determined, solve"
+ },
+ {
+  "posicao": 271,
+  "palavra": "происходить",
+  "acentuada": "происходи́ть",
+  "classe": "verbo",
+  "traducao": "happen, occur, take place, be going on, go on, come, be descended, descend, be the result, spring, arise"
+ },
+ {
+  "posicao": 272,
+  "palavra": "семья",
+  "acentuada": "семья́",
+  "classe": "substantivo",
+  "traducao": "family"
+ },
+ {
+  "posicao": 273,
+  "palavra": "считать",
+  "acentuada": "счита́ть",
+  "classe": "verbo",
+  "traducao": "consider, deem, find, think; count, compute"
+ },
+ {
+  "posicao": 274,
+  "palavra": "бог",
+  "acentuada": "бог",
+  "classe": "substantivo",
+  "traducao": "God, god"
+ },
+ {
+  "posicao": 275,
+  "palavra": "час",
+  "acentuada": "час",
+  "classe": "substantivo",
+  "traducao": "hour, time, hours"
+ },
+ {
+  "posicao": 276,
+  "palavra": "случай",
+  "acentuada": "слу́чай",
+  "classe": "substantivo",
+  "traducao": "case, occasion, chance, opportunity, event, incident, occurrence"
+ },
+ {
+  "posicao": 277,
+  "palavra": "три",
+  "acentuada": "три",
+  "classe": "outro",
+  "traducao": "three, 3"
+ },
+ {
+  "posicao": 278,
+  "palavra": "верить",
+  "acentuada": "ве́рить",
+  "classe": "verbo",
+  "traducao": "believe, trust"
+ },
+ {
+  "posicao": 279,
+  "palavra": "мир",
+  "acentuada": "мир",
+  "classe": "substantivo",
+  "traducao": "world; peace"
+ },
+ {
+  "posicao": 280,
+  "palavra": "совсем",
+  "acentuada": "совсе́м",
+  "classe": "outro",
+  "traducao": "completely; at all"
+ },
+ {
+  "posicao": 281,
+  "palavra": "пройти",
+  "acentuada": "пройти́",
+  "classe": "verbo",
+  "traducao": "pass; get to, go to, reach"
+ },
+ {
+  "posicao": 282,
+  "palavra": "смерть",
+  "acentuada": "смерть",
+  "classe": "substantivo",
+  "traducao": "death, decease"
+ },
+ {
+  "posicao": 283,
+  "palavra": "маленький",
+  "acentuada": "ма́ленький",
+  "classe": "adjetivo",
+  "traducao": "small, little, diminutive, slight, young, baby, child"
+ },
+ {
+  "posicao": 284,
+  "palavra": "играть",
+  "acentuada": "игра́ть",
+  "classe": "verbo",
+  "traducao": "play, act, perform, sparkle, toy, trifle"
+ },
+ {
+  "posicao": 285,
+  "palavra": "город",
+  "acentuada": "го́род",
+  "classe": "substantivo",
+  "traducao": "town"
+ },
+ {
+  "posicao": 286,
+  "palavra": "глаз",
+  "acentuada": "глаз",
+  "classe": "substantivo",
+  "traducao": "eye"
+ },
+ {
+  "posicao": 287,
+  "palavra": "держать",
+  "acentuada": "держа́ть",
+  "classe": "verbo",
+  "traducao": "keep; hold"
+ },
+ {
+  "posicao": 288,
+  "palavra": "ж",
+  "acentuada": "ж",
+  "classe": "outro",
+  "traducao": "then"
+ },
+ {
+  "posicao": 289,
+  "palavra": "двух",
+  "acentuada": "двух",
+  "classe": "adjetivo",
+  "traducao": "both"
+ },
+ {
+  "posicao": 290,
+  "palavra": "несколько",
+  "acentuada": "не́сколько",
+  "classe": "outro",
+  "traducao": "some, a few"
+ },
+ {
+  "posicao": 291,
+  "palavra": "уходить",
+  "acentuada": "уходи́ть",
+  "classe": "verbo",
+  "traducao": "leave, depart"
+ },
+ {
+  "posicao": 292,
+  "palavra": "поверить",
+  "acentuada": "пове́рить",
+  "classe": "verbo",
+  "traducao": "to believe"
+ },
+ {
+  "posicao": 293,
+  "palavra": "про",
+  "acentuada": "про",
+  "classe": "outro",
+  "traducao": "about, for"
+ },
+ {
+  "posicao": 294,
+  "palavra": "ребята",
+  "acentuada": "ребя́та",
+  "classe": "substantivo",
+  "traducao": "lads, boys; children, kids"
+ },
+ {
+  "posicao": 295,
+  "palavra": "помощь",
+  "acentuada": "по́мощь",
+  "classe": "substantivo",
+  "traducao": "help, assistance, aid, relief"
+ },
+ {
+  "posicao": 296,
+  "palavra": "позволить",
+  "acentuada": "позво́лить",
+  "classe": "verbo",
+  "traducao": "allow, permit"
+ },
+ {
+  "posicao": 297,
+  "palavra": "жаль",
+  "acentuada": "жаль",
+  "classe": "outro",
+  "traducao": "it is a pity"
+ },
+ {
+  "posicao": 298,
+  "palavra": "туда",
+  "acentuada": "туда́",
+  "classe": "outro",
+  "traducao": "there"
+ },
+ {
+  "posicao": 299,
+  "palavra": "действительно",
+  "acentuada": "действи́тельно",
+  "classe": "outro",
+  "traducao": "really, actually"
+ },
+ {
+  "posicao": 300,
+  "palavra": "любой",
+  "acentuada": "любо́й",
+  "classe": "adjetivo",
+  "traducao": "any, every, anyone, either"
+ },
+ {
+  "posicao": 301,
+  "palavra": "завтра",
+  "acentuada": "за́втра",
+  "classe": "outro",
+  "traducao": "tomorrow"
+ },
+ {
+  "posicao": 302,
+  "palavra": "показать",
+  "acentuada": "показа́ть",
+  "classe": "verbo",
+  "traducao": "show, display, point"
+ },
+ {
+  "posicao": 303,
+  "palavra": "хватить",
+  "acentuada": "хвати́ть",
+  "classe": "verbo",
+  "traducao": "be enough"
+ },
+ {
+  "posicao": 304,
+  "palavra": "мужчина",
+  "acentuada": "мужчи́на",
+  "classe": "substantivo",
+  "traducao": "man"
+ },
+ {
+  "posicao": 305,
+  "palavra": "оно",
+  "acentuada": "оно́",
+  "classe": "outro",
+  "traducao": "it, he, she"
+ },
+ {
+  "posicao": 306,
+  "palavra": "поехать",
+  "acentuada": "пое́хать",
+  "classe": "verbo",
+  "traducao": "go somewhere in a vehicle; go for a ride, go for a drive"
+ },
+ {
+  "posicao": 307,
+  "palavra": "полиция",
+  "acentuada": "поли́ция",
+  "classe": "substantivo",
+  "traducao": "police"
+ },
+ {
+  "posicao": 308,
+  "palavra": "школа",
+  "acentuada": "шко́ла",
+  "classe": "substantivo",
+  "traducao": "school, schoolhouse"
+ },
+ {
+  "posicao": 309,
+  "palavra": "отсюда",
+  "acentuada": "отсю́да",
+  "classe": "outro",
+  "traducao": "from here, hence"
+ },
+ {
+  "posicao": 310,
+  "palavra": "сторона",
+  "acentuada": "сторона́",
+  "classe": "substantivo",
+  "traducao": "side"
+ },
+ {
+  "posicao": 311,
+  "palavra": "минута",
+  "acentuada": "мину́та",
+  "classe": "substantivo",
+  "traducao": "minute, moment"
+ },
+ {
+  "posicao": 312,
+  "palavra": "история",
+  "acentuada": "исто́рия",
+  "classe": "substantivo",
+  "traducao": "history, story, event"
+ },
+ {
+  "posicao": 313,
+  "palavra": "единственный",
+  "acentuada": "еди́нственный",
+  "classe": "adjetivo",
+  "traducao": "only, sole"
+ },
+ {
+  "posicao": 314,
+  "palavra": "верно",
+  "acentuada": "ве́рно",
+  "classe": "outro",
+  "traducao": "rightly, correctly; probably, likely"
+ },
+ {
+  "posicao": 315,
+  "palavra": "правый",
+  "acentuada": "пра́вый",
+  "classe": "adjetivo / substantivo",
+  "traducao": "right, right-hand, right-wing / right-winger"
+ },
+ {
+  "posicao": 316,
+  "palavra": "произойти",
+  "acentuada": "произойти́",
+  "classe": "verbo",
+  "traducao": "happen, occur, take place, be going on, go on, come, be descended, descend, be the result, spring, arise"
+ },
+ {
+  "posicao": 317,
+  "palavra": "право",
+  "acentuada": "пра́во",
+  "classe": "substantivo",
+  "traducao": "right, licence, law, really, truly, indeed"
+ },
+ {
+  "posicao": 318,
+  "palavra": "насчёт",
+  "acentuada": "насчёт",
+  "classe": "outro",
+  "traducao": "as regards, concerning, about, of"
+ },
+ {
+  "posicao": 319,
+  "palavra": "месяц",
+  "acentuada": "ме́сяц",
+  "classe": "substantivo",
+  "traducao": "month, moon"
+ },
+ {
+  "posicao": 320,
+  "palavra": "использовать",
+  "acentuada": "испо́льзовать",
+  "classe": "verbo",
+  "traducao": "use; utilize"
+ },
+ {
+  "posicao": 321,
+  "palavra": "часть",
+  "acentuada": "часть",
+  "classe": "substantivo",
+  "traducao": "part"
+ },
+ {
+  "posicao": 322,
+  "palavra": "против",
+  "acentuada": "про́тив",
+  "classe": "outro",
+  "traducao": "against, opposite, facing, contrary to, to, as against"
+ },
+ {
+  "posicao": 323,
+  "palavra": "дверь",
+  "acentuada": "дверь",
+  "classe": "substantivo",
+  "traducao": "door"
+ },
+ {
+  "posicao": 324,
+  "palavra": "заниматься",
+  "acentuada": "занима́ться",
+  "classe": "verbo",
+  "traducao": "do; engage"
+ },
+ {
+  "posicao": 325,
+  "palavra": "кое-что",
+  "acentuada": "кое-что́",
+  "classe": "outro",
+  "traducao": "something, a little"
+ },
+ {
+  "posicao": 326,
+  "palavra": "лицо",
+  "acentuada": "лицо́",
+  "classe": "substantivo",
+  "traducao": "face, the right side, person"
+ },
+ {
+  "posicao": 327,
+  "palavra": "спать",
+  "acentuada": "спать",
+  "classe": "verbo",
+  "traducao": "sleep"
+ },
+ {
+  "posicao": 328,
+  "palavra": "любовь",
+  "acentuada": "любо́вь",
+  "classe": "substantivo",
+  "traducao": "love"
+ },
+ {
+  "posicao": 329,
+  "palavra": "спросить",
+  "acentuada": "спроси́ть",
+  "classe": "verbo",
+  "traducao": "ask, inquire, demand"
+ },
+ {
+  "posicao": 330,
+  "palavra": "серьёзно",
+  "acentuada": "серьёзно",
+  "classe": "outro",
+  "traducao": "seriously, earnestly, in earnest"
+ },
+ {
+  "posicao": 331,
+  "palavra": "раньше",
+  "acentuada": "ра́ньше",
+  "classe": "outro",
+  "traducao": "before"
+ },
+ {
+  "posicao": 332,
+  "palavra": "более",
+  "acentuada": "бо́лее",
+  "classe": "outro",
+  "traducao": "more"
+ },
+ {
+  "posicao": 333,
+  "palavra": "итак",
+  "acentuada": "ита́к",
+  "classe": "outro",
+  "traducao": "thus, so"
+ },
+ {
+  "posicao": 334,
+  "palavra": "при",
+  "acentuada": "при",
+  "classe": "outro",
+  "traducao": "at; in the presence of"
+ },
+ {
+  "posicao": 335,
+  "palavra": "старый",
+  "acentuada": "ста́рый",
+  "classe": "adjetivo",
+  "traducao": "old, ancient, the old, the past"
+ },
+ {
+  "posicao": 336,
+  "palavra": "комната",
+  "acentuada": "ко́мната",
+  "classe": "substantivo",
+  "traducao": "room"
+ },
+ {
+  "posicao": 337,
+  "palavra": "вообще",
+  "acentuada": "вообще́",
+  "classe": "outro",
+  "traducao": "in general, generally, on the whole, always"
+ },
+ {
+  "posicao": 338,
+  "palavra": "звонить",
+  "acentuada": "звони́ть",
+  "classe": "verbo",
+  "traducao": "(phone)call"
+ },
+ {
+  "posicao": 339,
+  "palavra": "убийство",
+  "acentuada": "уби́йство",
+  "classe": "substantivo",
+  "traducao": "murder, assassination"
+ },
+ {
+  "posicao": 340,
+  "palavra": "вести",
+  "acentuada": "вести́",
+  "classe": "verbo",
+  "traducao": "lead, conduct, direct; drive a car"
+ },
+ {
+  "posicao": 341,
+  "palavra": "нельзя",
+  "acentuada": "нельзя́",
+  "classe": "outro",
+  "traducao": "can't"
+ },
+ {
+  "posicao": 342,
+  "palavra": "наверное",
+  "acentuada": "наве́рное",
+  "classe": "outro",
+  "traducao": "Probably; Maybe"
+ },
+ {
+  "posicao": 343,
+  "palavra": "вещь",
+  "acentuada": "вещь",
+  "classe": "substantivo",
+  "traducao": "thing, things, belongings, clothes, work"
+ },
+ {
+  "posicao": 344,
+  "palavra": "кровь",
+  "acentuada": "кровь",
+  "classe": "substantivo",
+  "traducao": "blood"
+ },
+ {
+  "posicao": 345,
+  "palavra": "ради",
+  "acentuada": "ра́ди",
+  "classe": "outro",
+  "traducao": "for the sake of"
+ },
+ {
+  "posicao": 346,
+  "palavra": "смысл",
+  "acentuada": "смысл",
+  "classe": "substantivo",
+  "traducao": "sense, meaning"
+ },
+ {
+  "posicao": 347,
+  "palavra": "следующий",
+  "acentuada": "сле́дующий",
+  "classe": "adjetivo",
+  "traducao": "next, following"
+ },
+ {
+  "posicao": 348,
+  "palavra": "игра",
+  "acentuada": "игра́",
+  "classe": "substantivo",
+  "traducao": "play, acting, performance, playing, game"
+ },
+ {
+  "posicao": 349,
+  "palavra": "принести",
+  "acentuada": "принести́",
+  "classe": "verbo",
+  "traducao": "to bring (by foot), to fetch; to yield, to bear"
+ },
+ {
+  "posicao": 350,
+  "palavra": "номер",
+  "acentuada": "но́мер",
+  "classe": "substantivo",
+  "traducao": "number, size, room, issue, item on the programme, turn, trick"
+ },
+ {
+  "posicao": 351,
+  "palavra": "ко",
+  "acentuada": "ко",
+  "classe": "outro",
+  "traducao": "to, towards; by, for"
+ },
+ {
+  "posicao": 352,
+  "palavra": "приехать",
+  "acentuada": "прие́хать",
+  "classe": "verbo",
+  "traducao": "arrive, come"
+ },
+ {
+  "posicao": 353,
+  "palavra": "ехать",
+  "acentuada": "е́хать",
+  "classe": "verbo",
+  "traducao": "drive"
+ },
+ {
+  "posicao": 354,
+  "palavra": "хотя",
+  "acentuada": "хотя́",
+  "classe": "outro",
+  "traducao": "though, although, even though"
+ },
+ {
+  "posicao": 355,
+  "palavra": "никой",
+  "acentuada": "нико́й",
+  "classe": "adjetivo",
+  "traducao": "no one"
+ },
+ {
+  "posicao": 356,
+  "palavra": "сестра",
+  "acentuada": "сестра́",
+  "classe": "substantivo",
+  "traducao": "sister; nurse"
+ },
+ {
+  "posicao": 357,
+  "palavra": "тело",
+  "acentuada": "те́ло",
+  "classe": "substantivo",
+  "traducao": "body"
+ },
+ {
+  "posicao": 358,
+  "palavra": "идея",
+  "acentuada": "иде́я",
+  "classe": "substantivo",
+  "traducao": "idea, notion, concept"
+ },
+ {
+  "posicao": 359,
+  "palavra": "откуда",
+  "acentuada": "отку́да",
+  "classe": "outro",
+  "traducao": "from where"
+ },
+ {
+  "posicao": 360,
+  "palavra": "муж",
+  "acentuada": "муж",
+  "classe": "substantivo",
+  "traducao": "husband, man"
+ },
+ {
+  "posicao": 361,
+  "palavra": "бросить",
+  "acentuada": "бро́сить",
+  "classe": "verbo",
+  "traducao": "to throw; to send urgently"
+ },
+ {
+  "posicao": 362,
+  "palavra": "план",
+  "acentuada": "план",
+  "classe": "substantivo",
+  "traducao": "plan, scheme, map, target"
+ },
+ {
+  "posicao": 363,
+  "palavra": "ясно",
+  "acentuada": "я́сно",
+  "classe": "outro",
+  "traducao": "clearly, evidently, clear"
+ },
+ {
+  "posicao": 364,
+  "palavra": "извините",
+  "acentuada": "извини́те",
+  "classe": "outro",
+  "traducao": "sorry!"
+ },
+ {
+  "posicao": 365,
+  "palavra": "телефон",
+  "acentuada": "телефо́н",
+  "classe": "substantivo",
+  "traducao": "telephone, phone"
+ },
+ {
+  "posicao": 366,
+  "palavra": "потерять",
+  "acentuada": "потеря́ть",
+  "classe": "verbo",
+  "traducao": "lose, shed"
+ },
+ {
+  "posicao": 367,
+  "palavra": "сердце",
+  "acentuada": "се́рдце",
+  "classe": "substantivo",
+  "traducao": "heart"
+ },
+ {
+  "posicao": 368,
+  "palavra": "плохой",
+  "acentuada": "плохо́й",
+  "classe": "adjetivo",
+  "traducao": "bad"
+ },
+ {
+  "posicao": 369,
+  "palavra": "купить",
+  "acentuada": "купи́ть",
+  "classe": "verbo",
+  "traducao": "buy, purchase"
+ },
+ {
+  "posicao": 370,
+  "palavra": "момент",
+  "acentuada": "моме́нт",
+  "classe": "substantivo",
+  "traducao": "moment, instant, feature"
+ },
+ {
+  "posicao": 371,
+  "palavra": "девочка",
+  "acentuada": "де́вочка",
+  "classe": "substantivo",
+  "traducao": "girl, little girl, girlie"
+ },
+ {
+  "posicao": 372,
+  "palavra": "мёртвый",
+  "acentuada": "мёртвый",
+  "classe": "adjetivo",
+  "traducao": "dead, lifeless"
+ },
+ {
+  "posicao": 373,
+  "palavra": "путь",
+  "acentuada": "путь",
+  "classe": "substantivo",
+  "traducao": "way, track, path, race, journey, voyage, passage, duct, means"
+ },
+ {
+  "posicao": 374,
+  "palavra": "над",
+  "acentuada": "над",
+  "classe": "outro",
+  "traducao": "above, over"
+ },
+ {
+  "posicao": 375,
+  "palavra": "равно",
+  "acentuada": "равно́",
+  "classe": "outro",
+  "traducao": "is indifferent, alike, in like manner, nor; equally"
+ },
+ {
+  "posicao": 376,
+  "palavra": "утро",
+  "acentuada": "у́тро",
+  "classe": "substantivo",
+  "traducao": "morning, morn"
+ },
+ {
+  "posicao": 377,
+  "palavra": "мисс",
+  "acentuada": "мисс",
+  "classe": "substantivo",
+  "traducao": "Miss"
+ },
+ {
+  "posicao": 378,
+  "palavra": "счастливый",
+  "acentuada": "счастли́вый",
+  "classe": "adjetivo",
+  "traducao": "happy, fortunate, lucky"
+ },
+ {
+  "posicao": 379,
+  "palavra": "скоро",
+  "acentuada": "ско́ро",
+  "classe": "outro",
+  "traducao": "quickly, fast, soon"
+ },
+ {
+  "posicao": 380,
+  "palavra": "будто",
+  "acentuada": "бу́дто",
+  "classe": "outro",
+  "traducao": "as if, as though"
+ },
+ {
+  "posicao": 381,
+  "palavra": "зовут",
+  "acentuada": "зову́т",
+  "classe": "outro",
+  "traducao": "to be called"
+ },
+ {
+  "posicao": 382,
+  "palavra": "дочь",
+  "acentuada": "дочь",
+  "classe": "substantivo",
+  "traducao": "daughter"
+ },
+ {
+  "posicao": 383,
+  "palavra": "оставаться",
+  "acentuada": "остава́ться",
+  "classe": "verbo",
+  "traducao": "remain, stay, be left"
+ },
+ {
+  "posicao": 384,
+  "palavra": "сила",
+  "acentuada": "си́ла",
+  "classe": "substantivo",
+  "traducao": "power"
+ },
+ {
+  "posicao": 385,
+  "palavra": "земля",
+  "acentuada": "земля́",
+  "classe": "substantivo",
+  "traducao": "earth, ground, the Earth, land, soil"
+ },
+ {
+  "posicao": 386,
+  "palavra": "забрать",
+  "acentuada": "забра́ть",
+  "classe": "verbo",
+  "traducao": "pick up, collect"
+ },
+ {
+  "posicao": 387,
+  "palavra": "между",
+  "acentuada": "ме́жду",
+  "classe": "outro",
+  "traducao": "between"
+ },
+ {
+  "posicao": 388,
+  "palavra": "извинить",
+  "acentuada": "извини́ть",
+  "classe": "verbo",
+  "traducao": "excuse, pardon"
+ },
+ {
+  "posicao": 389,
+  "palavra": "сидеть",
+  "acentuada": "сиде́ть",
+  "classe": "verbo",
+  "traducao": "sit, be perched, be, fit"
+ },
+ {
+  "posicao": 390,
+  "palavra": "почти",
+  "acentuada": "почти́",
+  "classe": "outro",
+  "traducao": "almost, nearly"
+ },
+ {
+  "posicao": 391,
+  "palavra": "ходить",
+  "acentuada": "ходи́ть",
+  "classe": "verbo",
+  "traducao": "go, walk, move, pass"
+ },
+ {
+  "posicao": 392,
+  "palavra": "причина",
+  "acentuada": "причи́на",
+  "classe": "substantivo",
+  "traducao": "reason"
+ },
+ {
+  "posicao": 393,
+  "palavra": "спасти",
+  "acentuada": "спасти́",
+  "classe": "verbo",
+  "traducao": "save, rescue, salvage"
+ },
+ {
+  "posicao": 394,
+  "palavra": "послать",
+  "acentuada": "посла́ть",
+  "classe": "verbo",
+  "traducao": "send, dispatch"
+ },
+ {
+  "posicao": 395,
+  "palavra": "настоящий",
+  "acentuada": "настоя́щий",
+  "classe": "adjetivo",
+  "traducao": "real, genuine, true, complete, utter"
+ },
+ {
+  "posicao": 396,
+  "palavra": "живой",
+  "acentuada": "живо́й",
+  "classe": "adjetivo",
+  "traducao": "alive"
+ },
+ {
+  "posicao": 397,
+  "palavra": "нормально",
+  "acentuada": "норма́льно",
+  "classe": "outro",
+  "traducao": "normally"
+ },
+ {
+  "posicao": 398,
+  "palavra": "вернуть",
+  "acentuada": "верну́ть",
+  "classe": "verbo",
+  "traducao": "return, give back, bring back, send back; repay, pay back, reimburse, refund"
+ },
+ {
+  "posicao": 399,
+  "palavra": "отношение",
+  "acentuada": "отноше́ние",
+  "classe": "substantivo",
+  "traducao": "relation, relationship; attitude"
+ },
+ {
+  "posicao": 400,
+  "palavra": "мыть",
+  "acentuada": "мыть",
+  "classe": "verbo",
+  "traducao": "wash"
+ },
+ {
+  "posicao": 401,
+  "palavra": "мальчик",
+  "acentuada": "ма́льчик",
+  "classe": "substantivo",
+  "traducao": "boy, lad, apprentice"
+ },
+ {
+  "posicao": 402,
+  "palavra": "закончить",
+  "acentuada": "зако́нчить",
+  "classe": "verbo",
+  "traducao": "finish, end"
+ },
+ {
+  "posicao": 403,
+  "palavra": "нога",
+  "acentuada": "нога́",
+  "classe": "substantivo",
+  "traducao": "leg"
+ },
+ {
+  "posicao": 404,
+  "palavra": "хоть",
+  "acentuada": "хоть",
+  "classe": "outro",
+  "traducao": "though, even; you may, might as well"
+ },
+ {
+  "posicao": 405,
+  "palavra": "полный",
+  "acentuada": "по́лный",
+  "classe": "adjetivo",
+  "traducao": "is full of"
+ },
+ {
+  "posicao": 406,
+  "palavra": "проверить",
+  "acentuada": "прове́рить",
+  "classe": "verbo",
+  "traducao": "verify, check, test, examine, audit"
+ },
+ {
+  "posicao": 407,
+  "palavra": "достаточно",
+  "acentuada": "доста́точно",
+  "classe": "outro",
+  "traducao": "it is enough, sufficiently, enough"
+ },
+ {
+  "posicao": 408,
+  "palavra": "господи",
+  "acentuada": "го́споди",
+  "classe": "outro",
+  "traducao": "lord, oh my God"
+ },
+ {
+  "posicao": 409,
+  "palavra": "принять",
+  "acentuada": "приня́ть",
+  "classe": "verbo",
+  "traducao": "to take; to admit, to accept"
+ },
+ {
+  "posicao": 410,
+  "palavra": "быстро",
+  "acentuada": "бы́стро",
+  "classe": "outro",
+  "traducao": "fast, quickly, rapidly, with speed"
+ },
+ {
+  "posicao": 411,
+  "palavra": "смог",
+  "acentuada": "смог",
+  "classe": "substantivo",
+  "traducao": "smog"
+ },
+ {
+  "posicao": 412,
+  "palavra": "попробовать",
+  "acentuada": "попро́бовать",
+  "classe": "verbo",
+  "traducao": "attempt, try, endeavour, test, taste, feel"
+ },
+ {
+  "posicao": 413,
+  "palavra": "некоторый",
+  "acentuada": "не́который",
+  "classe": "adjetivo",
+  "traducao": "some, some people"
+ },
+ {
+  "posicao": 414,
+  "palavra": "вечер",
+  "acentuada": "ве́чер",
+  "classe": "substantivo",
+  "traducao": "evening"
+ },
+ {
+  "posicao": 415,
+  "palavra": "рад",
+  "acentuada": "рад",
+  "classe": "adjetivo",
+  "traducao": "am, is, glad"
+ },
+ {
+  "posicao": 416,
+  "palavra": "попасть",
+  "acentuada": "попа́сть",
+  "classe": "verbo",
+  "traducao": "get, got, go, went; hit"
+ },
+ {
+  "posicao": 417,
+  "palavra": "открыть",
+  "acentuada": "откры́ть",
+  "classe": "verbo",
+  "traducao": "open, clear, uncover, bare, inaugurate, discover, let out, reveal"
+ },
+ {
+  "posicao": 418,
+  "palavra": "шанс",
+  "acentuada": "шанс",
+  "classe": "substantivo",
+  "traducao": "chance"
+ },
+ {
+  "posicao": 419,
+  "palavra": "продолжать",
+  "acentuada": "продолжа́ть",
+  "classe": "verbo",
+  "traducao": "continue, go on, proceed, keep on, extend, prolong"
+ },
+ {
+  "posicao": 420,
+  "palavra": "приходить",
+  "acentuada": "приходи́ть",
+  "classe": "verbo",
+  "traducao": "arrive"
+ },
+ {
+  "posicao": 421,
+  "palavra": "провести",
+  "acentuada": "провести́",
+  "classe": "verbo",
+  "traducao": "spend; conduct, carry out, implement"
+ },
+ {
+  "posicao": 422,
+  "palavra": "пусть",
+  "acentuada": "пусть",
+  "classe": "verbo",
+  "traducao": "Let be"
+ },
+ {
+  "posicao": 423,
+  "palavra": "немой",
+  "acentuada": "немо́й",
+  "classe": "adjetivo",
+  "traducao": "dumb, mute"
+ },
+ {
+  "posicao": 424,
+  "palavra": "плохо",
+  "acentuada": "пло́хо",
+  "classe": "outro",
+  "traducao": "it is bad"
+ },
+ {
+  "posicao": 425,
+  "palavra": "многие",
+  "acentuada": "мно́гие",
+  "classe": "adjetivo",
+  "traducao": "many"
+ },
+ {
+  "posicao": 426,
+  "palavra": "попросить",
+  "acentuada": "попроси́ть",
+  "classe": "verbo",
+  "traducao": "request, ask for"
+ },
+ {
+  "posicao": 427,
+  "palavra": "прошлый",
+  "acentuada": "про́шлый",
+  "classe": "adjetivo",
+  "traducao": "past; last"
+ },
+ {
+  "posicao": 428,
+  "palavra": "пара",
+  "acentuada": "па́ра",
+  "classe": "substantivo",
+  "traducao": "couple (human); couple (pair)"
+ },
+ {
+  "posicao": 429,
+  "palavra": "волноваться",
+  "acentuada": "волнова́ться",
+  "classe": "verbo",
+  "traducao": "to worry, bother"
+ },
+ {
+  "posicao": 430,
+  "palavra": "пять",
+  "acentuada": "пять",
+  "classe": "substantivo",
+  "traducao": "five, 5"
+ },
+ {
+  "posicao": 431,
+  "palavra": "свет",
+  "acentuada": "свет",
+  "classe": "substantivo",
+  "traducao": "light, world, society"
+ },
+ {
+  "posicao": 432,
+  "palavra": "отдать",
+  "acentuada": "отда́ть",
+  "classe": "verbo",
+  "traducao": "to give back, to return; to give away, to hand over, to give up, to give over"
+ },
+ {
+  "posicao": 433,
+  "palavra": "обещать",
+  "acentuada": "обеща́ть",
+  "classe": "verbo",
+  "traducao": "promise"
+ },
+ {
+  "posicao": 434,
+  "palavra": "команда",
+  "acentuada": "кома́нда",
+  "classe": "substantivo",
+  "traducao": "team, crew, party; command, order, detachment"
+ },
+ {
+  "posicao": 435,
+  "palavra": "миссис",
+  "acentuada": "ми́ссис",
+  "classe": "substantivo",
+  "traducao": "missis, missus"
+ },
+ {
+  "posicao": 436,
+  "palavra": "второй",
+  "acentuada": "второ́й",
+  "classe": "adjetivo",
+  "traducao": "second, the latter"
+ },
+ {
+  "posicao": 437,
+  "palavra": "иногда",
+  "acentuada": "иногда́",
+  "classe": "outro",
+  "traducao": "sometimes, at times"
+ },
+ {
+  "posicao": 438,
+  "palavra": "вроде",
+  "acentuada": "вро́де",
+  "classe": "outro",
+  "traducao": "sort of"
+ },
+ {
+  "posicao": 439,
+  "palavra": "начинать",
+  "acentuada": "начина́ть",
+  "classe": "verbo",
+  "traducao": "begin, start, commence"
+ },
+ {
+  "posicao": 440,
+  "palavra": "рядом",
+  "acentuada": "ря́дом",
+  "classe": "outro",
+  "traducao": "near, next to, side by side, beside, by, next, next door"
+ },
+ {
+  "posicao": 441,
+  "palavra": "важный",
+  "acentuada": "ва́жный",
+  "classe": "adjetivo",
+  "traducao": "important, significant, grand, pompous"
+ },
+ {
+  "posicao": 442,
+  "palavra": "следовать",
+  "acentuada": "сле́довать",
+  "classe": "verbo",
+  "traducao": "should, had better; follow"
+ },
+ {
+  "posicao": 443,
+  "palavra": "встретиться",
+  "acentuada": "встре́титься",
+  "classe": "verbo",
+  "traducao": "meet, encounter, see, be found, be met with"
+ },
+ {
+  "posicao": 444,
+  "palavra": "капитан",
+  "acentuada": "капита́н",
+  "classe": "substantivo",
+  "traducao": "captain, master"
+ },
+ {
+  "posicao": 445,
+  "palavra": "новость",
+  "acentuada": "но́вость",
+  "classe": "substantivo",
+  "traducao": "news, tidings, novelty"
+ },
+ {
+  "posicao": 446,
+  "palavra": "встречаться",
+  "acentuada": "встреча́ться",
+  "classe": "verbo",
+  "traducao": "meet, encounter, be found, be met with; rendez-vous"
+ },
+ {
+  "posicao": 447,
+  "palavra": "перестать",
+  "acentuada": "переста́ть",
+  "classe": "verbo",
+  "traducao": "stop, cease"
+ },
+ {
+  "posicao": 448,
+  "palavra": "деть",
+  "acentuada": "деть",
+  "classe": "verbo",
+  "traducao": "put, do"
+ },
+ {
+  "posicao": 449,
+  "palavra": "встреча",
+  "acentuada": "встре́ча",
+  "classe": "substantivo",
+  "traducao": "meeting, reception, match, meet"
+ },
+ {
+  "posicao": 450,
+  "palavra": "прекратить",
+  "acentuada": "прекрати́ть",
+  "classe": "verbo",
+  "traducao": "stop, cease, discontinue, put an end, make en end, bring to a stop, break off, sever"
+ },
+ {
+  "posicao": 451,
+  "palavra": "заставить",
+  "acentuada": "заста́вить",
+  "classe": "verbo",
+  "traducao": "force; cram, fill, block up, obstruct"
+ },
+ {
+  "posicao": 452,
+  "palavra": "вчера",
+  "acentuada": "вчера́",
+  "classe": "outro",
+  "traducao": "yesterday"
+ },
+ {
+  "posicao": 453,
+  "palavra": "прийтись",
+  "acentuada": "прийти́сь",
+  "classe": "verbo",
+  "traducao": "have to, to come"
+ },
+ {
+  "posicao": 454,
+  "palavra": "придтись",
+  "acentuada": "придти́сь",
+  "classe": "verbo",
+  "traducao": "to fit, fall; have to"
+ },
+ {
+  "posicao": 455,
+  "palavra": "книга",
+  "acentuada": "кни́га",
+  "classe": "substantivo",
+  "traducao": "book, volume"
+ },
+ {
+  "posicao": 456,
+  "palavra": "нашить",
+  "acentuada": "наши́ть",
+  "classe": "verbo",
+  "traducao": "our"
+ },
+ {
+  "posicao": 457,
+  "palavra": "отличный",
+  "acentuada": "отли́чный",
+  "classe": "adjetivo",
+  "traducao": "awesome"
+ },
+ {
+  "posicao": 458,
+  "palavra": "ненавидеть",
+  "acentuada": "ненави́деть",
+  "classe": "verbo",
+  "traducao": "hate, loathe, detest, abhor, execrate"
+ },
+ {
+  "posicao": 459,
+  "palavra": "оружие",
+  "acentuada": "ору́жие",
+  "classe": "substantivo",
+  "traducao": "weapon, gun, firearm"
+ },
+ {
+  "posicao": 460,
+  "palavra": "правильно",
+  "acentuada": "пра́вильно",
+  "classe": "outro",
+  "traducao": "right, rightly; correctly, regularly"
+ },
+ {
+  "posicao": 461,
+  "palavra": "ум",
+  "acentuada": "ум",
+  "classe": "substantivo",
+  "traducao": "mind, brains, wit, intellect"
+ },
+ {
+  "posicao": 462,
+  "palavra": "долго",
+  "acentuada": "до́лго",
+  "classe": "outro",
+  "traducao": "a long time"
+ },
+ {
+  "posicao": 463,
+  "palavra": "важно",
+  "acentuada": "ва́жно",
+  "classe": "outro",
+  "traducao": "it is important, with an air of importance, with a consequential air, grandly"
+ },
+ {
+  "posicao": 464,
+  "palavra": "оказаться",
+  "acentuada": "оказа́ться",
+  "classe": "verbo",
+  "traducao": "to turn out to be, to be found to be"
+ },
+ {
+  "posicao": 465,
+  "palavra": "кроме",
+  "acentuada": "кро́ме",
+  "classe": "outro",
+  "traducao": "except, besides"
+ },
+ {
+  "posicao": 466,
+  "palavra": "выходить",
+  "acentuada": "выходи́ть",
+  "classe": "verbo",
+  "traducao": "go out, come out, leave; use up, run out of"
+ },
+ {
+  "posicao": 467,
+  "palavra": "здорово",
+  "acentuada": "здо́рово",
+  "classe": "outro",
+  "traducao": "magnificently, splendidly, superbly, healthily, soundly, wholesomely, fine"
+ },
+ {
+  "posicao": 468,
+  "palavra": "вперёд",
+  "acentuada": "вперёд",
+  "classe": "outro",
+  "traducao": "forward, ahead, in the future, henceforward, henceforth, in advance; to the front"
+ },
+ {
+  "posicao": 469,
+  "palavra": "захотеть",
+  "acentuada": "захоте́ть",
+  "classe": "verbo",
+  "traducao": "want, like"
+ },
+ {
+  "posicao": 470,
+  "palavra": "больший",
+  "acentuada": "бо́льший",
+  "classe": "adjetivo",
+  "traducao": "greater"
+ },
+ {
+  "posicao": 471,
+  "palavra": "внимание",
+  "acentuada": "внима́ние",
+  "classe": "substantivo",
+  "traducao": "attention, notice, note, kindness, consideration"
+ },
+ {
+  "posicao": 472,
+  "palavra": "быстрый",
+  "acentuada": "бы́стрый",
+  "classe": "adjetivo",
+  "traducao": "fast, quick, rapid, prompt"
+ },
+ {
+  "posicao": 473,
+  "palavra": "компания",
+  "acentuada": "компа́ния",
+  "classe": "substantivo",
+  "traducao": "company"
+ },
+ {
+  "posicao": 474,
+  "palavra": "чувство",
+  "acentuada": "чу́вство",
+  "classe": "substantivo",
+  "traducao": "feeling"
+ },
+ {
+  "posicao": 475,
+  "palavra": "сильный",
+  "acentuada": "си́льный",
+  "classe": "adjetivo",
+  "traducao": "strong, powerful, fierce, keen, intense, violent, towering, potent, impressive, hard, heavy, good"
+ },
+ {
+  "posicao": 476,
+  "palavra": "брать",
+  "acentuada": "брать",
+  "classe": "verbo",
+  "traducao": "take"
+ },
+ {
+  "posicao": 477,
+  "palavra": "война",
+  "acentuada": "война́",
+  "classe": "substantivo",
+  "traducao": "war, warfare"
+ },
+ {
+  "posicao": 478,
+  "palavra": "дальше",
+  "acentuada": "да́льше",
+  "classe": "outro",
+  "traducao": "farther, further, then, any longer"
+ },
+ {
+  "posicao": 479,
+  "palavra": "счёт",
+  "acentuada": "счёт",
+  "classe": "substantivo",
+  "traducao": "bill; check"
+ },
+ {
+  "posicao": 480,
+  "palavra": "красивый",
+  "acentuada": "краси́вый",
+  "classe": "adjetivo",
+  "traducao": "beautiful, handsome"
+ },
+ {
+  "posicao": 481,
+  "palavra": "давно",
+  "acentuada": "давно́",
+  "classe": "outro",
+  "traducao": "long ago, for a long time"
+ },
+ {
+  "posicao": 482,
+  "palavra": "жертва",
+  "acentuada": "же́ртва",
+  "classe": "substantivo",
+  "traducao": "sacrifice, offering, victim"
+ },
+ {
+  "posicao": 483,
+  "palavra": "убийца",
+  "acentuada": "уби́йца",
+  "classe": "substantivo",
+  "traducao": "killer, murderer, murderess"
+ },
+ {
+  "posicao": 484,
+  "palavra": "свидание",
+  "acentuada": "свида́ние",
+  "classe": "substantivo",
+  "traducao": "meeting, appointment, rendezvous, date"
+ },
+ {
+  "posicao": 485,
+  "palavra": "называть",
+  "acentuada": "называ́ть",
+  "classe": "verbo",
+  "traducao": "name, call"
+ },
+ {
+  "posicao": 486,
+  "palavra": "уехать",
+  "acentuada": "уе́хать",
+  "classe": "verbo",
+  "traducao": "leave, depart"
+ },
+ {
+  "posicao": 487,
+  "palavra": "также",
+  "acentuada": "та́кже",
+  "classe": "outro",
+  "traducao": "also, as well, too, either"
+ },
+ {
+  "posicao": 488,
+  "palavra": "привести",
+  "acentuada": "привести́",
+  "classe": "verbo",
+  "traducao": "to bring (someone with); to lead (of a road)"
+ },
+ {
+  "posicao": 489,
+  "palavra": "вечером",
+  "acentuada": "ве́чером",
+  "classe": "outro",
+  "traducao": "in the evening"
+ },
+ {
+  "posicao": 490,
+  "palavra": "опять",
+  "acentuada": "опя́ть",
+  "classe": "outro",
+  "traducao": "again"
+ },
+ {
+  "posicao": 491,
+  "palavra": "вообще-то",
+  "acentuada": "вообще́-то",
+  "classe": "outro",
+  "traducao": "actually"
+ },
+ {
+  "posicao": 492,
+  "palavra": "понравиться",
+  "acentuada": "понра́виться",
+  "classe": "verbo",
+  "traducao": "enjoy, like"
+ },
+ {
+  "posicao": 493,
+  "palavra": "выпить",
+  "acentuada": "вы́пить",
+  "classe": "verbo",
+  "traducao": "drink; take a drink"
+ },
+ {
+  "posicao": 494,
+  "palavra": "вечеринка",
+  "acentuada": "вечери́нка",
+  "classe": "substantivo",
+  "traducao": "party"
+ },
+ {
+  "posicao": 495,
+  "palavra": "сначала",
+  "acentuada": "снача́ла",
+  "classe": "outro",
+  "traducao": "firstly, at first, all over again, afresh"
+ },
+ {
+  "posicao": 496,
+  "palavra": "разговаривать",
+  "acentuada": "разгова́ривать",
+  "classe": "verbo",
+  "traducao": "speak, talk, converse, be on speaking terms"
+ },
+ {
+  "posicao": 497,
+  "palavra": "прекрасный",
+  "acentuada": "прекра́сный",
+  "classe": "adjetivo",
+  "traducao": "beautiful, fine, excellent"
+ },
+ {
+  "posicao": 498,
+  "palavra": "секунда",
+  "acentuada": "секу́нда",
+  "classe": "substantivo",
+  "traducao": "second"
+ },
+ {
+  "posicao": 499,
+  "palavra": "увидеться",
+  "acentuada": "уви́деться",
+  "classe": "verbo",
+  "traducao": "see each other"
+ },
+ {
+  "posicao": 500,
+  "palavra": "убивать",
+  "acentuada": "убива́ть",
+  "classe": "verbo",
+  "traducao": "kill, murder, assassinate, slay"
+ },
+ {
+  "posicao": 501,
+  "palavra": "получиться",
+  "acentuada": "получи́ться",
+  "classe": "verbo",
+  "traducao": "to come in, to arrive; to result"
+ },
+ {
+  "posicao": 502,
+  "palavra": "тип",
+  "acentuada": "тип",
+  "classe": "substantivo",
+  "traducao": "type, model; character"
+ },
+ {
+  "posicao": 503,
+  "palavra": "спрашивать",
+  "acentuada": "спра́шивать",
+  "classe": "verbo",
+  "traducao": "ask, inquire, demand"
+ },
+ {
+  "posicao": 504,
+  "palavra": "написать",
+  "acentuada": "написа́ть",
+  "classe": "verbo",
+  "traducao": "write; paint"
+ },
+ {
+  "posicao": 505,
+  "palavra": "возвращаться",
+  "acentuada": "возвраща́ться",
+  "classe": "verbo",
+  "traducao": "return, go back, revert, recur, be restored, come back"
+ },
+ {
+  "posicao": 506,
+  "palavra": "остановить",
+  "acentuada": "останови́ть",
+  "classe": "verbo",
+  "traducao": "stop, bring to stop"
+ },
+ {
+  "posicao": 507,
+  "palavra": "полагать",
+  "acentuada": "полага́ть",
+  "classe": "verbo",
+  "traducao": "suppose, assume; think, believe"
+ },
+ {
+  "posicao": 508,
+  "palavra": "начало",
+  "acentuada": "нача́ло",
+  "classe": "substantivo",
+  "traducao": "beginning, commencement, principles, basis, origin, source"
+ },
+ {
+  "posicao": 509,
+  "palavra": "бежать",
+  "acentuada": "бежа́ть",
+  "classe": "verbo",
+  "traducao": "run"
+ },
+ {
+  "posicao": 510,
+  "palavra": "улица",
+  "acentuada": "у́лица",
+  "classe": "substantivo",
+  "traducao": "street"
+ },
+ {
+  "posicao": 511,
+  "palavra": "находиться",
+  "acentuada": "находи́ться",
+  "classe": "verbo",
+  "traducao": "be situated"
+ },
+ {
+  "posicao": 512,
+  "palavra": "связь",
+  "acentuada": "связь",
+  "classe": "substantivo",
+  "traducao": "connection, link, bond; communication"
+ },
+ {
+  "posicao": 513,
+  "palavra": "фильм",
+  "acentuada": "фильм",
+  "classe": "substantivo",
+  "traducao": "movie, film"
+ },
+ {
+  "posicao": 514,
+  "palavra": "сразу",
+  "acentuada": "сра́зу",
+  "classe": "outro",
+  "traducao": "immediately"
+ },
+ {
+  "posicao": 515,
+  "palavra": "утром",
+  "acentuada": "у́тром",
+  "classe": "outro",
+  "traducao": "in the morning"
+ },
+ {
+  "posicao": 516,
+  "palavra": "страна",
+  "acentuada": "страна́",
+  "classe": "substantivo",
+  "traducao": "country, land"
+ },
+ {
+  "posicao": 517,
+  "palavra": "тюрьма",
+  "acentuada": "тюрьма́",
+  "classe": "substantivo",
+  "traducao": "prison, jail, gaol"
+ },
+ {
+  "posicao": 518,
+  "palavra": "похожий",
+  "acentuada": "похо́жий",
+  "classe": "adjetivo",
+  "traducao": "similar, resembling, alike"
+ },
+ {
+  "posicao": 519,
+  "palavra": "дорога",
+  "acentuada": "доро́га",
+  "classe": "substantivo",
+  "traducao": "road, way, journey"
+ },
+ {
+  "posicao": 520,
+  "palavra": "решение",
+  "acentuada": "реше́ние",
+  "classe": "substantivo",
+  "traducao": "decision; solution"
+ },
+ {
+  "posicao": 521,
+  "palavra": "помогать",
+  "acentuada": "помога́ть",
+  "classe": "verbo",
+  "traducao": "help, assist, aid"
+ },
+ {
+  "posicao": 522,
+  "palavra": "прекрасно",
+  "acentuada": "прекра́сно",
+  "classe": "outro",
+  "traducao": "excellently, perfectly well"
+ },
+ {
+  "posicao": 523,
+  "palavra": "услышать",
+  "acentuada": "услы́шать",
+  "classe": "verbo",
+  "traducao": "hear"
+ },
+ {
+  "posicao": 524,
+  "palavra": "агент",
+  "acentuada": "аге́нт",
+  "classe": "substantivo",
+  "traducao": "agent"
+ },
+ {
+  "posicao": 525,
+  "palavra": "тысяча",
+  "acentuada": "ты́сяча",
+  "classe": "substantivo",
+  "traducao": "a thousand"
+ },
+ {
+  "posicao": 526,
+  "palavra": "ответить",
+  "acentuada": "отве́тить",
+  "classe": "verbo",
+  "traducao": "answer, reply, respond"
+ },
+ {
+  "posicao": 527,
+  "palavra": "милая",
+  "acentuada": "ми́лая",
+  "classe": "substantivo",
+  "traducao": "sweetheart, darling"
+ },
+ {
+  "posicao": 528,
+  "palavra": "представлять",
+  "acentuada": "представля́ть",
+  "classe": "verbo",
+  "traducao": "represent; imagine"
+ },
+ {
+  "posicao": 529,
+  "palavra": "способ",
+  "acentuada": "спо́соб",
+  "classe": "substantivo",
+  "traducao": "method"
+ },
+ {
+  "posicao": 530,
+  "palavra": "группа",
+  "acentuada": "гру́ппа",
+  "classe": "substantivo",
+  "traducao": "group, cluster, clump"
+ },
+ {
+  "posicao": 531,
+  "palavra": "читать",
+  "acentuada": "чита́ть",
+  "classe": "verbo",
+  "traducao": "read"
+ },
+ {
+  "posicao": 532,
+  "palavra": "здравствуйте",
+  "acentuada": "здра́вствуйте",
+  "classe": "outro",
+  "traducao": "hello"
+ },
+ {
+  "posicao": 533,
+  "palavra": "скорее",
+  "acentuada": "скоре́е",
+  "classe": "outro",
+  "traducao": "rather, sooner"
+ },
+ {
+  "posicao": 534,
+  "palavra": "ох",
+  "acentuada": "ох",
+  "classe": "outro",
+  "traducao": "oh"
+ },
+ {
+  "posicao": 535,
+  "palavra": "выбор",
+  "acentuada": "вы́бор",
+  "classe": "substantivo",
+  "traducao": "choice, selection, option, alternative"
+ },
+ {
+  "posicao": 536,
+  "palavra": "собственный",
+  "acentuada": "со́бственный",
+  "classe": "adjetivo",
+  "traducao": "own"
+ },
+ {
+  "posicao": 537,
+  "palavra": "целый",
+  "acentuada": "це́лый",
+  "classe": "adjetivo",
+  "traducao": "whole, entire"
+ },
+ {
+  "posicao": 538,
+  "palavra": "справиться",
+  "acentuada": "спра́виться",
+  "classe": "verbo",
+  "traducao": "cope; do, get along, accomplish"
+ },
+ {
+  "posicao": 539,
+  "palavra": "кто-нибудь",
+  "acentuada": "кто́-нибудь",
+  "classe": "outro",
+  "traducao": "somebody, someone, anybody, anyone"
+ },
+ {
+  "posicao": 540,
+  "palavra": "сильно",
+  "acentuada": "си́льно",
+  "classe": "outro",
+  "traducao": "strongly, violently, heavily, greatly, badly, vastly"
+ },
+ {
+  "posicao": 541,
+  "palavra": "ответ",
+  "acentuada": "отве́т",
+  "classe": "substantivo",
+  "traducao": "answer, reply, response"
+ },
+ {
+  "posicao": 542,
+  "palavra": "появиться",
+  "acentuada": "появи́ться",
+  "classe": "verbo",
+  "traducao": "appear, show up, emerge"
+ },
+ {
+  "posicao": 543,
+  "palavra": "писать",
+  "acentuada": "писа́ть",
+  "classe": "verbo",
+  "traducao": "write; paint"
+ },
+ {
+  "posicao": 544,
+  "palavra": "ошибка",
+  "acentuada": "оши́бка",
+  "classe": "substantivo",
+  "traducao": "mistake, error, blunder"
+ },
+ {
+  "posicao": 545,
+  "palavra": "пить",
+  "acentuada": "пить",
+  "classe": "verbo",
+  "traducao": "drink"
+ },
+ {
+  "posicao": 546,
+  "palavra": "остановиться",
+  "acentuada": "останови́ться",
+  "classe": "verbo",
+  "traducao": "to stop; stay"
+ },
+ {
+  "posicao": 547,
+  "palavra": "дерьмо",
+  "acentuada": "дерьмо́",
+  "classe": "substantivo",
+  "traducao": "Shit"
+ },
+ {
+  "posicao": 548,
+  "palavra": "чёрный",
+  "acentuada": "чёрный",
+  "classe": "adjetivo",
+  "traducao": "black"
+ },
+ {
+  "posicao": 549,
+  "palavra": "президент",
+  "acentuada": "президе́нт",
+  "classe": "substantivo",
+  "traducao": "president"
+ },
+ {
+  "posicao": 550,
+  "palavra": "перед",
+  "acentuada": "пе́ред",
+  "classe": "outro / substantivo",
+  "traducao": "in front of +instrumental case / before"
+ },
+ {
+  "posicao": 551,
+  "palavra": "господин",
+  "acentuada": "господи́н",
+  "classe": "substantivo",
+  "traducao": "gentleman, Monsieur, Signor, Herr, the master"
+ },
+ {
+  "posicao": 552,
+  "palavra": "беспокоиться",
+  "acentuada": "беспоко́иться",
+  "classe": "verbo",
+  "traducao": "worry, trouble, bother"
+ },
+ {
+  "posicao": 553,
+  "palavra": "отпустить",
+  "acentuada": "отпусти́ть",
+  "classe": "verbo",
+  "traducao": "let go, let off, set free, release, give leave, supply, serve, grow, let grow, slacken, turn loose, loosen, remit, forgive, temper, draw"
+ },
+ {
+  "posicao": 554,
+  "palavra": "отправить",
+  "acentuada": "отпра́вить",
+  "classe": "verbo",
+  "traducao": "send, forward, dispatch, post, mail, perform, exercise"
+ },
+ {
+  "posicao": 555,
+  "palavra": "секс",
+  "acentuada": "секс",
+  "classe": "substantivo",
+  "traducao": "sex"
+ },
+ {
+  "posicao": 556,
+  "palavra": "корабль",
+  "acentuada": "кора́бль",
+  "classe": "substantivo",
+  "traducao": "ship, vessel, liner, vehicle, boat"
+ },
+ {
+  "posicao": 557,
+  "palavra": "вода",
+  "acentuada": "вода́",
+  "classe": "substantivo",
+  "traducao": "water"
+ },
+ {
+  "posicao": 558,
+  "palavra": "больница",
+  "acentuada": "больни́ца",
+  "classe": "substantivo",
+  "traducao": "hospital"
+ },
+ {
+  "posicao": 559,
+  "palavra": "столько",
+  "acentuada": "сто́лько",
+  "classe": "outro",
+  "traducao": "so much, so many"
+ },
+ {
+  "posicao": 560,
+  "palavra": "понятно",
+  "acentuada": "поня́тно",
+  "classe": "outro",
+  "traducao": "it is clear, naturally, of course, clearly, plainly, forcibly, perspicuously"
+ },
+ {
+  "posicao": 561,
+  "palavra": "хотеться",
+  "acentuada": "хоте́ться",
+  "classe": "verbo",
+  "traducao": "like"
+ },
+ {
+  "posicao": 562,
+  "palavra": "довольно",
+  "acentuada": "дово́льно",
+  "classe": "outro",
+  "traducao": "quite, rather, pretty, fairly"
+ },
+ {
+  "posicao": 563,
+  "palavra": "милый",
+  "acentuada": "ми́лый",
+  "classe": "adjetivo",
+  "traducao": "cute"
+ },
+ {
+  "posicao": 564,
+  "palavra": "принимать",
+  "acentuada": "принима́ть",
+  "classe": "verbo",
+  "traducao": "take; to admit, to accept"
+ },
+ {
+  "posicao": 565,
+  "palavra": "оба",
+  "acentuada": "о́ба",
+  "classe": "outro",
+  "traducao": "both"
+ },
+ {
+  "posicao": 566,
+  "palavra": "вина",
+  "acentuada": "вина́",
+  "classe": "substantivo",
+  "traducao": "fault, guilt"
+ },
+ {
+  "posicao": 567,
+  "palavra": "безопасность",
+  "acentuada": "безопа́сность",
+  "classe": "substantivo",
+  "traducao": "safety, security"
+ },
+ {
+  "posicao": 568,
+  "palavra": "прежде",
+  "acentuada": "пре́жде",
+  "classe": "outro",
+  "traducao": "before, first, formerly, in former times"
+ },
+ {
+  "posicao": 569,
+  "palavra": "представить",
+  "acentuada": "предста́вить",
+  "classe": "verbo",
+  "traducao": "imagine; present"
+ },
+ {
+  "posicao": 570,
+  "palavra": "возможность",
+  "acentuada": "возмо́жность",
+  "classe": "substantivo",
+  "traducao": "possibility, opportunity, chance, means, resources"
+ },
+ {
+  "posicao": 571,
+  "palavra": "объяснить",
+  "acentuada": "объясни́ть",
+  "classe": "verbo",
+  "traducao": "explain, account"
+ },
+ {
+  "posicao": 572,
+  "palavra": "информация",
+  "acentuada": "информа́ция",
+  "classe": "substantivo",
+  "traducao": "information"
+ },
+ {
+  "posicao": 573,
+  "palavra": "назвать",
+  "acentuada": "назва́ть",
+  "classe": "verbo",
+  "traducao": "name, call"
+ },
+ {
+  "posicao": 574,
+  "palavra": "камера",
+  "acentuada": "ка́мера",
+  "classe": "substantivo",
+  "traducao": "cell, chamber, bladder, inner tube, camera"
+ },
+ {
+  "posicao": 575,
+  "palavra": "познакомиться",
+  "acentuada": "познако́миться",
+  "classe": "verbo",
+  "traducao": "meet, make the acquaintance, get to know"
+ },
+ {
+  "posicao": 576,
+  "palavra": "интересно",
+  "acentuada": "интере́сно",
+  "classe": "outro",
+  "traducao": "it is interesting, interestingly"
+ },
+ {
+  "posicao": 577,
+  "palavra": "затем",
+  "acentuada": "зате́м",
+  "classe": "outro",
+  "traducao": "then, after that, thereupon, upon which, subsequently, for that reason"
+ },
+ {
+  "posicao": 578,
+  "palavra": "выбрать",
+  "acentuada": "вы́брать",
+  "classe": "verbo",
+  "traducao": "choose, select, pick out, elect, take out, take everything out, haul, haul in, pull"
+ },
+ {
+  "posicao": 579,
+  "palavra": "обо",
+  "acentuada": "обо",
+  "classe": "outro",
+  "traducao": "about (used only with first person prepositional case pronoun)"
+ },
+ {
+  "posicao": 580,
+  "palavra": "вон",
+  "acentuada": "вон",
+  "classe": "outro",
+  "traducao": "out, there, over there"
+ },
+ {
+  "posicao": 581,
+  "palavra": "уж",
+  "acentuada": "уж",
+  "classe": "outro / substantivo",
+  "traducao": "really / grass snake"
+ },
+ {
+  "posicao": 582,
+  "palavra": "чтоб",
+  "acentuada": "чтоб",
+  "classe": "outro",
+  "traducao": "to"
+ },
+ {
+  "posicao": 583,
+  "palavra": "передать",
+  "acentuada": "переда́ть",
+  "classe": "verbo",
+  "traducao": "deliver; pass, hand over"
+ },
+ {
+  "posicao": 584,
+  "palavra": "рассказывать",
+  "acentuada": "расска́зывать",
+  "classe": "verbo",
+  "traducao": "tell"
+ },
+ {
+  "posicao": 585,
+  "palavra": "суд",
+  "acentuada": "суд",
+  "classe": "substantivo",
+  "traducao": "law-court, court, justice, judgment, trial, the judges, the bench; hearing, legal hearing"
+ },
+ {
+  "posicao": 586,
+  "palavra": "сон",
+  "acentuada": "сон",
+  "classe": "substantivo",
+  "traducao": "dream; sleep"
+ },
+ {
+  "posicao": 587,
+  "palavra": "бывать",
+  "acentuada": "быва́ть",
+  "classe": "verbo",
+  "traducao": "to be at, to have; to visit"
+ },
+ {
+  "posicao": 588,
+  "palavra": "родители",
+  "acentuada": "родители",
+  "classe": "substantivo",
+  "traducao": "parents"
+ },
+ {
+  "posicao": 589,
+  "palavra": "держаться",
+  "acentuada": "держа́ться",
+  "classe": "verbo",
+  "traducao": "keep, keep oneself"
+ },
+ {
+  "posicao": 590,
+  "palavra": "заметить",
+  "acentuada": "заме́тить",
+  "classe": "verbo",
+  "traducao": "notice, note, observe, sight, catch sight, pay heed, remark"
+ },
+ {
+  "posicao": 591,
+  "palavra": "странно",
+  "acentuada": "стра́нно",
+  "classe": "outro",
+  "traducao": "it is strange, in a strange way, strangely"
+ },
+ {
+  "posicao": 592,
+  "palavra": "вещий",
+  "acentuada": "ве́щий",
+  "classe": "adjetivo",
+  "traducao": "prophetic"
+ },
+ {
+  "posicao": 593,
+  "palavra": "ой",
+  "acentuada": "ой",
+  "classe": "outro",
+  "traducao": "Oh"
+ },
+ {
+  "posicao": 594,
+  "palavra": "успокоиться",
+  "acentuada": "успоко́иться",
+  "classe": "verbo",
+  "traducao": "calm down"
+ },
+ {
+  "posicao": 595,
+  "palavra": "общий",
+  "acentuada": "о́бщий",
+  "classe": "adjetivo",
+  "traducao": "general, common, mutual, aggregate, total"
+ },
+ {
+  "posicao": 596,
+  "palavra": "часы",
+  "acentuada": "часы́",
+  "classe": "substantivo",
+  "traducao": "watch, wrist-watch, watch"
+ },
+ {
+  "posicao": 597,
+  "palavra": "однажды",
+  "acentuada": "одна́жды",
+  "classe": "outro",
+  "traducao": "one day"
+ },
+ {
+  "posicao": 598,
+  "palavra": "мера",
+  "acentuada": "ме́ра",
+  "classe": "substantivo",
+  "traducao": "measure, step"
+ },
+ {
+  "posicao": 599,
+  "palavra": "обычно",
+  "acentuada": "обы́чно",
+  "classe": "outro",
+  "traducao": "usually, generally, commonly, as a rule"
+ },
+ {
+  "posicao": 600,
+  "palavra": "снять",
+  "acentuada": "снять",
+  "classe": "verbo",
+  "traducao": "take off; rent"
+ },
+ {
+  "posicao": 601,
+  "palavra": "ужасный",
+  "acentuada": "ужа́сный",
+  "classe": "adjetivo",
+  "traducao": "terrible, horrible"
+ },
+ {
+  "posicao": 602,
+  "palavra": "миллион",
+  "acentuada": "миллио́н",
+  "classe": "substantivo",
+  "traducao": "million"
+ },
+ {
+  "posicao": 603,
+  "palavra": "странный",
+  "acentuada": "стра́нный",
+  "classe": "adjetivo",
+  "traducao": "strange, queer, odd, funny, rum"
+ },
+ {
+  "posicao": 604,
+  "palavra": "зайти",
+  "acentuada": "зайти́",
+  "classe": "verbo",
+  "traducao": "go in, call in at, drop in, pop in"
+ },
+ {
+  "posicao": 605,
+  "palavra": "рада",
+  "acentuada": "ра́да",
+  "classe": "substantivo",
+  "traducao": "glad"
+ },
+ {
+  "posicao": 606,
+  "palavra": "адвокат",
+  "acentuada": "адвока́т",
+  "classe": "substantivo",
+  "traducao": "advocate, barrister, solicitor, lawyer"
+ },
+ {
+  "posicao": 607,
+  "palavra": "пар",
+  "acentuada": "пар",
+  "classe": "substantivo",
+  "traducao": "steam, exhalation, fallow"
+ },
+ {
+  "posicao": 608,
+  "palavra": "алло",
+  "acentuada": "алло́",
+  "classe": "outro",
+  "traducao": "hello on the phone"
+ },
+ {
+  "posicao": 609,
+  "palavra": "иначе",
+  "acentuada": "ина́че",
+  "classe": "outro",
+  "traducao": "otherwise; differently"
+ },
+ {
+  "posicao": 610,
+  "palavra": "любимый",
+  "acentuada": "люби́мый",
+  "classe": "adjetivo",
+  "traducao": "favorite"
+ },
+ {
+  "posicao": 611,
+  "palavra": "заняться",
+  "acentuada": "заня́ться",
+  "classe": "verbo",
+  "traducao": "set - busy oneself; take up"
+ },
+ {
+  "posicao": 612,
+  "palavra": "система",
+  "acentuada": "систе́ма",
+  "classe": "substantivo",
+  "traducao": "system"
+ },
+ {
+  "posicao": 613,
+  "palavra": "согласный",
+  "acentuada": "согла́сный",
+  "classe": "adjetivo",
+  "traducao": "agreeable, concordant, harmonious, consonantal, consonant"
+ },
+ {
+  "posicao": 614,
+  "palavra": "еда",
+  "acentuada": "еда́",
+  "classe": "substantivo",
+  "traducao": "food, meal"
+ },
+ {
+  "posicao": 615,
+  "palavra": "приятно",
+  "acentuada": "прия́тно",
+  "classe": "outro",
+  "traducao": "it is pleasant, it is nice, pleasantly, agreeably"
+ },
+ {
+  "posicao": 616,
+  "palavra": "сообщение",
+  "acentuada": "сообще́ние",
+  "classe": "substantivo",
+  "traducao": "message; message"
+ },
+ {
+  "posicao": 617,
+  "palavra": "детектив",
+  "acentuada": "детекти́в",
+  "classe": "substantivo",
+  "traducao": "detective; detective story, whodunit"
+ },
+ {
+  "posicao": 618,
+  "palavra": "встретить",
+  "acentuada": "встре́тить",
+  "classe": "verbo",
+  "traducao": "meet"
+ },
+ {
+  "posicao": 619,
+  "palavra": "поймать",
+  "acentuada": "пойма́ть",
+  "classe": "verbo",
+  "traducao": "catch, pick up"
+ },
+ {
+  "posicao": 620,
+  "palavra": "мозг",
+  "acentuada": "мозг",
+  "classe": "substantivo",
+  "traducao": "brain, marrow, brains"
+ },
+ {
+  "posicao": 621,
+  "palavra": "король",
+  "acentuada": "коро́ль",
+  "classe": "substantivo",
+  "traducao": "king"
+ },
+ {
+  "posicao": 622,
+  "palavra": "обратно",
+  "acentuada": "обра́тно",
+  "classe": "outro",
+  "traducao": "back, backwards, conversely, inversely"
+ },
+ {
+  "posicao": 623,
+  "palavra": "прислать",
+  "acentuada": "присла́ть",
+  "classe": "verbo",
+  "traducao": "send"
+ },
+ {
+  "posicao": 624,
+  "palavra": "миро",
+  "acentuada": "ми́ро",
+  "classe": "substantivo",
+  "traducao": "chrism"
+ },
+ {
+  "posicao": 625,
+  "palavra": "молодой",
+  "acentuada": "молодо́й",
+  "classe": "adjetivo",
+  "traducao": "young, youthful, new, bridegroom"
+ },
+ {
+  "posicao": 626,
+  "palavra": "заплатить",
+  "acentuada": "заплати́ть",
+  "classe": "verbo",
+  "traducao": "pay, give, repay"
+ },
+ {
+  "posicao": 627,
+  "palavra": "изменить",
+  "acentuada": "измени́ть",
+  "classe": "verbo",
+  "traducao": "change, alter, vary; betray"
+ },
+ {
+  "posicao": 628,
+  "palavra": "квартира",
+  "acentuada": "кварти́ра",
+  "classe": "substantivo",
+  "traducao": "flat, apartment, one-room flat, bed-sitter, billets, quarters"
+ },
+ {
+  "posicao": 629,
+  "palavra": "дама",
+  "acentuada": "да́ма",
+  "classe": "substantivo",
+  "traducao": "lady, partner, queen"
+ },
+ {
+  "posicao": 630,
+  "palavra": "приятель",
+  "acentuada": "прия́тель",
+  "classe": "substantivo",
+  "traducao": "friend, pal, buddy"
+ },
+ {
+  "posicao": 631,
+  "palavra": "ключ",
+  "acentuada": "ключ",
+  "classe": "substantivo",
+  "traducao": "key, clue, clef, source, spring"
+ },
+ {
+  "posicao": 632,
+  "palavra": "доверять",
+  "acentuada": "доверя́ть",
+  "classe": "verbo",
+  "traducao": "entrust, commit, trust, confide, give credence"
+ },
+ {
+  "posicao": 633,
+  "palavra": "насколько",
+  "acentuada": "наско́лько",
+  "classe": "outro",
+  "traducao": "how much, as far as, so far as; to what degree"
+ },
+ {
+  "posicao": 634,
+  "palavra": "письмо",
+  "acentuada": "письмо́",
+  "classe": "substantivo",
+  "traducao": "letter, writing, script"
+ },
+ {
+  "posicao": 635,
+  "palavra": "поздно",
+  "acentuada": "по́здно",
+  "classe": "outro",
+  "traducao": "it is late, late"
+ },
+ {
+  "posicao": 636,
+  "palavra": "ситуация",
+  "acentuada": "ситуа́ция",
+  "classe": "substantivo",
+  "traducao": "situation"
+ },
+ {
+  "posicao": 637,
+  "palavra": "собака",
+  "acentuada": "соба́ка",
+  "classe": "substantivo",
+  "traducao": "dog"
+ },
+ {
+  "posicao": 638,
+  "palavra": "становиться",
+  "acentuada": "станови́ться",
+  "classe": "verbo",
+  "traducao": "become"
+ },
+ {
+  "posicao": 639,
+  "palavra": "отвечать",
+  "acentuada": "отвеча́ть",
+  "classe": "verbo",
+  "traducao": "answer, reply, respond"
+ },
+ {
+  "posicao": 640,
+  "palavra": "образ",
+  "acentuada": "о́браз",
+  "classe": "substantivo",
+  "traducao": "shape, form, appearance, image, mode, manner, icon, sacred image"
+ },
+ {
+  "posicao": 641,
+  "palavra": "какой-то",
+  "acentuada": "како́й-то",
+  "classe": "outro",
+  "traducao": "some, a, a kind of, something like"
+ },
+ {
+  "posicao": 642,
+  "palavra": "магазин",
+  "acentuada": "магази́н",
+  "classe": "substantivo",
+  "traducao": "shop, store, magazine"
+ },
+ {
+  "posicao": 643,
+  "palavra": "сей",
+  "acentuada": "сей",
+  "classe": "adjetivo",
+  "traducao": "This"
+ },
+ {
+  "posicao": 644,
+  "palavra": "клиент",
+  "acentuada": "клие́нт",
+  "classe": "substantivo",
+  "traducao": "client, customer"
+ },
+ {
+  "posicao": 645,
+  "palavra": "поставить",
+  "acentuada": "поста́вить",
+  "classe": "verbo",
+  "traducao": "put"
+ },
+ {
+  "posicao": 646,
+  "palavra": "достать",
+  "acentuada": "доста́ть",
+  "classe": "verbo",
+  "traducao": "reach; take, fetch"
+ },
+ {
+  "posicao": 647,
+  "palavra": "голос",
+  "acentuada": "го́лос",
+  "classe": "substantivo",
+  "traducao": "voice, part, vote"
+ },
+ {
+  "posicao": 648,
+  "palavra": "разговор",
+  "acentuada": "разгово́р",
+  "classe": "substantivo",
+  "traducao": "conversation"
+ },
+ {
+  "posicao": 649,
+  "palavra": "черта",
+  "acentuada": "черта́",
+  "classe": "substantivo",
+  "traducao": "line; trait, feature, streak"
+ },
+ {
+  "posicao": 650,
+  "palavra": "боль",
+  "acentuada": "боль",
+  "classe": "substantivo",
+  "traducao": "pain, pang, stab"
+ },
+ {
+  "posicao": 651,
+  "palavra": "кстати",
+  "acentuada": "кста́ти",
+  "classe": "outro",
+  "traducao": "by the way, incidentally, besides, in fact"
+ },
+ {
+  "posicao": 652,
+  "palavra": "заткнуться",
+  "acentuada": "заткну́ться",
+  "classe": "verbo",
+  "traducao": "To shut up"
+ },
+ {
+  "posicao": 653,
+  "palavra": "стрелять",
+  "acentuada": "стреля́ть",
+  "classe": "verbo",
+  "traducao": "shoot, fire, fire a shot, cadge"
+ },
+ {
+  "posicao": 654,
+  "palavra": "перевод",
+  "acentuada": "перево́д",
+  "classe": "substantivo",
+  "traducao": "transference, transfer, remittance, conversion, translation, version, interpretation, waste, squandering"
+ },
+ {
+  "posicao": 655,
+  "palavra": "разобраться",
+  "acentuada": "разобра́ться",
+  "classe": "verbo",
+  "traducao": "figure it out"
+ },
+ {
+  "posicao": 656,
+  "palavra": "список",
+  "acentuada": "спи́сок",
+  "classe": "substantivo",
+  "traducao": "list, record"
+ },
+ {
+  "posicao": 657,
+  "palavra": "шутить",
+  "acentuada": "шути́ть",
+  "classe": "verbo",
+  "traducao": "joke, jest, make fun, play a joke, be in jest, be funny, fool, trifle, play"
+ },
+ {
+  "posicao": 658,
+  "palavra": "когда-нибудь",
+  "acentuada": "когда́-нибудь",
+  "classe": "outro",
+  "traducao": "some time, some day, ever"
+ },
+ {
+  "posicao": 659,
+  "palavra": "погодить",
+  "acentuada": "погоди́ть",
+  "classe": "verbo",
+  "traducao": "wait a second, hold on, hold it, wait a little"
+ },
+ {
+  "posicao": 660,
+  "palavra": "кофе",
+  "acentuada": "ко́фе",
+  "classe": "substantivo",
+  "traducao": "coffee"
+ },
+ {
+  "posicao": 661,
+  "palavra": "операция",
+  "acentuada": "опера́ция",
+  "classe": "substantivo",
+  "traducao": "operation"
+ },
+ {
+  "posicao": 662,
+  "palavra": "курс",
+  "acentuada": "курс",
+  "classe": "substantivo",
+  "traducao": "course, policy, rate of exchange"
+ },
+ {
+  "posicao": 663,
+  "palavra": "врач",
+  "acentuada": "врач",
+  "classe": "substantivo",
+  "traducao": "physician, doctor"
+ },
+ {
+  "posicao": 664,
+  "palavra": "позже",
+  "acentuada": "по́зже",
+  "classe": "outro",
+  "traducao": "later"
+ },
+ {
+  "posicao": 665,
+  "palavra": "войти",
+  "acentuada": "войти́",
+  "classe": "verbo",
+  "traducao": "enter, go in, come in"
+ },
+ {
+  "posicao": 666,
+  "palavra": "проходить",
+  "acentuada": "проходи́ть",
+  "classe": "verbo",
+  "traducao": "to pass, to go, to walk; to pass by"
+ },
+ {
+  "posicao": 667,
+  "palavra": "преступление",
+  "acentuada": "преступле́ние",
+  "classe": "substantivo",
+  "traducao": "crime, offence, felony"
+ },
+ {
+  "posicao": 668,
+  "palavra": "звучать",
+  "acentuada": "звуча́ть",
+  "classe": "verbo",
+  "traducao": "sound, ring, resound, be heard"
+ },
+ {
+  "posicao": 669,
+  "palavra": "ужин",
+  "acentuada": "у́жин",
+  "classe": "substantivo",
+  "traducao": "supper"
+ },
+ {
+  "posicao": 670,
+  "palavra": "хуже",
+  "acentuada": "ху́же",
+  "classe": "adjetivo",
+  "traducao": "worse, it is worse"
+ },
+ {
+  "posicao": 671,
+  "palavra": "следить",
+  "acentuada": "следи́ть",
+  "classe": "verbo",
+  "traducao": "watch, spy, shadow, follow"
+ },
+ {
+  "posicao": 672,
+  "palavra": "закончиться",
+  "acentuada": "зако́нчиться",
+  "classe": "verbo",
+  "traducao": "come to an end close, end"
+ },
+ {
+  "posicao": 673,
+  "palavra": "четыре",
+  "acentuada": "четы́ре",
+  "classe": "outro",
+  "traducao": "four, 4"
+ },
+ {
+  "posicao": 674,
+  "palavra": "ужасно",
+  "acentuada": "ужа́сно",
+  "classe": "outro",
+  "traducao": "terribly, horribly, awfully, frightfully"
+ },
+ {
+  "posicao": 675,
+  "palavra": "подобный",
+  "acentuada": "подо́бный",
+  "classe": "adjetivo",
+  "traducao": "similar; like, such as"
+ },
+ {
+  "posicao": 676,
+  "palavra": "офис",
+  "acentuada": "о́фис",
+  "classe": "substantivo",
+  "traducao": "office"
+ },
+ {
+  "posicao": 677,
+  "palavra": "штука",
+  "acentuada": "шту́ка",
+  "classe": "substantivo",
+  "traducao": "thing"
+ },
+ {
+  "posicao": 678,
+  "palavra": "понадобиться",
+  "acentuada": "пона́добиться",
+  "classe": "verbo",
+  "traducao": "to be needed"
+ },
+ {
+  "posicao": 679,
+  "palavra": "получать",
+  "acentuada": "получа́ть",
+  "classe": "verbo",
+  "traducao": "receive, get, obtain"
+ },
+ {
+  "posicao": 680,
+  "palavra": "совершенно",
+  "acentuada": "соверше́нно",
+  "classe": "outro",
+  "traducao": "totally"
+ },
+ {
+  "posicao": 681,
+  "palavra": "подойти",
+  "acentuada": "подойти́",
+  "classe": "verbo",
+  "traducao": "approach"
+ },
+ {
+  "posicao": 682,
+  "palavra": "уметь",
+  "acentuada": "уме́ть",
+  "classe": "verbo",
+  "traducao": "be able, know, can, be good, be a good hand"
+ },
+ {
+  "posicao": 683,
+  "palavra": "свободный",
+  "acentuada": "свобо́дный",
+  "classe": "adjetivo",
+  "traducao": "free, natural, easy, vacant, loose, loose-fitting, spare, uncombined"
+ },
+ {
+  "posicao": 684,
+  "palavra": "минуть",
+  "acentuada": "ми́нуть",
+  "classe": "verbo",
+  "traducao": "pass"
+ },
+ {
+  "posicao": 685,
+  "palavra": "запись",
+  "acentuada": "за́пись",
+  "classe": "substantivo",
+  "traducao": "record, writing down, booking, entry"
+ },
+ {
+  "posicao": 686,
+  "palavra": "мужик",
+  "acentuada": "мужи́к",
+  "classe": "substantivo",
+  "traducao": "guy; peasant, uncouth person"
+ },
+ {
+  "posicao": 687,
+  "palavra": "где-то",
+  "acentuada": "где́-то",
+  "classe": "outro",
+  "traducao": "somewhere, anywhere"
+ },
+ {
+  "posicao": 688,
+  "palavra": "платить",
+  "acentuada": "плати́ть",
+  "classe": "verbo",
+  "traducao": "pay"
+ },
+ {
+  "posicao": 689,
+  "palavra": "огромный",
+  "acentuada": "огро́мный",
+  "classe": "adjetivo",
+  "traducao": "enormous, huge, vast"
+ },
+ {
+  "posicao": 690,
+  "palavra": "устроить",
+  "acentuada": "устро́ить",
+  "classe": "verbo",
+  "traducao": "arrange, organize, establish, make, settle, put in order, place, fix up, set up, suit, be convenient"
+ },
+ {
+  "posicao": 691,
+  "palavra": "умирать",
+  "acentuada": "умира́ть",
+  "classe": "verbo",
+  "traducao": "die, pass away"
+ },
+ {
+  "posicao": 692,
+  "palavra": "задница",
+  "acentuada": "за́дница",
+  "classe": "substantivo",
+  "traducao": "ass"
+ },
+ {
+  "posicao": 693,
+  "palavra": "небольшой",
+  "acentuada": "небольшо́й",
+  "classe": "adjetivo",
+  "traducao": "small, not great, short"
+ },
+ {
+  "posicao": 694,
+  "palavra": "выяснить",
+  "acentuada": "вы́яснить",
+  "classe": "verbo",
+  "traducao": "find out, find, determine"
+ },
+ {
+  "posicao": 695,
+  "palavra": "цель",
+  "acentuada": "цель",
+  "classe": "substantivo",
+  "traducao": "aim, goal, object, end, purpose, objective, target, mark"
+ },
+ {
+  "posicao": 696,
+  "palavra": "взглянуть",
+  "acentuada": "взгляну́ть",
+  "classe": "verbo",
+  "traducao": "to glance, to look at"
+ },
+ {
+  "posicao": 697,
+  "palavra": "подарок",
+  "acentuada": "пода́рок",
+  "classe": "substantivo",
+  "traducao": "present, gift"
+ },
+ {
+  "posicao": 698,
+  "palavra": "рождение",
+  "acentuada": "рожде́ние",
+  "classe": "substantivo",
+  "traducao": "birth, delivery, birthday"
+ },
+ {
+  "posicao": 699,
+  "palavra": "закон",
+  "acentuada": "зако́н",
+  "classe": "substantivo",
+  "traducao": "law, act, statute"
+ },
+ {
+  "posicao": 700,
+  "palavra": "поступить",
+  "acentuada": "поступи́ть",
+  "classe": "verbo",
+  "traducao": "enter, join, matriculate, enroll"
+ },
+ {
+  "posicao": 701,
+  "palavra": "проводить",
+  "acentuada": "проводи́ть",
+  "classe": "verbo",
+  "traducao": "spend; conduct, perform"
+ },
+ {
+  "posicao": 702,
+  "palavra": "добро",
+  "acentuada": "добро́",
+  "classe": "substantivo",
+  "traducao": "good, property, junk, all right, OK"
+ },
+ {
+  "posicao": 703,
+  "palavra": "стол",
+  "acentuada": "стол",
+  "classe": "substantivo",
+  "traducao": "table, desk, board; diet, cooking, cuisine"
+ },
+ {
+  "posicao": 704,
+  "palavra": "честно",
+  "acentuada": "че́стно",
+  "classe": "outro",
+  "traducao": "honestly, fairly, frankly"
+ },
+ {
+  "posicao": 705,
+  "palavra": "угодно",
+  "acentuada": "уго́дно",
+  "classe": "outro",
+  "traducao": "wanted, needed; any"
+ },
+ {
+  "posicao": 706,
+  "palavra": "как-то",
+  "acentuada": "ка́к-то",
+  "classe": "outro",
+  "traducao": "somehow, one day, that is, how"
+ },
+ {
+  "posicao": 707,
+  "palavra": "вызвать",
+  "acentuada": "вы́звать",
+  "classe": "verbo",
+  "traducao": "to call, to send for; to challenge, to defy"
+ },
+ {
+  "posicao": 708,
+  "palavra": "член",
+  "acentuada": "член",
+  "classe": "substantivo",
+  "traducao": "member, limb, fellow, term, article; penis"
+ },
+ {
+  "posicao": 709,
+  "palavra": "выиграть",
+  "acentuada": "вы́играть",
+  "classe": "verbo",
+  "traducao": "win, gain"
+ },
+ {
+  "posicao": 710,
+  "palavra": "песня",
+  "acentuada": "пе́сня",
+  "classe": "substantivo",
+  "traducao": "song"
+ },
+ {
+  "posicao": 711,
+  "palavra": "музыка",
+  "acentuada": "му́зыка",
+  "classe": "substantivo",
+  "traducao": "music"
+ },
+ {
+  "posicao": 712,
+  "palavra": "занятый",
+  "acentuada": "за́нятый",
+  "classe": "adjetivo",
+  "traducao": "busy"
+ },
+ {
+  "posicao": 713,
+  "palavra": "состояние",
+  "acentuada": "состоя́ние",
+  "classe": "substantivo",
+  "traducao": "condition, state; fortune"
+ },
+ {
+  "posicao": 714,
+  "palavra": "спокойный",
+  "acentuada": "споко́йный",
+  "classe": "adjetivo",
+  "traducao": "quiet, calm, tranquil, placid, serene, easy-tempered, composed, easy"
+ },
+ {
+  "posicao": 715,
+  "palavra": "измениться",
+  "acentuada": "измени́ться",
+  "classe": "verbo",
+  "traducao": "change"
+ },
+ {
+  "posicao": 716,
+  "palavra": "сбежать",
+  "acentuada": "сбежа́ть",
+  "classe": "verbo",
+  "traducao": "escape, run away"
+ },
+ {
+  "posicao": 717,
+  "palavra": "совет",
+  "acentuada": "сове́т",
+  "classe": "substantivo",
+  "traducao": "advice, council, advice, counsel, opinion, Soviet"
+ },
+ {
+  "posicao": 718,
+  "palavra": "прощение",
+  "acentuada": "проще́ние",
+  "classe": "substantivo",
+  "traducao": "forgiveness, pardon, absolution"
+ },
+ {
+  "posicao": 719,
+  "palavra": "подруга",
+  "acentuada": "подру́га",
+  "classe": "substantivo",
+  "traducao": "friend (female); girlfriend"
+ },
+ {
+  "posicao": 720,
+  "palavra": "внутри",
+  "acentuada": "внутри́",
+  "classe": "outro",
+  "traducao": "inside, within"
+ },
+ {
+  "posicao": 721,
+  "palavra": "свадьба",
+  "acentuada": "сва́дьба",
+  "classe": "substantivo",
+  "traducao": "wedding"
+ },
+ {
+  "posicao": 722,
+  "palavra": "остальное",
+  "acentuada": "остально́е",
+  "classe": "substantivo",
+  "traducao": "Everything that's left"
+ },
+ {
+  "posicao": 723,
+  "palavra": "убрать",
+  "acentuada": "убра́ть",
+  "classe": "verbo",
+  "traducao": "clean; tidy, clean up"
+ },
+ {
+  "posicao": 724,
+  "palavra": "босс",
+  "acentuada": "босс",
+  "classe": "substantivo",
+  "traducao": "boss, master"
+ },
+ {
+  "posicao": 725,
+  "palavra": "положить",
+  "acentuada": "положи́ть",
+  "classe": "verbo",
+  "traducao": "lay, put, place"
+ },
+ {
+  "posicao": 726,
+  "palavra": "начаться",
+  "acentuada": "нача́ться",
+  "classe": "verbo",
+  "traducao": "begin"
+ },
+ {
+  "posicao": 727,
+  "palavra": "сообщить",
+  "acentuada": "сообщи́ть",
+  "classe": "verbo",
+  "traducao": "report, let know, communicate, impart, inform"
+ },
+ {
+  "posicao": 728,
+  "palavra": "класс",
+  "acentuada": "класс",
+  "classe": "substantivo",
+  "traducao": "class, form, class-room"
+ },
+ {
+  "posicao": 729,
+  "palavra": "главный",
+  "acentuada": "гла́вный",
+  "classe": "adjetivo",
+  "traducao": "main, chief, principal, head"
+ },
+ {
+  "posicao": 730,
+  "palavra": "садиться",
+  "acentuada": "сади́ться",
+  "classe": "verbo",
+  "traducao": "sit down, sit up, take, board, get in, land, alight, perch, settle, come down, set, shrink"
+ },
+ {
+  "posicao": 731,
+  "palavra": "далеко",
+  "acentuada": "далеко́",
+  "classe": "outro",
+  "traducao": "far, it is far, it is a long way, far off, a long way off, a great distance away"
+ },
+ {
+  "posicao": 732,
+  "palavra": "вокруг",
+  "acentuada": "вокру́г",
+  "classe": "outro",
+  "traducao": "around"
+ },
+ {
+  "posicao": 733,
+  "palavra": "звать",
+  "acentuada": "звать",
+  "classe": "verbo",
+  "traducao": "call, call upon"
+ },
+ {
+  "posicao": 734,
+  "palavra": "сесть",
+  "acentuada": "сесть",
+  "classe": "verbo",
+  "traducao": "sit down"
+ },
+ {
+  "posicao": 735,
+  "palavra": "предложить",
+  "acentuada": "предложи́ть",
+  "classe": "verbo",
+  "traducao": "offer, propose, suggest, order"
+ },
+ {
+  "posicao": 736,
+  "palavra": "пистолет",
+  "acentuada": "пистоле́т",
+  "classe": "substantivo",
+  "traducao": "pistol"
+ },
+ {
+  "posicao": 737,
+  "palavra": "малыш",
+  "acentuada": "малы́ш",
+  "classe": "substantivo",
+  "traducao": "small child, youngster, kiddy, little one, little man"
+ },
+ {
+  "posicao": 738,
+  "palavra": "чёртов",
+  "acentuada": "чёртов",
+  "classe": "adjetivo",
+  "traducao": "devilish, hellish"
+ },
+ {
+  "posicao": 739,
+  "palavra": "заходить",
+  "acentuada": "заходи́ть",
+  "classe": "verbo",
+  "traducao": "go in, call in at, drop in, pop in; sun sets"
+ },
+ {
+  "posicao": 740,
+  "palavra": "согласиться",
+  "acentuada": "согласи́ться",
+  "classe": "verbo",
+  "traducao": "to agree (to), to consent, to assent"
+ },
+ {
+  "posicao": 741,
+  "palavra": "повод",
+  "acentuada": "по́вод",
+  "classe": "substantivo",
+  "traducao": "reason"
+ },
+ {
+  "posicao": 742,
+  "palavra": "мысль",
+  "acentuada": "мысль",
+  "classe": "substantivo",
+  "traducao": "thought, idea"
+ },
+ {
+  "posicao": 743,
+  "palavra": "придумать",
+  "acentuada": "приду́мать",
+  "classe": "verbo",
+  "traducao": "think, devise, invent"
+ },
+ {
+  "posicao": 744,
+  "palavra": "узнавать",
+  "acentuada": "узнава́ть",
+  "classe": "verbo",
+  "traducao": "recognize"
+ },
+ {
+  "posicao": 745,
+  "palavra": "удача",
+  "acentuada": "уда́ча",
+  "classe": "substantivo",
+  "traducao": "good luck, success, good fortune"
+ },
+ {
+  "posicao": 746,
+  "palavra": "огонь",
+  "acentuada": "ого́нь",
+  "classe": "substantivo",
+  "traducao": "fire, light"
+ },
+ {
+  "posicao": 747,
+  "palavra": "двое",
+  "acentuada": "дво́е",
+  "classe": "outro",
+  "traducao": "two"
+ },
+ {
+  "posicao": 748,
+  "palavra": "украсть",
+  "acentuada": "укра́сть",
+  "classe": "verbo",
+  "traducao": "steal, pilfer"
+ },
+ {
+  "posicao": 749,
+  "palavra": "закрыть",
+  "acentuada": "закры́ть",
+  "classe": "verbo",
+  "traducao": "shut, close, shut off, turn off, cover, shut down, suppress, close down"
+ },
+ {
+  "posicao": 750,
+  "palavra": "пол",
+  "acentuada": "пол",
+  "classe": "substantivo",
+  "traducao": "floor, sex"
+ },
+ {
+  "posicao": 751,
+  "palavra": "носить",
+  "acentuada": "носи́ть",
+  "classe": "verbo",
+  "traducao": "wear, carry"
+ },
+ {
+  "posicao": 752,
+  "palavra": "речь",
+  "acentuada": "речь",
+  "classe": "substantivo",
+  "traducao": "speech, enunciation, style of speaking, language, discourse, oration, address"
+ },
+ {
+  "posicao": 753,
+  "palavra": "волос",
+  "acentuada": "во́лос",
+  "classe": "substantivo",
+  "traducao": "hair"
+ },
+ {
+  "posicao": 754,
+  "palavra": "фотография",
+  "acentuada": "фотогра́фия",
+  "classe": "substantivo",
+  "traducao": "photography, photograph, photo, picture"
+ },
+ {
+  "posicao": 755,
+  "palavra": "пригласить",
+  "acentuada": "пригласи́ть",
+  "classe": "verbo",
+  "traducao": "invite, ask, call, engage"
+ },
+ {
+  "posicao": 756,
+  "palavra": "неужели",
+  "acentuada": "неуже́ли",
+  "classe": "outro",
+  "traducao": "really, actually"
+ },
+ {
+  "posicao": 757,
+  "palavra": "около",
+  "acentuada": "о́коло",
+  "classe": "outro",
+  "traducao": "by, near, around, about"
+ },
+ {
+  "posicao": 758,
+  "palavra": "гот",
+  "acentuada": "гот",
+  "classe": "substantivo",
+  "traducao": "Goth"
+ },
+ {
+  "posicao": 759,
+  "palavra": "круто",
+  "acentuada": "кру́то",
+  "classe": "outro",
+  "traducao": "super cool"
+ },
+ {
+  "posicao": 760,
+  "palavra": "скучать",
+  "acentuada": "скуча́ть",
+  "classe": "verbo",
+  "traducao": "be bored, have a tedious time; miss"
+ },
+ {
+  "posicao": 761,
+  "palavra": "вдруг",
+  "acentuada": "вдруг",
+  "classe": "outro",
+  "traducao": "suddenly, all of a sudden"
+ },
+ {
+  "posicao": 762,
+  "palavra": "всякий",
+  "acentuada": "вся́кий",
+  "classe": "adjetivo",
+  "traducao": "every type of, every sort of, any type of, any sort of"
+ },
+ {
+  "posicao": 763,
+  "palavra": "попытаться",
+  "acentuada": "попыта́ться",
+  "classe": "verbo",
+  "traducao": "tried to"
+ },
+ {
+  "posicao": 764,
+  "palavra": "идиот",
+  "acentuada": "идио́т",
+  "classe": "substantivo",
+  "traducao": "idiot, imbecile, dolt, dunce"
+ },
+ {
+  "posicao": 765,
+  "palavra": "врать",
+  "acentuada": "врать",
+  "classe": "verbo",
+  "traducao": "lie, tell lies"
+ },
+ {
+  "posicao": 766,
+  "palavra": "повезти",
+  "acentuada": "повезти́",
+  "classe": "verbo",
+  "traducao": "bring, take, carry; be lucky"
+ },
+ {
+  "posicao": 767,
+  "palavra": "минутка",
+  "acentuada": "мину́тка",
+  "classe": "substantivo",
+  "traducao": "minute, moment"
+ },
+ {
+  "posicao": 768,
+  "palavra": "подходить",
+  "acentuada": "подходи́ть",
+  "classe": "verbo",
+  "traducao": "fit, suit"
+ },
+ {
+  "posicao": 769,
+  "palavra": "наслать",
+  "acentuada": "насла́ть",
+  "classe": "verbo",
+  "traducao": "send"
+ },
+ {
+  "posicao": 770,
+  "palavra": "палец",
+  "acentuada": "па́лец",
+  "classe": "substantivo",
+  "traducao": "finger, toe, pin, cam"
+ },
+ {
+  "posicao": 771,
+  "palavra": "больно",
+  "acentuada": "бо́льно",
+  "classe": "outro",
+  "traducao": "it is painful, badly, hard, very, mighty, a bit too"
+ },
+ {
+  "posicao": 772,
+  "palavra": "исчезнуть",
+  "acentuada": "исче́знуть",
+  "classe": "verbo",
+  "traducao": "disappear, vanish, wear off"
+ },
+ {
+  "posicao": 773,
+  "palavra": "трудно",
+  "acentuada": "тру́дно",
+  "classe": "outro",
+  "traducao": "difficult"
+ },
+ {
+  "posicao": 774,
+  "palavra": "предложение",
+  "acentuada": "предложе́ние",
+  "classe": "substantivo",
+  "traducao": "sentence; offer"
+ },
+ {
+  "posicao": 775,
+  "palavra": "существовать",
+  "acentuada": "существова́ть",
+  "classe": "verbo",
+  "traducao": "exist, be"
+ },
+ {
+  "posicao": 776,
+  "palavra": "бывший",
+  "acentuada": "бы́вший",
+  "classe": "adjetivo",
+  "traducao": "former, late, quondam, ex-"
+ },
+ {
+  "posicao": 777,
+  "palavra": "дядя",
+  "acentuada": "дя́дя",
+  "classe": "substantivo",
+  "traducao": "uncle, Mister, man, fellow"
+ },
+ {
+  "posicao": 778,
+  "palavra": "постоянно",
+  "acentuada": "постоя́нно",
+  "classe": "outro",
+  "traducao": "constantly, continually, always"
+ },
+ {
+  "posicao": 779,
+  "palavra": "звонок",
+  "acentuada": "звоно́к",
+  "classe": "substantivo",
+  "traducao": "(phone) call; bell"
+ },
+ {
+  "posicao": 780,
+  "palavra": "например",
+  "acentuada": "наприме́р",
+  "classe": "outro",
+  "traducao": "for example, for instance"
+ },
+ {
+  "posicao": 781,
+  "palavra": "народ",
+  "acentuada": "наро́д",
+  "classe": "substantivo",
+  "traducao": "people, nation"
+ },
+ {
+  "posicao": 782,
+  "palavra": "знакомый",
+  "acentuada": "знако́мый",
+  "classe": "adjetivo",
+  "traducao": "familiar, acquainted; acquaintance, friend"
+ },
+ {
+  "posicao": 783,
+  "palavra": "учиться",
+  "acentuada": "учи́ться",
+  "classe": "verbo",
+  "traducao": "learn, study, be an apprentice"
+ },
+ {
+  "posicao": 784,
+  "palavra": "карта",
+  "acentuada": "ка́рта",
+  "classe": "substantivo",
+  "traducao": "map, card"
+ },
+ {
+  "posicao": 785,
+  "palavra": "прошлое",
+  "acentuada": "про́шлое",
+  "classe": "substantivo",
+  "traducao": "the past"
+ },
+ {
+  "posicao": 786,
+  "palavra": "след",
+  "acentuada": "след",
+  "classe": "substantivo",
+  "traducao": "track, footprint, footstep, trace, sign, vestige, sole"
+ },
+ {
+  "posicao": 787,
+  "palavra": "обычный",
+  "acentuada": "обы́чный",
+  "classe": "adjetivo",
+  "traducao": "usual, customary; ordinary"
+ },
+ {
+  "posicao": 788,
+  "palavra": "самолёт",
+  "acentuada": "самолёт",
+  "classe": "substantivo",
+  "traducao": "aircraft, aeroplane, airplane, plane, air-liner"
+ },
+ {
+  "posicao": 789,
+  "palavra": "долгий",
+  "acentuada": "до́лгий",
+  "classe": "adjetivo",
+  "traducao": "long, of long duration"
+ },
+ {
+  "posicao": 790,
+  "palavra": "являться",
+  "acentuada": "явля́ться",
+  "classe": "verbo",
+  "traducao": "is"
+ },
+ {
+  "posicao": 791,
+  "palavra": "крайний",
+  "acentuada": "кра́йний",
+  "classe": "adjetivo",
+  "traducao": "extreme, the last"
+ },
+ {
+  "posicao": 792,
+  "palavra": "виноватый",
+  "acentuada": "винова́тый",
+  "classe": "adjetivo",
+  "traducao": "guilty"
+ },
+ {
+  "posicao": 793,
+  "palavra": "означать",
+  "acentuada": "означа́ть",
+  "classe": "verbo",
+  "traducao": "mean, signify, stand"
+ },
+ {
+  "posicao": 794,
+  "palavra": "часто",
+  "acentuada": "ча́сто",
+  "classe": "outro",
+  "traducao": "often, frequently; closely together, thickly"
+ },
+ {
+  "posicao": 795,
+  "palavra": "мило",
+  "acentuada": "ми́ло",
+  "classe": "outro",
+  "traducao": "nice, nicely, pretty, prettily"
+ },
+ {
+  "posicao": 796,
+  "palavra": "встать",
+  "acentuada": "встать",
+  "classe": "verbo",
+  "traducao": "get up, stand up, rise"
+ },
+ {
+  "posicao": 797,
+  "palavra": "центр",
+  "acentuada": "центр",
+  "classe": "substantivo",
+  "traducao": "center, centre"
+ },
+ {
+  "posicao": 798,
+  "palavra": "полностью",
+  "acentuada": "по́лностью",
+  "classe": "outro",
+  "traducao": "completely, utterly, in full"
+ },
+ {
+  "posicao": 799,
+  "palavra": "одежда",
+  "acentuada": "оде́жда",
+  "classe": "substantivo",
+  "traducao": "clothes, garments, surfacing, top dressing"
+ },
+ {
+  "posicao": 800,
+  "palavra": "леди",
+  "acentuada": "ле́ди",
+  "classe": "substantivo",
+  "traducao": "lady"
+ },
+ {
+  "posicao": 801,
+  "palavra": "хватать",
+  "acentuada": "хвата́ть",
+  "classe": "verbo",
+  "traducao": "be enough; grab, seize"
+ },
+ {
+  "posicao": 802,
+  "palavra": "результат",
+  "acentuada": "результа́т",
+  "classe": "substantivo",
+  "traducao": "result, outcome"
+ },
+ {
+  "posicao": 803,
+  "palavra": "третий",
+  "acentuada": "тре́тий",
+  "classe": "adjetivo",
+  "traducao": "third"
+ },
+ {
+  "posicao": 804,
+  "palavra": "вспомнить",
+  "acentuada": "вспо́мнить",
+  "classe": "verbo",
+  "traducao": "remember, recollect, recall, think of"
+ },
+ {
+  "posicao": 805,
+  "palavra": "неплохо",
+  "acentuada": "непло́хо",
+  "classe": "outro",
+  "traducao": "not bad, rather well, quite good"
+ },
+ {
+  "posicao": 806,
+  "palavra": "ожидать",
+  "acentuada": "ожида́ть",
+  "classe": "verbo",
+  "traducao": "expect, anticipate, await"
+ },
+ {
+  "posicao": 807,
+  "palavra": "клуб",
+  "acentuada": "клуб",
+  "classe": "substantivo",
+  "traducao": "club, club-house, puff"
+ },
+ {
+  "posicao": 808,
+  "palavra": "стараться",
+  "acentuada": "стара́ться",
+  "classe": "verbo",
+  "traducao": "try hard; strive"
+ },
+ {
+  "posicao": 809,
+  "palavra": "чуть",
+  "acentuada": "чуть",
+  "classe": "outro",
+  "traducao": "nearly; a little"
+ },
+ {
+  "posicao": 810,
+  "palavra": "великий",
+  "acentuada": "вели́кий",
+  "classe": "adjetivo",
+  "traducao": "great, the Great, Grand"
+ },
+ {
+  "posicao": 811,
+  "palavra": "невозможно",
+  "acentuada": "невозмо́жно",
+  "classe": "outro",
+  "traducao": "it is impossible, impossibly"
+ },
+ {
+  "posicao": 812,
+  "palavra": "понятие",
+  "acentuada": "поня́тие",
+  "classe": "substantivo",
+  "traducao": "idea, notion, conception, concept"
+ },
+ {
+  "posicao": 813,
+  "palavra": "господа",
+  "acentuada": "го́спода",
+  "classe": "outro",
+  "traducao": "gentlemen, ladies and gentlemen, Messrs, the masters"
+ },
+ {
+  "posicao": 814,
+  "palavra": "позаботиться",
+  "acentuada": "позабо́титься",
+  "classe": "verbo",
+  "traducao": "look after, take care, trouble"
+ },
+ {
+  "posicao": 815,
+  "palavra": "Питер",
+  "acentuada": "Пи́тер",
+  "classe": "substantivo",
+  "traducao": "Saint Petersburg; Peter"
+ },
+ {
+  "posicao": 816,
+  "palavra": "отказаться",
+  "acentuada": "отказа́ться",
+  "classe": "verbo",
+  "traducao": "refuse, decline, repudiate, renounce, give up, abdicate, relinquish"
+ },
+ {
+  "posicao": 817,
+  "palavra": "секрет",
+  "acentuada": "секре́т",
+  "classe": "substantivo",
+  "traducao": "secret, listening post, secretion"
+ },
+ {
+  "posicao": 818,
+  "palavra": "выход",
+  "acentuada": "вы́ход",
+  "classe": "substantivo",
+  "traducao": "exit, way out; emergence"
+ },
+ {
+  "posicao": 819,
+  "palavra": "будущее",
+  "acentuada": "бу́дущее",
+  "classe": "substantivo",
+  "traducao": "the future"
+ },
+ {
+  "posicao": 820,
+  "palavra": "шесть",
+  "acentuada": "шесть",
+  "classe": "outro",
+  "traducao": "six, 6"
+ },
+ {
+  "posicao": 821,
+  "palavra": "сойти",
+  "acentuada": "сойти́",
+  "classe": "verbo",
+  "traducao": "descend, get off, alight, come off, pass, be taken, go, fetch; to lose"
+ },
+ {
+  "posicao": 822,
+  "palavra": "меньше",
+  "acentuada": "ме́ньше",
+  "classe": "adjetivo",
+  "traducao": "less"
+ },
+ {
+  "posicao": 823,
+  "palavra": "легко",
+  "acentuada": "легко́",
+  "classe": "outro",
+  "traducao": "easy, easily, lightly, slightly"
+ },
+ {
+  "posicao": 824,
+  "palavra": "пропустить",
+  "acentuada": "пропусти́ть",
+  "classe": "verbo",
+  "traducao": "skip"
+ },
+ {
+  "posicao": 825,
+  "palavra": "офицер",
+  "acentuada": "офице́р",
+  "classe": "substantivo",
+  "traducao": "officer"
+ },
+ {
+  "posicao": 826,
+  "palavra": "плакать",
+  "acentuada": "пла́кать",
+  "classe": "verbo",
+  "traducao": "weep, cry, mourn"
+ },
+ {
+  "posicao": 827,
+  "palavra": "свидетель",
+  "acentuada": "свиде́тель",
+  "classe": "substantivo",
+  "traducao": "witness, eye-witness"
+ },
+ {
+  "posicao": 828,
+  "palavra": "смеяться",
+  "acentuada": "смея́ться",
+  "classe": "verbo",
+  "traducao": "to laugh; to laugh at"
+ },
+ {
+  "posicao": 829,
+  "palavra": "добраться",
+  "acentuada": "добра́ться",
+  "classe": "verbo",
+  "traducao": "reach"
+ },
+ {
+  "posicao": 830,
+  "palavra": "мало",
+  "acentuada": "ма́ло",
+  "classe": "outro",
+  "traducao": "little, few, not enough"
+ },
+ {
+  "posicao": 831,
+  "palavra": "серьёзный",
+  "acentuada": "серьёзный",
+  "classe": "adjetivo",
+  "traducao": "serious, earnest, grave"
+ },
+ {
+  "posicao": 832,
+  "palavra": "идеальный",
+  "acentuada": "идеа́льный",
+  "classe": "adjetivo",
+  "traducao": "ideal, perfect"
+ },
+ {
+  "posicao": 833,
+  "palavra": "сделка",
+  "acentuada": "сде́лка",
+  "classe": "substantivo",
+  "traducao": "transaction, deal, bargain"
+ },
+ {
+  "posicao": 834,
+  "palavra": "желать",
+  "acentuada": "жела́ть",
+  "classe": "verbo",
+  "traducao": "wish, desire, covet"
+ },
+ {
+  "posicao": 835,
+  "palavra": "благодарить",
+  "acentuada": "благодари́ть",
+  "classe": "verbo",
+  "traducao": "thank"
+ },
+ {
+  "posicao": 836,
+  "palavra": "белый",
+  "acentuada": "бе́лый",
+  "classe": "adjetivo / substantivo",
+  "traducao": "white / white"
+ },
+ {
+  "posicao": 837,
+  "palavra": "вместо",
+  "acentuada": "вме́сто",
+  "classe": "outro",
+  "traducao": "instead of"
+ },
+ {
+  "posicao": 838,
+  "palavra": "удар",
+  "acentuada": "уда́р",
+  "classe": "substantivo",
+  "traducao": "blow /kick  stroke, impact, stab, lash, slash, kick, punch, cuff"
+ },
+ {
+  "posicao": 839,
+  "palavra": "настолько",
+  "acentuada": "насто́лько",
+  "classe": "outro",
+  "traducao": "so, thus"
+ },
+ {
+  "posicao": 840,
+  "palavra": "пожаловать",
+  "acentuada": "пожа́ловать",
+  "classe": "verbo",
+  "traducao": "to grant, to bestow, to confer, to reward; to favor, to regard with favor"
+ },
+ {
+  "posicao": 841,
+  "palavra": "продать",
+  "acentuada": "прода́ть",
+  "classe": "verbo",
+  "traducao": "sell, sell out"
+ },
+ {
+  "posicao": 842,
+  "palavra": "правило",
+  "acentuada": "пра́вило",
+  "classe": "substantivo",
+  "traducao": "rule, regulations, principle, maxim, straightener, straight edge, reversing rod, guide-bar, strickle, traversing hand spike, tail, brush, helm, rudder"
+ },
+ {
+  "posicao": 843,
+  "palavra": "погибнуть",
+  "acentuada": "поги́бнуть",
+  "classe": "verbo",
+  "traducao": "get killed, die"
+ },
+ {
+  "posicao": 844,
+  "palavra": "ком",
+  "acentuada": "ком",
+  "classe": "substantivo",
+  "traducao": "lump, ball, clod"
+ },
+ {
+  "posicao": 845,
+  "palavra": "окно",
+  "acentuada": "окно́",
+  "classe": "substantivo",
+  "traducao": "window, casement-window, window-sill, gap, opening, port, slot, free period, break"
+ },
+ {
+  "posicao": 846,
+  "palavra": "здание",
+  "acentuada": "зда́ние",
+  "classe": "substantivo",
+  "traducao": "building, edifice"
+ },
+ {
+  "posicao": 847,
+  "palavra": "клясться",
+  "acentuada": "кля́сться",
+  "classe": "verbo",
+  "traducao": "swear, vow"
+ },
+ {
+  "posicao": 848,
+  "palavra": "данный",
+  "acentuada": "да́нный",
+  "classe": "adjetivo",
+  "traducao": "given, present"
+ },
+ {
+  "posicao": 849,
+  "palavra": "очевидно",
+  "acentuada": "очеви́дно",
+  "classe": "outro",
+  "traducao": "obviously, apparently, manifestly, evidently"
+ },
+ {
+  "posicao": 850,
+  "palavra": "переводчик",
+  "acentuada": "перево́дчик",
+  "classe": "substantivo",
+  "traducao": "translator, interpreter, change-lever"
+ },
+ {
+  "posicao": 851,
+  "palavra": "умный",
+  "acentuada": "у́мный",
+  "classe": "adjetivo",
+  "traducao": "smart, intelligent, clever, sensible; inteligente"
+ },
+ {
+  "posicao": 852,
+  "palavra": "уничтожить",
+  "acentuada": "уничто́жить",
+  "classe": "verbo",
+  "traducao": "annihilate, destroy, obliterate"
+ },
+ {
+  "posicao": 853,
+  "palavra": "либо",
+  "acentuada": "ли́бо",
+  "classe": "outro",
+  "traducao": "or"
+ },
+ {
+  "posicao": 854,
+  "palavra": "пациент",
+  "acentuada": "пацие́нт",
+  "classe": "substantivo",
+  "traducao": "patient"
+ },
+ {
+  "posicao": 855,
+  "palavra": "обед",
+  "acentuada": "обе́д",
+  "classe": "substantivo",
+  "traducao": "lunch, dinner, lunch-time"
+ },
+ {
+  "posicao": 856,
+  "palavra": "особенно",
+  "acentuada": "осо́бенно",
+  "classe": "outro",
+  "traducao": "especially, particularly, unusually, more than usual"
+ },
+ {
+  "posicao": 857,
+  "palavra": "шутка",
+  "acentuada": "шу́тка",
+  "classe": "substantivo",
+  "traducao": "joke, jet, trick, prank, jest, farce"
+ },
+ {
+  "posicao": 858,
+  "palavra": "петь",
+  "acentuada": "петь",
+  "classe": "verbo",
+  "traducao": "sing, chant, intone"
+ },
+ {
+  "posicao": 859,
+  "palavra": "половина",
+  "acentuada": "полови́на",
+  "classe": "substantivo",
+  "traducao": "half"
+ },
+ {
+  "posicao": 860,
+  "palavra": "доказательство",
+  "acentuada": "доказа́тельство",
+  "classe": "substantivo",
+  "traducao": "proof, evidence, argument"
+ },
+ {
+  "posicao": 861,
+  "palavra": "бизнес",
+  "acentuada": "би́знес",
+  "classe": "substantivo",
+  "traducao": "business"
+ },
+ {
+  "posicao": 862,
+  "palavra": "пропасть",
+  "acentuada": "пропа́сть",
+  "classe": "verbo / substantivo",
+  "traducao": "get lost; disappear, vanish / precipice, abyss, chasm; lots, tons"
+ },
+ {
+  "posicao": 863,
+  "palavra": "главное",
+  "acentuada": "гла́вное",
+  "classe": "substantivo",
+  "traducao": "chiefly, above all"
+ },
+ {
+  "posicao": 864,
+  "palavra": "разный",
+  "acentuada": "ра́зный",
+  "classe": "adjetivo",
+  "traducao": "different, diverse, various"
+ },
+ {
+  "posicao": 865,
+  "palavra": "обязательно",
+  "acentuada": "обяза́тельно",
+  "classe": "outro",
+  "traducao": "necessarily, without fail"
+ },
+ {
+  "posicao": 866,
+  "palavra": "отель",
+  "acentuada": "оте́ль",
+  "classe": "substantivo",
+  "traducao": "hotel"
+ },
+ {
+  "posicao": 867,
+  "palavra": "упасть",
+  "acentuada": "упа́сть",
+  "classe": "verbo",
+  "traducao": "to fall, drop; to sink, decline"
+ },
+ {
+  "posicao": 868,
+  "palavra": "форма",
+  "acentuada": "фо́рма",
+  "classe": "substantivo",
+  "traducao": "form, shape, mound, uniform, regimentals"
+ },
+ {
+  "posicao": 869,
+  "palavra": "звезда",
+  "acentuada": "звезда́",
+  "classe": "substantivo",
+  "traducao": "star; famous person"
+ },
+ {
+  "posicao": 870,
+  "palavra": "язык",
+  "acentuada": "язы́к",
+  "classe": "substantivo",
+  "traducao": "language; tongue"
+ },
+ {
+  "posicao": 871,
+  "palavra": "шаг",
+  "acentuada": "шаг",
+  "classe": "substantivo",
+  "traducao": "step, stride, pace, tread, footsteps"
+ },
+ {
+  "posicao": 872,
+  "palavra": "глупый",
+  "acentuada": "глу́пый",
+  "classe": "adjetivo",
+  "traducao": "foolish, stupid, silly, inane"
+ },
+ {
+  "posicao": 873,
+  "palavra": "поднять",
+  "acentuada": "подня́ть",
+  "classe": "verbo",
+  "traducao": "lift, raise, lift up, heave, pick up"
+ },
+ {
+  "posicao": 874,
+  "palavra": "заставлять",
+  "acentuada": "заставля́ть",
+  "classe": "verbo",
+  "traducao": "force, compel, make; cram, fill, block up, obstruct"
+ },
+ {
+  "posicao": 875,
+  "palavra": "мадам",
+  "acentuada": "мада́м",
+  "classe": "substantivo",
+  "traducao": "madam, governess"
+ },
+ {
+  "posicao": 876,
+  "palavra": "немедленно",
+  "acentuada": "неме́дленно",
+  "classe": "outro",
+  "traducao": "immediately, at once"
+ },
+ {
+  "posicao": 877,
+  "palavra": "отправиться",
+  "acentuada": "отпра́виться",
+  "classe": "verbo",
+  "traducao": "start, leave, depart, go, make, betake oneself, proceed"
+ },
+ {
+  "posicao": 878,
+  "palavra": "рот",
+  "acentuada": "рот",
+  "classe": "substantivo",
+  "traducao": "mouth"
+ },
+ {
+  "posicao": 879,
+  "palavra": "победить",
+  "acentuada": "победи́ть",
+  "classe": "verbo",
+  "traducao": "win, triumph, prevail; defeat, vanquish, overcome"
+ },
+ {
+  "posicao": 880,
+  "palavra": "снимать",
+  "acentuada": "снима́ть",
+  "classe": "verbo",
+  "traducao": "take off; rent"
+ },
+ {
+  "posicao": 881,
+  "palavra": "занять",
+  "acentuada": "заня́ть",
+  "classe": "verbo",
+  "traducao": "borrow; occupy"
+ },
+ {
+  "posicao": 882,
+  "palavra": "удовольствие",
+  "acentuada": "удово́льствие",
+  "classe": "substantivo",
+  "traducao": "pleasure, amusement"
+ },
+ {
+  "posicao": 883,
+  "palavra": "молодец",
+  "acentuada": "молоде́ц",
+  "classe": "substantivo",
+  "traducao": "Well done, good job; fine fellow, fine girl"
+ },
+ {
+  "posicao": 884,
+  "palavra": "способный",
+  "acentuada": "спосо́бный",
+  "classe": "adjetivo",
+  "traducao": "capable of"
+ },
+ {
+  "posicao": 885,
+  "palavra": "наконец",
+  "acentuada": "наконе́ц",
+  "classe": "outro",
+  "traducao": "finally"
+ },
+ {
+  "posicao": 886,
+  "palavra": "девчонка",
+  "acentuada": "девчо́нка",
+  "classe": "substantivo",
+  "traducao": "girl, young thing, kid, slip of a girl"
+ },
+ {
+  "posicao": 887,
+  "palavra": "чистый",
+  "acentuada": "чи́стый",
+  "classe": "adjetivo",
+  "traducao": "clean, neat, tidy, pure, straight, clear, net, mere, sheer, blank"
+ },
+ {
+  "posicao": 888,
+  "palavra": "защита",
+  "acentuada": "защи́та",
+  "classe": "substantivo",
+  "traducao": "defence, protection, safeguard, cover"
+ },
+ {
+  "posicao": 889,
+  "palavra": "штат",
+  "acentuada": "штат",
+  "classe": "substantivo",
+  "traducao": "state, staff, establishment, list of members of staff"
+ },
+ {
+  "posicao": 890,
+  "palavra": "доказать",
+  "acentuada": "доказа́ть",
+  "classe": "verbo",
+  "traducao": "prove, demonstrate"
+ },
+ {
+  "posicao": 891,
+  "palavra": "слава",
+  "acentuada": "сла́ва",
+  "classe": "substantivo",
+  "traducao": "glory, fame, name, reputation"
+ },
+ {
+  "posicao": 892,
+  "palavra": "документ",
+  "acentuada": "докуме́нт",
+  "classe": "substantivo",
+  "traducao": "document, deed, instrument"
+ },
+ {
+  "posicao": 893,
+  "palavra": "смешно",
+  "acentuada": "смешно́",
+  "classe": "outro",
+  "traducao": "funny, it is ridiculous, it makes one laugh, comically"
+ },
+ {
+  "posicao": 894,
+  "palavra": "абсолютно",
+  "acentuada": "абсолю́тно",
+  "classe": "outro",
+  "traducao": "absolutely, perfectly, utterly"
+ },
+ {
+  "posicao": 895,
+  "palavra": "вставать",
+  "acentuada": "встава́ть",
+  "classe": "verbo",
+  "traducao": "get up, rise, be up, stand up, go, fit, arise"
+ },
+ {
+  "posicao": 896,
+  "palavra": "враг",
+  "acentuada": "враг",
+  "classe": "substantivo",
+  "traducao": "enemy, foe, opponent"
+ },
+ {
+  "posicao": 897,
+  "palavra": "бабушка",
+  "acentuada": "ба́бушка",
+  "classe": "substantivo",
+  "traducao": "grandmother, grandmamma, grandma, granny"
+ },
+ {
+  "posicao": 898,
+  "palavra": "защитить",
+  "acentuada": "защити́ть",
+  "classe": "verbo",
+  "traducao": "defend, protect, speak in support, stand up, plead for"
+ },
+ {
+  "posicao": 899,
+  "palavra": "собраться",
+  "acentuada": "собра́ться",
+  "classe": "verbo",
+  "traducao": "gather, assemble; be going to, intend to"
+ },
+ {
+  "posicao": 900,
+  "palavra": "сработать",
+  "acentuada": "срабо́тать",
+  "classe": "verbo",
+  "traducao": "make, work, snap into action"
+ },
+ {
+  "posicao": 901,
+  "palavra": "покой",
+  "acentuada": "поко́й",
+  "classe": "substantivo",
+  "traducao": "rest, peace, room, chamber"
+ },
+ {
+  "posicao": 902,
+  "palavra": "предлагать",
+  "acentuada": "предлага́ть",
+  "classe": "verbo",
+  "traducao": "suggest"
+ },
+ {
+  "posicao": 903,
+  "palavra": "желание",
+  "acentuada": "жела́ние",
+  "classe": "substantivo",
+  "traducao": "wishes"
+ },
+ {
+  "posicao": 904,
+  "palavra": "переживать",
+  "acentuada": "пережива́ть",
+  "classe": "verbo",
+  "traducao": "be upset, worry; suffer, experience, go through, live through"
+ },
+ {
+  "posicao": 905,
+  "palavra": "лёгкий",
+  "acentuada": "лёгкий",
+  "classe": "adjetivo",
+  "traducao": "light, easy, slight; lung"
+ },
+ {
+  "posicao": 906,
+  "palavra": "жениться",
+  "acentuada": "жени́ться",
+  "classe": "verbo",
+  "traducao": "marry, get married"
+ },
+ {
+  "posicao": 907,
+  "palavra": "отвезти",
+  "acentuada": "отвезти́",
+  "classe": "verbo",
+  "traducao": "take away, drive"
+ },
+ {
+  "posicao": 908,
+  "palavra": "защищать",
+  "acentuada": "защища́ть",
+  "classe": "verbo",
+  "traducao": "protect"
+ },
+ {
+  "posicao": 909,
+  "palavra": "расследование",
+  "acentuada": "рассле́дование",
+  "classe": "substantivo",
+  "traducao": "investigation"
+ },
+ {
+  "posicao": 910,
+  "palavra": "известно",
+  "acentuada": "изве́стно",
+  "classe": "outro",
+  "traducao": "it is known"
+ },
+ {
+  "posicao": 911,
+  "palavra": "роль",
+  "acentuada": "роль",
+  "classe": "substantivo",
+  "traducao": "role, part, lines"
+ },
+ {
+  "posicao": 912,
+  "palavra": "остальной",
+  "acentuada": "остально́й",
+  "classe": "adjetivo",
+  "traducao": "the rest of, the rest, the others"
+ },
+ {
+  "posicao": 913,
+  "palavra": "замечательно",
+  "acentuada": "замеча́тельно",
+  "classe": "outro",
+  "traducao": "it is remarkable, it is wonderful, remarkably, wonderfully, out of the ordinary"
+ },
+ {
+  "posicao": 914,
+  "palavra": "душа",
+  "acentuada": "душа́",
+  "classe": "substantivo",
+  "traducao": "soul"
+ },
+ {
+  "posicao": 915,
+  "palavra": "уровень",
+  "acentuada": "у́ровень",
+  "classe": "substantivo",
+  "traducao": "level, standard"
+ },
+ {
+  "posicao": 916,
+  "palavra": "окей",
+  "acentuada": "оке́й",
+  "classe": "outro",
+  "traducao": "okay, ok"
+ },
+ {
+  "posicao": 917,
+  "palavra": "мнение",
+  "acentuada": "мне́ние",
+  "classe": "substantivo",
+  "traducao": "opinion"
+ },
+ {
+  "posicao": 918,
+  "palavra": "дух",
+  "acentuada": "дух",
+  "classe": "substantivo",
+  "traducao": "spirit, courage, heart, breath, spectre, ghost"
+ },
+ {
+  "posicao": 919,
+  "palavra": "потрясающий",
+  "acentuada": "потряса́ющий",
+  "classe": "adjetivo",
+  "traducao": "staggering, stupendous, tremendous, startling; amazing, terrific"
+ },
+ {
+  "posicao": 920,
+  "palavra": "власть",
+  "acentuada": "власть",
+  "classe": "substantivo",
+  "traducao": "power, authority, rule"
+ },
+ {
+  "posicao": 921,
+  "palavra": "готовить",
+  "acentuada": "гото́вить",
+  "classe": "verbo",
+  "traducao": "cook"
+ },
+ {
+  "posicao": 922,
+  "palavra": "действовать",
+  "acentuada": "де́йствовать",
+  "classe": "verbo",
+  "traducao": "act, operate, function, work, run, have an effect"
+ },
+ {
+  "posicao": 923,
+  "palavra": "счастье",
+  "acentuada": "сча́стье",
+  "classe": "substantivo",
+  "traducao": "happiness, luck, good fortune"
+ },
+ {
+  "posicao": 924,
+  "palavra": "директор",
+  "acentuada": "дире́ктор",
+  "classe": "substantivo",
+  "traducao": "director, manager, head, principal, head master, head mistress"
+ },
+ {
+  "posicao": 925,
+  "palavra": "съесть",
+  "acentuada": "съесть",
+  "classe": "verbo",
+  "traducao": "eat, eat up"
+ },
+ {
+  "posicao": 926,
+  "palavra": "десять",
+  "acentuada": "де́сять",
+  "classe": "outro",
+  "traducao": "ten, 10"
+ },
+ {
+  "posicao": 927,
+  "palavra": "называться",
+  "acentuada": "называ́ться",
+  "classe": "verbo",
+  "traducao": "be called, assume the name"
+ },
+ {
+  "posicao": 928,
+  "palavra": "тихо",
+  "acentuada": "ти́хо",
+  "classe": "outro",
+  "traducao": "quietly, it is calm, it is quiet, softly, gently, faintly, silently; calmly, peacefully, slowly"
+ },
+ {
+  "posicao": 929,
+  "palavra": "приказ",
+  "acentuada": "прика́з",
+  "classe": "substantivo",
+  "traducao": "order, command, department, office"
+ },
+ {
+  "posicao": 930,
+  "palavra": "сомневаться",
+  "acentuada": "сомнева́ться",
+  "classe": "verbo",
+  "traducao": "to doubt"
+ },
+ {
+  "posicao": 931,
+  "palavra": "факт",
+  "acentuada": "факт",
+  "classe": "substantivo",
+  "traducao": "fact, case"
+ },
+ {
+  "posicao": 932,
+  "palavra": "сложно",
+  "acentuada": "сло́жно",
+  "classe": "outro",
+  "traducao": "it is complicated, it is difficult, in a complicated manner"
+ },
+ {
+  "posicao": 933,
+  "palavra": "блин",
+  "acentuada": "блин",
+  "classe": "substantivo",
+  "traducao": "pancake"
+ },
+ {
+  "posicao": 934,
+  "palavra": "уезжать",
+  "acentuada": "уезжа́ть",
+  "classe": "verbo",
+  "traducao": "leave, depart"
+ },
+ {
+  "posicao": 935,
+  "palavra": "свобода",
+  "acentuada": "свобо́да",
+  "classe": "substantivo",
+  "traducao": "freedom, liberty"
+ },
+ {
+  "posicao": 936,
+  "palavra": "костюм",
+  "acentuada": "костю́м",
+  "classe": "substantivo",
+  "traducao": "costume, dress, suit"
+ },
+ {
+  "posicao": 937,
+  "palavra": "очередь",
+  "acentuada": "о́чередь",
+  "classe": "substantivo",
+  "traducao": "queue, line; turn"
+ },
+ {
+  "posicao": 938,
+  "palavra": "лгать",
+  "acentuada": "лгать",
+  "classe": "verbo",
+  "traducao": "lie, tell lies"
+ },
+ {
+  "posicao": 939,
+  "palavra": "учитель",
+  "acentuada": "учи́тель",
+  "classe": "substantivo",
+  "traducao": "teacher, tutor"
+ },
+ {
+  "posicao": 940,
+  "palavra": "сексуальный",
+  "acentuada": "сексуа́льный",
+  "classe": "adjetivo",
+  "traducao": "sexual"
+ },
+ {
+  "posicao": 941,
+  "palavra": "рано",
+  "acentuada": "ра́но",
+  "classe": "outro",
+  "traducao": "it is early, it is too early, early"
+ },
+ {
+  "posicao": 942,
+  "palavra": "словно",
+  "acentuada": "сло́вно",
+  "classe": "outro",
+  "traducao": "as if, like"
+ },
+ {
+  "posicao": 943,
+  "palavra": "спина",
+  "acentuada": "спина́",
+  "classe": "substantivo",
+  "traducao": "back"
+ },
+ {
+  "posicao": 944,
+  "palavra": "мечта",
+  "acentuada": "мечта́",
+  "classe": "substantivo",
+  "traducao": "dream, day-dream, waking dream"
+ },
+ {
+  "posicao": 945,
+  "palavra": "спокойно",
+  "acentuada": "споко́йно",
+  "classe": "outro",
+  "traducao": "quietly, calmly"
+ },
+ {
+  "posicao": 946,
+  "palavra": "убираться",
+  "acentuada": "убира́ться",
+  "classe": "verbo",
+  "traducao": "tidy up, clean up, clear off, beat it"
+ },
+ {
+  "posicao": 947,
+  "palavra": "заботиться",
+  "acentuada": "забо́титься",
+  "classe": "verbo",
+  "traducao": "look after, take care, trouble"
+ },
+ {
+  "posicao": 948,
+  "palavra": "честь",
+  "acentuada": "честь",
+  "classe": "substantivo / verbo",
+  "traducao": "honor / honour, regard, respect"
+ },
+ {
+  "posicao": 949,
+  "palavra": "вытащить",
+  "acentuada": "вы́тащить",
+  "classe": "verbo",
+  "traducao": "take out, drag out, pull out, extract, fish out, steal, pinch"
+ },
+ {
+  "posicao": 950,
+  "palavra": "сумасшедший",
+  "acentuada": "сумасше́дший",
+  "classe": "adjetivo",
+  "traducao": "lunatic, madman, mentally ill person, madwoman; crazy, mad, insane"
+ },
+ {
+  "posicao": 951,
+  "palavra": "разница",
+  "acentuada": "ра́зница",
+  "classe": "substantivo",
+  "traducao": "difference, disparity"
+ },
+ {
+  "posicao": 952,
+  "palavra": "договориться",
+  "acentuada": "договори́ться",
+  "classe": "verbo",
+  "traducao": "negotiate; agree, arrange matters, make arrangements"
+ },
+ {
+  "posicao": 953,
+  "palavra": "контроль",
+  "acentuada": "контро́ль",
+  "classe": "substantivo",
+  "traducao": "control"
+ },
+ {
+  "posicao": 954,
+  "palavra": "серия",
+  "acentuada": "се́рия",
+  "classe": "substantivo",
+  "traducao": "series"
+ },
+ {
+  "posicao": 955,
+  "palavra": "планета",
+  "acentuada": "плане́та",
+  "classe": "substantivo",
+  "traducao": "planet"
+ },
+ {
+  "posicao": 956,
+  "palavra": "интересный",
+  "acentuada": "интере́сный",
+  "classe": "adjetivo",
+  "traducao": "interesting, prepossessing, attractive"
+ },
+ {
+  "posicao": 957,
+  "palavra": "шеф",
+  "acentuada": "шеф",
+  "classe": "substantivo",
+  "traducao": "chief, boss, patron"
+ },
+ {
+  "posicao": 958,
+  "palavra": "обнаружить",
+  "acentuada": "обнару́жить",
+  "classe": "verbo",
+  "traducao": "discover, find out, find, detect, reveal, spot"
+ },
+ {
+  "posicao": 959,
+  "palavra": "создать",
+  "acentuada": "созда́ть",
+  "classe": "verbo",
+  "traducao": "to create; to found, to originate"
+ },
+ {
+  "posicao": 960,
+  "palavra": "входить",
+  "acentuada": "входи́ть",
+  "classe": "verbo",
+  "traducao": "enter, go in, come in, go, come, be a member, take part"
+ },
+ {
+  "posicao": 961,
+  "palavra": "ввиду",
+  "acentuada": "ввиду́",
+  "classe": "outro",
+  "traducao": "in view; owing to"
+ },
+ {
+  "posicao": 962,
+  "palavra": "открытый",
+  "acentuada": "откры́тый",
+  "classe": "adjetivo",
+  "traducao": "open, overt, frank, undisguised"
+ },
+ {
+  "posicao": 963,
+  "palavra": "по-моему",
+  "acentuada": "по-мо́ему",
+  "classe": "outro",
+  "traducao": "in my opinon"
+ },
+ {
+  "posicao": 964,
+  "palavra": "принадлежать",
+  "acentuada": "принадлежа́ть",
+  "classe": "verbo",
+  "traducao": "belong, appertain"
+ },
+ {
+  "posicao": 965,
+  "palavra": "терять",
+  "acentuada": "теря́ть",
+  "classe": "verbo",
+  "traducao": "to lose, to waste; to shed"
+ },
+ {
+  "posicao": 966,
+  "palavra": "вод",
+  "acentuada": "вод",
+  "classe": "substantivo",
+  "traducao": "waters, medicinal waters, watering-place, spa"
+ },
+ {
+  "posicao": 967,
+  "palavra": "связаться",
+  "acentuada": "связа́ться",
+  "classe": "verbo",
+  "traducao": "communicate, have to do"
+ },
+ {
+  "posicao": 968,
+  "palavra": "трогать",
+  "acentuada": "тро́гать",
+  "classe": "verbo",
+  "traducao": "touch, disturb, move, affect"
+ },
+ {
+  "posicao": 969,
+  "palavra": "судья",
+  "acentuada": "судья́",
+  "classe": "substantivo",
+  "traducao": "judge, referee, umpire"
+ },
+ {
+  "posicao": 970,
+  "palavra": "америка",
+  "acentuada": "америка",
+  "classe": "substantivo",
+  "traducao": "America, USA, US, United States, United States of America"
+ },
+ {
+  "posicao": 971,
+  "palavra": "обвинение",
+  "acentuada": "обвине́ние",
+  "classe": "substantivo",
+  "traducao": "charge, accusation, the prosecution"
+ },
+ {
+  "posicao": 972,
+  "palavra": "программа",
+  "acentuada": "програ́мма",
+  "classe": "substantivo",
+  "traducao": "program"
+ },
+ {
+  "posicao": 973,
+  "palavra": "точка",
+  "acentuada": "то́чка",
+  "classe": "substantivo",
+  "traducao": "dot"
+ },
+ {
+  "posicao": 974,
+  "palavra": "ударить",
+  "acentuada": "уда́рить",
+  "classe": "verbo",
+  "traducao": "strike, hit, stab, lash, slash, kick, punch"
+ },
+ {
+  "posicao": 975,
+  "palavra": "лежать",
+  "acentuada": "лежа́ть",
+  "classe": "verbo",
+  "traducao": "lay; be situated"
+ },
+ {
+  "posicao": 976,
+  "palavra": "намного",
+  "acentuada": "намно́го",
+  "classe": "outro",
+  "traducao": "way more"
+ },
+ {
+  "posicao": 977,
+  "palavra": "герой",
+  "acentuada": "геро́й",
+  "classe": "substantivo",
+  "traducao": "hero; character"
+ },
+ {
+  "posicao": 978,
+  "palavra": "тяжело",
+  "acentuada": "тяжело́",
+  "classe": "outro",
+  "traducao": "hardly"
+ },
+ {
+  "posicao": 979,
+  "palavra": "опасный",
+  "acentuada": "опа́сный",
+  "classe": "adjetivo",
+  "traducao": "dangerous, perilous"
+ },
+ {
+  "posicao": 980,
+  "palavra": "дерево",
+  "acentuada": "де́рево",
+  "classe": "substantivo",
+  "traducao": "tree, wood"
+ },
+ {
+  "posicao": 981,
+  "palavra": "пиво",
+  "acentuada": "пи́во",
+  "classe": "substantivo",
+  "traducao": "beer"
+ },
+ {
+  "posicao": 982,
+  "palavra": "воздух",
+  "acentuada": "во́здух",
+  "classe": "substantivo",
+  "traducao": "air, veil"
+ },
+ {
+  "posicao": 983,
+  "palavra": "кричать",
+  "acentuada": "крича́ть",
+  "classe": "verbo",
+  "traducao": "shout"
+ },
+ {
+  "posicao": 984,
+  "palavra": "течение",
+  "acentuada": "тече́ние",
+  "classe": "substantivo",
+  "traducao": "current, flow, stream; tendency, trend"
+ },
+ {
+  "posicao": 985,
+  "palavra": "показывать",
+  "acentuada": "пока́зывать",
+  "classe": "verbo",
+  "traducao": "show, display, point"
+ },
+ {
+  "posicao": 986,
+  "palavra": "судьба",
+  "acentuada": "судьба́",
+  "classe": "substantivo",
+  "traducao": "fate, fortune, destiny"
+ },
+ {
+  "posicao": 987,
+  "palavra": "бедный",
+  "acentuada": "бе́дный",
+  "classe": "adjetivo",
+  "traducao": "poor"
+ },
+ {
+  "posicao": 988,
+  "palavra": "отдел",
+  "acentuada": "отде́л",
+  "classe": "substantivo",
+  "traducao": "department, section"
+ },
+ {
+  "posicao": 989,
+  "palavra": "лекарство",
+  "acentuada": "лека́рство",
+  "classe": "substantivo",
+  "traducao": "medicine, drug"
+ },
+ {
+  "posicao": 990,
+  "palavra": "армия",
+  "acentuada": "а́рмия",
+  "classe": "substantivo",
+  "traducao": "army, forces, host"
+ },
+ {
+  "posicao": 991,
+  "palavra": "убитый",
+  "acentuada": "уби́тый",
+  "classe": "adjetivo",
+  "traducao": "depressed, crushed, dead man, the killed"
+ },
+ {
+  "posicao": 992,
+  "palavra": "тяжёлый",
+  "acentuada": "тяжёлый",
+  "classe": "adjetivo",
+  "traducao": "heavy; hard, difficult, severe"
+ },
+ {
+  "posicao": 993,
+  "palavra": "среди",
+  "acentuada": "среди́",
+  "classe": "outro",
+  "traducao": "among, amongst, amidst, in the middle"
+ },
+ {
+  "posicao": 994,
+  "palavra": "церковь",
+  "acentuada": "це́рковь",
+  "classe": "substantivo",
+  "traducao": "church"
+ },
+ {
+  "posicao": 995,
+  "palavra": "душ",
+  "acentuada": "душ",
+  "classe": "substantivo",
+  "traducao": "shower, douche"
+ },
+ {
+  "posicao": 996,
+  "palavra": "генри",
+  "acentuada": "ге́нри",
+  "classe": "substantivo",
+  "traducao": "henry"
+ },
+ {
+  "posicao": 997,
+  "palavra": "брак",
+  "acentuada": "брак",
+  "classe": "substantivo",
+  "traducao": "marriage, matrimony, wedlock; flaw, defect"
+ },
+ {
+  "posicao": 998,
+  "palavra": "нести",
+  "acentuada": "нести́",
+  "classe": "verbo",
+  "traducao": "to carry, bear, bring; to lay eggs"
+ },
+ {
+  "posicao": 999,
+  "palavra": "вероятно",
+  "acentuada": "вероя́тно",
+  "classe": "outro",
+  "traducao": "very likely"
+ },
+ {
+  "posicao": 1000,
+  "palavra": "память",
+  "acentuada": "па́мять",
+  "classe": "substantivo",
+  "traducao": "memory, recollection, remembrance, store, storage"
+ }
+]

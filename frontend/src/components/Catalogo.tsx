@@ -16,6 +16,7 @@ type ItemCatalogo = {
   apoio: string // linha de cima: pinyin no chinês, tema no francês
   traducao: string
   nota: string // vai para o campo "pronúncia ou nota" da palavra
+  exibir?: string // como mostrar o termo, se for diferente (russo: com o acento tônico, хоте́ть)
 }
 
 type PropsComuns = { idioma: Idioma; minhas: Palavra[] }
@@ -54,6 +55,28 @@ export function CatalogoFrances(props: PropsComuns) {
   )
 }
 
+export function CatalogoRusso(props: PropsComuns) {
+  const consulta = useQuery({ queryKey: ['catalogo', 'russo'], queryFn: api.russo, staleTime: Infinity })
+  const itens = consulta.data?.map((p) => ({
+    termo: p.palavra, // sem o acento: é como se escreve (e o que a busca e o "já tenho" comparam)
+    exibir: p.acentuada,
+    apoio: `nº ${p.posicao} · ${p.classe}`,
+    traducao: p.traducao,
+    nota: `${p.acentuada} · ${p.classe}`,
+  }))
+  return (
+    <Catalogo
+      {...props}
+      nome="Top 1000"
+      lingua="ru"
+      itens={itens}
+      erro={consulta.error}
+      placeholder="Buscar em russo ou inglês"
+      fonte="As 1000 mais usadas no russo falado (legendas de filmes). OpenRussian.org e FrequencyWords, CC BY-SA 4.0. Veja dados/russo/FONTE.md."
+    />
+  )
+}
+
 // ---------- A tela comum ----------
 
 type Props = PropsComuns & {
@@ -77,9 +100,7 @@ function Catalogo({ idioma, minhas, nome, lingua, itens, erro, placeholder, font
   const total = itens.length
   const procura = busca.trim().toLowerCase()
   const lista = itens.filter(
-    (p) =>
-      (!soFaltam || !tenho.has(chave(p.termo))) &&
-      (!procura || `${p.termo} ${p.apoio} ${p.traducao}`.toLowerCase().includes(procura)),
+    (p) => (!soFaltam || !tenho.has(chave(p.termo))) && (!procura || `${p.termo} ${p.apoio} ${p.traducao}`.toLowerCase().includes(procura)),
   )
 
   const pilula = (ativo: boolean) =>
@@ -142,11 +163,13 @@ function ItemDoCatalogo({ item, idioma, lingua, jaTenho }: { item: ItemCatalogo;
   })
 
   return (
-    <li className={`flex items-center gap-3 rounded-xl border px-3.5 py-2.5 ${jaTenho ? 'border-areia bg-creme' : 'border-borda bg-white'}`}>
+    <li
+      className={`flex items-center gap-3 rounded-xl border px-3.5 py-2.5 ${jaTenho ? 'border-areia bg-creme' : 'border-borda bg-white'}`}
+    >
       <span className="flex min-w-0 flex-1 flex-col">
         {/* hanzi pedem mais tamanho que letras latinas para os traços ficarem legíveis */}
         <b className={`font-titulo font-bold ${lingua.startsWith('zh') ? 'text-secao' : 'text-lg'}`} lang={lingua}>
-          {item.termo}
+          {item.exibir ?? item.termo}
         </b>
         <span className="truncate text-sm text-cinza" title={item.traducao}>
           <span className="font-semibold text-marinho">{item.apoio}</span> · {item.traducao}
@@ -162,7 +185,12 @@ function ItemDoCatalogo({ item, idioma, lingua, jaTenho }: { item: ItemCatalogo;
           tenho
         </span>
       ) : (
-        <Botao tamanho="p" onClick={() => adicionar.mutate()} disabled={adicionar.isPending} aria-label={`Adicionar ${item.termo} ao vocabulário`}>
+        <Botao
+          tamanho="p"
+          onClick={() => adicionar.mutate()}
+          disabled={adicionar.isPending}
+          aria-label={`Adicionar ${item.termo} ao vocabulário`}
+        >
           {adicionar.isPending ? '...' : 'Adicionar'}
         </Botao>
       )}

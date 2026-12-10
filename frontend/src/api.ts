@@ -51,8 +51,21 @@ export type PalavraHsk = { hanzi: string; pinyin: string; traducao: string; nive
 // Palavra da lista de francês (referência, com tema; tradução em português)
 export type PalavraFrances = { termo: string; traducao: string; tema: string; nivel: string }
 
+// Uma das 1000 palavras mais usadas do russo (posicao 1 = a mais usada).
+export type PalavraRusso = { posicao: number; palavra: string; acentuada: string; classe: string; traducao: string }
+
 // Verbete do dicionário CC-CEDICT (chinês-inglês)
 export type VerbeteZh = { tradicional: string; simplificado: string; pinyin: string; significados: string }
+
+// Verbete do dicionário OpenRussian (russo-inglês). posicao: lugar no ranking de frequência (1 = mais usada).
+export type VerbeteRu = {
+  palavra: string
+  acentuada: string
+  classe: string
+  detalhe: string
+  significados: string
+  posicao: number | null
+}
 
 export type Palavra = {
   id: number
@@ -93,10 +106,8 @@ export const api = {
   streak: () => pedir<Streak>('/streak'),
   metas: () => pedir<Metas>('/metas'),
 
-  registros: (inicio: string, fim: string) =>
-    pedir<Registro[]>(`/registros?inicio=${inicio}&fim=${fim}`),
-  criarRegistro: (novo: { data: string; idioma_id: number; atividade_id: number }) =>
-    pedir<Registro>('/registros', enviar('POST', novo)),
+  registros: (inicio: string, fim: string) => pedir<Registro[]>(`/registros?inicio=${inicio}&fim=${fim}`),
+  criarRegistro: (novo: { data: string; idioma_id: number; atividade_id: number }) => pedir<Registro>('/registros', enviar('POST', novo)),
   apagarRegistro: (id: number) => pedir<void>(`/registros/${id}`, enviar('DELETE')),
 
   criarIdioma: (novo: { nome: string; cor: string; simbolo: string }) => pedir<Idioma>('/idiomas', enviar('POST', novo)),
@@ -106,7 +117,9 @@ export const api = {
   palavras: (idiomaId: number) => pedir<Palavra[]>(`/palavras?idioma_id=${idiomaId}`),
   todasPalavras: () => pedir<Palavra[]>('/palavras'),
   dicionario: (q: string) => pedir<VerbeteZh[]>(`/dicionario?q=${encodeURIComponent(q)}`),
+  dicionarioRu: (q: string) => pedir<VerbeteRu[]>(`/dicionario/ru?q=${encodeURIComponent(q)}`),
   hsk: (nivel: number) => pedir<PalavraHsk[]>(`/hsk?nivel=${nivel}`),
+  russo: () => pedir<PalavraRusso[]>('/russo'),
   frances: (nivel: string) => pedir<PalavraFrances[]>(`/frances?nivel=${nivel}`),
   criarPalavra: (nova: { idioma_id: number; termo: string; traducao: string; nota: string }) =>
     pedir<Palavra>('/palavras', enviar('POST', nova)),

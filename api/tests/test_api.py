@@ -1,5 +1,6 @@
 import os
 from datetime import date, timedelta
+from pathlib import Path
 
 import psycopg
 import pytest
@@ -25,7 +26,7 @@ def cliente(tmp_path):
     (tmp_path / "index.html").write_text("<!DOCTYPE html><title>LINGUAS</title>", encoding="utf-8")
     try:
         with psycopg.connect(URL_TESTE, autocommit=True, connect_timeout=3) as conn:
-            conn.execute("DROP TABLE IF EXISTS registro, palavra, idioma, atividade, hsk, lista_frances, dicionario_zh CASCADE")
+            conn.execute("DROP TABLE IF EXISTS registro, palavra, idioma, atividade, hsk, lista_frances, lista_russo, dicionario_zh, dicionario_ru CASCADE")
     except psycopg.OperationalError:
         if os.environ.get("CI"):  # o GitHub Actions define CI=true: lá, banco fora do ar é erro
             pytest.fail("Postgres de teste fora do ar no CI.")
@@ -388,3 +389,103 @@ def test_simbolo_sobrevive_ao_backup(cliente):
     exportado = cliente.get("/api/exportar").json()
     cliente.post("/api/importar", json=exportado)
     assert cliente.get("/api/idiomas").json()[0]["simbolo"] == "中"
+
+
+# ---------- Dicionário russo (OpenRussian) ----------
+
+AMOSTRA_RUSSO = Path(__file__).parent / "dados" / "openrussian"
+
+
+def carregar_amostra_russa():
+    from api import openrussian
+    from api.db import conectar
+    with conectar(URL_TESTE) as conn:
+        return openrussian.carregar(conn, openrussian.ler(AMOSTRA_RUSSO))
+
+
+def buscar_russo(cliente, q):
+    return cliente.get("/api/dicionario/ru", params={"q": q}).json()
+
+
+def test_acento_e_forma_de_busca_do_russo():
+    from api.openrussian import com_acento, de_busca
+    assert com_acento("челове'к") == "челове́к"  # o traço vem depois da vogal tônica
+    assert de_busca("Ёж") == "еж"
+    assert de_busca("челове́к") == "человек"
+
+
+def test_detalhe_do_verbo_ignora_par_vazio():
+    from api.openrussian import detalhe
+    assert detalhe("verbo", {"aspect": "perfective", "partner": "говорить, сказывать"}) == "perfectivo, par: говорить"
+    assert detalhe("verbo", {"aspect": "imperfective", "partner": "-"}) == "imperfectivo"
+
+
+def test_frequencia_soma_as_formas_e_separa_homonimos():
+    from api.openrussian import ler
+    posicoes = {(v["palavra"], v["classe"]): v.get("posicao") for v in ler(AMOSTRA_RUSSO)}
+    assert posicoes[("и", "outro")] == 1
+    # знать verbo: "знаю" (500) + metade de "знать" (200 / 2), que também é o substantivo "nobreza".
+    assert posicoes[("знать", "verbo")] == 2
+    assert posicoes[("знать", "substantivo")] == 5  # empatou com "дома" (outro), que tem prioridade
+    # "дома" é a palavra base do advérbio ("em casa") e também forma de "дом": a contagem fica com o advérbio.
+    assert posicoes[("дома", "outro")] == 4
+    assert posicoes[("дом", "substantivo")] == 3
+    assert posicoes[("ёж", "substantivo")] is None  # não aparece na lista de frequência
+    assert ("пустой", "substantivo") not in posicoes  # sem tradução, fica de fora
+
+
+def test_russo_vazio_devolve_lista_vazia(cliente):
+    assert buscar_russo(cliente, "дом") == []
+
+
+def test_busca_russa_exato_primeiro_e_depois_frequencia(cliente):
+    assert carregar_amostra_russa() == 8
+    assert [v["palavra"] for v in buscar_russo(cliente, "дом")] == ["дом", "дома", "домино"]
+
+
+def test_busca_russa_traz_acento_e_detalhe(cliente):
+    carregar_amostra_russa()
+    primeiro, segundo = buscar_russo(cliente, "знать")
+    assert (primeiro["acentuada"], primeiro["classe"], primeiro["detalhe"]) == ("зна́ть", "verbo", "imperfectivo")
+    assert (segundo["classe"], segundo["detalhe"]) == ("substantivo", "feminino")
+
+
+def test_busca_russa_com_ou_sem_e_com_trema(cliente):
+    carregar_amostra_russa()
+    assert [v["palavra"] for v in buscar_russo(cliente, "еж")] == ["ёж"]
+    assert [v["palavra"] for v in buscar_russo(cliente, "Ёж")] == ["ёж"]
+
+
+def test_busca_russa_pelo_ingles(cliente):
+    carregar_amostra_russa()
+    assert buscar_russo(cliente, "know")[0]["palavra"] == "знать"
+    assert [v["palavra"] for v in buscar_russo(cliente, "home")] == ["дом", "дома"]
+    assert buscar_russo(cliente, "%") == []
+
+
+# ---------- Catálogo Top 1000 do russo ----------
+
+def test_top_palavras_junta_homografos():
+    from api.openrussian import ler, top_palavras
+    lista = top_palavras(ler(AMOSTRA_RUSSO))
+    assert [p["palavra"] for p in lista] == ["и", "знать", "дом", "дома", "большой", "домино"]
+    assert [p["posicao"] for p in lista] == [1, 2, 3, 4, 5, 6]  # sem buracos depois de juntar
+    знать = lista[1]
+    assert знать["classe"] == "verbo / substantivo"
+    assert знать["traducao"] == "know / nobility"  # o sentido mais usado primeiro
+
+
+def test_catalogo_russo_carrega_quando_a_api_sobe(cliente):
+    lista = cliente.get("/api/russo").json()
+    assert len(lista) == 1000
+    assert [p["posicao"] for p in lista] == list(range(1, 1001))
+    assert lista[0]["palavra"] == "я"
+    assert all(len(p["traducao"]) <= 200 for p in lista)  # cabe no campo tradução da palavra
+
+
+def test_carregar_russo_de_novo_nao_duplica(cliente):
+    from api import russo
+    from api.db import conectar
+    with conectar(URL_TESTE) as conn:
+        russo.carregar(conn)
+    assert len(cliente.get("/api/russo").json()) == 1000

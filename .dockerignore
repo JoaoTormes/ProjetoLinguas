@@ -9,3 +9,6 @@ docs
 # O frontend é instalado e compilado dentro do estágio 1 do Dockerfile
 frontend/node_modules
 frontend/dist
+# Arquivos brutos dos dicionários: a carga (python -m api.cedict / api.openrussian) roda no PC, não no container
+dados/cedict
+dados/openrussian

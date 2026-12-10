@@ -102,6 +102,32 @@ CREATE INDEX IF NOT EXISTS dicionario_zh_pinyin ON dicionario_zh (pinyin_busca t
 -- GIN + trigramas: busca por trecho dentro dos significados em inglês.
 CREATE INDEX IF NOT EXISTS dicionario_zh_significados ON dicionario_zh USING gin (significados gin_trgm_ops);
 
+-- As 1000 palavras mais usadas do russo (dados/russo/top1000.json, carregado quando a API sobe).
+CREATE TABLE IF NOT EXISTS lista_russo (
+    id        INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    posicao   INTEGER NOT NULL UNIQUE,   -- 1 = a mais usada
+    palavra   TEXT NOT NULL UNIQUE,      -- como se escreve (é o que vai para o vocabulário)
+    acentuada TEXT NOT NULL,             -- com o acento tônico: хоте́ть
+    classe    TEXT NOT NULL,
+    traducao  TEXT NOT NULL              -- em inglês
+);
+
+-- Dicionário russo-inglês do OpenRussian.org (carregado por: python -m api.openrussian).
+-- posicao: lugar no ranking de frequência (1 = a mais usada); NULL = não apareceu na lista.
+CREATE TABLE IF NOT EXISTS dicionario_ru (
+    id           INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    palavra      TEXT NOT NULL,      -- como se escreve (sem acento tônico)
+    acentuada    TEXT NOT NULL,      -- com o acento tônico marcado: челове́к
+    classe       TEXT NOT NULL,      -- substantivo, verbo, adjetivo ou outro
+    detalhe      TEXT NOT NULL DEFAULT '',  -- gênero do substantivo, aspecto e par do verbo
+    significados TEXT NOT NULL,      -- em inglês
+    busca        TEXT NOT NULL,      -- minúsculas, sem acento, ё -> е
+    posicao      INTEGER
+);
+CREATE INDEX IF NOT EXISTS dicionario_ru_busca ON dicionario_ru (busca text_pattern_ops);
+CREATE INDEX IF NOT EXISTS dicionario_ru_significados ON dicionario_ru USING gin (significados gin_trgm_ops);
+CREATE INDEX IF NOT EXISTS dicionario_ru_posicao ON dicionario_ru (posicao);
+
 -- Atividades padrão, só se a tabela estiver vazia (um backup importado pode ter as suas).
 INSERT INTO atividade (nome, ordem)
 SELECT nome, ordem
