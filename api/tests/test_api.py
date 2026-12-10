@@ -25,7 +25,7 @@ def cliente(tmp_path):
     (tmp_path / "index.html").write_text("<!DOCTYPE html><title>LINGUAS</title>", encoding="utf-8")
     try:
         with psycopg.connect(URL_TESTE, autocommit=True, connect_timeout=3) as conn:
-            conn.execute("DROP TABLE IF EXISTS registro, palavra, idioma, atividade, hsk, lista_frances CASCADE")
+            conn.execute("DROP TABLE IF EXISTS registro, palavra, idioma, atividade, hsk, lista_frances, dicionario_zh CASCADE")
     except psycopg.OperationalError:
         if os.environ.get("CI"):  # o GitHub Actions define CI=true: lá, banco fora do ar é erro
             pytest.fail("Postgres de teste fora do ar no CI.")
@@ -193,6 +193,91 @@ def test_carregar_frances_de_novo_nao_duplica(cliente):
 
 def test_nivel_do_frances_invalido(cliente):
     assert cliente.get("/api/frances", params={"nivel": "Z9"}).status_code == 422
+
+
+# ---------- Dicionário CC-CEDICT ----------
+
+AMOSTRA_CEDICT = os.path.join(os.path.dirname(__file__), "dados", "cedict_amostra.txt")
+
+
+def carregar_amostra():
+    from api import cedict
+    from api.db import conectar
+    with open(AMOSTRA_CEDICT, encoding="utf-8") as arquivo, conectar(URL_TESTE) as conn:
+        return cedict.carregar(conn, cedict.ler_linhas(arquivo))
+
+
+def test_pinyin_numerico_vira_acentos():
+    from api.cedict import pinyin_com_acentos, pinyin_de_busca
+    assert pinyin_com_acentos("ni3 hao3") == "nǐhǎo"
+    assert pinyin_com_acentos("lu:4") == "lǜ"
+    assert pinyin_com_acentos("xiu1 xi5") == "xiūxi"  # tom 5 = neutro, sem acento
+    assert pinyin_com_acentos("Xi1 an1") == "Xī'ān"  # apóstrofo antes de sílaba com vogal
+    assert pinyin_de_busca("Nǐ hǎo") == pinyin_de_busca("ni3 hao3") == "nihao"
+
+
+def test_amostra_ignora_comentario_e_linha_quebrada(cliente):
+    assert carregar_amostra() == 7
+
+
+def test_dicionario_vazio_devolve_lista_vazia(cliente):
+    assert cliente.get("/api/dicionario", params={"q": "你"}).json() == []
+
+
+def test_busca_por_hanzi_poe_o_exato_primeiro(cliente):
+    carregar_amostra()
+    achados = [v["simplificado"] for v in cliente.get("/api/dicionario", params={"q": "你"}).json()]
+    assert achados[0] == "你"
+    assert set(achados) == {"你", "你好", "你们"}
+
+
+def test_palavras_do_hsk_sobem_na_busca(cliente):
+    carregar_amostra()
+    # Na amostra, 你们 vem antes de 你好 no arquivo; mas 你好 está no HSK 1 e o desempate o favorece.
+    achados = [v["simplificado"] for v in cliente.get("/api/dicionario", params={"q": "你"}).json()]
+    assert achados == ["你", "你好", "你们"]
+
+
+def test_busca_pelo_tradicional(cliente):
+    carregar_amostra()
+    achados = cliente.get("/api/dicionario", params={"q": "你們"}).json()
+    assert achados[0]["simplificado"] == "你们"
+
+
+def test_busca_por_pinyin_com_ou_sem_tom(cliente):
+    carregar_amostra()
+    for q in ["nihao", "nǐ hǎo", "ni3hao3"]:
+        achados = cliente.get("/api/dicionario", params={"q": q}).json()
+        assert achados[0]["simplificado"] == "你好", q
+        assert achados[0]["pinyin"] == "nǐhǎo"
+
+
+def test_busca_pelo_ingles(cliente):
+    carregar_amostra()
+    achados = [v["simplificado"] for v in cliente.get("/api/dicionario", params={"q": "hello"}).json()]
+    assert "你好" in achados and "喂" in achados
+    achados = [v["simplificado"] for v in cliente.get("/api/dicionario", params={"q": "daughter"}).json()]
+    assert achados == ["女儿"]
+
+
+def test_busca_com_curinga_do_like_nao_vira_coringa(cliente):
+    carregar_amostra()
+    # Sem o escape, "%" casaria com tudo; aqui ele é só um caractere comum.
+    assert cliente.get("/api/dicionario", params={"q": "%"}).json() == []
+
+
+def test_escapar_like():
+    from api.main import escapar_like
+    # Cada curinga do LIKE (% e _) e a própria barra ganham uma barra na frente.
+    assert escapar_like("50%") == r"50\%"
+    assert escapar_like("a_b") == r"a\_b"
+    assert escapar_like("hello") == "hello"
+
+
+def test_carregar_de_novo_substitui(cliente):
+    carregar_amostra()
+    carregar_amostra()
+    assert len(cliente.get("/api/dicionario", params={"q": "你"}).json()) == 3
 
 
 # ---------- Fase 4: vocabulário e metas ----------

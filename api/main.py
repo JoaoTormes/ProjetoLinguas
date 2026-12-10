@@ -9,6 +9,7 @@ Depois abrir http://localhost:8000 (site) ou http://localhost:8000/docs (documen
 """
 
 import os
+import re
 from contextlib import asynccontextmanager
 from datetime import date
 from pathlib import Path
@@ -20,6 +21,7 @@ from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from api import frances, hsk
+from api.cedict import pinyin_de_busca
 from api.db import conectar, criar_tabelas
 from api.metas import progresso, semana_de
 from api.streak import calcular_streak
@@ -257,6 +259,46 @@ def listar_frances(nivel: str = Query("A1", pattern="^(A1|A2|B1|B2|C1|C2)$"),
     return db.execute(
         "SELECT termo, traducao, tema, nivel FROM lista_frances WHERE nivel = %s ORDER BY id", [nivel]
     ).fetchall()
+
+
+HANZI = re.compile(r"[\u3400-\u9fff]")  # faixa Unicode dos caracteres chineses
+
+
+def escapar_like(texto: str) -> str:
+    """No LIKE, % e _ são curingas e a barra invertida é o escape: com uma barra na frente, viram texto comum."""
+    return re.sub(r"([\\%_])", r"\\\1", texto)
+
+
+@rotas.get("/dicionario")
+def buscar_dicionario(q: str = Query(min_length=1, max_length=40), limite: int = Query(20, ge=1, le=50),
+                      db: psycopg.Connection = Depends(obter_db)):
+    """Busca no CC-CEDICT. Com hanzi: pelo caractere. Só letras: pelo pinyin sem tom ou pelo inglês."""
+    q = q.strip()
+    campos = "SELECT tradicional, simplificado, pinyin, significados FROM dicionario_zh d"
+    # Desempate: palavras do HSK primeiro (são as mais úteis para quem está começando), depois as mais curtas.
+    no_hsk = "EXISTS (SELECT 1 FROM hsk h WHERE h.hanzi = d.simplificado) DESC"
+    if HANZI.search(q):
+        sql = campos + """
+            WHERE simplificado LIKE %(comeco)s OR tradicional LIKE %(comeco)s
+            ORDER BY (simplificado = %(q)s OR tradicional = %(q)s) DESC, """ + no_hsk + """, char_length(simplificado), id
+            LIMIT %(limite)s"""
+        return db.execute(sql, {"q": q, "comeco": escapar_like(q) + "%", "limite": limite}).fetchall()
+
+    busca = pinyin_de_busca(q)  # "nǐ hǎo", "ni3hao3" e "nihao" viram todos "nihao"
+    # Ordem: pinyin exato, pinyin que começa assim, inglês que começa assim, inglês no meio.
+    sql = campos + """
+        WHERE (%(busca)s <> '' AND pinyin_busca LIKE %(busca_comeco)s) OR significados ILIKE %(trecho)s
+        ORDER BY CASE WHEN pinyin_busca = %(busca)s THEN 0
+                      WHEN %(busca)s <> '' AND pinyin_busca LIKE %(busca_comeco)s THEN 1
+                      WHEN significados ILIKE %(ingles_comeco)s THEN 2
+                      ELSE 3 END,
+                 """ + no_hsk + """, char_length(simplificado), id
+        LIMIT %(limite)s"""
+    termo = escapar_like(q)
+    return db.execute(sql, {
+        "busca": busca, "busca_comeco": busca + "%", "trecho": f"%{termo}%",
+        "ingles_comeco": termo + "%", "limite": limite,
+    }).fetchall()
 
 
 @rotas.get("/palavras")

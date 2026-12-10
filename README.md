@@ -17,7 +17,7 @@ Site local para acompanhar meu estudo de idiomas: checklist diário e contador d
 - [x] 5. Automação: GitHub Actions e backup do banco
 - [x] 6. Site novo em React + TypeScript (Vite, Tailwind, TanStack Query, React Router)
 - [x] 7. Visual de "passaporte": carimbos em SVG com símbolo por idioma (ex.: 中), gráficos revisados e ajustes para celular
-- [ ] 8. Estudo: catálogos HSK 1 (mandarim) e A1 (francês), áudio com a voz do navegador e abas de pinyin e radicais (feitos); depois ordem dos traços e revisão espaçada
+- [ ] 8. Estudo: catálogos HSK 1 (mandarim) e A1 (francês), áudio com a voz do navegador e abas de pinyin e radicais (feitos); dicionário CC-CEDICT com sugestões ao digitar (feito); depois ordem dos traços e revisão espaçada
 
 O escopo completo está em [docs/escopo.md](docs/escopo.md).
 
@@ -46,6 +46,19 @@ A imagem é montada em dois estágios: um com Node compila o React (`frontend/`)
 Senhas: sem configurar nada, usuário e senha do banco são `linguas`. Para trocar, copie `.env.example` para `.env` antes da primeira subida.
 
 Para acessar o banco direto (psql, DBeaver, pgAdmin): `localhost`, porta `5433`, banco `linguas`. Ou pelo terminal: `docker compose exec db psql -U linguas linguas`.
+
+## Dicionário chinês (CC-CEDICT)
+
+As sugestões ao digitar uma palavra de chinês vêm de um dicionário com ~125 mil verbetes
+([CC-CEDICT](https://cc-cedict.org/), licença CC BY-SA 4.0). Ele não vem no repositório (é grande):
+com o banco de pé, rode uma vez na raiz do projeto
+
+```powershell
+python -m api.cedict
+```
+
+O script baixa o arquivo para `dados/cedict/` (ignorado pelo Git) e grava no PostgreSQL em poucos segundos.
+Rodar de novo atualiza o dicionário. Enquanto ele não for carregado, a busca só devolve lista vazia.
 
 ## Desenvolvimento sem Docker na API
 
@@ -127,6 +140,7 @@ api/                a API
   metas.py          semana atual e progresso da meta de palavras
   hsk.py            ETL do catálogo do HSK (python -m api.hsk mostra o resultado)
   frances.py        carga da lista A1 de francês (python -m api.frances mostra o resultado)
+  cedict.py         ETL do dicionário CC-CEDICT (python -m api.cedict baixa e carrega)
   tests/            testes do pytest
 dados/hsk/          lista do HSK (arquivo bruto + FONTE.md com origem e licenças)
 dados/frances/      lista A1 de francês (escrita para o projeto, não oficial)

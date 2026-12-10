@@ -51,6 +51,9 @@ export type PalavraHsk = { hanzi: string; pinyin: string; traducao: string; nive
 // Palavra da lista de francês (referência, com tema; tradução em português)
 export type PalavraFrances = { termo: string; traducao: string; tema: string; nivel: string }
 
+// Verbete do dicionário CC-CEDICT (chinês-inglês)
+export type VerbeteZh = { tradicional: string; simplificado: string; pinyin: string; significados: string }
+
 export type Palavra = {
   id: number
   idioma_id: number
@@ -102,6 +105,7 @@ export const api = {
 
   palavras: (idiomaId: number) => pedir<Palavra[]>(`/palavras?idioma_id=${idiomaId}`),
   todasPalavras: () => pedir<Palavra[]>('/palavras'),
+  dicionario: (q: string) => pedir<VerbeteZh[]>(`/dicionario?q=${encodeURIComponent(q)}`),
   hsk: (nivel: number) => pedir<PalavraHsk[]>(`/hsk?nivel=${nivel}`),
   frances: (nivel: string) => pedir<PalavraFrances[]>(`/frances?nivel=${nivel}`),
   criarPalavra: (nova: { idioma_id: number; termo: string; traducao: string; nota: string }) =>
