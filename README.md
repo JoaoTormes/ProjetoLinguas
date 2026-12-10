@@ -13,14 +13,14 @@ Site local para acompanhar meu estudo de idiomas: checklist diário e contador d
 - [x] 1. MVP no navegador: checklist + streak (HTML, CSS, JavaScript, `localStorage`)
 - [x] 2. API em Python (FastAPI + SQLite + pytest)
 - [x] 3. PostgreSQL + Docker Compose
-- [ ] 4. Metas de palavras e vocabulário
+- [x] 4. Metas de palavras e vocabulário
 - [ ] 5. Automação: GitHub Actions (e Airflow, opcional)
 
 O escopo completo está em [docs/escopo.md](docs/escopo.md).
 
 ## Como rodar
 
-Precisa do **Docker Desktop** aberto. Na pasta do projeto:
+Precisa do **Docker Desktop** aberto. O fuso da API é `America/Sao_Paulo` (troque com `TZ=...` no `.env`). Na pasta do projeto:
 
 ```powershell
 docker compose up -d --build
@@ -78,6 +78,7 @@ api/                a API
   db.py             conexão com o PostgreSQL
   schema.sql        as tabelas
   streak.py         regras do streak
+  metas.py          semana atual e progresso da meta de palavras
   tests/            testes do pytest
 web/                o site
   index.html

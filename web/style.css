@@ -82,3 +82,26 @@ button:focus-visible, input:focus-visible, .botao:focus-within { outline: 2px so
 @media (max-width: 760px) {
   .passaporte { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Vocabulário e meta semanal (fase 4) */
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+[hidden] { display: none !important; }
+.meta { background: var(--papel); border: 1px solid var(--linha); border-radius: 14px; padding: 16px 18px; margin: 4px 0 18px; }
+.meta-linha { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 20px; margin-bottom: 12px; }
+.meta-texto { margin: 0; }
+.meta-texto b { font: 800 26px/1 Archivo, sans-serif; color: var(--destaque); margin-right: 4px; }
+.meta-texto span { color: var(--suave); }
+#meta-valor { width: 84px; font: 16px "Source Sans 3", sans-serif; padding: 10px; min-height: 44px; border: 1px solid var(--linha); border-radius: 10px; background: var(--fundo); color: var(--texto); }
+.barra { height: 14px; background: var(--tinta); border: 1px solid var(--linha); border-radius: 8px; overflow: hidden; }
+.barra-cheia { height: 100%; width: 0; background: var(--destaque); border-radius: 8px; }
+@media (prefers-reduced-motion: no-preference) { .barra-cheia { transition: width 0.4s ease-out; } }
+.form-palavra { margin-bottom: 12px; }
+.form-palavra input[type="text"] { flex: 1 1 200px; }
+.busca, .palavra input { font: 16px "Source Sans 3", sans-serif; padding: 10px 12px; min-height: 44px; border: 1px solid var(--linha); border-radius: 10px; background: var(--fundo); color: var(--texto); }
+.busca { width: 100%; max-width: 360px; }
+.lista-palavras { list-style: none; padding: 0; margin: 12px 0 0; }
+.palavra { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 0; border-bottom: 1px solid var(--linha); }
+.palavra-texto { flex: 1 1 220px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.palavra-texto span { color: var(--suave); }
+.palavra-data { font-size: 14px; color: var(--suave); white-space: nowrap; }
+.palavra.editando input { flex: 1 1 180px; }

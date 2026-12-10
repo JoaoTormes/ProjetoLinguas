@@ -1,13 +1,16 @@
-// Telas e ações do site. Desde a fase 2 os dados vêm da API (api/main.py),
-// que guarda tudo no SQLite e calcula o streak em Python.
+// Telas e ações do site. Os dados vêm da API (api/main.py),
+// que guarda tudo no PostgreSQL e calcula o streak e as metas em Python.
 
 const NOMES_MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho",
   "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
 
 // ---------- Estado da tela ----------
 
-let estado = { idiomas: [], atividades: [], registros: [] };
+let estado = { idiomas: [], atividades: [], registros: [], palavras: [] };
 let streak = { atual: 0, recorde: 0, total: 0, estudou_hoje: false };
+let metas = { inicio: null, fim: null, idiomas: [] };
+let busca = "";                      // texto da busca de palavras
+let editandoPalavra = null;          // id da palavra aberta para edição
 let hoje = chaveData(new Date());   // trocado pela data do servidor ao carregar
 let diaSelecionado = hoje;
 let mesVisivel = deChave(hoje.slice(0, 8) + "01");
@@ -46,11 +49,12 @@ async function api(caminho, opcoes = {}) {
 const enviar = (metodo, corpo) => ({ method: metodo, body: JSON.stringify(corpo) });
 
 async function carregarTudo() {
-  const [idiomas, atividades, registros, s] = await Promise.all([
-    api("/idiomas"), api("/atividades"), api("/registros"), api("/streak"),
+  const [idiomas, atividades, registros, palavras, s, m] = await Promise.all([
+    api("/idiomas"), api("/atividades"), api("/registros"), api("/palavras"), api("/streak"), api("/metas"),
   ]);
-  estado = { idiomas, atividades, registros };
+  estado = { idiomas, atividades, registros, palavras };
   streak = s;
+  metas = m;
   hoje = s.hoje;
 }
 
@@ -153,17 +157,69 @@ function desenharIdiomas() {
   }
   $("lista-idiomas").innerHTML = estado.idiomas.map(i => {
     const dias = new Set(estado.registros.filter(r => r.idioma_id === i.id).map(r => r.data)).size;
+    const palavras = estado.palavras.filter(p => p.idioma_id === i.id).length;
     return `<li class="${i.ativo ? "" : "arquivado"}">
       <span class="bolinha" style="background:${esc(i.cor)}"></span><b>${esc(i.nome)}</b>
-      <span class="info">${dias} ${dias === 1 ? "dia" : "dias"} estudados${i.ativo ? "" : " · arquivado"}</span>
+      <span class="info">${dias} ${dias === 1 ? "dia estudado" : "dias estudados"} · ${palavras} ${palavras === 1 ? "palavra" : "palavras"}${i.ativo ? "" : " · arquivado"}</span>
       <button type="button" class="botao secundario" data-alternar="${i.id}">${i.ativo ? "Arquivar" : "Reativar"}</button></li>`;
   }).join("");
+}
+
+// "2026-12-07" -> "07/12"
+const diaMes = iso => (iso ? `${iso.slice(8, 10)}/${iso.slice(5, 7)}` : "");
+
+function desenharVocabulario() {
+  const ativos = idiomasAtivos();
+  const semIdioma = idiomaAtual === null;
+  $("vocab-vazio").hidden = !semIdioma;
+  $("vocab-corpo").hidden = semIdioma;
+  if (semIdioma) return;
+
+  // Abas: as mesmas do checklist (trocar aqui troca lá também).
+  $("abas-vocab").innerHTML = ativos.map(i => {
+    const total = estado.palavras.filter(p => p.idioma_id === i.id).length;
+    return `<button type="button" class="aba" data-idioma-vocab="${i.id}" aria-pressed="${i.id === idiomaAtual}">
+      <span class="bolinha" style="background:${esc(i.cor)}"></span>${esc(i.nome)} · ${total}</button>`;
+  }).join("");
+
+  // Meta da semana
+  const idioma = idiomaPorId(idiomaAtual);
+  const m = metas.idiomas.find(x => x.idioma_id === idiomaAtual) || { meta_semanal: 0, feitas: 0, progresso: 0 };
+  const semana = `na semana de ${diaMes(metas.inicio)} a ${diaMes(metas.fim)}`;
+  $("meta-feitas").textContent = m.meta_semanal ? `${m.feitas} de ${m.meta_semanal}` : m.feitas;
+  $("meta-legenda").textContent = (m.feitas === 1 ? "palavra nova " : "palavras novas ") + semana
+    + (m.meta_semanal === 0 ? " · defina uma meta ao lado" : m.feitas >= m.meta_semanal ? " · meta batida!" : "");
+  $("meta-barra").style.width = m.progresso + "%";
+  $("meta-barra").parentElement.setAttribute("aria-valuenow", m.progresso);
+  if (document.activeElement !== $("meta-valor")) $("meta-valor").value = idioma.meta_semanal;
+
+  // Lista de palavras (filtrada pela busca)
+  const termo = busca.trim().toLowerCase();
+  const lista = estado.palavras.filter(p => p.idioma_id === idiomaAtual
+    && (!termo || p.termo.toLowerCase().includes(termo) || p.traducao.toLowerCase().includes(termo)));
+  if (lista.length === 0) {
+    $("lista-palavras").innerHTML = `<li class="vazio-msg">${termo ? "Nenhuma palavra encontrada." : "Nenhuma palavra ainda. Adicione a primeira acima."}</li>`;
+    return;
+  }
+  $("lista-palavras").innerHTML = lista.map(p => p.id === editandoPalavra
+    ? `<li class="palavra editando">
+        <input id="edit-termo" type="text" maxlength="80" value="${esc(p.termo)}" aria-label="Palavra">
+        <input id="edit-traducao" type="text" maxlength="200" value="${esc(p.traducao)}" aria-label="Tradução">
+        <button type="button" class="botao" data-salvar="${p.id}">Salvar</button>
+        <button type="button" class="botao secundario" data-cancelar>Cancelar</button></li>`
+    : `<li class="palavra">
+        <span class="palavra-texto"><b>${esc(p.termo)}</b><span>${p.traducao ? esc(p.traducao) : "sem tradução"}</span></span>
+        <span class="palavra-data">${diaMes(p.criada_em)}</span>
+        <button type="button" class="botao secundario" data-editar="${p.id}">Editar</button>
+        <button type="button" class="botao secundario" data-remover="${p.id}" aria-label="Remover ${esc(p.termo)}">Remover</button></li>`
+  ).join("");
 }
 
 function desenharTudo() {
   desenharNumeros();
   desenharCalendario();
   desenharChecklist();
+  desenharVocabulario();
   desenharIdiomas();
 }
 
@@ -191,6 +247,83 @@ $("abas").addEventListener("click", e => {
   if (!aba) return;
   idiomaAtual = Number(aba.dataset.idioma);
   desenharChecklist();
+  desenharVocabulario();
+});
+
+// ---------- Ações do vocabulário ----------
+
+$("abas-vocab").addEventListener("click", e => {
+  const aba = e.target.closest("[data-idioma-vocab]");
+  if (!aba) return;
+  idiomaAtual = Number(aba.dataset.idiomaVocab);
+  editandoPalavra = null;
+  desenharChecklist();
+  desenharVocabulario();
+});
+
+$("form-meta").addEventListener("submit", e => {
+  e.preventDefault();
+  const valor = parseInt($("meta-valor").value, 10);
+  const meta = Number.isFinite(valor) ? Math.min(Math.max(valor, 0), 500) : 0;
+  $("meta-valor").blur();
+  agir(() => api(`/idiomas/${idiomaAtual}`, enviar("PATCH", { meta_semanal: meta })));
+});
+
+$("form-palavra").addEventListener("submit", e => {
+  e.preventDefault();
+  const termo = $("palavra-termo").value.trim();
+  if (!termo) return;
+  agir(async () => {
+    try {
+      await api("/palavras", enviar("POST", { idioma_id: idiomaAtual, termo, traducao: $("palavra-traducao").value.trim() }));
+      $("palavra-termo").value = "";
+      $("palavra-traducao").value = "";
+      $("palavra-termo").focus();  // pronto para a próxima palavra
+    } catch (erro) {
+      $("palavra-termo").setCustomValidity(erro.message);  // ex.: "Essa palavra já está na lista..."
+      $("palavra-termo").reportValidity();
+    }
+  });
+});
+$("palavra-termo").addEventListener("input", e => e.target.setCustomValidity(""));
+
+$("palavra-busca").addEventListener("input", e => {
+  busca = e.target.value;
+  desenharVocabulario();
+});
+
+$("lista-palavras").addEventListener("click", e => {
+  const editar = e.target.closest("[data-editar]");
+  const remover = e.target.closest("[data-remover]");
+  const salvar = e.target.closest("[data-salvar]");
+  if (editar) {
+    editandoPalavra = Number(editar.dataset.editar);
+    desenharVocabulario();
+    $("edit-termo").focus();
+  } else if (e.target.closest("[data-cancelar]")) {
+    editandoPalavra = null;
+    desenharVocabulario();
+  } else if (salvar) {
+    const termo = $("edit-termo").value.trim();
+    if (!termo) return $("edit-termo").focus();
+    const traducao = $("edit-traducao").value.trim();
+    agir(async () => {
+      await api(`/palavras/${salvar.dataset.salvar}`, enviar("PATCH", { termo, traducao }));
+      editandoPalavra = null;
+    });
+  } else if (remover) {
+    const palavra = estado.palavras.find(p => p.id === Number(remover.dataset.remover));
+    if (palavra && confirm(`Remover "${palavra.termo}" da lista?`)) {
+      agir(() => api(`/palavras/${palavra.id}`, { method: "DELETE" }));
+    }
+  }
+});
+
+// Enter salva e Esc cancela durante a edição de uma palavra.
+$("lista-palavras").addEventListener("keydown", e => {
+  if (editandoPalavra === null) return;
+  if (e.key === "Enter") $("lista-palavras").querySelector("[data-salvar]")?.click();
+  if (e.key === "Escape") $("lista-palavras").querySelector("[data-cancelar]")?.click();
 });
 
 $("checklist").addEventListener("change", e => {
@@ -266,7 +399,8 @@ $("importar").addEventListener("change", async e => {
     const r = await api("/importar", enviar("POST", dados));
     await carregarTudo();
     desenharTudo();
-    $("msg-dados").textContent = `Backup importado: ${r.registros} registros` + (r.ignorados ? `, ${r.ignorados} ignorados.` : ".");
+    $("msg-dados").textContent = `Backup importado: ${r.registros} registros e ${r.palavras} palavras`
+      + (r.ignorados ? `, ${r.ignorados} itens ignorados.` : ".");
   } catch (erro) {
     $("msg-dados").textContent = `Não consegui importar: ${erro.message}.`;
   }

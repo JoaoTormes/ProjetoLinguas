@@ -19,6 +19,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from fastapi.staticfiles import StaticFiles
 
 from api.db import conectar, criar_tabelas
+from api.metas import progresso, semana_de
 from api.streak import calcular_streak
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -43,6 +44,21 @@ class IdiomaAlteracao(Entrada):
     nome: str | None = Field(None, min_length=1, max_length=30)
     cor: str | None = Field(None, pattern=COR)
     ativo: bool | None = None
+    meta_semanal: int | None = Field(None, ge=0, le=500)
+
+
+class PalavraNova(Entrada):
+    idioma_id: int
+    termo: str = Field(min_length=1, max_length=80)
+    traducao: str = Field("", max_length=200)
+    nota: str = Field("", max_length=500)
+    criada_em: date | None = None  # vazio = hoje
+
+
+class PalavraAlteracao(Entrada):
+    termo: str | None = Field(None, min_length=1, max_length=80)
+    traducao: str | None = Field(None, max_length=200)
+    nota: str | None = Field(None, max_length=500)
 
 
 class RegistroNovo(Entrada):
@@ -62,6 +78,7 @@ class IdiomaBackup(Entrada):
     nome: str = Field(min_length=1, max_length=30)
     cor: str = Field("#263B5B", pattern=COR)
     ativo: bool = True
+    meta_semanal: int = Field(0, ge=0, le=500)  # backups antigos não têm: vale 0
 
 
 class AtividadeBackup(Entrada):
@@ -78,10 +95,19 @@ class RegistroBackup(Entrada):
     nota: str = ""
 
 
+class PalavraBackup(Entrada):
+    idioma_id: str | int
+    termo: str = Field(min_length=1, max_length=80)
+    traducao: str = Field("", max_length=200)
+    nota: str = ""
+    criada_em: date
+
+
 class Backup(Entrada):
     idiomas: list[IdiomaBackup]
     atividades: list[AtividadeBackup] = Field(min_length=1)
     registros: list[RegistroBackup]
+    palavras: list[PalavraBackup] = []  # backups das fases 1 a 3 não têm palavras
 
 
 # ---------- Ajudantes ----------
@@ -106,6 +132,13 @@ def buscar_registro(db: psycopg.Connection, registro_id: int) -> dict:
     linha = db.execute("SELECT * FROM registro WHERE id = %s", (registro_id,)).fetchone()
     if linha is None:
         raise HTTPException(404, "Registro não encontrado.")
+    return linha
+
+
+def buscar_palavra(db: psycopg.Connection, palavra_id: int) -> dict:
+    linha = db.execute("SELECT * FROM palavra WHERE id = %s", (palavra_id,)).fetchone()
+    if linha is None:
+        raise HTTPException(404, "Palavra não encontrada.")
     return linha
 
 
@@ -203,13 +236,86 @@ def ver_streak(db: psycopg.Connection = Depends(obter_db)):
     return resultado
 
 
+@rotas.get("/palavras")
+def listar_palavras(idioma_id: int | None = None, busca: str | None = None,
+                    db: psycopg.Connection = Depends(obter_db)):
+    sql = "SELECT * FROM palavra WHERE TRUE"
+    parametros = []
+    if idioma_id is not None:
+        sql += " AND idioma_id = %s"
+        parametros.append(idioma_id)
+    if busca:
+        # ILIKE: como LIKE, mas sem diferenciar maiúsculas. % = "qualquer coisa antes/depois".
+        sql += " AND (termo ILIKE %s OR traducao ILIKE %s)"
+        parametros += [f"%{busca}%", f"%{busca}%"]
+    return db.execute(sql + " ORDER BY criada_em DESC, id DESC", parametros).fetchall()
+
+
+@rotas.post("/palavras", status_code=201)
+def criar_palavra(nova: PalavraNova, db: psycopg.Connection = Depends(obter_db)):
+    criada_em = nova.criada_em or date.today()
+    if criada_em > date.today():
+        raise HTTPException(400, "Não dá para adicionar palavra num dia futuro.")
+    try:
+        return db.execute(
+            "INSERT INTO palavra (idioma_id, termo, traducao, nota, criada_em) VALUES (%s, %s, %s, %s, %s) RETURNING *",
+            (nova.idioma_id, nova.termo, nova.traducao, nova.nota, criada_em),
+        ).fetchone()
+    except psycopg.errors.UniqueViolation:
+        raise HTTPException(409, "Essa palavra já está na lista desse idioma.")
+    except psycopg.errors.ForeignKeyViolation:
+        raise HTTPException(400, "Idioma não existe.")
+
+
+@rotas.patch("/palavras/{palavra_id}")
+def alterar_palavra(palavra_id: int, alteracao: PalavraAlteracao, db: psycopg.Connection = Depends(obter_db)):
+    buscar_palavra(db, palavra_id)
+    campos = {k: v for k, v in alteracao.model_dump(exclude_unset=True).items() if v is not None}
+    if campos:
+        trechos = ", ".join(f"{coluna} = %s" for coluna in campos)  # colunas vêm do modelo, não do usuário
+        try:
+            db.execute(f"UPDATE palavra SET {trechos} WHERE id = %s", (*campos.values(), palavra_id))
+        except psycopg.errors.UniqueViolation:
+            raise HTTPException(409, "Essa palavra já está na lista desse idioma.")
+    return buscar_palavra(db, palavra_id)
+
+
+@rotas.delete("/palavras/{palavra_id}", status_code=204)
+def apagar_palavra(palavra_id: int, db: psycopg.Connection = Depends(obter_db)):
+    buscar_palavra(db, palavra_id)
+    db.execute("DELETE FROM palavra WHERE id = %s", (palavra_id,))
+    return Response(status_code=204)
+
+
+@rotas.get("/metas")
+def ver_metas(db: psycopg.Connection = Depends(obter_db)):
+    """Para cada idioma ativo: meta da semana, quantas palavras novas já entraram e a porcentagem."""
+    inicio, fim = semana_de(date.today())
+    # LEFT JOIN: idiomas sem nenhuma palavra na semana também aparecem (com 0).
+    linhas = db.execute(
+        """
+        SELECT i.id AS idioma_id, i.meta_semanal, COUNT(p.id) AS feitas
+        FROM idioma i
+        LEFT JOIN palavra p ON p.idioma_id = i.id AND p.criada_em BETWEEN %s AND %s
+        WHERE i.ativo
+        GROUP BY i.id
+        ORDER BY i.id
+        """,
+        (inicio, fim),
+    ).fetchall()
+    for l in linhas:
+        l["progresso"] = progresso(l["feitas"], l["meta_semanal"])
+    return {"inicio": inicio, "fim": fim, "idiomas": linhas}
+
+
 @rotas.get("/exportar")
 def exportar(db: psycopg.Connection = Depends(obter_db)):
     return {
-        "versao": 2,
+        "versao": 3,
         "idiomas": listar_idiomas(db),
         "atividades": listar_atividades(db),
         "registros": listar_registros(None, None, db),
+        "palavras": listar_palavras(None, None, db),
     }
 
 
@@ -220,12 +326,14 @@ def importar(backup: Backup, db: psycopg.Connection = Depends(obter_db)):
     try:
         with db.transaction():  # tudo ou nada: se algo falhar, nada é apagado
             db.execute("DELETE FROM registro")
+            db.execute("DELETE FROM palavra")
             db.execute("DELETE FROM idioma")
             db.execute("DELETE FROM atividade")
             novo_idioma = {}
             for i in backup.idiomas:
                 linha = db.execute(
-                    "INSERT INTO idioma (nome, cor, ativo) VALUES (%s, %s, %s) RETURNING id", (i.nome, i.cor, i.ativo)
+                    "INSERT INTO idioma (nome, cor, ativo, meta_semanal) VALUES (%s, %s, %s, %s) RETURNING id",
+                    (i.nome, i.cor, i.ativo, i.meta_semanal),
                 ).fetchone()
                 novo_idioma[str(i.id)] = linha["id"]
             nova_atividade = {}
@@ -245,10 +353,21 @@ def importar(backup: Backup, db: psycopg.Connection = Depends(obter_db)):
                     " ON CONFLICT DO NOTHING",
                     (r.data, idioma_id, atividade_id, r.minutos, r.nota),
                 )
+            for p in backup.palavras:
+                idioma_id = novo_idioma.get(str(p.idioma_id))
+                if idioma_id is None:
+                    ignorados += 1
+                    continue
+                db.execute(
+                    "INSERT INTO palavra (idioma_id, termo, traducao, nota, criada_em) VALUES (%s, %s, %s, %s, %s)"
+                    " ON CONFLICT DO NOTHING",
+                    (idioma_id, p.termo, p.traducao, p.nota, p.criada_em),
+                )
     except psycopg.IntegrityError as erro:
         raise HTTPException(400, f"Backup com dados repetidos ou inválidos ({erro.diag.message_primary}).")
     total = db.execute("SELECT COUNT(*) AS n FROM registro").fetchone()["n"]
-    return {"idiomas": len(backup.idiomas), "registros": total, "ignorados": ignorados}
+    palavras = db.execute("SELECT COUNT(*) AS n FROM palavra").fetchone()["n"]
+    return {"idiomas": len(backup.idiomas), "registros": total, "palavras": palavras, "ignorados": ignorados}
 
 
 # ---------- Aplicação ----------

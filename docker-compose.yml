@@ -25,6 +25,9 @@ services:
     environment:
       # "db" é o nome do serviço acima: dentro da rede do compose, ele vira o endereço do banco.
       DATABASE_URL: postgresql://${POSTGRES_USER:-linguas}:${POSTGRES_PASSWORD:-linguas}@db:5432/linguas
+      # Fuso do container. Sem isso ele usa UTC (3h à frente do Brasil) e, depois das 21h,
+      # a API acharia que "hoje" já é amanhã.
+      TZ: ${TZ:-America/Sao_Paulo}
     ports:
       - "8000:8000"
     depends_on:
