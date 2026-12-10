@@ -1,9 +1,10 @@
 import { useState, type FormEvent } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { api, type Idioma, type MetaIdioma } from '../api'
+import { api, type Idioma, type MetaIdioma, type VerbeteZh } from '../api'
 import { CatalogoFrances, CatalogoHsk } from '../components/Catalogo'
 import LinhaPalavra from '../components/LinhaPalavra'
 import { Pinyin, Radicais } from '../components/Sons'
+import SugestoesDicionario from '../components/SugestoesDicionario'
 import { ehChines, ehFrances, linguaDoIdioma } from '../catalogos'
 import Revisao from '../components/Revisao'
 import { BarraProgresso, Botao, Carregando, Erro, MensagemErro, SeletorIdioma } from '../components/ui'
@@ -24,6 +25,7 @@ export default function Vocabulario() {
   const [termo, setTermo] = useState('')
   const [traducao, setTraducao] = useState('')
   const [nota, setNota] = useState('')
+  const [preenchidoPor, setPreenchidoPor] = useState<string | null>(null) // termo vindo do dicionário
 
   const cliente = useQueryClient()
   const adicionar = useMutation({
@@ -71,6 +73,14 @@ export default function Vocabulario() {
   const enviar = (e: FormEvent) => {
     e.preventDefault()
     if (termo.trim()) adicionar.mutate(idioma.id)
+  }
+  // Clicou numa sugestão do dicionário: preenche os três campos de uma vez.
+  const usarVerbete = (v: VerbeteZh) => {
+    setTermo(v.simplificado)
+    setNota(v.pinyin)
+    // Os 3 primeiros sentidos bastam (o campo tradução aceita até 200 caracteres).
+    setTraducao(v.significados.split('; ').slice(0, 3).join('; ').slice(0, 200))
+    setPreenchidoPor(v.simplificado)
   }
   const trocarIdioma = (id: number) => {
     setIdiomaEscolhido(id)
@@ -131,17 +141,25 @@ export default function Vocabulario() {
             <Radicais />
           ) : (
             <>
-              <form onSubmit={enviar} className="grid gap-2.5 sm:grid-cols-2 xl:grid-cols-[1.2fr_1fr_1fr_auto]">
+              <form onSubmit={enviar} className="grid grid-cols-[minmax(0,1fr)] gap-2.5 sm:grid-cols-2 xl:grid-cols-[1.2fr_1fr_1fr_auto]">
                 <input
                   id="nova-palavra"
                   aria-label="Palavra"
                   className={classeCampo}
-                  placeholder="Palavra ou expressão"
+                  placeholder={chines ? 'Palavra (hanzi, pinyin ou inglês)' : 'Palavra ou expressão'}
                   value={termo}
                   maxLength={80}
                   required
                   onChange={(e) => setTermo(e.target.value)}
                 />
+                {/* Sugestões do dicionário. No celular ficam logo abaixo do campo "Palavra";
+                    a partir de sm, order-last + col-span as jogam para uma faixa larga embaixo da linha.
+                    Somem depois de escolher uma sugestão e voltam se você mudar a palavra. */}
+                {chines && termo !== preenchidoPor && (
+                  <div className="min-w-0 sm:order-last sm:col-span-2 xl:col-span-4">
+                    <SugestoesDicionario texto={termo} onEscolher={usarVerbete} />
+                  </div>
+                )}
                 <input
                   id="nova-traducao"
                   aria-label="Tradução"

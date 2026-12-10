@@ -80,6 +80,28 @@ CREATE TABLE IF NOT EXISTS lista_frances (
     UNIQUE (termo, nivel)
 );
 
+-- ---------- Dicionário chinês-inglês (CC-CEDICT, ~125 mil verbetes) ----------
+-- Carregado à mão com: python -m api.cedict  (vazio até lá; a busca só devolve lista vazia).
+-- pg_trgm: extensão que quebra textos em trios de letras ("hel", "ell", "llo") e permite
+-- um índice que acelera buscas por trecho, como ILIKE '%hello%'.
+CREATE EXTENSION IF NOT EXISTS pg_trgm;
+
+CREATE TABLE IF NOT EXISTS dicionario_zh (
+    id           INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    tradicional  TEXT NOT NULL,
+    simplificado TEXT NOT NULL,
+    pinyin       TEXT NOT NULL,  -- com acentos: "nǐhǎo"
+    pinyin_busca TEXT NOT NULL,  -- só letras: "nihao" (para buscar sem digitar os tons)
+    significados TEXT NOT NULL   -- em inglês, separados por "; "
+);
+
+-- text_pattern_ops: deixa o índice servir também para buscas pelo começo (LIKE '你%').
+CREATE INDEX IF NOT EXISTS dicionario_zh_simplificado ON dicionario_zh (simplificado text_pattern_ops);
+CREATE INDEX IF NOT EXISTS dicionario_zh_tradicional ON dicionario_zh (tradicional text_pattern_ops);
+CREATE INDEX IF NOT EXISTS dicionario_zh_pinyin ON dicionario_zh (pinyin_busca text_pattern_ops);
+-- GIN + trigramas: busca por trecho dentro dos significados em inglês.
+CREATE INDEX IF NOT EXISTS dicionario_zh_significados ON dicionario_zh USING gin (significados gin_trgm_ops);
+
 -- Atividades padrão, só se a tabela estiver vazia (um backup importado pode ter as suas).
 INSERT INTO atividade (nome, ordem)
 SELECT nome, ordem

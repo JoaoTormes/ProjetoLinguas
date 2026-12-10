@@ -1,0 +1,9 @@
+# Amostra do CC-CEDICT (CC BY-SA 4.0) para os testes: o arquivo inteiro tem ~125 mil linhas.
+你 你 [ni3] /you (informal)/
+你好 你好 [ni3 hao3] /hello/hi/
+你們 你们 [ni3 men5] /you (plural)/
+好 好 [hao3] /good/well/
+喂 喂 [wei4] /hello (interj., esp. on telephone)/hey/to feed/
+北京 北京 [Bei3 jing1] /Beijing, capital of the People's Republic of China/
+女兒 女儿 [nu:3 er2] /daughter/
+esta linha não segue o formato e deve ser ignorada
