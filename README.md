@@ -12,7 +12,7 @@ Site local para acompanhar meu estudo de idiomas: checklist diário e contador d
 - [x] 0. Repositório organizado (README, `.gitignore`, escopo)
 - [x] 1. MVP no navegador: checklist + streak (HTML, CSS, JavaScript, `localStorage`)
 - [x] 2. API em Python (FastAPI + SQLite + pytest)
-- [ ] 3. PostgreSQL + Docker Compose
+- [x] 3. PostgreSQL + Docker Compose
 - [ ] 4. Metas de palavras e vocabulário
 - [ ] 5. Automação: GitHub Actions (e Airflow, opcional)
 
@@ -20,22 +20,46 @@ O escopo completo está em [docs/escopo.md](docs/escopo.md).
 
 ## Como rodar
 
-Precisa de Python 3.12. Na pasta do projeto, no PowerShell:
+Precisa do **Docker Desktop** aberto. Na pasta do projeto:
 
 ```powershell
-python -m venv .venv                                  # só na primeira vez
-.venv\Scripts\Activate.ps1
-python -m pip install -r api/requirements.txt         # só na primeira vez
-python -m uvicorn api.main:app --reload
+docker compose up -d --build
 ```
 
-Depois abra http://localhost:8000 (o site) ou http://localhost:8000/docs (a documentação da API, onde dá para testar cada rota). Para parar o servidor: `Ctrl+C`.
+Depois abra http://localhost:8000 (o site) ou http://localhost:8000/docs (a documentação da API, onde dá para testar cada rota).
 
-Os dados ficam no arquivo `api/linguas.db` (SQLite), criado na primeira vez que o servidor sobe. Use **Exportar JSON** de vez em quando para ter um backup.
+| Comando | O que faz |
+|---|---|
+| `docker compose ps` | mostra o que está rodando |
+| `docker compose logs -f api` | acompanha o log da API (`Ctrl+C` sai do log, não para nada) |
+| `docker compose down` | para e remove os containers (**os dados ficam** no volume) |
+| `docker compose down -v` | idem, **e apaga os dados** (o volume) |
+| `docker compose up -d --build` | sobe de novo; o `--build` refaz a imagem se o código mudou |
+
+Os dados ficam no PostgreSQL, num volume do Docker chamado `dados_pg`. Use **Exportar JSON** de vez em quando para ter um backup.
+
+Senhas: sem configurar nada, usuário e senha do banco são `linguas`. Para trocar, copie `.env.example` para `.env` antes da primeira subida.
+
+Para acessar o banco direto (psql, DBeaver, pgAdmin): `localhost`, porta `5433`, banco `linguas`. Ou pelo terminal: `docker compose exec db psql -U linguas linguas`.
+
+## Desenvolvimento sem Docker na API
+
+Útil para editar o Python e ver a mudança na hora (`--reload`). O banco continua no Docker:
+
+```powershell
+docker compose up -d db
+docker compose stop api                                 # libera a porta 8000
+python -m venv .venv                                    # só na primeira vez
+.venv\Scripts\Activate.ps1
+python -m pip install -r api/requirements.txt           # só na primeira vez
+python -m uvicorn api.main:app --reload
+```
 
 > No Windows 11 com Smart App Control, programas como `pip.exe` e `uvicorn.exe` podem ser bloqueados. Por isso os comandos usam `python -m ...`.
 
 ## Testes
+
+Precisam do banco rodando (`docker compose up -d db`). Usam um banco separado, `linguas_teste`, que é apagado a cada teste.
 
 ```powershell
 python -m pytest -v
@@ -44,16 +68,20 @@ python -m pytest -v
 ## Estrutura
 
 ```
-docs/           escopo do projeto
-api/            a API (fase 2)
-  main.py       rotas da API e servidor do site
-  db.py         conexão com o SQLite
-  schema.sql    as tabelas
-  streak.py     regras do streak
-  tests/        testes do pytest
-web/            o site
+docker-compose.yml  sobe o banco (db) e a API (api)
+Dockerfile          como a imagem da API é montada
+.env.example        modelo de senhas
+db/init.sql         cria o banco de testes na 1ª subida
+docs/               escopo do projeto
+api/                a API
+  main.py           rotas da API e servidor do site
+  db.py             conexão com o PostgreSQL
+  schema.sql        as tabelas
+  streak.py         regras do streak
+  tests/            testes do pytest
+web/                o site
   index.html
   style.css
-  datas.js      ajudantes de data do calendário
-  app.js        telas e chamadas à API
+  datas.js          ajudantes de data do calendário
+  app.js            telas e chamadas à API
 ```

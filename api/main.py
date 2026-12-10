@@ -1,25 +1,30 @@
 """API do LINGUAS.
 
-Rodar (na pasta ProjetoLinguas, com a venv ligada):
+Com Docker (recomendado), na pasta ProjetoLinguas:
+    docker compose up --build
+Sem Docker para a API (só o banco no Docker):
+    docker compose up -d db
     python -m uvicorn api.main:app --reload
 Depois abrir http://localhost:8000 (site) ou http://localhost:8000/docs (documentação da API).
 """
 
 import os
-import sqlite3
 from contextlib import asynccontextmanager
 from datetime import date
 from pathlib import Path
 
+import psycopg
 from fastapi import APIRouter, Depends, FastAPI, HTTPException, Request, Response
-from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
+from fastapi.staticfiles import StaticFiles
 
 from api.db import conectar, criar_tabelas
 from api.streak import calcular_streak
 
 RAIZ = Path(__file__).resolve().parent.parent
-DB_PADRAO = RAIZ / "api" / "linguas.db"
+# Endereço do banco. No Docker vem da variável DATABASE_URL (definida no docker-compose.yml);
+# rodando a API fora do Docker, usa o Postgres do compose exposto na porta 5433 do seu PC.
+URL_PADRAO = "postgresql://linguas:linguas@localhost:5433/linguas"
 COR = r"^#[0-9a-fA-F]{6}$"
 
 
@@ -51,7 +56,7 @@ class RegistroAlteracao(Entrada):
     minutos: int | None = Field(None, ge=0, le=600)
 
 
-# Backup: aceita o JSON exportado pelo site antigo (ids em texto) e pela API (ids numéricos).
+# Backup: aceita o JSON do site da fase 1 (ids em texto) e o exportado pela API (ids numéricos).
 class IdiomaBackup(Entrada):
     id: str | int
     nome: str = Field(min_length=1, max_length=30)
@@ -83,29 +88,25 @@ class Backup(Entrada):
 
 def obter_db(request: Request):
     """Abre uma conexão por requisição e fecha no fim (dependência do FastAPI)."""
-    conn = conectar(request.app.state.caminho_db)
+    conn = conectar(request.app.state.url_db)
     try:
         yield conn
     finally:
         conn.close()
 
 
-def idioma_dict(linha: sqlite3.Row) -> dict:
-    return {"id": linha["id"], "nome": linha["nome"], "cor": linha["cor"], "ativo": bool(linha["ativo"])}
-
-
-def buscar_idioma(db: sqlite3.Connection, idioma_id: int) -> dict:
-    linha = db.execute("SELECT * FROM idioma WHERE id = ?", (idioma_id,)).fetchone()
+def buscar_idioma(db: psycopg.Connection, idioma_id: int) -> dict:
+    linha = db.execute("SELECT * FROM idioma WHERE id = %s", (idioma_id,)).fetchone()
     if linha is None:
         raise HTTPException(404, "Idioma não encontrado.")
-    return idioma_dict(linha)
+    return linha
 
 
-def buscar_registro(db: sqlite3.Connection, registro_id: int) -> dict:
-    linha = db.execute("SELECT * FROM registro WHERE id = ?", (registro_id,)).fetchone()
+def buscar_registro(db: psycopg.Connection, registro_id: int) -> dict:
+    linha = db.execute("SELECT * FROM registro WHERE id = %s", (registro_id,)).fetchone()
     if linha is None:
         raise HTTPException(404, "Registro não encontrado.")
-    return dict(linha)
+    return linha
 
 
 # ---------- Rotas ----------
@@ -114,90 +115,87 @@ rotas = APIRouter(prefix="/api")
 
 
 @rotas.get("/idiomas")
-def listar_idiomas(db: sqlite3.Connection = Depends(obter_db)):
-    return [idioma_dict(l) for l in db.execute("SELECT * FROM idioma ORDER BY id")]
+def listar_idiomas(db: psycopg.Connection = Depends(obter_db)):
+    return db.execute("SELECT * FROM idioma ORDER BY id").fetchall()
 
 
 @rotas.post("/idiomas", status_code=201)
-def criar_idioma(novo: IdiomaNovo, db: sqlite3.Connection = Depends(obter_db)):
+def criar_idioma(novo: IdiomaNovo, db: psycopg.Connection = Depends(obter_db)):
     try:
-        with db:  # "with db" faz commit no fim, ou rollback se der erro
-            cursor = db.execute("INSERT INTO idioma (nome, cor) VALUES (?, ?)", (novo.nome, novo.cor))
-    except sqlite3.IntegrityError:
+        # RETURNING devolve a linha criada, já com o id gerado pelo banco.
+        return db.execute(
+            "INSERT INTO idioma (nome, cor) VALUES (%s, %s) RETURNING *", (novo.nome, novo.cor)
+        ).fetchone()
+    except psycopg.errors.UniqueViolation:
         raise HTTPException(409, "Esse idioma já existe.")
-    return buscar_idioma(db, cursor.lastrowid)
 
 
 @rotas.patch("/idiomas/{idioma_id}")
-def alterar_idioma(idioma_id: int, alteracao: IdiomaAlteracao, db: sqlite3.Connection = Depends(obter_db)):
+def alterar_idioma(idioma_id: int, alteracao: IdiomaAlteracao, db: psycopg.Connection = Depends(obter_db)):
     buscar_idioma(db, idioma_id)  # 404 se não existir
     campos = {k: v for k, v in alteracao.model_dump(exclude_unset=True).items() if v is not None}
     if campos:
-        # Os nomes das colunas vêm do modelo (nome, cor, ativo), nunca do usuário; os valores vão como "?".
-        trechos = ", ".join(f"{coluna} = ?" for coluna in campos)
+        # Os nomes das colunas vêm do modelo (nome, cor, ativo), nunca do usuário; os valores vão como %s.
+        trechos = ", ".join(f"{coluna} = %s" for coluna in campos)
         try:
-            with db:
-                db.execute(f"UPDATE idioma SET {trechos} WHERE id = ?", (*campos.values(), idioma_id))
-        except sqlite3.IntegrityError:
+            db.execute(f"UPDATE idioma SET {trechos} WHERE id = %s", (*campos.values(), idioma_id))
+        except psycopg.errors.UniqueViolation:
             raise HTTPException(409, "Esse idioma já existe.")
     return buscar_idioma(db, idioma_id)
 
 
 @rotas.get("/atividades")
-def listar_atividades(db: sqlite3.Connection = Depends(obter_db)):
-    return [dict(l) for l in db.execute("SELECT * FROM atividade ORDER BY ordem")]
+def listar_atividades(db: psycopg.Connection = Depends(obter_db)):
+    return db.execute("SELECT * FROM atividade ORDER BY ordem").fetchall()
 
 
 @rotas.get("/registros")
 def listar_registros(inicio: date | None = None, fim: date | None = None,
-                     db: sqlite3.Connection = Depends(obter_db)):
-    sql = "SELECT * FROM registro WHERE 1 = 1"
+                     db: psycopg.Connection = Depends(obter_db)):
+    sql = "SELECT * FROM registro WHERE TRUE"
     parametros = []
     if inicio:
-        sql += " AND data >= ?"
-        parametros.append(inicio.isoformat())
+        sql += " AND data >= %s"
+        parametros.append(inicio)
     if fim:
-        sql += " AND data <= ?"
-        parametros.append(fim.isoformat())
-    return [dict(l) for l in db.execute(sql + " ORDER BY data, id", parametros)]
+        sql += " AND data <= %s"
+        parametros.append(fim)
+    return db.execute(sql + " ORDER BY data, id", parametros).fetchall()
 
 
 @rotas.post("/registros", status_code=201)
-def criar_registro(novo: RegistroNovo, db: sqlite3.Connection = Depends(obter_db)):
+def criar_registro(novo: RegistroNovo, db: psycopg.Connection = Depends(obter_db)):
     if novo.data > date.today():
         raise HTTPException(400, "Não dá para marcar um dia futuro.")
     try:
-        with db:
-            cursor = db.execute(
-                "INSERT INTO registro (data, idioma_id, atividade_id, minutos) VALUES (?, ?, ?, ?)",
-                (novo.data.isoformat(), novo.idioma_id, novo.atividade_id, novo.minutos),
-            )
-    except sqlite3.IntegrityError as erro:
-        if "UNIQUE" in str(erro):
-            raise HTTPException(409, "Essa atividade já está marcada nesse dia.")
+        return db.execute(
+            "INSERT INTO registro (data, idioma_id, atividade_id, minutos) VALUES (%s, %s, %s, %s) RETURNING *",
+            (novo.data, novo.idioma_id, novo.atividade_id, novo.minutos),
+        ).fetchone()
+    except psycopg.errors.UniqueViolation:
+        raise HTTPException(409, "Essa atividade já está marcada nesse dia.")
+    except psycopg.errors.ForeignKeyViolation:
         raise HTTPException(400, "Idioma ou atividade não existe.")
-    return buscar_registro(db, cursor.lastrowid)
 
 
 @rotas.patch("/registros/{registro_id}")
-def alterar_registro(registro_id: int, alteracao: RegistroAlteracao, db: sqlite3.Connection = Depends(obter_db)):
+def alterar_registro(registro_id: int, alteracao: RegistroAlteracao, db: psycopg.Connection = Depends(obter_db)):
     buscar_registro(db, registro_id)
-    with db:
-        db.execute("UPDATE registro SET minutos = ? WHERE id = ?", (alteracao.minutos, registro_id))
-    return buscar_registro(db, registro_id)
+    return db.execute(
+        "UPDATE registro SET minutos = %s WHERE id = %s RETURNING *", (alteracao.minutos, registro_id)
+    ).fetchone()
 
 
 @rotas.delete("/registros/{registro_id}", status_code=204)
-def apagar_registro(registro_id: int, db: sqlite3.Connection = Depends(obter_db)):
+def apagar_registro(registro_id: int, db: psycopg.Connection = Depends(obter_db)):
     buscar_registro(db, registro_id)
-    with db:
-        db.execute("DELETE FROM registro WHERE id = ?", (registro_id,))
+    db.execute("DELETE FROM registro WHERE id = %s", (registro_id,))
     return Response(status_code=204)
 
 
 @rotas.get("/streak")
-def ver_streak(db: sqlite3.Connection = Depends(obter_db)):
-    dias = {date.fromisoformat(l["data"]) for l in db.execute("SELECT DISTINCT data FROM registro")}
+def ver_streak(db: psycopg.Connection = Depends(obter_db)):
+    dias = {l["data"] for l in db.execute("SELECT DISTINCT data FROM registro")}  # já vêm como date
     hoje = date.today()
     resultado = calcular_streak(dias, hoje)
     resultado["hoje"] = hoje.isoformat()
@@ -206,7 +204,7 @@ def ver_streak(db: sqlite3.Connection = Depends(obter_db)):
 
 
 @rotas.get("/exportar")
-def exportar(db: sqlite3.Connection = Depends(obter_db)):
+def exportar(db: psycopg.Connection = Depends(obter_db)):
     return {
         "versao": 2,
         "idiomas": listar_idiomas(db),
@@ -216,22 +214,26 @@ def exportar(db: sqlite3.Connection = Depends(obter_db)):
 
 
 @rotas.post("/importar")
-def importar(backup: Backup, db: sqlite3.Connection = Depends(obter_db)):
+def importar(backup: Backup, db: psycopg.Connection = Depends(obter_db)):
     """Substitui TODOS os dados pelos do backup. Os ids antigos são trocados pelos novos do banco."""
     ignorados = 0
     try:
-        with db:  # tudo ou nada: se algo falhar, nada é apagado
+        with db.transaction():  # tudo ou nada: se algo falhar, nada é apagado
             db.execute("DELETE FROM registro")
             db.execute("DELETE FROM idioma")
             db.execute("DELETE FROM atividade")
             novo_idioma = {}
             for i in backup.idiomas:
-                cursor = db.execute("INSERT INTO idioma (nome, cor, ativo) VALUES (?, ?, ?)", (i.nome, i.cor, i.ativo))
-                novo_idioma[str(i.id)] = cursor.lastrowid
+                linha = db.execute(
+                    "INSERT INTO idioma (nome, cor, ativo) VALUES (%s, %s, %s) RETURNING id", (i.nome, i.cor, i.ativo)
+                ).fetchone()
+                novo_idioma[str(i.id)] = linha["id"]
             nova_atividade = {}
             for a in backup.atividades:
-                cursor = db.execute("INSERT INTO atividade (nome, ordem) VALUES (?, ?)", (a.nome, a.ordem))
-                nova_atividade[str(a.id)] = cursor.lastrowid
+                linha = db.execute(
+                    "INSERT INTO atividade (nome, ordem) VALUES (%s, %s) RETURNING id", (a.nome, a.ordem)
+                ).fetchone()
+                nova_atividade[str(a.id)] = linha["id"]
             for r in backup.registros:
                 idioma_id = novo_idioma.get(str(r.idioma_id))
                 atividade_id = nova_atividade.get(str(r.atividade_id))
@@ -239,12 +241,13 @@ def importar(backup: Backup, db: sqlite3.Connection = Depends(obter_db)):
                     ignorados += 1
                     continue
                 db.execute(
-                    "INSERT OR IGNORE INTO registro (data, idioma_id, atividade_id, minutos, nota) VALUES (?, ?, ?, ?, ?)",
-                    (r.data.isoformat(), idioma_id, atividade_id, r.minutos, r.nota),
+                    "INSERT INTO registro (data, idioma_id, atividade_id, minutos, nota) VALUES (%s, %s, %s, %s, %s)"
+                    " ON CONFLICT DO NOTHING",
+                    (r.data, idioma_id, atividade_id, r.minutos, r.nota),
                 )
-    except sqlite3.IntegrityError as erro:
-        raise HTTPException(400, f"Backup com dados repetidos ou inválidos ({erro}).")
-    total = db.execute("SELECT COUNT(*) FROM registro").fetchone()[0]
+    except psycopg.IntegrityError as erro:
+        raise HTTPException(400, f"Backup com dados repetidos ou inválidos ({erro.diag.message_primary}).")
+    total = db.execute("SELECT COUNT(*) AS n FROM registro").fetchone()["n"]
     return {"idiomas": len(backup.idiomas), "registros": total, "ignorados": ignorados}
 
 
@@ -252,13 +255,13 @@ def importar(backup: Backup, db: sqlite3.Connection = Depends(obter_db)):
 
 @asynccontextmanager
 async def ciclo_de_vida(app: FastAPI):
-    criar_tabelas(app.state.caminho_db)  # roda uma vez, quando o servidor sobe
+    criar_tabelas(app.state.url_db)  # roda uma vez, quando o servidor sobe
     yield
 
 
-def criar_app(caminho_db: str | Path | None = None) -> FastAPI:
+def criar_app(url_db: str | None = None) -> FastAPI:
     app = FastAPI(title="LINGUAS API", lifespan=ciclo_de_vida)
-    app.state.caminho_db = caminho_db or os.environ.get("LINGUAS_DB", DB_PADRAO)
+    app.state.url_db = url_db or os.environ.get("DATABASE_URL", URL_PADRAO)
     app.include_router(rotas)
     # O site (pasta web/) é servido na raiz: http://localhost:8000
     app.mount("/", StaticFiles(directory=RAIZ / "web", html=True), name="web")

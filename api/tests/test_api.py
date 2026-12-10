@@ -1,5 +1,7 @@
+import os
 from datetime import date, timedelta
 
+import psycopg
 import pytest
 from fastapi.testclient import TestClient
 
@@ -9,11 +11,19 @@ HOJE = date.today().isoformat()
 ONTEM = (date.today() - timedelta(days=1)).isoformat()
 AMANHA = (date.today() + timedelta(days=1)).isoformat()
 
+# Banco só para testes (criado pelo db/init.sql). Precisa do Postgres rodando: docker compose up -d db
+URL_TESTE = os.environ.get("DATABASE_URL_TESTE", "postgresql://linguas:linguas@localhost:5433/linguas_teste")
+
 
 @pytest.fixture
-def cliente(tmp_path):
-    """Cada teste ganha um banco novo e vazio, numa pasta temporária."""
-    with TestClient(criar_app(tmp_path / "teste.db")) as c:
+def cliente():
+    """Cada teste começa com as tabelas apagadas e recriadas (banco vazio)."""
+    try:
+        with psycopg.connect(URL_TESTE, autocommit=True, connect_timeout=3) as conn:
+            conn.execute("DROP TABLE IF EXISTS registro, idioma, atividade CASCADE")
+    except psycopg.OperationalError:
+        pytest.skip("Postgres de teste fora do ar. Rode: docker compose up -d db")
+    with TestClient(criar_app(URL_TESTE)) as c:
         yield c
 
 

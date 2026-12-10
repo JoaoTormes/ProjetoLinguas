@@ -1,22 +1,20 @@
-"""Conexão com o SQLite."""
+"""Conexão com o PostgreSQL (biblioteca psycopg, versão 3)."""
 
-import sqlite3
-from contextlib import closing
 from pathlib import Path
+
+import psycopg
+from psycopg.rows import dict_row
 
 SCHEMA = Path(__file__).parent / "schema.sql"
 
 
-def conectar(caminho: str | Path) -> sqlite3.Connection:
-    # check_same_thread=False: o FastAPI pode abrir a conexão numa thread e usar em outra.
-    # É seguro aqui porque cada requisição tem a sua própria conexão.
-    conn = sqlite3.connect(caminho, check_same_thread=False)
-    conn.row_factory = sqlite3.Row             # linhas acessíveis por nome: linha["nome"]
-    conn.execute("PRAGMA foreign_keys = ON")   # o SQLite só confere chaves estrangeiras se pedir
-    return conn
+def conectar(url: str) -> psycopg.Connection:
+    # dict_row: cada linha vem como dicionário, ex.: {"id": 1, "nome": "Inglês", ...}
+    # autocommit=True: cada comando vale na hora; quando precisamos de "tudo ou nada"
+    # usamos "with conn.transaction():" explicitamente.
+    return psycopg.connect(url, row_factory=dict_row, autocommit=True)
 
 
-def criar_tabelas(caminho: str | Path) -> None:
-    with closing(conectar(caminho)) as conn:
-        conn.executescript(SCHEMA.read_text(encoding="utf-8"))
-        conn.commit()
+def criar_tabelas(url: str) -> None:
+    with conectar(url) as conn:  # no psycopg, "with" fecha a conexão no fim
+        conn.execute(SCHEMA.read_text(encoding="utf-8"))
