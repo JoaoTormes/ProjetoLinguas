@@ -1,67 +1,18 @@
-// Telas, checklist e salvamento. As regras de streak estão em streak.js.
+// Telas e ações do site. Desde a fase 2 os dados vêm da API (api/main.py),
+// que guarda tudo no SQLite e calcula o streak em Python.
 
-const CHAVE_STORAGE = "linguas:v1";
-const ATIVIDADES_PADRAO = [
-  "Vocabulário",
-  "Ouvir áudio ou podcast",
-  "Ler um texto curto",
-  "Escrever frases",
-  "Falar em voz alta",
-];
 const NOMES_MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho",
   "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
 
-// ---------- Dados ----------
-
-function novoId() {
-  return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-}
-
-function estadoInicial() {
-  return {
-    versao: 1,
-    idiomas: [],
-    atividades: ATIVIDADES_PADRAO.map((nome, i) => ({ id: "a" + (i + 1), nome, ordem: i + 1 })),
-    registros: [],
-  };
-}
-
-// Confere se um objeto tem o formato que o site espera (usado ao carregar e importar).
-function dadosValidos(d) {
-  return d && typeof d === "object"
-    && Array.isArray(d.idiomas) && Array.isArray(d.atividades) && Array.isArray(d.registros)
-    && d.registros.every(r => typeof r.data === "string" && /^\d{4}-\d{2}-\d{2}$/.test(r.data));
-}
-
-function carregar() {
-  try {
-    const texto = localStorage.getItem(CHAVE_STORAGE);
-    if (!texto) return estadoInicial();
-    const dados = JSON.parse(texto);
-    if (dadosValidos(dados)) return dados;
-    // Formato estranho: guarda uma cópia antes de recomeçar, para não perder nada.
-    localStorage.setItem(CHAVE_STORAGE + ":corrompido", texto);
-  } catch (erro) {
-    console.error("Não consegui ler os dados salvos:", erro);
-  }
-  return estadoInicial();
-}
-
-function salvar() {
-  try {
-    localStorage.setItem(CHAVE_STORAGE, JSON.stringify(estado));
-  } catch (erro) {
-    console.error("Não consegui salvar:", erro);
-  }
-}
-
 // ---------- Estado da tela ----------
 
-let estado = carregar();
-const hoje = chaveData(new Date());
+let estado = { idiomas: [], atividades: [], registros: [] };
+let streak = { atual: 0, recorde: 0, total: 0, estudou_hoje: false };
+let hoje = chaveData(new Date());   // trocado pela data do servidor ao carregar
 let diaSelecionado = hoje;
 let mesVisivel = deChave(hoje.slice(0, 8) + "01");
-let idiomaAtual = null;
+let idiomaAtual = null;              // id numérico do idioma da aba aberta
+let ocupado = false;                 // evita cliques repetidos enquanto a API responde
 
 const $ = id => document.getElementById(id);
 
@@ -78,17 +29,63 @@ function acharRegistro(data, idiomaId, atividadeId) {
   return estado.registros.find(r => r.data === data && r.idioma_id === idiomaId && r.atividade_id === atividadeId);
 }
 
+// ---------- Conversa com a API ----------
+
+// Chama a API e devolve o JSON. Se a resposta for erro, lança um Error com a mensagem dela.
+async function api(caminho, opcoes = {}) {
+  const resposta = await fetch("/api" + caminho, { headers: { "Content-Type": "application/json" }, ...opcoes });
+  if (resposta.status === 204) return null;
+  const corpo = await resposta.json().catch(() => null);
+  if (!resposta.ok) {
+    const detalhe = corpo && corpo.detail;
+    throw new Error(typeof detalhe === "string" ? detalhe : `a API respondeu ${resposta.status}`);
+  }
+  return corpo;
+}
+
+const enviar = (metodo, corpo) => ({ method: metodo, body: JSON.stringify(corpo) });
+
+async function carregarTudo() {
+  const [idiomas, atividades, registros, s] = await Promise.all([
+    api("/idiomas"), api("/atividades"), api("/registros"), api("/streak"),
+  ]);
+  estado = { idiomas, atividades, registros };
+  streak = s;
+  hoje = s.hoje;
+}
+
+function mostrarErro(erro) {
+  console.error(erro);
+  $("aviso-streak").textContent = location.protocol === "file:"
+    ? "Abra o site pelo servidor: rode a API e acesse http://localhost:8000"
+    : `Algo deu errado: ${erro.message}`;
+}
+
+// Roda uma ação (salvar algo na API), depois recarrega tudo e redesenha.
+async function agir(acao) {
+  if (ocupado) return;
+  ocupado = true;
+  try {
+    await acao();
+    await carregarTudo();
+    desenharTudo();
+  } catch (erro) {
+    mostrarErro(erro);
+    desenharTudo();  // volta a tela ao que está salvo
+  } finally {
+    ocupado = false;
+  }
+}
+
 // ---------- Desenho da tela ----------
 
 function desenharNumeros() {
-  const dias = diasEstudados(estado.registros);
-  const { atual, recorde, total } = calcularStreak(dias, hoje);
-  $("n-atual").textContent = atual;
-  $("n-recorde").textContent = recorde;
-  $("n-total").textContent = total;
+  $("n-atual").textContent = streak.atual;
+  $("n-recorde").textContent = streak.recorde;
+  $("n-total").textContent = streak.total;
   let aviso = "";
-  if (!dias.has(hoje) && atual > 0) aviso = `Falta estudar hoje para o streak virar ${atual + 1}.`;
-  else if (dias.has(hoje)) aviso = "Hoje já está carimbado.";
+  if (!streak.estudou_hoje && streak.atual > 0) aviso = `Falta estudar hoje para o streak virar ${streak.atual + 1}.`;
+  else if (streak.estudou_hoje) aviso = "Hoje já está carimbado.";
   else if (estado.idiomas.length === 0) aviso = "Comece adicionando um idioma lá embaixo.";
   $("aviso-streak").textContent = aviso;
 }
@@ -98,8 +95,7 @@ function desenharCalendario() {
   const mes = mesVisivel.getMonth();
   $("mes-titulo").textContent = `${NOMES_MESES[mes]} ${ano}`;
 
-  const primeiro = new Date(ano, mes, 1);
-  const vaziosAntes = (primeiro.getDay() + 6) % 7; // semana começa na segunda
+  const vaziosAntes = (new Date(ano, mes, 1).getDay() + 6) % 7; // semana começa na segunda
   const diasNoMes = new Date(ano, mes + 1, 0).getDate();
 
   let html = "";
@@ -117,7 +113,6 @@ function desenharCalendario() {
       aria-label="${d} de ${NOMES_MESES[mes]}${doDia.length ? ", estudado" : ""}"><span class="num">${d}</span>${carimbo}</button>`;
   }
   $("calendario").innerHTML = html;
-  // Não deixa avançar para meses futuros.
   $("mes-seguinte").disabled = chaveData(new Date(ano, mes + 1, 1)) > hoje;
 }
 
@@ -128,7 +123,7 @@ function desenharChecklist() {
   const ativos = idiomasAtivos();
   if (!ativos.some(i => i.id === idiomaAtual)) idiomaAtual = ativos[0]?.id ?? null;
 
-  if (!idiomaAtual) {
+  if (idiomaAtual === null) {
     $("abas").innerHTML = "";
     $("checklist").innerHTML = `<li class="vazio-msg">Nenhum idioma ativo. Adicione um na seção Idiomas.</li>`;
     return;
@@ -136,19 +131,17 @@ function desenharChecklist() {
 
   $("abas").innerHTML = ativos.map(i => {
     const feitas = estado.registros.filter(r => r.data === diaSelecionado && r.idioma_id === i.id).length;
-    return `<button type="button" class="aba" data-idioma="${esc(i.id)}" aria-pressed="${i.id === idiomaAtual}">
+    return `<button type="button" class="aba" data-idioma="${i.id}" aria-pressed="${i.id === idiomaAtual}">
       <span class="bolinha" style="background:${esc(i.cor)}"></span>${esc(i.nome)} · ${feitas}/${estado.atividades.length}</button>`;
   }).join("");
 
-  const atividades = [...estado.atividades].sort((x, y) => x.ordem - y.ordem);
-  $("checklist").innerHTML = atividades.map(at => {
+  $("checklist").innerHTML = estado.atividades.map(at => {
     const reg = acharRegistro(diaSelecionado, idiomaAtual, at.id);
-    const idCampo = `at-${at.id}`;
     const minutos = reg
       ? `<input class="minutos" type="number" min="0" max="600" placeholder="min" aria-label="Minutos em ${esc(at.nome)}"
-           id="min-${at.id}" data-min="${esc(at.id)}" value="${reg.minutos ?? ""}">`
+           id="min-${at.id}" data-min="${reg.id}" value="${reg.minutos ?? ""}">`
       : "";
-    return `<li class="item"><label for="${idCampo}"><input type="checkbox" id="${idCampo}" data-atividade="${esc(at.id)}" ${reg ? "checked" : ""}>
+    return `<li class="item"><label for="at-${at.id}"><input type="checkbox" id="at-${at.id}" data-atividade="${at.id}" ${reg ? "checked" : ""}>
       <span>${esc(at.nome)}</span></label>${minutos}</li>`;
   }).join("");
 }
@@ -163,7 +156,7 @@ function desenharIdiomas() {
     return `<li class="${i.ativo ? "" : "arquivado"}">
       <span class="bolinha" style="background:${esc(i.cor)}"></span><b>${esc(i.nome)}</b>
       <span class="info">${dias} ${dias === 1 ? "dia" : "dias"} estudados${i.ativo ? "" : " · arquivado"}</span>
-      <button type="button" class="botao secundario" data-alternar="${esc(i.id)}">${i.ativo ? "Arquivar" : "Reativar"}</button></li>`;
+      <button type="button" class="botao secundario" data-alternar="${i.id}">${i.ativo ? "Arquivar" : "Reativar"}</button></li>`;
   }).join("");
 }
 
@@ -196,29 +189,29 @@ $("calendario").addEventListener("click", e => {
 $("abas").addEventListener("click", e => {
   const aba = e.target.closest("[data-idioma]");
   if (!aba) return;
-  idiomaAtual = aba.dataset.idioma;
+  idiomaAtual = Number(aba.dataset.idioma);
   desenharChecklist();
 });
 
 $("checklist").addEventListener("change", e => {
   const caixa = e.target.closest("[data-atividade]");
   if (caixa) {
-    const atividadeId = caixa.dataset.atividade;
-    if (caixa.checked) {
-      estado.registros.push({ id: novoId(), data: diaSelecionado, idioma_id: idiomaAtual, atividade_id: atividadeId, minutos: null, nota: "" });
-    } else {
-      estado.registros = estado.registros.filter(r => !(r.data === diaSelecionado && r.idioma_id === idiomaAtual && r.atividade_id === atividadeId));
-    }
-    salvar();
-    desenharTudo();
+    const atividadeId = Number(caixa.dataset.atividade);
+    agir(async () => {
+      if (caixa.checked) {
+        await api("/registros", enviar("POST", { data: diaSelecionado, idioma_id: idiomaAtual, atividade_id: atividadeId }));
+      } else {
+        const reg = acharRegistro(diaSelecionado, idiomaAtual, atividadeId);
+        if (reg) await api(`/registros/${reg.id}`, { method: "DELETE" });
+      }
+    });
     return;
   }
   const campo = e.target.closest("[data-min]");
   if (campo) {
-    const reg = acharRegistro(diaSelecionado, idiomaAtual, campo.dataset.min);
     const valor = parseInt(campo.value, 10);
-    if (reg) reg.minutos = Number.isFinite(valor) && valor >= 0 ? valor : null;
-    salvar();
+    const minutos = Number.isFinite(valor) && valor >= 0 ? Math.min(valor, 600) : null;
+    agir(() => api(`/registros/${campo.dataset.min}`, enviar("PATCH", { minutos })));
   }
 });
 
@@ -226,37 +219,40 @@ $("form-idioma").addEventListener("submit", e => {
   e.preventDefault();
   const nome = $("idioma-nome").value.trim();
   if (!nome) return;
-  if (estado.idiomas.some(i => i.nome.toLowerCase() === nome.toLowerCase())) {
-    $("idioma-nome").setCustomValidity("Esse idioma já existe.");
-    $("idioma-nome").reportValidity();
-    return;
-  }
-  const novo = { id: novoId(), nome, cor: $("idioma-cor").value, ativo: true };
-  estado.idiomas.push(novo);
-  idiomaAtual = novo.id;
-  salvar();
-  $("idioma-nome").value = "";
-  desenharTudo();
+  agir(async () => {
+    try {
+      const novo = await api("/idiomas", enviar("POST", { nome, cor: $("idioma-cor").value }));
+      idiomaAtual = novo.id;
+      $("idioma-nome").value = "";
+    } catch (erro) {
+      $("idioma-nome").setCustomValidity(erro.message);  // ex.: "Esse idioma já existe."
+      $("idioma-nome").reportValidity();
+    }
+  });
 });
 $("idioma-nome").addEventListener("input", e => e.target.setCustomValidity(""));
 
 $("lista-idiomas").addEventListener("click", e => {
   const botao = e.target.closest("[data-alternar]");
   if (!botao) return;
-  const idioma = idiomaPorId(botao.dataset.alternar);
-  idioma.ativo = !idioma.ativo; // arquivar não apaga os registros antigos
-  salvar();
-  desenharTudo();
+  const idioma = idiomaPorId(Number(botao.dataset.alternar));
+  // Arquivar não apaga os registros antigos.
+  agir(() => api(`/idiomas/${idioma.id}`, enviar("PATCH", { ativo: !idioma.ativo })));
 });
 
-$("exportar").addEventListener("click", () => {
-  const blob = new Blob([JSON.stringify(estado, null, 2)], { type: "application/json" });
-  const link = document.createElement("a");
-  link.href = URL.createObjectURL(blob);
-  link.download = `linguas-backup-${hoje}.json`;
-  link.click();
-  URL.revokeObjectURL(link.href);
-  $("msg-dados").textContent = `Backup exportado: ${estado.registros.length} registros.`;
+$("exportar").addEventListener("click", async () => {
+  try {
+    const dados = await api("/exportar");
+    const blob = new Blob([JSON.stringify(dados, null, 2)], { type: "application/json" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = `linguas-backup-${hoje}.json`;
+    link.click();
+    URL.revokeObjectURL(link.href);
+    $("msg-dados").textContent = `Backup exportado: ${dados.registros.length} registros.`;
+  } catch (erro) {
+    $("msg-dados").textContent = `Não consegui exportar: ${erro.message}.`;
+  }
 });
 
 $("importar").addEventListener("change", async e => {
@@ -265,15 +261,27 @@ $("importar").addEventListener("change", async e => {
   if (!arquivo) return;
   try {
     const dados = JSON.parse(await arquivo.text());
-    if (!dadosValidos(dados)) throw new Error("formato inválido");
-    if (!confirm(`Substituir os dados atuais por este backup (${dados.registros.length} registros)?`)) return;
-    estado = dados;
-    salvar();
+    const qtd = Array.isArray(dados.registros) ? dados.registros.length : 0;
+    if (!confirm(`Substituir TODOS os dados atuais por este backup (${qtd} registros)?`)) return;
+    const r = await api("/importar", enviar("POST", dados));
+    await carregarTudo();
     desenharTudo();
-    $("msg-dados").textContent = "Backup importado.";
+    $("msg-dados").textContent = `Backup importado: ${r.registros} registros` + (r.ignorados ? `, ${r.ignorados} ignorados.` : ".");
   } catch (erro) {
     $("msg-dados").textContent = `Não consegui importar: ${erro.message}.`;
   }
 });
 
-desenharTudo();
+// ---------- Início ----------
+
+(async () => {
+  try {
+    await carregarTudo();
+    diaSelecionado = hoje;
+    mesVisivel = deChave(hoje.slice(0, 8) + "01");
+    desenharTudo();
+  } catch (erro) {
+    desenharTudo();
+    mostrarErro(erro);
+  }
+})();
