@@ -29,7 +29,7 @@ from api.streak import calcular_streak
 RAIZ = Path(__file__).resolve().parent.parent
 # Endereço do banco. No Docker vem da variável DATABASE_URL (definida no docker-compose.yml);
 # rodando a API fora do Docker, usa o Postgres do compose exposto na porta 5433 do seu PC.
-URL_PADRAO = "postgresql://linguas:linguas@localhost:5433/linguas"
+URL_PADRAO = "postgresql://linguas:linguas@127.0.0.1:5433/linguas"
 COR = r"^#[0-9a-fA-F]{6}$"
 
 

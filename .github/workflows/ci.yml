@@ -33,7 +33,7 @@ jobs:
           --health-retries 15
 
     env:
-      DATABASE_URL_TESTE: postgresql://linguas:linguas@localhost:5433/linguas_teste
+      DATABASE_URL_TESTE: postgresql://linguas:linguas@127.0.0.1:5433/linguas_teste
       TZ: America/Sao_Paulo
 
     steps:
