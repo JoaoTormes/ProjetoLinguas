@@ -26,3 +26,6 @@ backups/
 
 # Dicionário CC-CEDICT: grande, baixado pelo python -m api.cedict
 dados/cedict/
+
+# Dicionário OpenRussian: grande, baixado pelo python -m api.openrussian
+dados/openrussian/

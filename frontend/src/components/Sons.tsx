@@ -1,32 +1,22 @@
-import { useState, type ReactNode } from 'react'
+import { type ReactNode } from 'react'
 import { FINAIS, INICIAIS, RADICAIS, TONS, type Grupo } from '../dados/chines'
-import { falar, useVoz } from '../voz'
+import { classeQuadro, useTocador } from '../tocador'
 
 // Abas "Pinyin" e "Radicais" do Vocabulário (só para o chinês). Clicou, ouviu.
 
 // ---------- Peças comuns ----------
 
-// Guarda qual quadradinho está tocando (para o anel coral) e oferece a função de tocar.
-function useTocador() {
-  const voz = useVoz('zh-CN')
-  const [tocando, setTocando] = useState<string | null>(null)
-  const tocar = (chave: string, texto: string) => {
-    if (!voz) return
-    falar(voz, texto, (falando) => setTocando(falando ? chave : null))
-  }
-  return { voz, tocando, tocar }
-}
-
-function AvisoSemVoz() {
+// lingua: como aparece na frase ("chinês"); instalar: o nome da voz no Windows.
+export function AvisoSemVoz({ lingua = 'chinês', instalar = 'Chinês (simplificado)' }: { lingua?: string; instalar?: string }) {
   return (
     <p role="status" className="m-0 rounded-xl border border-coral bg-[#fff4f2] p-3.5 text-sm">
-      <b>Este navegador não tem voz de chinês</b>, então os sons não tocam. No Chrome ou no Edge costuma funcionar;
-      no Windows dá para instalar em <b>Configurações → Hora e idioma → Fala → Adicionar vozes → Chinês (simplificado)</b>.
+      <b>Este navegador não tem voz de {lingua}</b>, então os sons não tocam. No Chrome ou no Edge costuma funcionar; no Windows dá para
+      instalar em <b>Configurações → Hora e idioma → Fala → Adicionar vozes → {instalar}</b>.
     </p>
   )
 }
 
-function Secao({ titulo, descricao, children }: { titulo: string; descricao: string; children: ReactNode }) {
+export function Secao({ titulo, descricao, children }: { titulo: string; descricao: string; children: ReactNode }) {
   return (
     <section aria-label={titulo} className="flex flex-col gap-3">
       <div>
@@ -38,11 +28,6 @@ function Secao({ titulo, descricao, children }: { titulo: string; descricao: str
   )
 }
 
-const classeQuadro = (ativo: boolean) =>
-  `flex cursor-pointer flex-col items-start gap-0.5 rounded-xl border bg-white p-3 text-left transition-colors hover:border-coral disabled:cursor-default disabled:hover:border-borda ${
-    ativo ? 'border-coral ring-2 ring-coral' : 'border-borda'
-  }`
-
 // Desenho da curva do tom: níveis de 1 (grave) a 5 (agudo), como nos livros de chinês.
 function CurvaDoTom({ curva }: { curva: string }) {
   const niveis = curva.split(' ').filter(Boolean).map(Number)
@@ -50,7 +35,9 @@ function CurvaDoTom({ curva }: { curva: string }) {
   const pontos = niveis.map((n, i) => `${niveis.length === 1 ? 20 : 6 + (i * 28) / (niveis.length - 1)},${y(n)}`).join(' ')
   return (
     <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true" className="text-coral">
-      {[1, 2, 3, 4, 5].map((n) => <line key={n} x1="2" x2="38" y1={y(n)} y2={y(n)} stroke="#efe8db" strokeWidth="1" />)}
+      {[1, 2, 3, 4, 5].map((n) => (
+        <line key={n} x1="2" x2="38" y1={y(n)} y2={y(n)} stroke="#efe8db" strokeWidth="1" />
+      ))}
       {niveis.length ? (
         <polyline points={pontos} fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
       ) : (
@@ -134,8 +121,8 @@ export function Pinyin() {
       </Secao>
 
       <p className="m-0 text-xs text-cinza">
-        As dicas comparam com o português do Brasil e são aproximações. Cada quadradinho toca um caractere de exemplo, lido pela
-        voz do navegador.
+        As dicas comparam com o português do Brasil e são aproximações. Cada quadradinho toca um caractere de exemplo, lido pela voz do
+        navegador.
       </p>
     </div>
   )
@@ -150,8 +137,8 @@ export function Radicais() {
     <div className="flex flex-col gap-4">
       {!voz && <AvisoSemVoz />}
       <p className="m-0 text-cinza">
-        Radicais são <b className="text-tinta">peças que se repetem</b> dentro dos hanzi e costumam dar uma pista do sentido:
-        quase tudo com 氵 tem a ver com água. Clique na peça ou nos exemplos para ouvir.
+        Radicais são <b className="text-tinta">peças que se repetem</b> dentro dos hanzi e costumam dar uma pista do sentido: quase tudo com
+        氵 tem a ver com água. Clique na peça ou nos exemplos para ouvir.
       </p>
 
       <ul className="m-0 grid list-none grid-cols-[minmax(0,1fr)] gap-2.5 p-0 sm:grid-cols-[repeat(2,minmax(0,1fr))]">

@@ -21,8 +21,9 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from api import frances, hsk
+from api import frances, hsk, russo
 from api.cedict import pinyin_de_busca
+from api.openrussian import de_busca as busca_russo
 from api.db import conectar, criar_tabelas
 from api.metas import progresso, semana_de
 from api.streak import calcular_streak
@@ -263,6 +264,7 @@ def listar_frances(nivel: str = Query("A1", pattern="^(A1|A2|B1|B2|C1|C2)$"),
 
 
 HANZI = re.compile(r"[\u3400-\u9fff]")  # faixa Unicode dos caracteres chineses
+CIRILICO = re.compile(r"[\u0400-\u04ff]")  # faixa Unicode do alfabeto cirílico
 
 
 def escapar_like(texto: str) -> str:
@@ -300,6 +302,38 @@ def buscar_dicionario(q: str = Query(min_length=1, max_length=40), limite: int =
         "busca": busca, "busca_comeco": busca + "%", "trecho": f"%{termo}%",
         "ingles_comeco": termo + "%", "limite": limite,
     }).fetchall()
+
+
+@rotas.get("/russo")
+def listar_russo(db: psycopg.Connection = Depends(obter_db)):
+    """As 1000 palavras mais usadas do russo, da mais usada para a menos usada."""
+    return db.execute("SELECT posicao, palavra, acentuada, classe, traducao FROM lista_russo ORDER BY posicao").fetchall()
+
+
+@rotas.get("/dicionario/ru")
+def buscar_dicionario_russo(q: str = Query(min_length=1, max_length=40), limite: int = Query(20, ge=1, le=50),
+                            db: psycopg.Connection = Depends(obter_db)):
+    """Busca no OpenRussian. Em cirílico: palavras que começam assim. Em letras latinas: pelo inglês.
+
+    Desempate pela frequência (posicao): entre "дом" e "домино", a mais usada vem antes.
+    """
+    q = q.strip()
+    campos = "SELECT palavra, acentuada, classe, detalhe, significados, posicao FROM dicionario_ru"
+    if CIRILICO.search(q):
+        busca = busca_russo(q)  # "Ёж" e "еж" viram "еж"
+        sql = campos + """
+            WHERE busca LIKE %(comeco)s
+            ORDER BY (busca = %(busca)s) DESC, posicao NULLS LAST, char_length(busca), id
+            LIMIT %(limite)s"""
+        return db.execute(sql, {"busca": busca, "comeco": escapar_like(busca) + "%", "limite": limite}).fetchall()
+
+    termo = escapar_like(q)
+    # Ordem: significado que começa com o termo ("house" acha "house; home" antes de "greenhouse"), depois frequência.
+    sql = campos + """
+        WHERE significados ILIKE %(trecho)s
+        ORDER BY (significados ILIKE %(comeco)s) DESC, posicao NULLS LAST, char_length(busca), id
+        LIMIT %(limite)s"""
+    return db.execute(sql, {"trecho": f"%{termo}%", "comeco": termo + "%", "limite": limite}).fetchall()
 
 
 @rotas.get("/palavras")
@@ -442,8 +476,9 @@ def importar(backup: Backup, db: psycopg.Connection = Depends(obter_db)):
 async def ciclo_de_vida(app: FastAPI):
     criar_tabelas(app.state.url_db)  # roda uma vez, quando o servidor sobe
     with conectar(app.state.url_db) as conn:
-        hsk.carregar(conn)  # catálogos (HSK e francês): idempotentes, podem rodar a cada subida
+        hsk.carregar(conn)  # catálogos (HSK, francês e russo): idempotentes, podem rodar a cada subida
         frances.carregar(conn)
+        russo.carregar(conn)
     yield
 
 
