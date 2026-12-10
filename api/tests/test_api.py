@@ -22,6 +22,8 @@ def cliente():
         with psycopg.connect(URL_TESTE, autocommit=True, connect_timeout=3) as conn:
             conn.execute("DROP TABLE IF EXISTS registro, palavra, idioma, atividade CASCADE")
     except psycopg.OperationalError:
+        if os.environ.get("CI"):  # o GitHub Actions define CI=true: lá, banco fora do ar é erro
+            pytest.fail("Postgres de teste fora do ar no CI.")
         pytest.skip("Postgres de teste fora do ar. Rode: docker compose up -d db")
     with TestClient(criar_app(URL_TESTE)) as c:
         yield c
