@@ -30,7 +30,8 @@ def cliente(tmp_path):
         if os.environ.get("CI"):  # o GitHub Actions define CI=true: lá, banco fora do ar é erro
             pytest.fail("Postgres de teste fora do ar no CI.")
         pytest.skip("Postgres de teste fora do ar. Rode: docker compose up -d db")
-    with TestClient(criar_app(URL_TESTE, pasta_site=tmp_path)) as c:
+    # base_url: o TestClient manda Host "testserver" por padrão; o app só aceita localhost.
+    with TestClient(criar_app(URL_TESTE, pasta_site=tmp_path), base_url="http://localhost") as c:
         yield c
 
 
@@ -264,6 +265,15 @@ def test_busca_com_curinga_do_like_nao_vira_coringa(cliente):
     carregar_amostra()
     # Sem o escape, "%" casaria com tudo; aqui ele é só um caractere comum.
     assert cliente.get("/api/dicionario", params={"q": "%"}).json() == []
+
+
+def test_host_desconhecido_e_recusado(cliente):
+    # DNS rebinding: o pedido chega ao seu PC, mas com o nome do site do atacante.
+    assert cliente.get("/api/exportar", headers={"host": "ataque.example"}).status_code == 400
+    assert cliente.get("/api/idiomas", headers={"host": "ataque.example:8000"}).status_code == 400
+    # Os nomes legítimos continuam funcionando (o proxy do Vite manda "localhost:5173").
+    for host in ["localhost:8000", "127.0.0.1:8000", "localhost:5173"]:
+        assert cliente.get("/api/idiomas", headers={"host": host}).status_code == 200
 
 
 def test_escapar_like():
