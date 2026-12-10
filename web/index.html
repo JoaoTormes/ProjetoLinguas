@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LINGUAS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="wrap topo-linha">
+      <h1>LINGUAS</h1>
+      <div class="numeros">
+        <div class="numero"><b id="n-atual">0</b><span>dias seguidos</span></div>
+        <div class="numero"><b id="n-recorde">0</b><span>recorde</span></div>
+        <div class="numero"><b id="n-total">0</b><span>dias no total</span></div>
+      </div>
+    </div>
+    <p class="wrap aviso" id="aviso-streak"></p>
+  </header>
+
+  <main class="wrap">
+    <section class="passaporte">
+      <div class="pagina">
+        <div class="cal-topo">
+          <button type="button" class="seta" id="mes-anterior" aria-label="Mês anterior">‹</button>
+          <h2 id="mes-titulo">Mês</h2>
+          <button type="button" class="seta" id="mes-seguinte" aria-label="Mês seguinte">›</button>
+        </div>
+        <div class="semana"><span>seg</span><span>ter</span><span>qua</span><span>qui</span><span>sex</span><span>sáb</span><span>dom</span></div>
+        <div class="calendario" id="calendario"></div>
+        <p class="nota">Clique num dia passado para marcar o que estudou nele. A borda grossa é hoje.</p>
+      </div>
+
+      <div class="pagina">
+        <h2 id="check-titulo">Checklist de hoje</h2>
+        <div class="abas" id="abas"></div>
+        <ul class="checklist" id="checklist"></ul>
+      </div>
+    </section>
+
+    <section class="bloco">
+      <h2>Idiomas</h2>
+      <form id="form-idioma" class="form-linha">
+        <label for="idioma-nome">Nome</label>
+        <input id="idioma-nome" type="text" maxlength="30" placeholder="Ex.: Inglês" required>
+        <label for="idioma-cor">Cor</label>
+        <input id="idioma-cor" type="color" value="#1d4ed8">
+        <button type="submit" class="botao">Adicionar</button>
+      </form>
+      <ul class="lista-idiomas" id="lista-idiomas"></ul>
+    </section>
+
+    <section class="bloco">
+      <h2>Backup dos dados</h2>
+      <p>Os dados ficam só neste navegador. Exporte um JSON de vez em quando; para restaurar, importe o arquivo.</p>
+      <div class="form-linha">
+        <button type="button" class="botao" id="exportar">Exportar JSON</button>
+        <label class="botao secundario" for="importar">Importar JSON</label>
+        <input id="importar" type="file" accept="application/json,.json" hidden>
+      </div>
+      <p class="nota" id="msg-dados" role="status"></p>
+    </section>
+  </main>
+
+  <script src="streak.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
