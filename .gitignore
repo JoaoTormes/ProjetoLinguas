@@ -1,0 +1,22 @@
+# Arquivos do sistema operacional
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Configurações pessoais do editor
+.vscode/
+.idea/
+
+# Backups exportados pelo site (têm o seu histórico pessoal)
+linguas-backup-*.json
+
+# Fase 2 em diante: Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Banco de dados local e segredos
+*.sqlite3
+*.db
+.env

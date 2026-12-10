@@ -1,0 +1,84 @@
+/* Visual de passaporte: capa azul-marinho, fundo creme, destaque coral, carimbos coloridos por idioma.
+   Paleta: creme #FAF6EF · marinho #263B5B · coral #E66B5B.
+   light-dark(claro, escuro): o navegador escolhe conforme o tema do sistema. */
+:root {
+  color-scheme: light dark;
+  --fundo: light-dark(#FAF6EF, #111a28);    /* fundo da página */
+  --papel: light-dark(#ffffff, #1a2638);    /* páginas do passaporte */
+  --texto: light-dark(#1d2a40, #eef1f6);
+  --suave: light-dark(#5b6475, #a9b3c4);
+  --linha: light-dark(#e4dccd, #2c3a52);
+  --tinta: light-dark(#f1ebe0, #162234);
+  --capa: #263B5B;                          /* faixa do topo */
+  --destaque: #E66B5B;                      /* hoje, caixinhas, streak atual */
+  --marinho: light-dark(#263B5B, #8fb0e0);  /* dia selecionado e foco */
+}
+
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--fundo); color: var(--texto); font: 17px/1.55 "Source Sans 3", system-ui, sans-serif; overflow-x: clip; }
+h1, h2 { font-family: Archivo, system-ui, sans-serif; letter-spacing: -0.02em; line-height: 1.1; margin: 0; }
+h1 { font-size: clamp(32px, 5vw, 46px); font-weight: 800; }
+h2 { font-size: 22px; font-weight: 700; }
+p { margin: 0 0 10px; }
+.wrap { max-width: 1100px; margin: 0 auto; padding-left: max(4vw, 16px); padding-right: max(4vw, 16px); }
+
+/* Capa */
+.topo { background: var(--capa); color: #fff; padding: 28px 0 70px; }
+.topo-linha { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px; }
+.numeros { display: flex; gap: clamp(16px, 4vw, 36px); }
+.numero b { display: block; font: 800 clamp(30px, 5vw, 44px)/1 Archivo, sans-serif; }
+#n-atual { color: var(--destaque); }
+.numero span { font-size: 14px; color: #d6deea; }
+.aviso { color: #d6deea; margin-top: 12px; min-height: 1.5em; }
+
+/* Páginas do passaporte, sobrepostas à capa */
+.passaporte { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 20px; margin-top: -48px; }
+.pagina { background: var(--papel); border: 1px solid var(--linha); border-radius: 14px; padding: clamp(16px, 3vw, 26px); }
+.pagina h2 { margin-bottom: 14px; }
+
+/* Calendário */
+.cal-topo { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+.cal-topo h2 { margin: 0; text-transform: capitalize; }
+.seta { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--linha); background: var(--fundo); color: var(--texto); font-size: 22px; cursor: pointer; }
+.semana, .calendario { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.semana span { text-align: center; font-size: 13px; color: var(--suave); }
+.calendario { margin-top: 6px; }
+.dia { aspect-ratio: 1; border: 1px dashed var(--linha); border-radius: 8px; background: transparent; color: var(--suave); font: 600 13px "Source Sans 3", sans-serif; position: relative; padding: 0; display: grid; place-items: center; cursor: pointer; }
+.dia:disabled { cursor: default; opacity: 0.45; border-style: dotted; }
+.dia.vazio { visibility: hidden; }
+.dia .num { position: absolute; top: 3px; left: 6px; }
+.dia.hoje { border: 2px solid var(--destaque); }
+.dia.selecionado { background: var(--tinta); border-style: solid; border-color: var(--marinho); }
+.carimbo { width: 70%; aspect-ratio: 1; border-radius: 50%; border: 2px solid currentColor; display: grid; place-items: center; font: 700 clamp(9px, 1.3vw, 12px)/1 Archivo, sans-serif; box-shadow: inset 0 0 0 3px var(--papel), inset 0 0 0 4px currentColor; opacity: 0.9; }
+.nota { font-size: 14px; color: var(--suave); margin-top: 10px; }
+
+/* Checklist */
+.abas { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.aba { min-height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid var(--linha); background: var(--fundo); color: var(--texto); font: 600 15px "Source Sans 3", sans-serif; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+.aba[aria-pressed="true"] { border-color: var(--texto); box-shadow: inset 0 0 0 1px var(--texto); }
+.bolinha { width: 12px; height: 12px; border-radius: 50%; flex: none; }
+.checklist { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.item { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 6px 10px; border: 1px solid var(--linha); border-radius: 10px; background: var(--fundo); }
+.item label { display: flex; align-items: center; gap: 10px; flex: 1; cursor: pointer; min-height: 36px; }
+.item input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--destaque); flex: none; }
+.minutos { width: 76px; font: 16px "Source Sans 3", sans-serif; padding: 6px 8px; border: 1px solid var(--linha); border-radius: 8px; background: var(--papel); color: var(--texto); }
+.vazio-msg { color: var(--suave); }
+
+/* Blocos de baixo */
+.bloco { padding: 30px 0; border-bottom: 1px solid var(--linha); }
+.bloco h2 { margin-bottom: 12px; }
+.form-linha { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.form-linha input[type="text"] { font: 16px "Source Sans 3", sans-serif; padding: 10px 12px; min-height: 44px; border: 1px solid var(--linha); border-radius: 10px; background: var(--fundo); color: var(--texto); width: 220px; }
+.form-linha input[type="color"] { width: 48px; height: 44px; padding: 2px; border: 1px solid var(--linha); border-radius: 10px; background: var(--fundo); }
+.botao { min-height: 44px; padding: 0 18px; border-radius: 10px; border: 0; background: light-dark(#263B5B, #E66B5B); color: light-dark(#FAF6EF, #111a28); font: 700 15px "Source Sans 3", sans-serif; cursor: pointer; display: inline-flex; align-items: center; }
+.botao.secundario { background: transparent; color: var(--texto); border: 1px solid var(--linha); }
+.lista-idiomas { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 8px; }
+.lista-idiomas li { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 8px 0; border-bottom: 1px solid var(--linha); }
+.lista-idiomas .info { color: var(--suave); font-size: 14px; margin-right: auto; }
+.arquivado { opacity: 0.55; }
+
+button:focus-visible, input:focus-visible, .botao:focus-within { outline: 2px solid var(--marinho); outline-offset: 2px; }
+
+@media (max-width: 760px) {
+  .passaporte { grid-template-columns: minmax(0, 1fr); }
+}
