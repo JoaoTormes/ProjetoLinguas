@@ -39,6 +39,7 @@ class Entrada(BaseModel):
 class IdiomaNovo(Entrada):
     nome: str = Field(min_length=1, max_length=30)
     cor: str = Field("#263B5B", pattern=COR)
+    simbolo: str = Field("", max_length=3)  # vazio = iniciais do nome no carimbo
 
 
 class IdiomaAlteracao(Entrada):
@@ -46,6 +47,7 @@ class IdiomaAlteracao(Entrada):
     cor: str | None = Field(None, pattern=COR)
     ativo: bool | None = None
     meta_semanal: int | None = Field(None, ge=0, le=500)
+    simbolo: str | None = Field(None, max_length=3)  # "" apaga o símbolo
 
 
 class PalavraNova(Entrada):
@@ -80,6 +82,7 @@ class IdiomaBackup(Entrada):
     cor: str = Field("#263B5B", pattern=COR)
     ativo: bool = True
     meta_semanal: int = Field(0, ge=0, le=500)  # backups antigos não têm: vale 0
+    simbolo: str = Field("", max_length=3)  # backups antes da fase 7 não têm: vale ""
 
 
 class AtividadeBackup(Entrada):
@@ -158,7 +161,8 @@ def criar_idioma(novo: IdiomaNovo, db: psycopg.Connection = Depends(obter_db)):
     try:
         # RETURNING devolve a linha criada, já com o id gerado pelo banco.
         return db.execute(
-            "INSERT INTO idioma (nome, cor) VALUES (%s, %s) RETURNING *", (novo.nome, novo.cor)
+            "INSERT INTO idioma (nome, cor, simbolo) VALUES (%s, %s, %s) RETURNING *",
+            (novo.nome, novo.cor, novo.simbolo),
         ).fetchone()
     except psycopg.errors.UniqueViolation:
         raise HTTPException(409, "Esse idioma já existe.")
@@ -333,8 +337,8 @@ def importar(backup: Backup, db: psycopg.Connection = Depends(obter_db)):
             novo_idioma = {}
             for i in backup.idiomas:
                 linha = db.execute(
-                    "INSERT INTO idioma (nome, cor, ativo, meta_semanal) VALUES (%s, %s, %s, %s) RETURNING id",
-                    (i.nome, i.cor, i.ativo, i.meta_semanal),
+                    "INSERT INTO idioma (nome, cor, ativo, meta_semanal, simbolo) VALUES (%s, %s, %s, %s, %s) RETURNING id",
+                    (i.nome, i.cor, i.ativo, i.meta_semanal, i.simbolo),
                 ).fetchone()
                 novo_idioma[str(i.id)] = linha["id"]
             nova_atividade = {}

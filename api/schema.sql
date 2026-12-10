@@ -37,6 +37,12 @@ CREATE INDEX IF NOT EXISTS registro_data ON registro (data);
 ALTER TABLE idioma ADD COLUMN IF NOT EXISTS meta_semanal INTEGER NOT NULL DEFAULT 0
     CHECK (meta_semanal BETWEEN 0 AND 500);
 
+-- ---------- Fase 7: símbolo do carimbo ----------
+-- O que aparece dentro do carimbo do passaporte (ex.: 中, FR). Vazio = as iniciais do nome.
+-- char_length conta caracteres (中 é 1), não bytes.
+ALTER TABLE idioma ADD COLUMN IF NOT EXISTS simbolo TEXT NOT NULL DEFAULT ''
+    CHECK (char_length(simbolo) <= 3);
+
 CREATE TABLE IF NOT EXISTS palavra (
     id        INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     idioma_id INTEGER NOT NULL REFERENCES idioma (id),

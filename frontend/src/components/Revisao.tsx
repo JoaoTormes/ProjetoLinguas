@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router'
 import { useQuery } from '@tanstack/react-query'
 import { api, type Idioma } from '../api'
+import { Botao } from './ui'
 
 // Cartão de revisão: mostra a palavra, você tenta lembrar, revela a tradução e passa para a próxima.
 // Por enquanto "Errei" e "Acertei" só avançam: a API ainda não guarda o resultado das revisões.
@@ -18,9 +19,9 @@ export default function Revisao({ idioma }: { idioma: Idioma }) {
   }
 
   return (
-    <section aria-label="Revisão rápida" className="flex flex-col gap-4 rounded-[18px] bg-marinho p-6 text-white">
+    <section aria-label="Revisão rápida" className="flex flex-col gap-4 rounded-2xl bg-marinho p-6 text-white">
       <div className="flex items-baseline justify-between gap-3">
-        <h2 className="m-0 font-titulo text-[22px] font-bold">Revisão rápida</h2>
+        <h2 className="m-0 font-titulo text-secao font-bold">Revisão rápida</h2>
         {atual && <span className="text-sm text-nevoa">{(posicao % lista.length) + 1} de {lista.length}</span>}
       </div>
 
@@ -36,10 +37,10 @@ export default function Revisao({ idioma }: { idioma: Idioma }) {
       {atual && (
         <>
           <div className="flex min-h-44 flex-col items-center justify-center gap-1 rounded-2xl bg-creme p-6 text-center text-tinta">
-            <span className="text-5xl font-bold">{atual.termo}</span>
+            <span className="text-titulo font-bold">{atual.termo}</span>
             {atual.nota && <span className="text-cinza">{atual.nota}</span>}
             {revelado && (
-              <span className="mt-3 border-t border-dashed border-borda pt-3 font-titulo text-2xl font-bold text-coral-escuro">
+              <span className="mt-3 border-t border-dashed border-borda pt-3 font-titulo text-secao font-bold text-coral-escuro">
                 {atual.traducao || '(sem tradução cadastrada)'}
               </span>
             )}
@@ -54,9 +55,9 @@ export default function Revisao({ idioma }: { idioma: Idioma }) {
               </button>
             </div>
           ) : (
-            <button type="button" onClick={() => setRevelado(true)} className="min-h-12 cursor-pointer rounded-xl border-0 bg-coral font-bold text-tinta">
+            <Botao variante="destaque" className="min-h-12" onClick={() => setRevelado(true)}>
               Mostrar tradução
-            </button>
+            </Botao>
           )}
         </>
       )}

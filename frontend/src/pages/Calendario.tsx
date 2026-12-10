@@ -2,13 +2,14 @@ import { useState } from 'react'
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { api, type Registro } from '../api'
 import { DIAS_CURTOS, deISO, paraISO, segundaDaSemana, somarDias, tituloDoDia, tituloDoMes } from '../datas'
-import { giroDoDia, sigla } from '../carimbos'
+import { formaCarimbo, giroDoDia, textoCarimbo } from '../carimbos'
 import Carimbo from '../components/Carimbo'
 import Checklist from '../components/Checklist'
-import { Carregando, Erro } from '../components/ui'
+import { Botao, Carregando, Erro, TituloPagina } from '../components/ui'
 
 // Cores do mapa do ano, por quantidade de atividades no dia: 0, 1, 2, 3, 4 ou mais.
-const NIVEIS = ['#efe8db', '#f6c9c2', '#ee9a8f', '#E66B5B', '#a9402f']
+// Um tom só, do claro ao escuro; a escala passou no validador da skill dataviz (o tom mais claro aparece contra o branco).
+const NIVEIS = ['#efe8db', '#ee9688', '#E66B5B', '#c4483a', '#8f2f22']
 
 // Conta quantos registros (atividades) há em cada dia: { "2026-12-10": 3, ... }
 function contarPorDia(registros: Registro[]): Map<string, number> {
@@ -67,30 +68,35 @@ export default function Calendario() {
   const contagemAno = contarPorDia(doAno.data)
   const quadrados = Array.from({ length: 53 * 7 }, (_, i) => paraISO(somarDias(deISO(inicioAno), i)))
   const diasEstudados = [...contagemAno.keys()].length
+  // Nome do mês em cima da semana (coluna) em que cai o dia 1 daquele mês
+  const rotulosMes = Array.from({ length: 53 }, (_, semana) => {
+    for (let d = 0; d < 7; d++) {
+      const dia = somarDias(deISO(inicioAno), semana * 7 + d)
+      if (dia.getDate() === 1) return dia.toLocaleDateString('pt-BR', { month: 'short' }).replace('.', '')
+    }
+    return ''
+  })
 
   return (
     <>
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="m-0 font-titulo text-[40px] leading-tight font-extrabold tracking-tight">{tituloDoMes(ano, mes)}</h1>
-        <div className="flex gap-2">
-          <button type="button" aria-label="Mês anterior" onClick={() => irPara(-1)} className="grid size-11 cursor-pointer place-items-center rounded-full border border-borda bg-white text-xl text-tinta">
-            ‹
-          </button>
-          {!ehMesAtual && (
-            <button type="button" onClick={() => irPara(agora.getMonth() - mes + 12 * (agora.getFullYear() - ano))} className="min-h-11 cursor-pointer rounded-full border border-borda bg-white px-4 font-semibold text-tinta">
-              Hoje
-            </button>
-          )}
-          <button type="button" aria-label="Mês seguinte" disabled={ehMesAtual} onClick={() => irPara(1)} className="grid size-11 cursor-pointer place-items-center rounded-full border border-borda bg-white text-xl text-tinta disabled:cursor-default disabled:text-[#b9b0a2]">
-            ›
-          </button>
-        </div>
-      </div>
+      <TituloPagina
+        lateral={
+          <div className="flex gap-2">
+            <Botao aria-label="Mês anterior" className="size-11 rounded-full! px-0" onClick={() => irPara(-1)}>‹</Botao>
+            {!ehMesAtual && (
+              <Botao className="rounded-full!" onClick={() => irPara(agora.getMonth() - mes + 12 * (agora.getFullYear() - ano))}>Hoje</Botao>
+            )}
+            <Botao aria-label="Mês seguinte" className="size-11 rounded-full! px-0" disabled={ehMesAtual} onClick={() => irPara(1)}>›</Botao>
+          </div>
+        }
+      >
+        {tituloDoMes(ano, mes)}
+      </TituloPagina>
 
       <div className="flex flex-wrap items-start gap-6">
         {/* ---------- Mês ---------- */}
-        <section aria-label="Mês" className="min-w-0 flex-[999_1_560px] rounded-[18px] border border-borda bg-white p-4 sm:p-6">
-          <div className="mb-2 grid grid-cols-7 gap-1.5 text-center text-[13px] text-cinza sm:gap-2">
+        <section aria-label="Mês" className="min-w-0 flex-[999_1_560px] rounded-2xl border border-borda bg-white p-4 sm:p-6">
+          <div className="mb-2 grid grid-cols-7 gap-1.5 text-center text-xs text-cinza sm:gap-2">
             {DIAS_CURTOS.map((d) => <span key={d}>{d}</span>)}
           </div>
           <div className="grid grid-cols-7 gap-1.5 sm:gap-2">
@@ -108,32 +114,36 @@ export default function Calendario() {
                   aria-pressed={selecionado}
                   aria-label={`${Number(dia.slice(8))}${primeiroIdioma ? ', estudado' : ''}${dia === hoje ? ', hoje' : ''}`}
                   onClick={() => setEscolhido(dia)}
-                  className={`relative grid aspect-[1.15] cursor-pointer place-items-center rounded-xl p-0 disabled:cursor-default ${
-                    dia === hoje
-                      ? 'border-2 border-coral'
-                      : selecionado
-                        ? 'border-2 border-marinho'
-                        : futuro
-                          ? 'border border-dotted border-[#cfc6b6]'
-                          : 'border border-dashed border-borda'
-                  } ${selecionado ? 'bg-areia' : futuro ? 'bg-transparent' : 'bg-creme'}`}
+                  className={`relative grid aspect-square cursor-pointer place-items-center rounded-xl p-0 transition-colors disabled:cursor-default sm:aspect-[1.1] ${
+                    dia === hoje ? 'ring-2 ring-coral' : selecionado ? 'ring-2 ring-marinho' : ''
+                  } ${selecionado ? 'bg-areia' : futuro ? 'bg-transparent' : 'bg-creme hover:bg-areia'}`}
                 >
-                  <span className={`absolute top-1 left-1.5 text-xs font-semibold sm:top-1.5 sm:left-2 sm:text-[13px] ${futuro ? 'text-[#b9b0a2]' : 'text-cinza'}`}>
+                  <span
+                    className={`absolute top-1 left-1.5 text-xs sm:top-1.5 sm:left-2 ${
+                      dia === hoje ? 'font-bold text-coral-escuro' : futuro ? 'text-[#a39b8b]' : 'font-semibold text-cinza'
+                    }`}
+                  >
                     {Number(dia.slice(8))}
                   </span>
                   {primeiroIdioma && (
-                    <span className="mt-2 scale-75 sm:scale-100">
-                      <Carimbo cor={primeiroIdioma.cor} texto={sigla(primeiroIdioma.nome)} giro={giroDoDia(dia)} tamanho={36} />
+                    <span className="mt-3 block aspect-square w-[60%] sm:mt-2">
+                      <Carimbo
+                        cor={primeiroIdioma.cor}
+                        texto={textoCarimbo(primeiroIdioma)}
+                        forma={formaCarimbo(primeiroIdioma.id)}
+                        giro={giroDoDia(dia)}
+                        tamanho="100%"
+                      />
                     </span>
                   )}
                   {estudados.length > 1 && (
-                    <span className="absolute right-1 bottom-1 rounded-full bg-marinho px-1.5 text-[10px] font-bold text-white">+{estudados.length - 1}</span>
+                    <span className="absolute right-1 bottom-1 rounded-full bg-marinho px-1.5 text-xs font-bold text-white">+{estudados.length - 1}</span>
                   )}
                 </button>
               )
             })}
           </div>
-          <p className="m-0 mt-3.5 text-sm text-cinza">Clique num dia para ver e corrigir o que foi estudado. A borda coral é hoje.</p>
+          <p className="m-0 mt-3.5 text-sm text-cinza">Clique num dia para ver e corrigir o que foi estudado. O anel coral marca hoje.</p>
         </section>
 
         {/* ---------- Dia escolhido ---------- */}
@@ -151,35 +161,41 @@ export default function Calendario() {
       </div>
 
       {/* ---------- Mapa do ano ---------- */}
-      <section aria-label="Seu ano" className="flex flex-col gap-3.5 rounded-[18px] border border-borda bg-white p-6">
+      <section aria-label="Seu ano" className="flex flex-col gap-3.5 rounded-2xl border border-borda bg-white p-6">
         <div className="flex flex-wrap items-baseline justify-between gap-3">
-          <h2 className="m-0 font-titulo text-[22px] font-bold">
+          <h2 className="m-0 font-titulo text-secao font-bold">
             Seu ano: {diasEstudados} {diasEstudados === 1 ? 'dia estudado' : 'dias estudados'}
           </h2>
-          <span className="text-sm text-cinza">cada quadrado é um dia; quanto mais escuro, mais atividades</span>
+          <span className="text-sm text-cinza">Cada quadrado é um dia; quanto mais escuro, mais atividades. O contorno é hoje.</span>
         </div>
+        {/* As 53 colunas esticam até a largura do cartão; abaixo de 640px, rola para o lado */}
         <div className="overflow-x-auto pb-1">
-          <div
-            role="img"
-            aria-label={`Mapa das últimas 53 semanas: ${diasEstudados} dias com estudo`}
-            className="grid w-max grid-flow-col grid-rows-[repeat(7,14px)] auto-cols-[14px] gap-1"
-          >
-            {quadrados.map((dia) => {
-              const n = contagemAno.get(dia) ?? 0
-              return (
-                <span
-                  key={dia}
-                  title={dia > hoje ? undefined : `${dia.split('-').reverse().join('/')}: ${n} ${n === 1 ? 'atividade' : 'atividades'}`}
-                  className="size-3.5 rounded-[3px]"
-                  style={{ background: dia > hoje ? 'transparent' : NIVEIS[Math.min(n, 4)] }}
-                />
-              )
-            })}
+          <div className="min-w-[640px]">
+            <div aria-hidden="true" className="mb-1 grid grid-cols-[repeat(53,minmax(0,1fr))] gap-[3px] text-xs text-cinza">
+              {rotulosMes.map((rotulo, k) => <span key={k} className="whitespace-nowrap">{rotulo}</span>)}
+            </div>
+            <div
+              role="img"
+              aria-label={`Mapa das últimas 53 semanas: ${diasEstudados} dias com estudo`}
+              className="grid grid-flow-col grid-cols-[repeat(53,minmax(0,1fr))] grid-rows-[repeat(7,auto)] gap-[3px]"
+            >
+              {quadrados.map((dia) => {
+                const n = contagemAno.get(dia) ?? 0
+                return (
+                  <span
+                    key={dia}
+                    title={dia > hoje ? undefined : `${dia.split('-').reverse().join('/')}: ${n} ${n === 1 ? 'atividade' : 'atividades'}`}
+                    className={`aspect-square rounded-[3px] ${dia === hoje ? 'ring-2 ring-tinta' : ''}`}
+                    style={{ background: dia > hoje ? 'transparent' : NIVEIS[Math.min(n, 4)] }}
+                  />
+                )
+              })}
+            </div>
           </div>
         </div>
-        <div className="flex items-center gap-1.5 text-[13px] text-cinza">
+        <div className="flex items-center gap-1.5 text-xs text-cinza">
           <span>menos</span>
-          {NIVEIS.map((cor) => <span key={cor} className="size-3.5 rounded-[3px]" style={{ background: cor }} />)}
+          {NIVEIS.map((cor, n) => <span key={cor} title={n === 4 ? '4 ou mais atividades' : `${n} ${n === 1 ? 'atividade' : 'atividades'}`} className="size-3.5 rounded-[3px]" style={{ background: cor }} />)}
           <span>mais</span>
         </div>
       </section>

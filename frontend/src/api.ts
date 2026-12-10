@@ -7,6 +7,7 @@ export type Idioma = {
   cor: string // "#rrggbb"
   ativo: boolean
   meta_semanal: number // 0 = sem meta
+  simbolo: string // texto do carimbo (ex.: 中); vazio = iniciais do nome
 }
 
 export type Atividade = {
@@ -90,8 +91,8 @@ export const api = {
     pedir<Registro>('/registros', enviar('POST', novo)),
   apagarRegistro: (id: number) => pedir<void>(`/registros/${id}`, enviar('DELETE')),
 
-  criarIdioma: (novo: { nome: string; cor: string }) => pedir<Idioma>('/idiomas', enviar('POST', novo)),
-  alterarIdioma: (id: number, mudancas: Partial<Pick<Idioma, 'nome' | 'cor' | 'ativo' | 'meta_semanal'>>) =>
+  criarIdioma: (novo: { nome: string; cor: string; simbolo: string }) => pedir<Idioma>('/idiomas', enviar('POST', novo)),
+  alterarIdioma: (id: number, mudancas: Partial<Pick<Idioma, 'nome' | 'cor' | 'ativo' | 'meta_semanal' | 'simbolo'>>) =>
     pedir<Idioma>(`/idiomas/${id}`, enviar('PATCH', mudancas)),
 
   palavras: (idiomaId: number) => pedir<Palavra[]>(`/palavras?idioma_id=${idiomaId}`),

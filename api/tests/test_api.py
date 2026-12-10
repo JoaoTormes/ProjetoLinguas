@@ -209,3 +209,26 @@ def test_backup_leva_palavras_e_meta(cliente):
     assert resultado["palavras"] == 1
     assert cliente.get("/api/idiomas").json()[0]["meta_semanal"] == 10
     assert cliente.get("/api/palavras").json()[0]["traducao"] == "livro"
+
+
+# ---------- Fase 7: símbolo do carimbo ----------
+
+def test_simbolo_do_carimbo(cliente):
+    idioma = cliente.post("/api/idiomas", json={"nome": "Mandarim", "simbolo": "中"}).json()
+    assert idioma["simbolo"] == "中"
+    # sem símbolo, vale texto vazio (o site usa as iniciais)
+    assert cliente.post("/api/idiomas", json={"nome": "Inglês"}).json()["simbolo"] == ""
+    alterado = cliente.patch(f"/api/idiomas/{idioma['id']}", json={"simbolo": "汉语"}).json()
+    assert alterado["simbolo"] == "汉语"
+    assert cliente.patch(f"/api/idiomas/{idioma['id']}", json={"simbolo": ""}).json()["simbolo"] == ""
+
+
+def test_simbolo_tem_no_maximo_3_caracteres(cliente):
+    assert cliente.post("/api/idiomas", json={"nome": "Francês", "simbolo": "FRAN"}).status_code == 422
+
+
+def test_simbolo_sobrevive_ao_backup(cliente):
+    cliente.post("/api/idiomas", json={"nome": "Mandarim", "simbolo": "中"})
+    exportado = cliente.get("/api/exportar").json()
+    cliente.post("/api/importar", json=exportado)
+    assert cliente.get("/api/idiomas").json()[0]["simbolo"] == "中"
