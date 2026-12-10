@@ -16,8 +16,9 @@ from pathlib import Path
 
 import psycopg
 from fastapi import APIRouter, Depends, FastAPI, HTTPException, Query, Request, Response
-from pydantic import BaseModel, ConfigDict, Field
+from fastapi.middleware.trustedhost import TrustedHostMiddleware
 from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, ConfigDict, Field
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from api import frances, hsk
@@ -473,6 +474,10 @@ def pasta_do_site() -> Path | None:
 def criar_app(url_db: str | None = None, pasta_site: Path | None = None) -> FastAPI:
     app = FastAPI(title="LINGUAS API", lifespan=ciclo_de_vida)
     app.state.url_db = url_db or os.environ.get("DATABASE_URL", URL_PADRAO)
+    # "Porteiro": só responde se o pedido chegou pelo nome localhost ou 127.0.0.1 (a porta não importa).
+    # Protege contra "DNS rebinding": um site malicioso apontar o domínio dele para o seu PC
+    # e, como o navegador acha que é o mesmo site, ler ou apagar seus dados. Outro nome -> 400.
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1"])
     app.include_router(rotas)
     # O site é servido na raiz: http://localhost:8000 (a API fica em /api, registrada antes).
     # Sem o React compilado, a API funciona sozinha e a raiz devolve 404.
