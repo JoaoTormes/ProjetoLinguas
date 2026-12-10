@@ -401,18 +401,21 @@ class SiteReact(StaticFiles):
             raise  # /api/... inexistente ou arquivo que não existe (ex.: /assets/x.js): 404 de verdade
 
 
-def pasta_do_site() -> Path:
-    """O React compilado (frontend/dist) se existir; senão o site antigo (web/)."""
-    react = RAIZ / "frontend" / "dist"
-    return react if (react / "index.html").exists() else RAIZ / "web"
+def pasta_do_site() -> Path | None:
+    """O React compilado (frontend/dist), se já foi gerado com `npm run build`; senão None."""
+    dist = RAIZ / "frontend" / "dist"
+    return dist if (dist / "index.html").exists() else None
 
 
-def criar_app(url_db: str | None = None) -> FastAPI:
+def criar_app(url_db: str | None = None, pasta_site: Path | None = None) -> FastAPI:
     app = FastAPI(title="LINGUAS API", lifespan=ciclo_de_vida)
     app.state.url_db = url_db or os.environ.get("DATABASE_URL", URL_PADRAO)
     app.include_router(rotas)
-    # O site é servido na raiz: http://localhost:8000 (a API fica em /api, registrada antes)
-    app.mount("/", SiteReact(directory=pasta_do_site(), html=True), name="site")
+    # O site é servido na raiz: http://localhost:8000 (a API fica em /api, registrada antes).
+    # Sem o React compilado, a API funciona sozinha e a raiz devolve 404.
+    pasta = pasta_site or pasta_do_site()
+    if pasta:
+        app.mount("/", SiteReact(directory=pasta, html=True), name="site")
     return app
 
 

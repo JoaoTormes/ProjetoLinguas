@@ -16,8 +16,13 @@ URL_TESTE = os.environ.get("DATABASE_URL_TESTE", "postgresql://linguas:linguas@l
 
 
 @pytest.fixture
-def cliente():
-    """Cada teste começa com as tabelas apagadas e recriadas (banco vazio)."""
+def cliente(tmp_path):
+    """Cada teste começa com as tabelas apagadas e recriadas (banco vazio).
+
+    tmp_path é uma pasta temporária do pytest: nela vai um index.html mínimo, no lugar do
+    React compilado, para os testes do site não dependerem de `npm run build`.
+    """
+    (tmp_path / "index.html").write_text("<!DOCTYPE html><title>LINGUAS</title>", encoding="utf-8")
     try:
         with psycopg.connect(URL_TESTE, autocommit=True, connect_timeout=3) as conn:
             conn.execute("DROP TABLE IF EXISTS registro, palavra, idioma, atividade CASCADE")
@@ -25,7 +30,7 @@ def cliente():
         if os.environ.get("CI"):  # o GitHub Actions define CI=true: lá, banco fora do ar é erro
             pytest.fail("Postgres de teste fora do ar no CI.")
         pytest.skip("Postgres de teste fora do ar. Rode: docker compose up -d db")
-    with TestClient(criar_app(URL_TESTE)) as c:
+    with TestClient(criar_app(URL_TESTE, pasta_site=tmp_path)) as c:
         yield c
 
 

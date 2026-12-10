@@ -1,4 +1,4 @@
-"""Regras do streak (mesmas do web/streak.js e do docs/escopo.md).
+"""Regras do streak (as mesmas do docs/escopo.md).
 
 Funções puras: recebem datas e devolvem números, sem banco e sem web.
 O tipo date guarda só ano, mês e dia (sem hora nem fuso), então não existe
