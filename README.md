@@ -17,6 +17,7 @@ Site local para acompanhar meu estudo de idiomas: checklist diário e contador d
 - [x] 5. Automação: GitHub Actions e backup do banco
 - [x] 6. Site novo em React + TypeScript (Vite, Tailwind, TanStack Query, React Router)
 - [x] 7. Visual de "passaporte": carimbos em SVG com símbolo por idioma (ex.: 中), gráficos revisados e ajustes para celular
+- [ ] 8. Estudo: catálogos HSK 1 (mandarim) e A1 (francês), áudio com a voz do navegador e abas de pinyin e radicais (feitos); depois ordem dos traços e revisão espaçada
 
 O escopo completo está em [docs/escopo.md](docs/escopo.md).
 
@@ -124,7 +125,11 @@ api/                a API
   schema.sql        as tabelas
   streak.py         regras do streak
   metas.py          semana atual e progresso da meta de palavras
+  hsk.py            ETL do catálogo do HSK (python -m api.hsk mostra o resultado)
+  frances.py        carga da lista A1 de francês (python -m api.frances mostra o resultado)
   tests/            testes do pytest
+dados/hsk/          lista do HSK (arquivo bruto + FONTE.md com origem e licenças)
+dados/frances/      lista A1 de francês (escrita para o projeto, não oficial)
 frontend/           o site em React + TypeScript (Vite)
   vite.config.ts    plugins e proxy /api → porta 8000
   src/main.tsx      ponto de entrada: rotas e cache das consultas

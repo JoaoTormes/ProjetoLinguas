@@ -1,10 +1,15 @@
 import { useState, type FormEvent } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { api, type Idioma, type MetaIdioma } from '../api'
+import { CatalogoFrances, CatalogoHsk } from '../components/Catalogo'
 import LinhaPalavra from '../components/LinhaPalavra'
+import { Pinyin, Radicais } from '../components/Sons'
+import { ehChines, ehFrances, linguaDoIdioma } from '../catalogos'
 import Revisao from '../components/Revisao'
 import { BarraProgresso, Botao, Carregando, Erro, MensagemErro, SeletorIdioma } from '../components/ui'
 import { classeCampo } from '../estilos'
+
+type Aba = 'minhas' | 'catalogo' | 'pinyin' | 'radicais'
 
 const dataCurta = (iso: string) => iso.slice(8) + '/' + iso.slice(5, 7)
 
@@ -15,6 +20,7 @@ export default function Vocabulario() {
 
   const [idiomaEscolhido, setIdiomaEscolhido] = useState<number | null>(null)
   const [busca, setBusca] = useState('')
+  const [aba, setAba] = useState<Aba>('minhas')
   const [termo, setTermo] = useState('')
   const [traducao, setTraducao] = useState('')
   const [nota, setNota] = useState('')
@@ -24,10 +30,7 @@ export default function Vocabulario() {
     mutationFn: (idiomaId: number) =>
       api.criarPalavra({ idioma_id: idiomaId, termo: termo.trim(), traducao: traducao.trim(), nota: nota.trim() }),
     onSuccess: async () => {
-      await Promise.all([
-        cliente.invalidateQueries({ queryKey: ['palavras'] }),
-        cliente.invalidateQueries({ queryKey: ['metas'] }),
-      ])
+      await Promise.all([cliente.invalidateQueries({ queryKey: ['palavras'] }), cliente.invalidateQueries({ queryKey: ['metas'] })])
       setTermo('')
       setTraducao('')
       setNota('')
@@ -47,10 +50,23 @@ export default function Vocabulario() {
   const { inicio, fim } = metas.data
   const doIdioma = palavras.data.filter((p) => p.idioma_id === idioma.id)
   const procura = busca.trim().toLowerCase()
-  const lista = procura
-    ? doIdioma.filter((p) => `${p.termo} ${p.traducao} ${p.nota}`.toLowerCase().includes(procura))
-    : doIdioma
+  const lista = procura ? doIdioma.filter((p) => `${p.termo} ${p.traducao} ${p.nota}`.toLowerCase().includes(procura)) : doIdioma
   const meta = metas.data.idiomas.find((m) => m.idioma_id === idioma.id)
+  // Cada idioma com catálogo ganha a aba; os outros só têm "Minhas palavras".
+  const chines = ehChines(idioma)
+  const catalogo = chines ? 'HSK 1' : ehFrances(idioma) ? 'Francês A1' : null
+  // As abas que este idioma tem; Pinyin e Radicais só existem no chinês.
+  const abas: { id: Aba; rotulo: string; curto?: string }[] = [
+    { id: 'minhas', rotulo: 'Minhas palavras', curto: 'Minhas' },
+    ...(catalogo ? [{ id: 'catalogo' as const, rotulo: `Catálogo ${catalogo}`, curto: catalogo }] : []),
+    ...(chines ? [{ id: 'pinyin' as const, rotulo: 'Pinyin' }, { id: 'radicais' as const, rotulo: 'Radicais' }] : []),
+  ]
+  // Se a aba guardada não existe neste idioma, volta para "Minhas palavras".
+  const abaAtual: Aba = abas.some((a) => a.id === aba) ? aba : 'minhas'
+  const estiloAba = (ativa: boolean) =>
+    `-mb-px cursor-pointer border-0 border-b-3 bg-transparent px-1 pb-2.5 text-base font-semibold ${
+      ativa ? 'border-coral text-tinta' : 'border-transparent text-cinza hover:text-tinta'
+    }`
 
   const enviar = (e: FormEvent) => {
     e.preventDefault()
@@ -59,6 +75,7 @@ export default function Vocabulario() {
   const trocarIdioma = (id: number) => {
     setIdiomaEscolhido(id)
     setBusca('')
+    setAba('minhas')
     adicionar.reset()
   }
 
@@ -78,46 +95,121 @@ export default function Vocabulario() {
       <CartaoMeta key={idioma.id} idioma={idioma} meta={meta} semana={`${dataCurta(inicio)} a ${dataCurta(fim)}`} />
 
       <div className="flex flex-wrap items-start gap-6">
-        <section aria-label="Lista de palavras" className="flex min-w-0 flex-[999_1_560px] flex-col gap-3.5 rounded-2xl border border-borda bg-white p-6">
-          <form onSubmit={enviar} className="grid gap-2.5 sm:grid-cols-2 xl:grid-cols-[1.2fr_1fr_1fr_auto]">
-            <input id="nova-palavra" aria-label="Palavra" className={classeCampo} placeholder="Palavra ou expressão" value={termo} maxLength={80} required onChange={(e) => setTermo(e.target.value)} />
-            <input id="nova-traducao" aria-label="Tradução" className={classeCampo} placeholder="Tradução" value={traducao} maxLength={200} onChange={(e) => setTraducao(e.target.value)} />
-            <input id="nova-nota" aria-label="Pronúncia ou nota" className={classeCampo} placeholder="Pronúncia ou nota" value={nota} maxLength={500} onChange={(e) => setNota(e.target.value)} />
-            <Botao type="submit" variante="primario" disabled={adicionar.isPending}>
-              {adicionar.isPending ? 'Adicionando...' : 'Adicionar'}
-            </Botao>
-          </form>
-          {adicionar.error && <MensagemErro>{adicionar.error.message}</MensagemErro>}
-
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-areia pt-5">
-            <h2 className="m-0 font-titulo text-secao font-bold">
-              {doIdioma.length} {doIdioma.length === 1 ? 'palavra' : 'palavras'} de {idioma.nome}
-            </h2>
-            {doIdioma.length > 0 && (
-              <div className="relative w-full max-w-xs">
-                <svg className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-cinza" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
-                  <circle cx="11" cy="11" r="6.5" /><path d="M16 16l4 4" />
-                </svg>
+        <section
+          aria-label="Lista de palavras"
+          className="flex min-w-0 flex-[999_1_560px] flex-col gap-3.5 rounded-2xl border border-borda bg-white p-6"
+        >
+          {abas.length > 1 && (
+            <div role="tablist" aria-label="O que mostrar" className="-mx-1 flex gap-4 overflow-x-auto border-b border-areia px-1 sm:gap-6">
+              {abas.map((a) => (
+                <button
+                  key={a.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={abaAtual === a.id}
+                  onClick={() => setAba(a.id)}
+                  className={`${estiloAba(abaAtual === a.id)} whitespace-nowrap`}
+                >
+                  {/* no celular, o nome curto (se houver) para as quatro abas caberem */}
+                  {a.curto ? (
+                    <>
+                      <span className="sm:hidden">{a.curto}</span>
+                      <span className="max-sm:hidden">{a.rotulo}</span>
+                    </>
+                  ) : (
+                    a.rotulo
+                  )}
+                </button>
+              ))}
+            </div>
+          )}
+          {abaAtual === 'catalogo' ? (
+            chines ? <CatalogoHsk idioma={idioma} minhas={doIdioma} /> : <CatalogoFrances idioma={idioma} minhas={doIdioma} />
+          ) : abaAtual === 'pinyin' ? (
+            <Pinyin />
+          ) : abaAtual === 'radicais' ? (
+            <Radicais />
+          ) : (
+            <>
+              <form onSubmit={enviar} className="grid gap-2.5 sm:grid-cols-2 xl:grid-cols-[1.2fr_1fr_1fr_auto]">
                 <input
-                  id="busca-palavra"
-                  type="search"
-                  aria-label="Buscar na lista"
-                  placeholder="Buscar palavra ou tradução"
-                  value={busca}
-                  onChange={(e) => setBusca(e.target.value)}
-                  className={`${classeCampo} rounded-full pl-10`}
+                  id="nova-palavra"
+                  aria-label="Palavra"
+                  className={classeCampo}
+                  placeholder="Palavra ou expressão"
+                  value={termo}
+                  maxLength={80}
+                  required
+                  onChange={(e) => setTermo(e.target.value)}
                 />
-              </div>
-            )}
-          </div>
+                <input
+                  id="nova-traducao"
+                  aria-label="Tradução"
+                  className={classeCampo}
+                  placeholder="Tradução"
+                  value={traducao}
+                  maxLength={200}
+                  onChange={(e) => setTraducao(e.target.value)}
+                />
+                <input
+                  id="nova-nota"
+                  aria-label="Pronúncia ou nota"
+                  className={classeCampo}
+                  placeholder="Pronúncia ou nota"
+                  value={nota}
+                  maxLength={500}
+                  onChange={(e) => setNota(e.target.value)}
+                />
+                <Botao type="submit" variante="primario" disabled={adicionar.isPending}>
+                  {adicionar.isPending ? 'Adicionando...' : 'Adicionar'}
+                </Botao>
+              </form>
+              {adicionar.error && <MensagemErro>{adicionar.error.message}</MensagemErro>}
 
-          <ul className="m-0 list-none p-0">
-            {lista.map((p) => (
-              <LinhaPalavra key={p.id} palavra={p} daSemana={p.criada_em >= inicio && p.criada_em <= fim} />
-            ))}
-          </ul>
-          {doIdioma.length === 0 && <p className="m-0 text-cinza">Nenhuma palavra de {idioma.nome} ainda. Comece pelo formulário acima.</p>}
-          {doIdioma.length > 0 && lista.length === 0 && <p className="m-0 text-cinza">Nenhuma palavra encontrada para "{busca}".</p>}
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-areia pt-5">
+                <h2 className="m-0 font-titulo text-secao font-bold">
+                  {doIdioma.length} {doIdioma.length === 1 ? 'palavra' : 'palavras'} de {idioma.nome}
+                </h2>
+                {doIdioma.length > 0 && (
+                  <div className="relative w-full max-w-xs">
+                    <svg
+                      className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-cinza"
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                    >
+                      <circle cx="11" cy="11" r="6.5" />
+                      <path d="M16 16l4 4" />
+                    </svg>
+                    <input
+                      id="busca-palavra"
+                      type="search"
+                      aria-label="Buscar na lista"
+                      placeholder="Buscar palavra ou tradução"
+                      value={busca}
+                      onChange={(e) => setBusca(e.target.value)}
+                      className={`${classeCampo} rounded-full pl-10`}
+                    />
+                  </div>
+                )}
+              </div>
+
+              <ul className="m-0 list-none p-0">
+                {lista.map((p) => (
+                  <LinhaPalavra key={p.id} palavra={p} daSemana={p.criada_em >= inicio && p.criada_em <= fim} lingua={linguaDoIdioma(idioma)} />
+                ))}
+              </ul>
+              {doIdioma.length === 0 && (
+                <p className="m-0 text-cinza">Nenhuma palavra de {idioma.nome} ainda. Comece pelo formulário acima.</p>
+              )}
+              {doIdioma.length > 0 && lista.length === 0 && <p className="m-0 text-cinza">Nenhuma palavra encontrada para "{busca}".</p>}
+            </>
+          )}
         </section>
 
         <div className="min-w-0 flex-[1_1_300px]">
@@ -135,10 +227,7 @@ function CartaoMeta({ idioma, meta, semana }: { idioma: Idioma; meta?: MetaIdiom
   const salvar = useMutation({
     mutationFn: () => api.alterarIdioma(idioma.id, { meta_semanal: Number(valor) }),
     onSuccess: () =>
-      Promise.all([
-        cliente.invalidateQueries({ queryKey: ['idiomas'] }),
-        cliente.invalidateQueries({ queryKey: ['metas'] }),
-      ]),
+      Promise.all([cliente.invalidateQueries({ queryKey: ['idiomas'] }), cliente.invalidateQueries({ queryKey: ['metas'] })]),
   })
 
   const feitas = meta?.feitas ?? 0
@@ -158,18 +247,26 @@ function CartaoMeta({ idioma, meta, semana }: { idioma: Idioma; meta?: MetaIdiom
         <p className="m-0">
           {alvo > 0 ? (
             <>
-              <b className="mr-1.5 font-titulo text-numero font-extrabold text-coral-escuro">{feitas} de {alvo}</b>
-              <span className="text-cinza">{batida ? 'meta batida' : 'palavras novas'} na semana de {semana}</span>
+              <b className="mr-1.5 font-titulo text-numero font-extrabold text-coral-escuro">
+                {feitas} de {alvo}
+              </b>
+              <span className="text-cinza">
+                {batida ? 'meta batida' : 'palavras novas'} na semana de {semana}
+              </span>
             </>
           ) : (
             <>
               <b className="mr-1.5 font-titulo text-numero font-extrabold text-coral-escuro">{feitas}</b>
-              <span className="text-cinza">{feitas === 1 ? 'palavra nova' : 'palavras novas'} na semana de {semana} · sem meta definida</span>
+              <span className="text-cinza">
+                {feitas === 1 ? 'palavra nova' : 'palavras novas'} na semana de {semana} · sem meta definida
+              </span>
             </>
           )}
         </p>
         <form onSubmit={enviar} className="flex items-center gap-2.5">
-          <label htmlFor="meta-semanal" className="font-semibold whitespace-nowrap">Meta semanal</label>
+          <label htmlFor="meta-semanal" className="font-semibold whitespace-nowrap">
+            Meta semanal
+          </label>
           <input
             id="meta-semanal"
             type="number"

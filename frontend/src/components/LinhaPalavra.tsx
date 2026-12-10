@@ -1,12 +1,14 @@
 import { useState, type FormEvent } from 'react'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { api, type Palavra } from '../api'
+import BotaoAudio from './BotaoAudio'
 import { Botao, MensagemErro } from './ui'
 import { classeCampo } from '../estilos'
 
 
 // Uma palavra da lista. Clicando em "Editar", a linha vira um pequeno formulário.
-export default function LinhaPalavra({ palavra, daSemana }: { palavra: Palavra; daSemana: boolean }) {
+// lingua: código da voz (zh-CN, fr-FR); sem ele, a linha fica sem o botão de áudio.
+export default function LinhaPalavra({ palavra, daSemana, lingua }: { palavra: Palavra; daSemana: boolean; lingua?: string | null }) {
   const [editando, setEditando] = useState(false)
   const [termo, setTermo] = useState(palavra.termo)
   const [traducao, setTraducao] = useState(palavra.traducao)
@@ -64,6 +66,7 @@ export default function LinhaPalavra({ palavra, daSemana }: { palavra: Palavra; 
 
   return (
     <li className="flex flex-wrap items-center gap-x-4 gap-y-1.5 border-b border-areia px-1 py-3">
+      {lingua && <BotaoAudio texto={palavra.termo} lingua={lingua} />}
       <span className="flex flex-[1_1_220px] flex-col gap-0.5">
         <span className="flex flex-wrap items-baseline gap-x-2.5">
           <b className="text-secao font-bold">{palavra.termo}</b>

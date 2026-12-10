@@ -1,0 +1,802 @@
+[
+ {
+  "termo": "bonjour",
+  "traducao": "bom dia; olá",
+  "tema": "cumprimentos"
+ },
+ {
+  "termo": "bonsoir",
+  "traducao": "boa noite (ao chegar)",
+  "tema": "cumprimentos"
+ },
+ {
+  "termo": "salut",
+  "traducao": "oi; tchau",
+  "tema": "cumprimentos"
+ },
+ {
+  "termo": "au revoir",
+  "traducao": "tchau; até logo",
+  "tema": "cumprimentos"
+ },
+ {
+  "termo": "merci",
+  "traducao": "obrigado(a)",
+  "tema": "cumprimentos"
+ },
+ {
+  "termo": "s'il vous plaît",
+  "traducao": "por favor (formal)",
+  "tema": "cumprimentos"
+ },
+ {
+  "termo": "s'il te plaît",
+  "traducao": "por favor (informal)",
+  "tema": "cumprimentos"
+ },
+ {
+  "termo": "pardon",
+  "traducao": "desculpe; perdão",
+  "tema": "cumprimentos"
+ },
+ {
+  "termo": "excusez-moi",
+  "traducao": "com licença; desculpe (formal)",
+  "tema": "cumprimentos"
+ },
+ {
+  "termo": "oui",
+  "traducao": "sim",
+  "tema": "cumprimentos"
+ },
+ {
+  "termo": "non",
+  "traducao": "não",
+  "tema": "cumprimentos"
+ },
+ {
+  "termo": "de rien",
+  "traducao": "de nada",
+  "tema": "cumprimentos"
+ },
+ {
+  "termo": "ça va",
+  "traducao": "tudo bem",
+  "tema": "cumprimentos"
+ },
+ {
+  "termo": "enchanté",
+  "traducao": "prazer (em conhecer)",
+  "tema": "cumprimentos"
+ },
+ {
+  "termo": "je",
+  "traducao": "eu",
+  "tema": "pronomes"
+ },
+ {
+  "termo": "tu",
+  "traducao": "você (informal)",
+  "tema": "pronomes"
+ },
+ {
+  "termo": "il",
+  "traducao": "ele",
+  "tema": "pronomes"
+ },
+ {
+  "termo": "elle",
+  "traducao": "ela",
+  "tema": "pronomes"
+ },
+ {
+  "termo": "nous",
+  "traducao": "nós",
+  "tema": "pronomes"
+ },
+ {
+  "termo": "vous",
+  "traducao": "vocês; o senhor, a senhora",
+  "tema": "pronomes"
+ },
+ {
+  "termo": "ils",
+  "traducao": "eles",
+  "tema": "pronomes"
+ },
+ {
+  "termo": "elles",
+  "traducao": "elas",
+  "tema": "pronomes"
+ },
+ {
+  "termo": "qui",
+  "traducao": "quem",
+  "tema": "perguntas"
+ },
+ {
+  "termo": "quoi",
+  "traducao": "o quê",
+  "tema": "perguntas"
+ },
+ {
+  "termo": "où",
+  "traducao": "onde",
+  "tema": "perguntas"
+ },
+ {
+  "termo": "quand",
+  "traducao": "quando",
+  "tema": "perguntas"
+ },
+ {
+  "termo": "comment",
+  "traducao": "como",
+  "tema": "perguntas"
+ },
+ {
+  "termo": "pourquoi",
+  "traducao": "por quê",
+  "tema": "perguntas"
+ },
+ {
+  "termo": "combien",
+  "traducao": "quanto(s)",
+  "tema": "perguntas"
+ },
+ {
+  "termo": "zéro",
+  "traducao": "zero",
+  "tema": "números"
+ },
+ {
+  "termo": "un",
+  "traducao": "um",
+  "tema": "números"
+ },
+ {
+  "termo": "deux",
+  "traducao": "dois",
+  "tema": "números"
+ },
+ {
+  "termo": "trois",
+  "traducao": "três",
+  "tema": "números"
+ },
+ {
+  "termo": "quatre",
+  "traducao": "quatro",
+  "tema": "números"
+ },
+ {
+  "termo": "cinq",
+  "traducao": "cinco",
+  "tema": "números"
+ },
+ {
+  "termo": "six",
+  "traducao": "seis",
+  "tema": "números"
+ },
+ {
+  "termo": "sept",
+  "traducao": "sete",
+  "tema": "números"
+ },
+ {
+  "termo": "huit",
+  "traducao": "oito",
+  "tema": "números"
+ },
+ {
+  "termo": "neuf",
+  "traducao": "nove",
+  "tema": "números"
+ },
+ {
+  "termo": "dix",
+  "traducao": "dez",
+  "tema": "números"
+ },
+ {
+  "termo": "vingt",
+  "traducao": "vinte",
+  "tema": "números"
+ },
+ {
+  "termo": "cent",
+  "traducao": "cem",
+  "tema": "números"
+ },
+ {
+  "termo": "la famille",
+  "traducao": "a família",
+  "tema": "família e pessoas"
+ },
+ {
+  "termo": "le père",
+  "traducao": "o pai",
+  "tema": "família e pessoas"
+ },
+ {
+  "termo": "la mère",
+  "traducao": "a mãe",
+  "tema": "família e pessoas"
+ },
+ {
+  "termo": "le frère",
+  "traducao": "o irmão",
+  "tema": "família e pessoas"
+ },
+ {
+  "termo": "la sœur",
+  "traducao": "a irmã",
+  "tema": "família e pessoas"
+ },
+ {
+  "termo": "le fils",
+  "traducao": "o filho",
+  "tema": "família e pessoas"
+ },
+ {
+  "termo": "la fille",
+  "traducao": "a filha; a menina",
+  "tema": "família e pessoas"
+ },
+ {
+  "termo": "l'enfant",
+  "traducao": "a criança",
+  "tema": "família e pessoas"
+ },
+ {
+  "termo": "l'ami",
+  "traducao": "o amigo",
+  "tema": "família e pessoas"
+ },
+ {
+  "termo": "l'amie",
+  "traducao": "a amiga",
+  "tema": "família e pessoas"
+ },
+ {
+  "termo": "l'homme",
+  "traducao": "o homem",
+  "tema": "família e pessoas"
+ },
+ {
+  "termo": "la femme",
+  "traducao": "a mulher; a esposa",
+  "tema": "família e pessoas"
+ },
+ {
+  "termo": "le jour",
+  "traducao": "o dia",
+  "tema": "tempo"
+ },
+ {
+  "termo": "la semaine",
+  "traducao": "a semana",
+  "tema": "tempo"
+ },
+ {
+  "termo": "le mois",
+  "traducao": "o mês",
+  "tema": "tempo"
+ },
+ {
+  "termo": "l'année",
+  "traducao": "o ano",
+  "tema": "tempo"
+ },
+ {
+  "termo": "aujourd'hui",
+  "traducao": "hoje",
+  "tema": "tempo"
+ },
+ {
+  "termo": "demain",
+  "traducao": "amanhã",
+  "tema": "tempo"
+ },
+ {
+  "termo": "hier",
+  "traducao": "ontem",
+  "tema": "tempo"
+ },
+ {
+  "termo": "maintenant",
+  "traducao": "agora",
+  "tema": "tempo"
+ },
+ {
+  "termo": "le matin",
+  "traducao": "a manhã",
+  "tema": "tempo"
+ },
+ {
+  "termo": "le soir",
+  "traducao": "a noite (fim do dia)",
+  "tema": "tempo"
+ },
+ {
+  "termo": "l'heure",
+  "traducao": "a hora",
+  "tema": "tempo"
+ },
+ {
+  "termo": "lundi",
+  "traducao": "segunda-feira",
+  "tema": "tempo"
+ },
+ {
+  "termo": "samedi",
+  "traducao": "sábado",
+  "tema": "tempo"
+ },
+ {
+  "termo": "dimanche",
+  "traducao": "domingo",
+  "tema": "tempo"
+ },
+ {
+  "termo": "le pain",
+  "traducao": "o pão",
+  "tema": "comida"
+ },
+ {
+  "termo": "l'eau",
+  "traducao": "a água",
+  "tema": "comida"
+ },
+ {
+  "termo": "le café",
+  "traducao": "o café",
+  "tema": "comida"
+ },
+ {
+  "termo": "le thé",
+  "traducao": "o chá",
+  "tema": "comida"
+ },
+ {
+  "termo": "le lait",
+  "traducao": "o leite",
+  "tema": "comida"
+ },
+ {
+  "termo": "le fromage",
+  "traducao": "o queijo",
+  "tema": "comida"
+ },
+ {
+  "termo": "la viande",
+  "traducao": "a carne",
+  "tema": "comida"
+ },
+ {
+  "termo": "le poisson",
+  "traducao": "o peixe",
+  "tema": "comida"
+ },
+ {
+  "termo": "la pomme",
+  "traducao": "a maçã",
+  "tema": "comida"
+ },
+ {
+  "termo": "le vin",
+  "traducao": "o vinho",
+  "tema": "comida"
+ },
+ {
+  "termo": "le petit-déjeuner",
+  "traducao": "o café da manhã",
+  "tema": "comida"
+ },
+ {
+  "termo": "le déjeuner",
+  "traducao": "o almoço",
+  "tema": "comida"
+ },
+ {
+  "termo": "le dîner",
+  "traducao": "o jantar",
+  "tema": "comida"
+ },
+ {
+  "termo": "le restaurant",
+  "traducao": "o restaurante",
+  "tema": "comida"
+ },
+ {
+  "termo": "la maison",
+  "traducao": "a casa",
+  "tema": "casa e objetos"
+ },
+ {
+  "termo": "l'appartement",
+  "traducao": "o apartamento",
+  "tema": "casa e objetos"
+ },
+ {
+  "termo": "la chambre",
+  "traducao": "o quarto",
+  "tema": "casa e objetos"
+ },
+ {
+  "termo": "la table",
+  "traducao": "a mesa",
+  "tema": "casa e objetos"
+ },
+ {
+  "termo": "la chaise",
+  "traducao": "a cadeira",
+  "tema": "casa e objetos"
+ },
+ {
+  "termo": "le lit",
+  "traducao": "a cama",
+  "tema": "casa e objetos"
+ },
+ {
+  "termo": "la porte",
+  "traducao": "a porta",
+  "tema": "casa e objetos"
+ },
+ {
+  "termo": "la fenêtre",
+  "traducao": "a janela",
+  "tema": "casa e objetos"
+ },
+ {
+  "termo": "le livre",
+  "traducao": "o livro",
+  "tema": "casa e objetos"
+ },
+ {
+  "termo": "le téléphone",
+  "traducao": "o telefone",
+  "tema": "casa e objetos"
+ },
+ {
+  "termo": "la voiture",
+  "traducao": "o carro",
+  "tema": "casa e objetos"
+ },
+ {
+  "termo": "l'argent",
+  "traducao": "o dinheiro",
+  "tema": "casa e objetos"
+ },
+ {
+  "termo": "la ville",
+  "traducao": "a cidade",
+  "tema": "lugares"
+ },
+ {
+  "termo": "la rue",
+  "traducao": "a rua",
+  "tema": "lugares"
+ },
+ {
+  "termo": "l'école",
+  "traducao": "a escola",
+  "tema": "lugares"
+ },
+ {
+  "termo": "le travail",
+  "traducao": "o trabalho",
+  "tema": "lugares"
+ },
+ {
+  "termo": "la gare",
+  "traducao": "a estação de trem",
+  "tema": "lugares"
+ },
+ {
+  "termo": "l'hôpital",
+  "traducao": "o hospital",
+  "tema": "lugares"
+ },
+ {
+  "termo": "le magasin",
+  "traducao": "a loja",
+  "tema": "lugares"
+ },
+ {
+  "termo": "la banque",
+  "traducao": "o banco",
+  "tema": "lugares"
+ },
+ {
+  "termo": "le pays",
+  "traducao": "o país",
+  "tema": "lugares"
+ },
+ {
+  "termo": "la France",
+  "traducao": "a França",
+  "tema": "lugares"
+ },
+ {
+  "termo": "être",
+  "traducao": "ser; estar",
+  "tema": "verbos"
+ },
+ {
+  "termo": "avoir",
+  "traducao": "ter",
+  "tema": "verbos"
+ },
+ {
+  "termo": "aller",
+  "traducao": "ir",
+  "tema": "verbos"
+ },
+ {
+  "termo": "faire",
+  "traducao": "fazer",
+  "tema": "verbos"
+ },
+ {
+  "termo": "venir",
+  "traducao": "vir",
+  "tema": "verbos"
+ },
+ {
+  "termo": "vouloir",
+  "traducao": "querer",
+  "tema": "verbos"
+ },
+ {
+  "termo": "pouvoir",
+  "traducao": "poder",
+  "tema": "verbos"
+ },
+ {
+  "termo": "savoir",
+  "traducao": "saber",
+  "tema": "verbos"
+ },
+ {
+  "termo": "parler",
+  "traducao": "falar",
+  "tema": "verbos"
+ },
+ {
+  "termo": "manger",
+  "traducao": "comer",
+  "tema": "verbos"
+ },
+ {
+  "termo": "boire",
+  "traducao": "beber",
+  "tema": "verbos"
+ },
+ {
+  "termo": "aimer",
+  "traducao": "amar; gostar de",
+  "tema": "verbos"
+ },
+ {
+  "termo": "habiter",
+  "traducao": "morar",
+  "tema": "verbos"
+ },
+ {
+  "termo": "travailler",
+  "traducao": "trabalhar",
+  "tema": "verbos"
+ },
+ {
+  "termo": "étudier",
+  "traducao": "estudar",
+  "tema": "verbos"
+ },
+ {
+  "termo": "lire",
+  "traducao": "ler",
+  "tema": "verbos"
+ },
+ {
+  "termo": "écrire",
+  "traducao": "escrever",
+  "tema": "verbos"
+ },
+ {
+  "termo": "voir",
+  "traducao": "ver",
+  "tema": "verbos"
+ },
+ {
+  "termo": "regarder",
+  "traducao": "olhar; assistir",
+  "tema": "verbos"
+ },
+ {
+  "termo": "écouter",
+  "traducao": "escutar; ouvir",
+  "tema": "verbos"
+ },
+ {
+  "termo": "acheter",
+  "traducao": "comprar",
+  "tema": "verbos"
+ },
+ {
+  "termo": "dormir",
+  "traducao": "dormir",
+  "tema": "verbos"
+ },
+ {
+  "termo": "prendre",
+  "traducao": "pegar; tomar",
+  "tema": "verbos"
+ },
+ {
+  "termo": "comprendre",
+  "traducao": "entender",
+  "tema": "verbos"
+ },
+ {
+  "termo": "grand",
+  "traducao": "grande; alto",
+  "tema": "adjetivos"
+ },
+ {
+  "termo": "petit",
+  "traducao": "pequeno",
+  "tema": "adjetivos"
+ },
+ {
+  "termo": "bon",
+  "traducao": "bom",
+  "tema": "adjetivos"
+ },
+ {
+  "termo": "mauvais",
+  "traducao": "ruim",
+  "tema": "adjetivos"
+ },
+ {
+  "termo": "beau",
+  "traducao": "bonito",
+  "tema": "adjetivos"
+ },
+ {
+  "termo": "nouveau",
+  "traducao": "novo",
+  "tema": "adjetivos"
+ },
+ {
+  "termo": "vieux",
+  "traducao": "velho",
+  "tema": "adjetivos"
+ },
+ {
+  "termo": "chaud",
+  "traducao": "quente",
+  "tema": "adjetivos"
+ },
+ {
+  "termo": "froid",
+  "traducao": "frio",
+  "tema": "adjetivos"
+ },
+ {
+  "termo": "content",
+  "traducao": "contente; feliz",
+  "tema": "adjetivos"
+ },
+ {
+  "termo": "fatigué",
+  "traducao": "cansado",
+  "tema": "adjetivos"
+ },
+ {
+  "termo": "facile",
+  "traducao": "fácil",
+  "tema": "adjetivos"
+ },
+ {
+  "termo": "difficile",
+  "traducao": "difícil",
+  "tema": "adjetivos"
+ },
+ {
+  "termo": "cher",
+  "traducao": "caro",
+  "tema": "adjetivos"
+ },
+ {
+  "termo": "important",
+  "traducao": "importante",
+  "tema": "adjetivos"
+ },
+ {
+  "termo": "prêt",
+  "traducao": "pronto",
+  "tema": "adjetivos"
+ },
+ {
+  "termo": "rouge",
+  "traducao": "vermelho",
+  "tema": "cores"
+ },
+ {
+  "termo": "bleu",
+  "traducao": "azul",
+  "tema": "cores"
+ },
+ {
+  "termo": "vert",
+  "traducao": "verde",
+  "tema": "cores"
+ },
+ {
+  "termo": "blanc",
+  "traducao": "branco",
+  "tema": "cores"
+ },
+ {
+  "termo": "noir",
+  "traducao": "preto",
+  "tema": "cores"
+ },
+ {
+  "termo": "jaune",
+  "traducao": "amarelo",
+  "tema": "cores"
+ },
+ {
+  "termo": "et",
+  "traducao": "e",
+  "tema": "palavras úteis"
+ },
+ {
+  "termo": "mais",
+  "traducao": "mas",
+  "tema": "palavras úteis"
+ },
+ {
+  "termo": "avec",
+  "traducao": "com",
+  "tema": "palavras úteis"
+ },
+ {
+  "termo": "sans",
+  "traducao": "sem",
+  "tema": "palavras úteis"
+ },
+ {
+  "termo": "dans",
+  "traducao": "em; dentro de",
+  "tema": "palavras úteis"
+ },
+ {
+  "termo": "très",
+  "traducao": "muito (antes de adjetivo)",
+  "tema": "palavras úteis"
+ },
+ {
+  "termo": "beaucoup",
+  "traducao": "muito; bastante",
+  "tema": "palavras úteis"
+ },
+ {
+  "termo": "aussi",
+  "traducao": "também",
+  "tema": "palavras úteis"
+ },
+ {
+  "termo": "ici",
+  "traducao": "aqui",
+  "tema": "palavras úteis"
+ },
+ {
+  "termo": "là",
+  "traducao": "lá; ali",
+  "tema": "palavras úteis"
+ }
+]

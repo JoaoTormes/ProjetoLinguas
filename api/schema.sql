@@ -57,6 +57,29 @@ CREATE UNIQUE INDEX IF NOT EXISTS palavra_unica ON palavra (idioma_id, lower(ter
 -- Acelera a contagem de palavras da semana.
 CREATE INDEX IF NOT EXISTS palavra_criada_em ON palavra (criada_em);
 
+-- ---------- Fase 8: catálogo do HSK ----------
+-- Dado de REFERÊNCIA (a "biblioteca"): vem do arquivo dados/hsk/ e não conta para a meta.
+-- O que você aprendeu de fato continua na tabela palavra (a "estante").
+CREATE TABLE IF NOT EXISTS hsk (
+    id       INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    hanzi    TEXT     NOT NULL,
+    pinyin   TEXT     NOT NULL,
+    traducao TEXT     NOT NULL CHECK (length(traducao) <= 200),
+    nivel    SMALLINT NOT NULL CHECK (nivel BETWEEN 1 AND 6),
+    UNIQUE (hanzi, nivel)  -- a mesma palavra não aparece duas vezes no mesmo nível
+);
+
+-- Lista de francês por nível do Quadro Europeu (A1, A2...). Separada do HSK de propósito:
+-- o chinês tem pinyin, o francês tem tema; cada tabela guarda o que faz sentido para o idioma.
+CREATE TABLE IF NOT EXISTS lista_frances (
+    id       INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    termo    TEXT NOT NULL,  -- substantivos com artigo: "le livre", "la maison"
+    traducao TEXT NOT NULL CHECK (length(traducao) <= 200),
+    tema     TEXT NOT NULL,
+    nivel    TEXT NOT NULL CHECK (nivel IN ('A1', 'A2', 'B1', 'B2', 'C1', 'C2')),
+    UNIQUE (termo, nivel)
+);
+
 -- Atividades padrão, só se a tabela estiver vazia (um backup importado pode ter as suas).
 INSERT INTO atividade (nome, ordem)
 SELECT nome, ordem
