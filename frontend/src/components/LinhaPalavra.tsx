@@ -1,9 +1,9 @@
 import { useState, type FormEvent } from 'react'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { api, type Palavra } from '../api'
+import { Botao, MensagemErro } from './ui'
+import { classeCampo } from '../estilos'
 
-const campo = 'min-h-11 rounded-[10px] border border-borda bg-creme px-3 text-base text-tinta'
-const botaoLeve = 'min-h-10 cursor-pointer rounded-[10px] border border-borda bg-white px-3 text-sm font-bold text-tinta hover:border-cinza'
 
 // Uma palavra da lista. Clicando em "Editar", a linha vira um pequeno formulário.
 export default function LinhaPalavra({ palavra, daSemana }: { palavra: Palavra; daSemana: boolean }) {
@@ -48,36 +48,38 @@ export default function LinhaPalavra({ palavra, daSemana }: { palavra: Palavra; 
   if (editando) {
     return (
       <li className="border-b border-areia py-3">
-        <form onSubmit={enviar} className="flex flex-wrap gap-2">
-          <input aria-label="Palavra" className={`${campo} flex-[1_1_160px]`} value={termo} maxLength={80} required onChange={(e) => setTermo(e.target.value)} />
-          <input aria-label="Tradução" className={`${campo} flex-[1_1_160px]`} value={traducao} maxLength={200} onChange={(e) => setTraducao(e.target.value)} />
-          <input aria-label="Pronúncia ou nota" className={`${campo} flex-[1_1_140px]`} value={nota} maxLength={500} placeholder="Pronúncia ou nota" onChange={(e) => setNota(e.target.value)} />
-          <button type="submit" disabled={salvar.isPending} className="min-h-11 cursor-pointer rounded-[10px] border-0 bg-marinho px-4 font-bold text-white disabled:cursor-wait">
+        <form onSubmit={enviar} className="grid gap-2 sm:grid-cols-2 xl:grid-cols-[1.2fr_1fr_1fr_auto_auto]">
+          <input aria-label="Palavra" className={classeCampo} value={termo} maxLength={80} required onChange={(e) => setTermo(e.target.value)} />
+          <input aria-label="Tradução" className={classeCampo} value={traducao} maxLength={200} onChange={(e) => setTraducao(e.target.value)} />
+          <input aria-label="Pronúncia ou nota" className={classeCampo} value={nota} maxLength={500} placeholder="Pronúncia ou nota" onChange={(e) => setNota(e.target.value)} />
+          <Botao type="submit" variante="primario" disabled={salvar.isPending}>
             {salvar.isPending ? 'Salvando...' : 'Salvar'}
-          </button>
-          <button type="button" onClick={cancelar} className={botaoLeve}>Cancelar</button>
+          </Botao>
+          <Botao onClick={cancelar}>Cancelar</Botao>
         </form>
-        {salvar.error && <p role="alert" className="m-0 mt-2 font-semibold text-coral-escuro">{salvar.error.message}</p>}
+        {salvar.error && <div className="mt-2"><MensagemErro>{salvar.error.message}</MensagemErro></div>}
       </li>
     )
   }
 
   return (
     <li className="flex flex-wrap items-center gap-x-4 gap-y-1.5 border-b border-areia px-1 py-3">
-      <span className="flex flex-[1_1_220px] flex-wrap items-baseline gap-x-3 gap-y-0.5">
-        <b className="text-xl font-bold">{palavra.termo}</b>
-        {palavra.nota && <span className="text-sm text-cinza">{palavra.nota}</span>}
-        <span>{palavra.traducao}</span>
+      <span className="flex flex-[1_1_220px] flex-col gap-0.5">
+        <span className="flex flex-wrap items-baseline gap-x-2.5">
+          <b className="text-secao font-bold">{palavra.termo}</b>
+          {palavra.nota && <span className="text-sm text-cinza">{palavra.nota}</span>}
+        </span>
+        {palavra.traducao && <span className="text-tinta">{palavra.traducao}</span>}
       </span>
-      {daSemana && <span className="rounded-full bg-[#fff1ee] px-2.5 py-0.5 text-[13px] font-bold text-coral-escuro">nesta semana</span>}
+      {daSemana && <span className="rounded-full bg-[#fff1ee] px-2.5 py-0.5 text-xs font-bold text-coral-escuro">nesta semana</span>}
       <span className="text-sm whitespace-nowrap text-cinza" title={palavra.criada_em}>{dia}/{mes}/{ano.slice(2)}</span>
-      <span className="flex gap-1.5">
-        <button type="button" onClick={() => setEditando(true)} className={botaoLeve} aria-label={`Editar ${palavra.termo}`}>Editar</button>
-        <button type="button" onClick={remover} disabled={apagar.isPending} className={botaoLeve} aria-label={`Remover ${palavra.termo}`}>
-          {apagar.isPending ? '...' : 'Remover'}
-        </button>
+      <span className="flex gap-1">
+        <Botao tamanho="p" variante="fantasma" onClick={() => setEditando(true)} aria-label={`Editar ${palavra.termo}`}>Editar</Botao>
+        <Botao tamanho="p" variante="fantasma" onClick={remover} disabled={apagar.isPending} aria-label={`Remover ${palavra.termo}`}>
+          {apagar.isPending ? 'Removendo...' : 'Remover'}
+        </Botao>
       </span>
-      {apagar.error && <p role="alert" className="m-0 w-full font-semibold text-coral-escuro">{apagar.error.message}</p>}
+      {apagar.error && <div className="w-full"><MensagemErro>{apagar.error.message}</MensagemErro></div>}
     </li>
   )
 }

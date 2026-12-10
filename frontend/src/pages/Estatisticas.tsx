@@ -1,20 +1,43 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { api, type Idioma } from '../api'
 import { paraISO, segundaDaSemana, somarDias } from '../datas'
-import { Cartao, Carregando, Erro } from '../components/ui'
+import { Cartao, Carregando, Erro, TituloPagina } from '../components/ui'
 
 // Observação: o checklist não grava minutos, então as estatísticas contam ATIVIDADES marcadas.
+// Regras de gráfico seguidas aqui (skill dataviz): barras de até 24px, 2px entre pedaços empilhados,
+// canto arredondado só na ponta, grade finíssima, rótulo só onde importa, tabela como alternativa.
 
 const dataCurta = (iso: string) => iso.slice(8) + '/' + iso.slice(5, 7)
 const plural = (n: number, um: string, varios: string) => `${n} ${n === 1 ? um : varios}`
+const VERDE = '#2e7d4f' // só para "subiu" (status bom), sempre com seta e texto
 
-function Numero({ valor, rotulo, detalhe }: { valor: string; rotulo: string; detalhe: string }) {
+// Escala do eixo: passo "redondo" (1, 2, 5, 10...) com no máximo 4 divisões.
+function escala(maximo: number) {
+  const passo = [1, 2, 5, 10, 20, 50, 100].find((p) => maximo / p <= 4) ?? 200
+  const topo = Math.max(passo, Math.ceil(maximo / passo) * passo)
+  return { topo, marcas: Array.from({ length: topo / passo + 1 }, (_, i) => i * passo) }
+}
+
+function Variacao({ diferenca }: { diferenca: number }) {
+  if (diferenca === 0) return <span className="text-sm text-cinza">igual às 4 semanas anteriores</span>
+  const subiu = diferenca > 0
   return (
-    <div className="rounded-2xl border border-borda bg-white px-5 py-4.5">
-      <div className="font-titulo text-[34px] leading-tight font-extrabold">{valor}</div>
-      <div className="text-cinza">{rotulo}</div>
-      <div className="mt-1 text-sm font-bold text-marinho">{detalhe}</div>
+    <span className="inline-flex items-center gap-1 text-sm text-tinta">
+      <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" style={{ color: subiu ? VERDE : '#c4483a' }}>
+        <path d={subiu ? 'M6 1.5l4.5 7h-9z' : 'M6 10.5l4.5-7h-9z'} fill="currentColor" />
+      </svg>
+      <b>{Math.abs(diferenca)}</b> {subiu ? 'a mais' : 'a menos'} que nas 4 anteriores
+    </span>
+  )
+}
+
+function Numero({ valor, rotulo, detalhe }: { valor: string; rotulo: string; detalhe: ReactNode }) {
+  return (
+    <div className="flex flex-col gap-1 bg-white px-5 py-4">
+      <span className="text-sm text-cinza">{rotulo}</span>
+      <span className="font-titulo text-numero font-extrabold">{valor}</span>
+      <span className="text-sm text-cinza">{detalhe}</span>
     </div>
   )
 }
@@ -37,7 +60,7 @@ export default function Estatisticas() {
   const streak = useQuery({ queryKey: ['streak'], queryFn: api.streak })
 
   const [filtro, setFiltro] = useState<number | 'todos'>('todos')
-  const [emFoco, setEmFoco] = useState<number | null>(null) // semana com o mouse em cima
+  const [emFoco, setEmFoco] = useState<number | null>(null) // semana com o mouse (ou o foco do teclado) em cima
 
   const falhou = [idiomas, atividades, registros, palavras, streak].find((c) => c.error)?.error
   if (falhou) return <Erro erro={falhou} />
@@ -76,104 +99,139 @@ export default function Estatisticas() {
     const partes = visiveis.map((i) => ({ idioma: i, n: daSemana.filter((r) => r.idioma_id === i.id).length }))
     return { seg, partes, total: daSemana.length }
   })
-  const maximo = Math.max(1, ...colunas.map((c) => c.total))
-  const ALTURA = 190 // px da barra mais alta
+  const maior = Math.max(0, ...colunas.map((c) => c.total))
+  const { topo, marcas } = escala(Math.max(1, maior))
+  const indiceRecorde = maior > 0 ? colunas.findIndex((c) => c.total === maior) : -1
 
   const recentesFiltrados = filtrados.filter((r) => r.data >= inicio28)
   const porAtividade = atividades.data
     .map((a) => ({ nome: a.nome, n: recentesFiltrados.filter((r) => r.atividade_id === a.id).length }))
     .sort((x, y) => y.n - x.n)
   const maiorAtividade = Math.max(1, porAtividade[0]?.n ?? 0)
-  const topo = porAtividade[0]
-  const fundo = porAtividade[porAtividade.length - 1]
+  const primeiraAtividade = porAtividade[0]
+  const ultimaAtividade = porAtividade[porAtividade.length - 1]
 
-  const botaoFiltro = (ativo: boolean) =>
-    `min-h-10 cursor-pointer rounded-full border px-3.5 text-sm font-semibold ${ativo ? 'border-marinho bg-marinho text-white' : 'border-borda bg-white text-tinta'}`
+  const pilula = (ativo: boolean) =>
+    `inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full border px-3.5 text-sm font-semibold transition-colors ${
+      ativo ? 'border-marinho bg-marinho text-white' : 'border-borda bg-white text-tinta hover:border-cinza'
+    }`
 
   return (
     <>
-      <h1 className="m-0 max-w-[820px] font-titulo text-[40px] leading-tight font-extrabold tracking-tight text-balance">{manchete}</h1>
+      <div className="max-w-[860px]">
+        <TituloPagina>{manchete}</TituloPagina>
+      </div>
 
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-4">
-        <Numero
-          valor={String(ultimas4.length)}
-          rotulo="atividades nas últimas 4 semanas"
-          detalhe={diferenca === 0 ? 'igual às 4 anteriores' : `${diferenca > 0 ? '+' : '−'}${Math.abs(diferenca)} que nas 4 anteriores`}
-        />
-        <Numero valor={`${diasEstudados} de 28`} rotulo="dias estudados" detalhe={`recorde de streak: ${streak.data.recorde}`} />
-        <Numero valor={String(palavrasNovas.length)} rotulo="palavras novas em 4 semanas" detalhe={novasPorIdioma || 'nenhuma ainda'} />
+      {/* Faixa de números: gap-px sobre fundo bege desenha as linhas finas entre eles */}
+      <div className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-borda bg-borda sm:grid-cols-2 lg:grid-cols-4">
+        <Numero valor={String(ultimas4.length)} rotulo="Atividades em 4 semanas" detalhe={<Variacao diferenca={diferenca} />} />
+        <Numero valor={`${diasEstudados} de 28`} rotulo="Dias estudados" detalhe={<>recorde de streak: <b className="text-tinta">{streak.data.recorde}</b></>} />
+        <Numero valor={String(palavrasNovas.length)} rotulo="Palavras novas em 4 semanas" detalhe={novasPorIdioma || 'nenhuma ainda'} />
         <Numero
           valor={String(palavras.data.length)}
-          rotulo="palavras no vocabulário"
-          detalhe={plural(new Set(palavras.data.map((p) => p.idioma_id)).size, 'idioma', 'idiomas')}
+          rotulo="Palavras no vocabulário"
+          detalhe={`em ${plural(new Set(palavras.data.map((p) => p.idioma_id)).size, 'idioma', 'idiomas')}`}
         />
       </div>
 
       {/* Filtro: uma linha, acima dos dois gráficos, vale para ambos */}
       {comDados.length > 1 && (
-        <div className="flex flex-wrap items-center gap-1.5" aria-label="Filtrar gráficos por idioma">
-          <span className="mr-1 font-semibold">Mostrar:</span>
-          <button type="button" aria-pressed={filtro === 'todos'} onClick={() => setFiltro('todos')} className={botaoFiltro(filtro === 'todos')}>Todos</button>
+        <div role="group" aria-label="Filtrar gráficos por idioma" className="flex flex-wrap items-center gap-2">
+          <span className="mr-1 text-sm font-semibold text-cinza">Mostrar</span>
+          <button type="button" aria-pressed={filtro === 'todos'} onClick={() => setFiltro('todos')} className={pilula(filtro === 'todos')}>Todos</button>
           {comDados.map((i) => (
-            <button key={i.id} type="button" aria-pressed={filtro === i.id} onClick={() => setFiltro(i.id)} className={botaoFiltro(filtro === i.id)}>
+            <button key={i.id} type="button" aria-pressed={filtro === i.id} onClick={() => setFiltro(i.id)} className={pilula(filtro === i.id)}>
+              <span className="size-2.5 rounded-full" style={{ background: i.cor, boxShadow: filtro === i.id ? '0 0 0 2px #fff' : undefined }} />
               {i.nome}
             </button>
           ))}
         </div>
       )}
 
-      <div className="flex flex-wrap items-stretch gap-6">
-        {/* ---------- Atividades por semana (barras empilhadas por idioma) ---------- */}
-        <section aria-label="Atividades por semana" className="flex min-w-0 flex-[999_1_560px] flex-col gap-4 rounded-[18px] border border-borda bg-white p-6">
-          <h2 className="m-0 font-titulo text-[22px] font-bold">
+      <div className="grid items-stretch gap-6 lg:grid-cols-[1.6fr_1fr]">
+        {/* ---------- Atividades por semana ---------- */}
+        <section aria-label="Atividades por semana" className="flex min-w-0 flex-col gap-4 rounded-2xl border border-borda bg-white p-5 md:p-6">
+          <h2 className="m-0 font-titulo text-secao font-bold">
             Atividades por semana{visiveis.length === 1 ? ` · ${visiveis[0].nome}` : ''}
           </h2>
 
-          <div className="relative grid grid-cols-8 items-end gap-2.5 border-b border-[#cfc6b6]" style={{ height: ALTURA + 30 }}>
-            {colunas.map((c, k) => (
-              <div
-                key={c.seg}
-                tabIndex={0}
-                aria-label={`Semana de ${dataCurta(c.seg)}: ${plural(c.total, 'atividade', 'atividades')}`}
-                onMouseEnter={() => setEmFoco(k)}
-                onMouseLeave={() => setEmFoco(null)}
-                onFocus={() => setEmFoco(k)}
-                onBlur={() => setEmFoco(null)}
-                className="relative flex h-full flex-col items-stretch justify-end outline-offset-4"
-              >
-                {c.total > 0 && <span className="mb-1 text-center text-[13px] font-bold">{c.total}</span>}
-                {/* flex-col-reverse: o primeiro idioma fica embaixo; gap de 2px separa os pedaços */}
-                <div className="mx-auto flex w-full max-w-11 flex-col-reverse gap-0.5">
-                  {c.partes.filter((p) => p.n > 0).map((p, j, lista) => (
-                    <div
-                      key={p.idioma.id}
-                      style={{ height: (p.n / maximo) * ALTURA, background: p.idioma.cor }}
-                      className={j === lista.length - 1 ? 'rounded-t-[4px]' : ''}
-                    />
-                  ))}
-                </div>
+          <div className="grid min-h-[240px] flex-1 grid-cols-[2rem_1fr] grid-rows-[1fr_auto] gap-x-2">
+            {/* Eixo vertical: números redondos */}
+            <div className="relative" aria-hidden="true">
+              {marcas.map((m) => (
+                <span key={m} className="absolute right-0 translate-y-1/2 text-xs text-cinza tabular-nums" style={{ bottom: `${(m / topo) * 100}%` }}>
+                  {m}
+                </span>
+              ))}
+            </div>
 
-                {emFoco === k && (
-                  <div role="tooltip" className="absolute bottom-full left-1/2 z-10 mb-1 w-max -translate-x-1/2 rounded-lg bg-tinta px-3 py-2 text-sm text-white shadow-lg">
-                    <b>Semana de {dataCurta(c.seg)}</b>
-                    {c.partes.map((p) => (
-                      <div key={p.idioma.id} className="flex items-center gap-1.5">
-                        <span className="size-2.5 rounded-sm" style={{ background: p.idioma.cor }} />
-                        {p.idioma.nome}: {p.n}
+            {/* Área do gráfico: grade fina + colunas */}
+            <div className="relative">
+              {marcas.map((m) => (
+                <div key={m} className={`absolute inset-x-0 h-px ${m === 0 ? 'bg-[#cfc6b6]' : 'bg-areia'}`} style={{ bottom: `${(m / topo) * 100}%` }} />
+              ))}
+              <div className="absolute inset-0 grid grid-cols-8">
+                {colunas.map((c, k) => {
+                  const altura = (c.total / topo) * 100
+                  const rotular = c.total > 0 && (k === 7 || k === indiceRecorde)
+                  return (
+                    <div
+                      key={c.seg}
+                      tabIndex={0}
+                      aria-label={`Semana de ${dataCurta(c.seg)}: ${plural(c.total, 'atividade', 'atividades')}`}
+                      onMouseEnter={() => setEmFoco(k)}
+                      onMouseLeave={() => setEmFoco(null)}
+                      onFocus={() => setEmFoco(k)}
+                      onBlur={() => setEmFoco(null)}
+                      className={`relative h-full rounded-md outline-offset-2 ${emFoco === k ? 'bg-creme' : ''}`}
+                    >
+                      {/* A pilha: altura proporcional ao total; cada idioma cresce na proporção da sua parte */}
+                      <div className="absolute bottom-0 left-1/2 flex w-6 -translate-x-1/2 flex-col-reverse gap-0.5" style={{ height: `${altura}%` }}>
+                        {c.partes.filter((p) => p.n > 0).map((p, j, lista) => (
+                          <div
+                            key={p.idioma.id}
+                            className={j === lista.length - 1 ? 'rounded-t-[4px]' : ''}
+                            style={{ flexGrow: p.n, flexBasis: 0, background: p.idioma.cor }}
+                          />
+                        ))}
                       </div>
-                    ))}
-                    {c.partes.length === 0 && <div>Nenhuma atividade</div>}
-                  </div>
-                )}
+                      {rotular && (
+                        <span className="absolute left-1/2 -translate-x-1/2 text-sm font-bold" style={{ bottom: `calc(${altura}% + 4px)` }}>
+                          {c.total}
+                        </span>
+                      )}
+
+                      {emFoco === k && (
+                        <div role="tooltip" className="absolute bottom-full left-1/2 z-10 mb-2 w-max -translate-x-1/2 rounded-lg bg-tinta px-3 py-2 text-sm text-white shadow-lg">
+                          <b>Semana de {dataCurta(c.seg)}</b>
+                          {c.partes.map((p) => (
+                            <div key={p.idioma.id} className="flex items-center gap-1.5">
+                              <span className="size-2.5 rounded-sm" style={{ background: p.idioma.cor }} />
+                              {p.idioma.nome}: {p.n}
+                            </div>
+                          ))}
+                          {c.partes.length === 0 && <div>Nenhuma atividade</div>}
+                        </div>
+                      )}
+                    </div>
+                  )
+                })}
               </div>
-            ))}
-          </div>
-          <div className="-mt-2 grid grid-cols-8 gap-2.5">
-            {colunas.map((c) => <span key={c.seg} className="text-center text-[13px] text-cinza">{dataCurta(c.seg)}</span>)}
+            </div>
+
+            {/* Eixo horizontal: início de cada semana */}
+            <span />
+            <div className="mt-2 grid grid-cols-8" aria-hidden="true">
+              {colunas.map((c, k) => (
+                <span key={c.seg} className={`text-center text-xs tabular-nums ${k === 7 ? 'font-bold text-tinta' : 'text-cinza'} ${k % 2 === 1 && k !== 7 ? 'max-sm:invisible' : ''}`}>
+                  {k === 7 ? 'esta' : dataCurta(c.seg)}
+                </span>
+              ))}
+            </div>
           </div>
 
           {visiveis.length > 1 && (
-            <div className="flex flex-wrap gap-4.5 text-sm text-cinza">
+            <div className="flex flex-wrap gap-4 text-sm text-cinza">
               {visiveis.map((i) => (
                 <span key={i.id} className="flex items-center gap-1.5">
                   <span className="size-3 rounded-[3px]" style={{ background: i.cor }} />
@@ -186,47 +244,51 @@ export default function Estatisticas() {
 
           <details className="text-sm">
             <summary className="cursor-pointer font-semibold text-marinho">Ver como tabela</summary>
-            <table className="mt-2 w-full border-collapse text-left">
-              <thead>
-                <tr className="border-b border-borda">
-                  <th className="py-1.5 pr-3">Semana de</th>
-                  {visiveis.map((i) => <th key={i.id} className="py-1.5 pr-3">{i.nome}</th>)}
-                  <th className="py-1.5">Total</th>
-                </tr>
-              </thead>
-              <tbody>
-                {colunas.map((c) => (
-                  <tr key={c.seg} className="border-b border-areia">
-                    <td className="py-1.5 pr-3">{dataCurta(c.seg)}</td>
-                    {c.partes.map((p) => <td key={p.idioma.id} className="py-1.5 pr-3">{p.n}</td>)}
-                    <td className="py-1.5 font-bold">{c.total}</td>
+            <div className="overflow-x-auto">
+              <table className="mt-2 w-full border-collapse text-left tabular-nums">
+                <thead>
+                  <tr className="border-b border-borda">
+                    <th className="py-1.5 pr-3 font-semibold">Semana de</th>
+                    {visiveis.map((i) => <th key={i.id} className="py-1.5 pr-3 font-semibold">{i.nome}</th>)}
+                    <th className="py-1.5 font-semibold">Total</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {colunas.map((c) => (
+                    <tr key={c.seg} className="border-b border-areia">
+                      <td className="py-1.5 pr-3">{dataCurta(c.seg)}</td>
+                      {c.partes.map((p) => <td key={p.idioma.id} className="py-1.5 pr-3">{p.n}</td>)}
+                      <td className="py-1.5 font-bold">{c.total}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </details>
         </section>
 
-        {/* ---------- Por atividade (barras horizontais) ---------- */}
-        <div className="min-w-0 flex-[1_1_320px]">
-          <Cartao titulo={topo && topo.n > 0 ? `${topo.nome} é o que você mais faz` : 'Por atividade'}>
-            <p className="m-0 -mt-2 text-sm text-cinza">Vezes que cada atividade foi marcada nas últimas 4 semanas</p>
+        {/* ---------- Por atividade (lista de barras horizontais) ---------- */}
+        <Cartao titulo={primeiraAtividade && primeiraAtividade.n > 0 ? `${primeiraAtividade.nome} é o que você mais faz` : 'Por atividade'}>
+          <p className="m-0 -mt-2 text-sm text-cinza">Vezes que cada atividade foi marcada nas últimas 4 semanas</p>
+          <ul className="m-0 flex list-none flex-col gap-3.5 p-0">
             {porAtividade.map((a) => (
-              <div key={a.nome} className="flex flex-col gap-1" title={`${a.nome}: ${a.n}`}>
-                <div className="flex justify-between gap-3 text-[15px]">
+              <li key={a.nome} className="flex flex-col gap-1.5">
+                <div className="flex justify-between gap-3">
                   <span>{a.nome}</span>
-                  <span className="font-bold whitespace-nowrap">{a.n}</span>
+                  <b className="tabular-nums">{a.n}</b>
                 </div>
-                <div className="h-2.5 rounded-full bg-areia">
-                  <div className="h-full rounded-full bg-marinho" style={{ width: `${(a.n * 100) / maiorAtividade}%` }} />
+                <div className="h-2 rounded-full bg-areia">
+                  {a.n > 0 && <div className="h-full rounded-full bg-marinho" style={{ width: `${(a.n * 100) / maiorAtividade}%` }} />}
                 </div>
-              </div>
+              </li>
             ))}
-            {topo && fundo && topo.n > fundo.n && (
-              <p className="m-0 mt-1 text-sm text-cinza">{fundo.nome} é o que menos aparece: vale tentar encaixar no dia a dia.</p>
-            )}
-          </Cartao>
-        </div>
+          </ul>
+          {primeiraAtividade && ultimaAtividade && primeiraAtividade.n > ultimaAtividade.n && (
+            <p className="m-0 mt-auto border-t border-areia pt-3 text-sm text-cinza">
+              <b className="text-tinta">{ultimaAtividade.nome}</b> é o que menos aparece: vale tentar encaixar no dia a dia.
+            </p>
+          )}
+        </Cartao>
       </div>
     </>
   )

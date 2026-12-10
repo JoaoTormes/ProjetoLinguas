@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { api, type Atividade, type Idioma, type Registro } from '../api'
-import { Cartao } from './ui'
+import { Cartao, MensagemErro, SeletorIdioma } from './ui'
 
 type Props = {
   titulo: string
@@ -10,11 +10,12 @@ type Props = {
   onTrocarIdioma: (id: number) => void
   atividades: Atividade[]
   registros: Registro[] // pode vir com outros dias: o filtro é feito aqui
+  onPrimeiraDoDia?: () => void // chamado quando o dia, que estava vazio, ganha a primeira atividade
 }
 
 // Checklist de um dia: um botão por atividade; clicar marca (POST) ou desmarca (DELETE).
 // Usado na tela Hoje (dia = hoje) e no Calendário (dia escolhido).
-export default function Checklist({ titulo, dia, idioma, ativos, onTrocarIdioma, atividades, registros }: Props) {
+export default function Checklist({ titulo, dia, idioma, ativos, onTrocarIdioma, atividades, registros, onPrimeiraDoDia }: Props) {
   const cliente = useQueryClient()
   const alternar = useMutation({
     mutationFn: async ({ idioma, atividadeId, existente }: { idioma: Idioma; atividadeId: number; existente?: Registro }) => {
@@ -22,11 +23,14 @@ export default function Checklist({ titulo, dia, idioma, ativos, onTrocarIdioma,
       else await api.criarRegistro({ data: dia, idioma_id: idioma.id, atividade_id: atividadeId })
     },
     // Recarrega tudo que depende dos registros: listas de qualquer período e o streak.
-    onSuccess: () =>
-      Promise.all([
+    onSuccess: async (_, { existente }) => {
+      const diaEstavaVazio = !registros.some((r) => r.data === dia)
+      await Promise.all([
         cliente.invalidateQueries({ queryKey: ['registros'] }),
         cliente.invalidateQueries({ queryKey: ['streak'] }),
-      ]),
+      ])
+      if (!existente && diaEstavaVazio) onPrimeiraDoDia?.()
+    },
   })
 
   if (!idioma) {
@@ -44,24 +48,7 @@ export default function Checklist({ titulo, dia, idioma, ativos, onTrocarIdioma,
   return (
     <Cartao titulo={titulo}>
       {ativos.length > 1 && (
-        <div className="flex flex-wrap gap-2" aria-label="Idioma">
-          {ativos.map((i) => (
-            <button
-              key={i.id}
-              type="button"
-              aria-pressed={i.id === idioma.id}
-              onClick={() => onTrocarIdioma(i.id)}
-              className={`flex min-h-11 cursor-pointer items-center gap-2 rounded-full border px-4 font-semibold ${
-                i.id === idioma.id ? 'border-marinho bg-marinho text-white' : 'border-borda bg-white text-tinta'
-              }`}
-            >
-              <span className="size-2.5 rounded-full" style={{ background: i.cor }} />
-              {i.nome}
-              {comRegistro.has(i.id) && <span className="sr-only">(tem atividade marcada)</span>}
-              {comRegistro.has(i.id) && <span aria-hidden="true">✓</span>}
-            </button>
-          ))}
-        </div>
+        <SeletorIdioma idiomas={ativos} atual={idioma.id} onTrocar={onTrocarIdioma} marcados={comRegistro} />
       )}
 
       <ul className="m-0 flex list-none flex-col gap-2.5 p-0">
@@ -97,7 +84,7 @@ export default function Checklist({ titulo, dia, idioma, ativos, onTrocarIdioma,
       <p className="m-0 text-sm text-cinza">
         {feitos.length} de {atividades.length} feitas em {idioma.nome}
       </p>
-      {alternar.error && <p role="alert" className="m-0 font-semibold text-coral-escuro">Não salvou: {alternar.error.message}</p>}
+      {alternar.error && <MensagemErro>Não salvou: {alternar.error.message}</MensagemErro>}
     </Cartao>
   )
 }

@@ -3,9 +3,9 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { api, type Idioma, type MetaIdioma } from '../api'
 import LinhaPalavra from '../components/LinhaPalavra'
 import Revisao from '../components/Revisao'
-import { BarraProgresso, Carregando, Erro } from '../components/ui'
+import { BarraProgresso, Botao, Carregando, Erro, MensagemErro, SeletorIdioma } from '../components/ui'
+import { classeCampo } from '../estilos'
 
-const campo = 'min-h-12 rounded-[10px] border border-borda bg-creme px-3.5 text-base text-tinta'
 const dataCurta = (iso: string) => iso.slice(8) + '/' + iso.slice(5, 7)
 
 export default function Vocabulario() {
@@ -64,52 +64,52 @@ export default function Vocabulario() {
 
   return (
     <>
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="m-0 font-titulo text-[40px] leading-tight font-extrabold tracking-tight">Vocabulário</h1>
-        <div className="flex flex-wrap gap-2" aria-label="Idioma">
-          {ativos.map((i) => {
-            const n = palavras.data.filter((p) => p.idioma_id === i.id).length
-            return (
-              <button
-                key={i.id}
-                type="button"
-                aria-pressed={i.id === idioma.id}
-                onClick={() => trocarIdioma(i.id)}
-                className={`flex min-h-11 cursor-pointer items-center gap-2 rounded-full border px-4 font-semibold ${
-                  i.id === idioma.id ? 'border-marinho bg-marinho text-white' : 'border-borda bg-white text-tinta'
-                }`}
-              >
-                <span className="size-2.5 rounded-full" style={{ background: i.cor }} />
-                {i.nome} · {n} {n === 1 ? 'palavra' : 'palavras'}
-              </button>
-            )
-          })}
-        </div>
+      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+        <h1 className="m-0 font-titulo text-titulo font-extrabold">Vocabulário</h1>
+        <SeletorIdioma
+          idiomas={ativos}
+          atual={idioma.id}
+          onTrocar={trocarIdioma}
+          detalhe={(i) => String(palavras.data.filter((p) => p.idioma_id === i.id).length)}
+        />
       </div>
 
       {/* key: ao trocar de idioma, o formulário da meta recomeça com o valor certo */}
       <CartaoMeta key={idioma.id} idioma={idioma} meta={meta} semana={`${dataCurta(inicio)} a ${dataCurta(fim)}`} />
 
       <div className="flex flex-wrap items-start gap-6">
-        <section aria-label="Lista de palavras" className="flex min-w-0 flex-[999_1_560px] flex-col gap-3.5 rounded-[18px] border border-borda bg-white p-6">
-          <form onSubmit={enviar} className="flex flex-wrap gap-2.5">
-            <input aria-label="Palavra" className={`${campo} flex-[1_1_180px]`} placeholder="Palavra ou expressão" value={termo} maxLength={80} required onChange={(e) => setTermo(e.target.value)} />
-            <input aria-label="Tradução" className={`${campo} flex-[1_1_160px]`} placeholder="Tradução" value={traducao} maxLength={200} onChange={(e) => setTraducao(e.target.value)} />
-            <input aria-label="Pronúncia ou nota" className={`${campo} flex-[1_1_140px]`} placeholder="Pronúncia ou nota" value={nota} maxLength={500} onChange={(e) => setNota(e.target.value)} />
-            <button type="submit" disabled={adicionar.isPending} className="min-h-12 cursor-pointer rounded-[10px] border-0 bg-marinho px-5 font-bold text-white disabled:cursor-wait">
+        <section aria-label="Lista de palavras" className="flex min-w-0 flex-[999_1_560px] flex-col gap-3.5 rounded-2xl border border-borda bg-white p-6">
+          <form onSubmit={enviar} className="grid gap-2.5 sm:grid-cols-2 xl:grid-cols-[1.2fr_1fr_1fr_auto]">
+            <input id="nova-palavra" aria-label="Palavra" className={classeCampo} placeholder="Palavra ou expressão" value={termo} maxLength={80} required onChange={(e) => setTermo(e.target.value)} />
+            <input id="nova-traducao" aria-label="Tradução" className={classeCampo} placeholder="Tradução" value={traducao} maxLength={200} onChange={(e) => setTraducao(e.target.value)} />
+            <input id="nova-nota" aria-label="Pronúncia ou nota" className={classeCampo} placeholder="Pronúncia ou nota" value={nota} maxLength={500} onChange={(e) => setNota(e.target.value)} />
+            <Botao type="submit" variante="primario" disabled={adicionar.isPending}>
               {adicionar.isPending ? 'Adicionando...' : 'Adicionar'}
-            </button>
+            </Botao>
           </form>
-          {adicionar.error && <p role="alert" className="m-0 font-semibold text-coral-escuro">{adicionar.error.message}</p>}
+          {adicionar.error && <MensagemErro>{adicionar.error.message}</MensagemErro>}
 
-          <input
-            type="search"
-            aria-label="Buscar na lista"
-            placeholder="Buscar na lista"
-            value={busca}
-            onChange={(e) => setBusca(e.target.value)}
-            className="min-h-11 max-w-[360px] rounded-full border border-borda bg-white px-3.5 text-base text-tinta"
-          />
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-areia pt-5">
+            <h2 className="m-0 font-titulo text-secao font-bold">
+              {doIdioma.length} {doIdioma.length === 1 ? 'palavra' : 'palavras'} de {idioma.nome}
+            </h2>
+            {doIdioma.length > 0 && (
+              <div className="relative w-full max-w-xs">
+                <svg className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-cinza" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+                  <circle cx="11" cy="11" r="6.5" /><path d="M16 16l4 4" />
+                </svg>
+                <input
+                  id="busca-palavra"
+                  type="search"
+                  aria-label="Buscar na lista"
+                  placeholder="Buscar palavra ou tradução"
+                  value={busca}
+                  onChange={(e) => setBusca(e.target.value)}
+                  className={`${classeCampo} rounded-full pl-10`}
+                />
+              </div>
+            )}
+          </div>
 
           <ul className="m-0 list-none p-0">
             {lista.map((p) => (
@@ -153,23 +153,23 @@ function CartaoMeta({ idioma, meta, semana }: { idioma: Idioma; meta?: MetaIdiom
   }
 
   return (
-    <section aria-label="Meta da semana" className="flex flex-col gap-3.5 rounded-[18px] border border-borda bg-white px-7 py-6">
+    <section aria-label="Meta da semana" className="flex flex-col gap-3.5 rounded-2xl border border-borda bg-white px-7 py-6">
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
         <p className="m-0">
           {alvo > 0 ? (
             <>
-              <b className="mr-1.5 font-titulo text-[32px] font-extrabold text-coral-escuro">{feitas} de {alvo}</b>
+              <b className="mr-1.5 font-titulo text-numero font-extrabold text-coral-escuro">{feitas} de {alvo}</b>
               <span className="text-cinza">{batida ? 'meta batida' : 'palavras novas'} na semana de {semana}</span>
             </>
           ) : (
             <>
-              <b className="mr-1.5 font-titulo text-[32px] font-extrabold text-coral-escuro">{feitas}</b>
+              <b className="mr-1.5 font-titulo text-numero font-extrabold text-coral-escuro">{feitas}</b>
               <span className="text-cinza">{feitas === 1 ? 'palavra nova' : 'palavras novas'} na semana de {semana} · sem meta definida</span>
             </>
           )}
         </p>
         <form onSubmit={enviar} className="flex items-center gap-2.5">
-          <label htmlFor="meta-semanal" className="font-semibold">Meta semanal</label>
+          <label htmlFor="meta-semanal" className="font-semibold whitespace-nowrap">Meta semanal</label>
           <input
             id="meta-semanal"
             type="number"
@@ -177,20 +177,18 @@ function CartaoMeta({ idioma, meta, semana }: { idioma: Idioma; meta?: MetaIdiom
             max={500}
             value={valor}
             onChange={(e) => setValor(e.target.value)}
-            className="min-h-11 w-[84px] rounded-[10px] border border-borda bg-creme px-2.5 text-base text-tinta"
+            className={`${classeCampo} w-24! text-center`}
           />
-          <button
-            type="submit"
-            disabled={!mudou || !valido || salvar.isPending}
-            className="min-h-11 cursor-pointer rounded-[10px] border border-borda bg-white px-4 font-bold text-tinta disabled:cursor-default disabled:opacity-50"
-          >
-            {salvar.isPending ? 'Salvando...' : 'Salvar'}
-          </button>
+          {mudou && (
+            <Botao type="submit" variante="primario" disabled={!valido || salvar.isPending}>
+              {salvar.isPending ? 'Salvando...' : 'Salvar'}
+            </Botao>
+          )}
         </form>
       </div>
       {alvo > 0 && <BarraProgresso pct={meta?.progresso ?? 0} rotulo="Progresso da meta semanal" batida={batida} />}
-      {!valido && <p role="alert" className="m-0 text-sm font-semibold text-coral-escuro">Use um número de 0 a 500 (0 = sem meta).</p>}
-      {salvar.error && <p role="alert" className="m-0 font-semibold text-coral-escuro">Não salvou: {salvar.error.message}</p>}
+      {!valido && <MensagemErro>Use um número de 0 a 500 (0 = sem meta).</MensagemErro>}
+      {salvar.error && <MensagemErro>Não salvou: {salvar.error.message}</MensagemErro>}
     </section>
   )
 }

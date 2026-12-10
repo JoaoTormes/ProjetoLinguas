@@ -2,12 +2,14 @@ import { useState, type ChangeEvent, type FormEvent } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { api, type Idioma } from '../api'
 import { paraISO } from '../datas'
-import { Cartao, Carregando, Erro } from '../components/ui'
+import { formaCarimbo, textoCarimbo } from '../carimbos'
+import Carimbo from '../components/Carimbo'
+import { Botao, Cartao, Carregando, Erro, MensagemErro, TituloPagina } from '../components/ui'
+import { classeBotao, classeCampo } from '../estilos'
 
-const campo = 'min-h-11 rounded-[10px] border border-borda bg-creme px-3 text-base text-tinta'
-const corCampo = 'h-11 w-14 cursor-pointer rounded-[10px] border border-borda bg-white p-1'
-const botaoLeve = 'min-h-10 cursor-pointer rounded-[10px] border border-borda bg-white px-3 text-sm font-bold text-tinta hover:border-cinza disabled:cursor-wait'
-const botaoForte = 'min-h-11 cursor-pointer rounded-[10px] border-0 bg-marinho px-4 font-bold text-white disabled:cursor-wait'
+const corCampo = 'h-11 w-14 shrink-0 cursor-pointer rounded-xl border border-borda bg-white p-1'
+// Rótulo visível acima de cada campo (o nome do campo fica escrito, não só no placeholder)
+const rotulo = "flex flex-col gap-1.5 text-sm font-semibold text-cinza"
 
 export default function Ajustes() {
   const idiomas = useQuery({ queryKey: ['idiomas'], queryFn: api.idiomas })
@@ -16,7 +18,7 @@ export default function Ajustes() {
 
   return (
     <>
-      <h1 className="m-0 font-titulo text-[40px] leading-tight font-extrabold tracking-tight">Ajustes</h1>
+      <TituloPagina>Ajustes</TituloPagina>
       <div className="flex flex-wrap items-start gap-6">
         <div className="min-w-0 flex-[999_1_520px]">
           <CartaoIdiomas idiomas={idiomas.data} />
@@ -34,13 +36,15 @@ export default function Ajustes() {
 function CartaoIdiomas({ idiomas }: { idiomas: Idioma[] }) {
   const [nome, setNome] = useState('')
   const [cor, setCor] = useState('#2f6fd6')
+  const [simbolo, setSimbolo] = useState('')
   const cliente = useQueryClient()
   const criar = useMutation({
-    mutationFn: () => api.criarIdioma({ nome: nome.trim(), cor }),
+    mutationFn: () => api.criarIdioma({ nome: nome.trim(), cor, simbolo: simbolo.trim() }),
     onSuccess: async () => {
       await cliente.invalidateQueries({ queryKey: ['idiomas'] })
       await cliente.invalidateQueries({ queryKey: ['metas'] })
       setNome('')
+      setSimbolo('')
     },
   })
   const enviar = (e: FormEvent) => {
@@ -50,12 +54,19 @@ function CartaoIdiomas({ idiomas }: { idiomas: Idioma[] }) {
 
   return (
     <Cartao titulo="Idiomas">
-      <form onSubmit={enviar} className="flex flex-wrap items-center gap-2.5">
-        <input aria-label="Nome do idioma" className={`${campo} flex-[1_1_200px]`} placeholder="Ex.: Inglês" value={nome} maxLength={30} required onChange={(e) => setNome(e.target.value)} />
-        <input aria-label="Cor do idioma" type="color" className={corCampo} value={cor} onChange={(e) => setCor(e.target.value)} />
-        <button type="submit" disabled={criar.isPending} className={botaoForte}>{criar.isPending ? 'Adicionando...' : 'Adicionar'}</button>
+      <form onSubmit={enviar} className="flex flex-wrap items-end gap-2.5">
+        <label className={`${rotulo} flex-[1_1_200px]`}>
+          Novo idioma
+          <input className={classeCampo} placeholder="Ex.: Inglês" value={nome} maxLength={30} required onChange={(e) => setNome(e.target.value)} />
+        </label>
+        <CampoSimbolo valor={simbolo} onMudar={setSimbolo} nome={nome} cor={cor} />
+        <label className={rotulo}>
+          Cor
+          <input type="color" className={corCampo} value={cor} onChange={(e) => setCor(e.target.value)} />
+        </label>
+        <Botao type="submit" variante="primario" disabled={criar.isPending}>{criar.isPending ? 'Adicionando...' : 'Adicionar'}</Botao>
       </form>
-      {criar.error && <p role="alert" className="m-0 font-semibold text-coral-escuro">{criar.error.message}</p>}
+      {criar.error && <MensagemErro>{criar.error.message}</MensagemErro>}
 
       <ul className="m-0 list-none p-0">
         {idiomas.map((i) => <LinhaIdioma key={i.id} idioma={i} />)}
@@ -70,6 +81,7 @@ function LinhaIdioma({ idioma }: { idioma: Idioma }) {
   const [editando, setEditando] = useState(false)
   const [nome, setNome] = useState(idioma.nome)
   const [cor, setCor] = useState(idioma.cor)
+  const [simbolo, setSimbolo] = useState(idioma.simbolo)
   const cliente = useQueryClient()
   // Nome, cor e "ativo" aparecem em todas as telas: recarrega o que depende de idiomas.
   const recarregar = () =>
@@ -79,7 +91,7 @@ function LinhaIdioma({ idioma }: { idioma: Idioma }) {
     ])
 
   const salvar = useMutation({
-    mutationFn: () => api.alterarIdioma(idioma.id, { nome: nome.trim(), cor }),
+    mutationFn: () => api.alterarIdioma(idioma.id, { nome: nome.trim(), cor, simbolo: simbolo.trim() }),
     onSuccess: async () => {
       await recarregar()
       setEditando(false)
@@ -97,6 +109,7 @@ function LinhaIdioma({ idioma }: { idioma: Idioma }) {
   const cancelar = () => {
     setNome(idioma.nome)
     setCor(idioma.cor)
+    setSimbolo(idioma.simbolo)
     salvar.reset()
     setEditando(false)
   }
@@ -104,30 +117,58 @@ function LinhaIdioma({ idioma }: { idioma: Idioma }) {
   if (editando) {
     return (
       <li className="border-b border-areia py-3">
-        <form onSubmit={enviar} className="flex flex-wrap items-center gap-2">
-          <input aria-label="Nome do idioma" className={`${campo} flex-[1_1_180px]`} value={nome} maxLength={30} required onChange={(e) => setNome(e.target.value)} />
-          <input aria-label="Cor do idioma" type="color" className={corCampo} value={cor} onChange={(e) => setCor(e.target.value)} />
-          <button type="submit" disabled={salvar.isPending} className={botaoForte}>{salvar.isPending ? 'Salvando...' : 'Salvar'}</button>
-          <button type="button" onClick={cancelar} className={botaoLeve}>Cancelar</button>
+        <form onSubmit={enviar} className="flex flex-wrap items-end gap-2">
+          <label className={`${rotulo} flex-[1_1_180px]`}>
+            Nome
+            <input className={classeCampo} value={nome} maxLength={30} required onChange={(e) => setNome(e.target.value)} />
+          </label>
+          <CampoSimbolo valor={simbolo} onMudar={setSimbolo} nome={nome} cor={cor} />
+          <label className={rotulo}>
+            Cor
+            <input type="color" className={corCampo} value={cor} onChange={(e) => setCor(e.target.value)} />
+          </label>
+          <Botao type="submit" variante="primario" disabled={salvar.isPending}>{salvar.isPending ? 'Salvando...' : 'Salvar'}</Botao>
+          <Botao onClick={cancelar}>Cancelar</Botao>
         </form>
-        {salvar.error && <p role="alert" className="m-0 mt-2 font-semibold text-coral-escuro">{salvar.error.message}</p>}
+        {salvar.error && <MensagemErro>{salvar.error.message}</MensagemErro>}
       </li>
     )
   }
 
   return (
     <li className="flex flex-wrap items-center gap-x-3 gap-y-1.5 border-b border-areia px-1 py-3">
-      <span className="size-4 shrink-0 rounded-full" style={{ background: idioma.cor }} />
-      <b className={`flex-1 text-lg ${idioma.ativo ? '' : 'text-cinza'}`}>{idioma.nome}</b>
-      {!idioma.ativo && <span className="rounded-full bg-areia px-2.5 py-0.5 text-[13px] font-bold text-cinza">arquivado</span>}
+      <Carimbo cor={idioma.cor} texto={textoCarimbo(idioma)} forma={formaCarimbo(idioma.id)} tamanho={40} giro={-6} />
+      <b className={`flex-1 text-base ${idioma.ativo ? '' : 'text-cinza'}`}>{idioma.nome}</b>
+      {!idioma.ativo && <span className="rounded-full bg-areia px-2.5 py-0.5 text-xs font-bold text-cinza">arquivado</span>}
       <span className="flex gap-1.5">
-        <button type="button" onClick={() => setEditando(true)} className={botaoLeve} aria-label={`Editar ${idioma.nome}`}>Editar</button>
-        <button type="button" onClick={() => alternarAtivo.mutate()} disabled={alternarAtivo.isPending} className={botaoLeve}>
+        <Botao tamanho="p" variante="fantasma" onClick={() => setEditando(true)} aria-label={`Editar ${idioma.nome}`}>Editar</Botao>
+        <Botao tamanho="p" variante="fantasma" onClick={() => alternarAtivo.mutate()} disabled={alternarAtivo.isPending}>
           {idioma.ativo ? 'Arquivar' : 'Reativar'}
-        </button>
+        </Botao>
       </span>
-      {alternarAtivo.error && <p role="alert" className="m-0 w-full font-semibold text-coral-escuro">{alternarAtivo.error.message}</p>}
+      {alternarAtivo.error && <MensagemErro>{alternarAtivo.error.message}</MensagemErro>}
     </li>
+  )
+}
+
+// Campo do símbolo do carimbo, com a prévia ao lado enquanto você digita.
+function CampoSimbolo({ valor, onMudar, nome, cor }: { valor: string; onMudar: (v: string) => void; nome: string; cor: string }) {
+  return (
+    <label className={`${rotulo} flex-none`}>
+      Símbolo do carimbo
+      <span className="flex items-center gap-2">
+        <input
+          title="Até 3 caracteres (ex.: 中, FR). Vazio = iniciais do nome."
+          className={`${classeCampo} w-20! text-center`}
+          placeholder="中"
+          value={valor}
+          onChange={(e) => onMudar([...e.target.value].slice(0, 3).join(''))}
+        />
+        <span title="Prévia do carimbo">
+          <Carimbo cor={cor} texto={textoCarimbo({ nome: nome || '?', simbolo: valor })} tamanho={40} giro={-6} />
+        </span>
+      </span>
+    </label>
   )
 }
 
@@ -187,11 +228,11 @@ function CartaoBackup() {
         Exporte um arquivo JSON com idiomas, registros e palavras. Importar <b className="text-tinta">substitui tudo</b> pelo conteúdo do arquivo.
       </p>
       <div className="flex flex-wrap gap-2.5">
-        <button type="button" onClick={() => exportar.mutate()} disabled={exportar.isPending} className={botaoForte}>
+        <Botao variante="primario" onClick={() => exportar.mutate()} disabled={exportar.isPending}>
           {exportar.isPending ? 'Exportando...' : 'Exportar backup'}
-        </button>
+        </Botao>
         {/* O input de arquivo fica escondido dentro do label, que tem cara de botão */}
-        <label className={`flex items-center ${botaoLeve} min-h-11 px-4 ${importar.isPending ? 'pointer-events-none opacity-60' : ''}`}>
+        <label className={`${classeBotao('secundario')} has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-coral ${importar.isPending ? 'pointer-events-none opacity-60' : ''}`}>
           {importar.isPending ? 'Importando...' : 'Importar backup'}
           <input type="file" accept="application/json,.json" className="sr-only" onChange={escolherArquivo} />
         </label>

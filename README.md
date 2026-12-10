@@ -16,6 +16,7 @@ Site local para acompanhar meu estudo de idiomas: checklist diário e contador d
 - [x] 4. Metas de palavras e vocabulário
 - [x] 5. Automação: GitHub Actions e backup do banco
 - [x] 6. Site novo em React + TypeScript (Vite, Tailwind, TanStack Query, React Router)
+- [x] 7. Visual de "passaporte": carimbos em SVG com símbolo por idioma (ex.: 中), gráficos revisados e ajustes para celular
 
 O escopo completo está em [docs/escopo.md](docs/escopo.md).
 
@@ -129,7 +130,9 @@ frontend/           o site em React + TypeScript (Vite)
   src/main.tsx      ponto de entrada: rotas e cache das consultas
   src/api.ts        tipos das respostas e chamadas à API
   src/datas.ts      ajudantes de data (sempre no horário local)
-  src/index.css     paleta e fontes (tema do Tailwind)
+  src/index.css     paleta, fontes, escala de texto e animação do carimbo (tema do Tailwind)
+  src/estilos.ts    classes de botão e de campo usadas em todas as telas
+  src/carimbos.ts   texto, formato, inclinação e data de cada carimbo
   src/components/   peças reaproveitadas (layout, checklist, carimbo, revisão...)
   src/pages/        uma tela por arquivo: Hoje, Calendário, Vocabulário, Estatísticas, Ajustes
 web/                o site antigo (HTML/CSS/JS), usado só se frontend/dist não existir

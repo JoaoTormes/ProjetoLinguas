@@ -22,7 +22,7 @@ const LINKS = [
 
 function Logo() {
   return (
-    <NavLink to="/" className="flex items-center gap-2.5 font-titulo text-[22px] font-extrabold tracking-tight text-white no-underline">
+    <NavLink to="/" className="flex items-center gap-2.5 font-titulo text-secao font-extrabold tracking-tight text-white no-underline">
       <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
         <circle cx="15" cy="15" r="13" fill="none" stroke="#E66B5B" strokeWidth="2.5" />
         <circle cx="15" cy="15" r="9" fill="none" stroke="#E66B5B" strokeWidth="1.2" />
@@ -70,7 +70,7 @@ export default function Layout() {
       </main>
 
       {/* Barra de abas do celular: some a partir da largura "md" (768px) */}
-      <nav aria-label="Principal no celular" className="fixed inset-x-0 bottom-0 grid grid-cols-5 border-t border-borda bg-white px-1 pt-1.5 pb-3.5 md:hidden">
+      <nav aria-label="Principal no celular" className="fixed inset-x-0 bottom-0 grid grid-cols-5 border-t border-borda bg-white px-1 pt-1.5 pb-[max(0.875rem,env(safe-area-inset-bottom))] md:hidden">
         {LINKS.map((l) => (
           <NavLink
             key={l.para}
