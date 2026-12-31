@@ -9,6 +9,7 @@ import Ajustes from './pages/Ajustes'
 import Calendario from './pages/Calendario'
 import Estatisticas from './pages/Estatisticas'
 import Hoje from './pages/Hoje'
+import Treinar from './pages/Treinar'
 import Vocabulario from './pages/Vocabulario'
 
 // O QueryClient guarda o cache das respostas da API.
@@ -26,6 +27,7 @@ createRoot(document.getElementById('root')!).render(
             <Route index element={<Hoje />} />
             <Route path="calendario" element={<Calendario />} />
             <Route path="vocabulario" element={<Vocabulario />} />
+            <Route path="treinar" element={<Treinar />} />
             <Route path="estatisticas" element={<Estatisticas />} />
             <Route path="ajustes" element={<Ajustes />} />
             <Route path="*" element={<EmConstrucao titulo="Página não encontrada" />} />

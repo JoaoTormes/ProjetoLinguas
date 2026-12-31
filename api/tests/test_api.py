@@ -26,7 +26,7 @@ def cliente(tmp_path):
     (tmp_path / "index.html").write_text("<!DOCTYPE html><title>LINGUAS</title>", encoding="utf-8")
     try:
         with psycopg.connect(URL_TESTE, autocommit=True, connect_timeout=3) as conn:
-            conn.execute("DROP TABLE IF EXISTS registro, palavra, curso_dia, idioma, atividade, hsk, lista_frances, lista_russo, dicionario_zh, dicionario_ru CASCADE")
+            conn.execute("DROP TABLE IF EXISTS registro, revisao, palavra, curso_dia, idioma, atividade, hsk, lista_frances, lista_russo, dicionario_zh, dicionario_ru CASCADE")
     except psycopg.OperationalError:
         if os.environ.get("CI"):  # o GitHub Actions define CI=true: lá, banco fora do ar é erro
             pytest.fail("Postgres de teste fora do ar no CI.")
@@ -530,3 +530,93 @@ def test_backup_leva_o_progresso_do_curso(cliente):
     cliente.post("/api/importar", json=exportado)  # apaga tudo e recria (o idioma ganha id novo)
     novo_id = cliente.get("/api/idiomas").json()[0]["id"]
     assert [d["dia"] for d in cliente.get(f"/api/curso-progresso?idioma_id={novo_id}").json()] == [5]
+
+
+# ---------- Revisão espaçada ----------
+
+def fila(cliente, idioma_id, **params):
+    return cliente.get("/api/revisao", params={"idioma_id": idioma_id, **params}).json()
+
+
+def backup_com_estado(palavras, revisoes=()):
+    """Backup mínimo com o estado de revisão escolhido (jeito simples de pôr uma palavra "atrasada")."""
+    return {
+        "idiomas": [{"id": 1, "nome": "Inglês"}],
+        "atividades": [{"id": 1, "nome": "Vocabulário", "ordem": 1}],
+        "registros": [],
+        "palavras": [{"idioma_id": 1, "criada_em": ONTEM, **p} for p in palavras],
+        "revisoes": list(revisoes),
+    }
+
+
+def test_palavra_nova_entra_na_fila_com_previsao(cliente):
+    idioma = criar_ingles(cliente)
+    nova_palavra(cliente, idioma["id"], "hello", traducao="olá")
+    resposta = fila(cliente, idioma["id"])
+    assert (resposta["devidas"], resposta["novas"]) == (0, 1)
+    item = resposta["itens"][0]
+    assert item["termo"] == "hello" and item["proxima_revisao"] is None
+    assert item["previsto"] == {"0": 1, "1": 1, "2": 1, "3": 2}  # dias até voltar, por botão
+
+
+def test_responder_reagenda_e_tira_da_fila_de_hoje(cliente):
+    idioma = criar_ingles(cliente)
+    palavra = nova_palavra(cliente, idioma["id"], "hello").json()
+    depois = cliente.post(f"/api/palavras/{palavra['id']}/revisao", json={"nota": 2, "modo": "escolha"}).json()
+    assert (depois["repeticoes"], depois["intervalo"], depois["proxima_revisao"]) == (1, 1, AMANHA)
+    assert fila(cliente, idioma["id"])["itens"] == []
+
+
+def test_cota_de_novas_vale_para_o_dia_todo(cliente):
+    idioma = criar_ingles(cliente)
+    ids = [nova_palavra(cliente, idioma["id"], f"palavra{i}").json()["id"] for i in range(5)]
+    assert fila(cliente, idioma["id"], novas=3)["novas"] == 3
+    cliente.post(f"/api/palavras/{ids[0]}/revisao", json={"nota": 2})
+    cliente.post(f"/api/palavras/{ids[1]}/revisao", json={"nota": 0})
+    # Duas das 3 novas de hoje já começaram: sobra 1, mesmo recarregando.
+    resposta = fila(cliente, idioma["id"], novas=3)
+    assert resposta["novas"] == 1 and resposta["novas_esperando"] == 2 and resposta["total"] == 5
+
+
+def test_atrasadas_vem_primeiro_e_a_mais_antiga_antes(cliente):
+    antiga = (date.today() - timedelta(days=5)).isoformat()
+    cliente.post("/api/importar", json=backup_com_estado([
+        {"termo": "nova"},
+        {"termo": "ontem", "repeticoes": 1, "intervalo": 1, "proxima_revisao": ONTEM},
+        {"termo": "antiga", "repeticoes": 2, "intervalo": 6, "proxima_revisao": antiga},
+        {"termo": "futura", "repeticoes": 1, "intervalo": 1, "proxima_revisao": AMANHA},
+    ]))
+    idioma_id = cliente.get("/api/idiomas").json()[0]["id"]
+    resposta = fila(cliente, idioma_id)
+    assert [i["termo"] for i in resposta["itens"]] == ["antiga", "ontem", "nova"]
+    assert (resposta["devidas"], resposta["novas"]) == (2, 1)
+
+
+def test_resposta_invalida(cliente):
+    idioma = criar_ingles(cliente)
+    palavra = nova_palavra(cliente, idioma["id"], "hello").json()
+    assert cliente.post(f"/api/palavras/{palavra['id']}/revisao", json={"nota": 4}).status_code == 422
+    assert cliente.post(f"/api/palavras/{palavra['id']}/revisao", json={"nota": 2, "modo": "x"}).status_code == 422
+    assert cliente.post("/api/palavras/999/revisao", json={"nota": 2}).status_code == 404
+
+
+def test_apagar_palavra_apaga_o_historico(cliente):
+    idioma = criar_ingles(cliente)
+    palavra = nova_palavra(cliente, idioma["id"], "hello").json()
+    cliente.post(f"/api/palavras/{palavra['id']}/revisao", json={"nota": 2})
+    assert cliente.delete(f"/api/palavras/{palavra['id']}").status_code == 204  # ON DELETE CASCADE
+    assert cliente.get("/api/exportar").json()["revisoes"] == []
+
+
+def test_backup_leva_estado_e_historico_das_revisoes(cliente):
+    idioma = criar_ingles(cliente)
+    palavra = nova_palavra(cliente, idioma["id"], "hello").json()
+    cliente.post(f"/api/palavras/{palavra['id']}/revisao", json={"nota": 3, "modo": "digitar"})
+    exportado = cliente.get("/api/exportar").json()
+    assert exportado["revisoes"] == [{"palavra_id": palavra["id"], "feita_em": HOJE, "nota": 3, "modo": "digitar"}]
+
+    cliente.post("/api/importar", json=exportado)  # ids novos: o histórico tem de seguir a palavra
+    reimportado = cliente.get("/api/exportar").json()
+    nova = reimportado["palavras"][0]
+    assert (nova["repeticoes"], nova["intervalo"], nova["facilidade"]) == (1, 2, 2.6)
+    assert reimportado["revisoes"] == [{"palavra_id": nova["id"], "feita_em": HOJE, "nota": 3, "modo": "digitar"}]

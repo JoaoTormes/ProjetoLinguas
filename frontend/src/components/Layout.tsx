@@ -7,17 +7,79 @@ import { api } from '../api'
 // e o <Outlet />, que é onde o React Router desenha a tela da rota atual.
 
 const icone = (caminho: ReactNode) => (
-  <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+  <svg
+    width="22"
+    height="22"
+    viewBox="0 0 24 24"
+    aria-hidden="true"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
     {caminho}
   </svg>
 )
 
 const LINKS = [
-  { para: '/', rotulo: 'Hoje', curto: 'Hoje', icone: icone(<><circle cx="12" cy="12" r="9" /><path d="M8 12.5l2.6 2.6L16 9.5" /></>) },
-  { para: '/calendario', rotulo: 'Calendário', curto: 'Calendário', icone: icone(<><rect x="3.5" y="5" width="17" height="15" rx="3" /><path d="M3.5 10h17M8 3v4M16 3v4" /></>) },
-  { para: '/vocabulario', rotulo: 'Vocabulário', curto: 'Palavras', icone: icone(<><path d="M5 4.5h10.5a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z" /><path d="M9 9h6M9 13h4" /></>) },
+  {
+    para: '/',
+    rotulo: 'Hoje',
+    curto: 'Hoje',
+    icone: icone(
+      <>
+        <circle cx="12" cy="12" r="9" />
+        <path d="M8 12.5l2.6 2.6L16 9.5" />
+      </>,
+    ),
+  },
+  {
+    para: '/calendario',
+    rotulo: 'Calendário',
+    curto: 'Calendário',
+    icone: icone(
+      <>
+        <rect x="3.5" y="5" width="17" height="15" rx="3" />
+        <path d="M3.5 10h17M8 3v4M16 3v4" />
+      </>,
+    ),
+  },
+  {
+    para: '/vocabulario',
+    rotulo: 'Vocabulário',
+    curto: 'Palavras',
+    icone: icone(
+      <>
+        <path d="M5 4.5h10.5a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z" />
+        <path d="M9 9h6M9 13h4" />
+      </>,
+    ),
+  },
+  {
+    para: '/treinar',
+    rotulo: 'Treinar',
+    curto: 'Treinar',
+    icone: icone(
+      <>
+        <circle cx="12" cy="12" r="8.5" />
+        <circle cx="12" cy="12" r="4.5" />
+        <circle cx="12" cy="12" r="0.8" />
+      </>,
+    ),
+  },
   { para: '/estatisticas', rotulo: 'Estatísticas', curto: 'Números', icone: icone(<path d="M5 20V12M12 20V5M19 20v-9" />) },
-  { para: '/ajustes', rotulo: 'Ajustes', curto: 'Ajustes', icone: icone(<><circle cx="12" cy="12" r="3" /><path d="M12 2.5v3M12 18.5v3M4.2 6.5l2.6 1.5M17.2 16l2.6 1.5M4.2 17.5l2.6-1.5M17.2 8l2.6-1.5" /></>) },
+  {
+    para: '/ajustes',
+    rotulo: 'Ajustes',
+    curto: 'Ajustes',
+    icone: icone(
+      <>
+        <circle cx="12" cy="12" r="3" />
+        <path d="M12 2.5v3M12 18.5v3M4.2 6.5l2.6 1.5M17.2 16l2.6 1.5M4.2 17.5l2.6-1.5M17.2 8l2.6-1.5" />
+      </>,
+    ),
+  },
 ]
 
 function Logo() {
@@ -70,7 +132,10 @@ export default function Layout() {
       </main>
 
       {/* Barra de abas do celular: some a partir da largura "md" (768px) */}
-      <nav aria-label="Principal no celular" className="fixed inset-x-0 bottom-0 grid grid-cols-5 border-t border-borda bg-white px-1 pt-1.5 pb-[max(0.875rem,env(safe-area-inset-bottom))] md:hidden">
+      <nav
+        aria-label="Principal no celular"
+        className="fixed inset-x-0 bottom-0 grid grid-cols-6 border-t border-borda bg-white px-1 pt-1.5 pb-[max(0.875rem,env(safe-area-inset-bottom))] md:hidden"
+      >
         {LINKS.map((l) => (
           <NavLink
             key={l.para}

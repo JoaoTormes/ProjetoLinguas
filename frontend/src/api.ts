@@ -103,7 +103,19 @@ export type Palavra = {
   traducao: string
   nota: string
   criada_em: string
+  // Revisão espaçada (SM-2, api/revisao.py)
+  repeticoes: number
+  intervalo: number // dias
+  facilidade: number
+  proxima_revisao: string | null // null = palavra nova, nunca revisada
 }
+
+// Nota da revisão: 0 errei, 1 difícil, 2 bom, 3 fácil. Modo: como você treinou.
+export type NotaRevisao = 0 | 1 | 2 | 3
+export type ModoTreino = 'cartao' | 'escolha' | 'digitar' | 'ouvir'
+// previsto: para cada nota, daqui a quantos dias a palavra volta (as chaves chegam como texto no JSON).
+export type ItemRevisao = Palavra & { previsto: Record<string, number> }
+export type FilaRevisao = { total: number; devidas: number; novas: number; novas_esperando: number; itens: ItemRevisao[] }
 
 // Faz o pedido e devolve o JSON já com o tipo certo.
 // Se a API responder erro (400, 404, 409, 422...), lança um Error com a mensagem dela.
@@ -154,6 +166,9 @@ export const api = {
   diasConcluidos: (idiomaId: number) => pedir<DiaConcluido[]>(`/curso-progresso?idioma_id=${idiomaId}`),
   concluirDia: (idiomaId: number, dia: number) => pedir<void>(`/curso-progresso/${idiomaId}/${dia}`, enviar('PUT')),
   desmarcarDia: (idiomaId: number, dia: number) => pedir<void>(`/curso-progresso/${idiomaId}/${dia}`, enviar('DELETE')),
+  filaRevisao: (idiomaId: number) => pedir<FilaRevisao>(`/revisao?idioma_id=${idiomaId}`),
+  responderRevisao: (id: number, nota: NotaRevisao, modo: ModoTreino) =>
+    pedir<Palavra>(`/palavras/${id}/revisao`, enviar('POST', { nota, modo })),
   criarPalavra: (nova: { idioma_id: number; termo: string; traducao: string; nota: string }) =>
     pedir<Palavra>('/palavras', enviar('POST', nova)),
   alterarPalavra: (id: number, mudancas: { termo?: string; traducao?: string; nota?: string }) =>
