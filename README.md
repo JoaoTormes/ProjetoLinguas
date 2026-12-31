@@ -99,6 +99,10 @@ A palavra entra junto com a **frase do texto** onde estava, e essa frase aparece
 "Terminei de ler" marca "Ler um texto curto" no checklist. Um script de conferência garante que toda palavra
 dos textos tem glosa.
 
+A aba **Passado** (francês e russo) explica como se forma o passado (passé composé; no russo, -л/-ла/-ло/-ли) e mostra
+30 verbos por língua com o presente ao lado do passado, uma frase de exemplo e o botão de adicionar ao vocabulário.
+Os verbos que você já tem aparecem primeiro e marcados. Os dados são os do treino de Verbos (`frontend/src/dados/verbos.ts`).
+
 A aba **Números 1–100** mostra os números de 1 a 100 nas três línguas lado a lado, com áudio e as regras de formação.
 Os números são gerados pelas regras de cada língua (`frontend/src/dados/numeros.ts`), não digitados um a um.
 
@@ -142,7 +146,7 @@ responde, o algoritmo **SM-2** (o mesmo do Anki, com pequenos ajustes) decide qu
   - **Gênero** (francês e russo): a palavra aparece sem artigo e você escolhe masculino, feminino (ou neutro, no
     russo). No francês o gênero vem do artigo do Curso A1; no russo, da terminação, com as exceções marcadas
     na nota (мужчи́на, ко́фе, palavras em -ь). Regras em `frontend/src/genero.ts`.
-  - **Verbos** (francês e russo): conjugação no presente e no passado (passé composé; no russo, por gênero) de 13 verbos essenciais em cada idioma
+  - **Verbos** (francês e russo): conjugação no presente e no passado (passé composé; no russo, por gênero) de 30 verbos essenciais em cada idioma
     (`frontend/src/dados/verbos.ts`), com exercício de completar e as tabelas para consulta.
 - Terminar uma rodada (ou toda a Revisão rápida do dia) **marca a atividade no checklist** e conta para o streak
   (`POST /api/treino`): os modos de palavras e o Gênero marcam "Vocabulário"; Falar, "Falar em voz alta"; Ditado e Verbos, "Escrever frases";
