@@ -17,7 +17,7 @@ Site local para acompanhar meu estudo de idiomas: checklist diário e contador d
 - [x] 5. Automação: GitHub Actions e backup do banco
 - [x] 6. Site novo em React + TypeScript (Vite, Tailwind, TanStack Query, React Router)
 - [x] 7. Visual de "passaporte": carimbos em SVG com símbolo por idioma (ex.: 中), gráficos revisados e ajustes para celular
-- [ ] 8. Estudo: catálogos HSK 1 (mandarim) e A1 (francês), áudio com a voz do navegador e abas de pinyin e radicais (feitos); dicionário CC-CEDICT com sugestões ao digitar (feito); russo: alfabeto cirílico, dicionário OpenRussian e catálogo das 1000 palavras mais usadas (feitos); Curso A1 de francês e russo: roteiro de 28 dias, diálogos com áudio, vocabulário por tema, falsos amigos, exercícios (15 por dia, nos 28 dias) e guia de pronúncia do francês (feito); depois ordem dos traços e revisão espaçada
+- [ ] 8. Estudo: catálogos HSK 1 (mandarim) e A1 (francês), áudio com a voz do navegador e abas de pinyin e radicais (feitos); dicionário CC-CEDICT com sugestões ao digitar (feito); russo: alfabeto cirílico, dicionário OpenRussian e catálogo das 1000 palavras mais usadas (feitos); Curso A1 de francês e russo: roteiro de 28 dias, diálogos com áudio, vocabulário por tema, falsos amigos, exercícios (15 por dia, nos 28 dias) com caderno de erros, treino de casos do russo e guia de pronúncia do francês (feito); depois ordem dos traços e revisão espaçada
 
 O escopo completo está em [docs/escopo.md](docs/escopo.md).
 
@@ -88,8 +88,10 @@ python -m api.curso
 - `docs/planos/plano-frances-a1.md` e `pronuncia-francesa.md` → `dados/frances/curso-a1.json`
 - `docs/planos/plano-russo-a1.md` → `dados/russo/curso-a1.json`
 
-A API só lê o JSON (`GET /api/curso/frances`); no banco fica apenas o seu progresso no roteiro
-(tabela `curso_dia`, que também vai no backup). Editou um plano? Rode o comando de novo: o teste
+A API só lê o JSON (`GET /api/curso/frances`); no banco fica apenas o seu progresso: os dias do roteiro
+(tabela `curso_dia`) e o último Acertei/Errei de cada questão dos exercícios (tabela `curso_questao`), os dois no backup.
+Com as questões o site mostra a nota de cada dia (no Roteiro, nos Exercícios e nas Estatísticas) e monta o
+**Caderno de erros**: as questões erradas voltam a partir do dia seguinte, até você acertar. Editou um plano? Rode o comando de novo: o teste
 `test_json_do_git_esta_atualizado` falha se o JSON ficar desatualizado.
 
 A aba **Leitura** (francês, russo e mandarim) tem textos curtos A1 escritos para o projeto (`frontend/src/dados/leituras.ts`;
@@ -148,8 +150,10 @@ responde, o algoritmo **SM-2** (o mesmo do Anki, com pequenos ajustes) decide qu
     na nota (мужчи́на, ко́фе, palavras em -ь). Regras em `frontend/src/genero.ts`.
   - **Verbos** (francês e russo): conjugação no presente e no passado (passé composé; no russo, por gênero) de 30 verbos essenciais em cada idioma
     (`frontend/src/dados/verbos.ts`), com exercício de completar e as tabelas para consulta.
+  - **Casos** (só russo): a palavra no genitivo, acusativo ou prepositivo dentro de uma frase (**У меня́ нет ___** + сестра́ → сестры́).
+    59 substantivos com as formas escritas à mão, com acento tônico (`frontend/src/dados/casos.ts`), e a tabela para consulta.
 - Terminar uma rodada (ou toda a Revisão rápida do dia) **marca a atividade no checklist** e conta para o streak
-  (`POST /api/treino`): os modos de palavras e o Gênero marcam "Vocabulário"; Falar, "Falar em voz alta"; Ditado e Verbos, "Escrever frases";
+  (`POST /api/treino`): os modos de palavras e o Gênero marcam "Vocabulário"; Falar, "Falar em voz alta"; Ditado, Verbos e Casos, "Escrever frases";
   a Leitura, "Ler um texto curto"; a Escuta, "Ouvir áudio ou podcast".
 - Na página **Estatísticas**, o bloco da revisão mostra as revisões dos próximos 14 dias, a % de acerto e quantas
   palavras estão novas, aprendendo ou maduras (intervalo de 21 dias ou mais) (`GET /api/revisao/estatisticas`).

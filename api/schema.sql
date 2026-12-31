@@ -138,6 +138,19 @@ CREATE TABLE IF NOT EXISTS curso_dia (
     PRIMARY KEY (idioma_id, dia)
 );
 
+-- ---------- Curso A1: resultado de cada questão dos exercícios (caderno de erros) ----------
+-- Guarda só o ÚLTIMO resultado de cada questão: o "Acertei"/"Errei" que você marcou e quando.
+-- Daí saem a nota de cada dia (quantas certas) e o caderno de erros (as que estão erradas).
+-- Uma questão errada volta no caderno a partir do dia seguinte; acertá-la tira do caderno.
+CREATE TABLE IF NOT EXISTS curso_questao (
+    idioma_id     INTEGER  NOT NULL REFERENCES idioma (id),
+    dia           SMALLINT NOT NULL CHECK (dia BETWEEN 1 AND 28),
+    numero        SMALLINT NOT NULL CHECK (numero BETWEEN 1 AND 30),
+    certa         BOOLEAN  NOT NULL,
+    respondida_em DATE     NOT NULL,
+    PRIMARY KEY (idioma_id, dia, numero)
+);
+
 -- ---------- Revisão espaçada (SM-2, regras em api/revisao.py) ----------
 -- "Estado + histórico": as colunas em palavra dizem O QUE revisar hoje; a tabela revisao guarda
 -- cada resposta (para estatísticas futuras). DEFAULT: as palavras que já existem viram "novas".

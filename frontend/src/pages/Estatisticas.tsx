@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query'
 import { api, type Idioma } from '../api'
 import { paraISO, segundaDaSemana, somarDias } from '../datas'
 import { Cartao, Carregando, Erro, TituloPagina } from '../components/ui'
+import EstatisticasCurso from '../components/EstatisticasCurso'
 import EstatisticasRevisao from '../components/EstatisticasRevisao'
 
 // Observação: o checklist não grava minutos, então as estatísticas contam ATIVIDADES marcadas.
@@ -294,6 +295,9 @@ export default function Estatisticas() {
 
       {/* ---------- Revisão espaçada (o mesmo filtro de idioma vale aqui) ---------- */}
       <EstatisticasRevisao idiomas={idiomas.data} filtro={filtro} />
+
+      {/* ---------- Curso A1 (francês e russo) ---------- */}
+      <EstatisticasCurso idiomas={idiomas.data} filtro={filtro} />
     </>
   )
 }

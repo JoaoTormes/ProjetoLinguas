@@ -30,6 +30,7 @@ import Escuta from '../components/Escuta'
 import Exemplo from '../components/Exemplo'
 import GeneroTreino from '../components/Genero'
 import VerbosTreino from '../components/Verbos'
+import CasosTreino from '../components/Casos'
 import { temReconhecimento, useReconhecimento } from '../reconhecimento'
 import { Botao, Carregando, Erro, MensagemErro, SeletorIdioma, TituloPagina } from '../components/ui'
 
@@ -46,9 +47,10 @@ import { Botao, Carregando, Erro, MensagemErro, SeletorIdioma, TituloPagina } fr
 // - Gênero (francês e russo): masculino, feminino ou neutro, em components/Genero.tsx.
 // - Verbos (francês e russo): conjugação no presente, em components/Verbos.tsx.
 // - Escuta (francês e russo): ouvir um diálogo sem texto e responder, em components/Escuta.tsx.
+// - Casos (só russo): a palavra no genitivo, acusativo ou prepositivo, em components/Casos.tsx.
 // Terminar uma rodada marca a atividade do dia no checklist (Vocabulário, Falar em voz alta ou Escrever frases).
 
-type ModoPagina = ModoRodada | 'ditado' | 'escuta' | 'genero' | 'verbos'
+type ModoPagina = ModoRodada | 'ditado' | 'escuta' | 'genero' | 'verbos' | 'casos'
 
 const MODOS: { id: ModoPagina; rotulo: string }[] = [
   { id: 'cartao', rotulo: 'Cartão' },
@@ -60,12 +62,15 @@ const MODOS: { id: ModoPagina; rotulo: string }[] = [
   { id: 'escuta', rotulo: 'Escuta' },
   { id: 'genero', rotulo: 'Gênero' },
   { id: 'verbos', rotulo: 'Verbos' },
+  { id: 'casos', rotulo: 'Casos' },
 ]
 
 // Ditado, Escuta, Gênero e Verbos usam dados do Curso A1: só existem no francês e no russo.
 const SO_NO_CURSO: ModoPagina[] = ['ditado', 'escuta', 'genero', 'verbos']
 const linguaDoCurso = (idioma: Idioma): LinguaCurso | null => (ehFrances(idioma) ? 'frances' : ehRusso(idioma) ? 'russo' : null)
-const modosDo = (idioma: Idioma) => MODOS.filter((m) => !SO_NO_CURSO.includes(m.id) || linguaDoCurso(idioma))
+// Casos (declinação) só existe no russo.
+const modosDo = (idioma: Idioma) =>
+  MODOS.filter((m) => (m.id === 'casos' ? ehRusso(idioma) : !SO_NO_CURSO.includes(m.id) || linguaDoCurso(idioma)))
 
 export default function Treinar() {
   const idiomas = useQuery({ queryKey: ['idiomas'], queryFn: api.idiomas })
@@ -123,6 +128,8 @@ function Modos({ idioma, modo }: { idioma: Idioma; modo: ModoPagina }) {
             lingua && <GeneroTreino idioma={idioma} lingua={lingua} />
           ) : m.id === 'verbos' ? (
             lingua && <VerbosTreino idioma={idioma} lingua={lingua} />
+          ) : m.id === 'casos' ? (
+            <CasosTreino idioma={idioma} />
           ) : (
             <Sessao idioma={idioma} modo={m.id} />
           )}

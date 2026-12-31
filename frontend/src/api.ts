@@ -95,6 +95,8 @@ export type Curso = {
   } | null
 }
 export type DiaConcluido = { dia: number; concluido_em: string }
+// Último Acertei/Errei de uma questão dos exercícios do Curso A1 (tabela curso_questao).
+export type QuestaoRespondida = { dia: number; numero: number; certa: boolean; respondida_em: string }
 
 export type Palavra = {
   id: number
@@ -115,7 +117,7 @@ export type Palavra = {
 export type NotaRevisao = 0 | 1 | 2 | 3
 export type ModoTreino = 'cartao' | 'escolha' | 'digitar' | 'ouvir'
 // Modos que marcam atividade no checklist ao terminar (os de palavras + Falar e Ditado, que não usam o SM-2).
-export type ModoAtividade = ModoTreino | 'falar' | 'ditado' | 'genero' | 'verbos' | 'leitura' | 'escuta'
+export type ModoAtividade = ModoTreino | 'falar' | 'ditado' | 'genero' | 'verbos' | 'leitura' | 'escuta' | 'casos'
 export type TreinoConcluido = { atividade: string | null; marcou_agora: boolean }
 // previsto: para cada nota, daqui a quantos dias a palavra volta (as chaves chegam como texto no JSON).
 export type ItemRevisao = Palavra & { previsto: Record<string, number> }
@@ -177,6 +179,10 @@ export const api = {
   diasConcluidos: (idiomaId: number) => pedir<DiaConcluido[]>(`/curso-progresso?idioma_id=${idiomaId}`),
   concluirDia: (idiomaId: number, dia: number) => pedir<void>(`/curso-progresso/${idiomaId}/${dia}`, enviar('PUT')),
   desmarcarDia: (idiomaId: number, dia: number) => pedir<void>(`/curso-progresso/${idiomaId}/${dia}`, enviar('DELETE')),
+  questoesCurso: (idiomaId: number) => pedir<QuestaoRespondida[]>(`/curso-questoes?idioma_id=${idiomaId}`),
+  responderQuestao: (idiomaId: number, dia: number, numero: number, certa: boolean) =>
+    pedir<void>(`/curso-questoes/${idiomaId}/${dia}/${numero}`, enviar('PUT', { certa })),
+  recomecarDia: (idiomaId: number, dia: number) => pedir<void>(`/curso-questoes/${idiomaId}/${dia}`, enviar('DELETE')),
   estatisticasRevisao: () => pedir<EstatisticasRevisao>('/revisao/estatisticas'),
   tracos: (caractere: string) => pedir<Tracos>(`/tracos/${encodeURIComponent(caractere)}`),
   filaRevisao: (idiomaId: number) => pedir<FilaRevisao>(`/revisao?idioma_id=${idiomaId}`),

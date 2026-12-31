@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { api, type Curso, type Idioma } from '../../api'
 import { BarraProgresso, Botao, Carregando, Erro, MensagemErro } from '../ui'
+import { notasPorDia, useQuestoes } from './questoes'
 import TextoRico from './TextoRico'
 
 // Roteiro de 28 dias: você marca o dia concluído e o progresso fica no banco (tabela curso_dia).
@@ -14,6 +15,7 @@ export default function Roteiro({ curso, idioma, irPara }: Props) {
   const chaveConsulta = ['curso-progresso', idioma.id]
   const progresso = useQuery({ queryKey: chaveConsulta, queryFn: () => api.diasConcluidos(idioma.id) })
   const cliente = useQueryClient()
+  const questoes = useQuestoes(idioma).consulta.data // só para a nota dos exercícios (se falhar, o roteiro segue sem ela)
   const marcar = useMutation({
     mutationFn: ({ dia, feito }: { dia: number; feito: boolean }) =>
       feito ? api.desmarcarDia(idioma.id, dia) : api.concluirDia(idioma.id, dia),
@@ -24,6 +26,7 @@ export default function Roteiro({ curso, idioma, irPara }: Props) {
   if (!progresso.data) return <Carregando />
 
   const feitos = new Set(progresso.data.map((d) => d.dia))
+  const notas = notasPorDia(questoes ?? [])
   const todos = curso.roteiro.semanas.flatMap((s) => s.dias)
   const proximo = todos.find((d) => !feitos.has(d.dia))
 
@@ -59,6 +62,7 @@ export default function Roteiro({ curso, idioma, irPara }: Props) {
             {s.dias.map((d) => {
               const feito = feitos.has(d.dia)
               const dialogo = d.pratica.match(/Diálogo (\d)/)
+              const nota = notas.get(d.dia)
               return (
                 <li
                   key={d.dia}
@@ -105,8 +109,12 @@ export default function Roteiro({ curso, idioma, irPara }: Props) {
                     </Botao>
                   )}
                   {/* Todo dia tem o seu bloco de 15 questões */}
-                  <Botao tamanho="p" onClick={() => irPara({ parte: 'exercicios', dia: d.dia })}>
-                    Exercícios
+                  <Botao
+                    tamanho="p"
+                    onClick={() => irPara({ parte: 'exercicios', dia: d.dia })}
+                    aria-label={nota ? `Exercícios: ${nota.certas} certas de ${nota.respondidas}` : undefined}
+                  >
+                    Exercícios{nota && <span className="ml-1 font-normal text-cinza">{`${nota.certas}/${nota.respondidas}`}</span>}
                   </Botao>
                 </li>
               )
