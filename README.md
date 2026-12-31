@@ -92,6 +92,31 @@ A API só lê o JSON (`GET /api/curso/frances`); no banco fica apenas o seu prog
 (tabela `curso_dia`, que também vai no backup). Editou um plano? Rode o comando de novo: o teste
 `test_json_do_git_esta_atualizado` falha se o JSON ficar desatualizado.
 
+## Revisão espaçada (SM-2)
+
+Cada palavra do Vocabulário tem uma data para voltar (`palavra.proxima_revisao`). Quando você
+responde, o algoritmo **SM-2** (o mesmo do Anki, com pequenos ajustes) decide quando ela volta:
+
+| Botão   | O que acontece                                                                 |
+|---------|--------------------------------------------------------------------------------|
+| Errei   | recomeça: volta amanhã (e ainda hoje, no fim da fila da sessão)                 |
+| Difícil | intervalo menor que o do "Bom" (×0,8) e a palavra fica mais "difícil"           |
+| Bom     | 1 dia, depois 6, depois intervalo × facilidade (começa em 2,5)                  |
+| Fácil   | intervalo maior (×1,3) e a palavra fica mais "fácil"                            |
+
+- A conta fica em `api/revisao.py` (função pura, testada em `tests/test_revisao.py`).
+- `GET /api/revisao?idioma_id=1` devolve a fila do dia: primeiro as atrasadas, depois até
+  **10 palavras novas por dia** (para a revisão não acumular). Cada item traz `previsto`: em quantos dias
+  a palavra volta para cada botão (é o texto embaixo dos botões).
+- `POST /api/palavras/{id}/revisao` com `{"nota": 0-3, "modo": "cartao"}` grava a resposta no histórico
+  (tabela `revisao`) e reagenda a palavra. O histórico também vai no backup.
+- A **Revisão rápida** (Hoje e Vocabulário) usa o modo cartão. A página **Treinar** (no menu) faz rodadas de
+  10 palavras por modo: primeiro as que a revisão de hoje pede (vão para o SM-2); as vagas que sobram se
+  dividem entre outras palavras suas (**treino extra**, não mudam a agenda) e palavras que você ainda não tem,
+  do vocabulário do **Curso A1** (francês, russo) ou do **HSK 1** (chinês), em ordem. Essas têm o botão
+  "Adicionar ao meu vocabulário"; sem adicionar, nada é salvo. Além do cartão, tem **Múltipla escolha**, **Digitar** (acento errado conta como "difícil";
+  no chinês vale o pinyin sem tons) e **Ouvir** (precisa da voz do idioma no navegador).
+
 ## Desenvolvimento sem Docker na API
 
 Útil para editar o Python e ver a mudança na hora (`--reload`). O banco continua no Docker:
@@ -176,6 +201,7 @@ api/                a API
   cedict.py         ETL do dicionário CC-CEDICT (python -m api.cedict baixa e carrega)
   openrussian.py    ETL do dicionário russo com frequência (python -m api.openrussian)
   russo.py          carga do catálogo Top 1000 do russo (python -m api.russo mostra a lista)
+  revisao.py        revisão espaçada: o SM-2 (quando cada palavra volta)
   curso.py          ETL do Curso A1: docs/planos/*.md -> dados/*/curso-a1.json (python -m api.curso)
   tests/            testes do pytest
 dados/hsk/          lista do HSK (arquivo bruto + FONTE.md com origem e licenças)
@@ -186,9 +212,10 @@ frontend/           o site em React + TypeScript (Vite)
   src/main.tsx      ponto de entrada: rotas e cache das consultas
   src/api.ts        tipos das respostas e chamadas à API
   src/datas.ts      ajudantes de data (sempre no horário local)
+  src/revisao.ts    fila da sessão de revisão e correção dos modos de treino
   src/index.css     paleta, fontes, escala de texto e animação do carimbo (tema do Tailwind)
   src/estilos.ts    classes de botão e de campo usadas em todas as telas
   src/carimbos.ts   texto, formato, inclinação e data de cada carimbo
   src/components/   peças reaproveitadas (layout, checklist, carimbo, revisão...)
-  src/pages/        uma tela por arquivo: Hoje, Calendário, Vocabulário, Estatísticas, Ajustes
+  src/pages/        uma tela por arquivo: Hoje, Calendário, Vocabulário, Treinar, Estatísticas, Ajustes
 ```

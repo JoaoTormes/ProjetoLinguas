@@ -1,46 +1,70 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
-import { useQuery } from '@tanstack/react-query'
-import { api, type Idioma } from '../api'
+import type { Idioma } from '../api'
 import { linguaDoIdioma } from '../catalogos'
+import { BOTOES, contar, quando, useFilaRevisao } from '../revisao'
 import BotaoAudio from './BotaoAudio'
 import { Botao } from './ui'
 
-// Cartão de revisão: mostra a palavra, você tenta lembrar, revela a tradução e passa para a próxima.
-// Por enquanto "Errei" e "Acertei" só avançam: a API ainda não guarda o resultado das revisões.
+// Cartão de revisão espaçada: mostra a palavra, você tenta lembrar, revela a tradução e se avalia.
+// A resposta vai para a API, que calcula pelo SM-2 quando a palavra volta (api/revisao.py).
+// Errou? Ela volta no fim da fila de hoje, para você tentar de novo.
 export default function Revisao({ idioma }: { idioma: Idioma }) {
-  const palavras = useQuery({ queryKey: ['palavras', idioma.id], queryFn: () => api.palavras(idioma.id) })
-  const [posicao, setPosicao] = useState(0)
+  const { consulta, atual, restantes, placar, responder, erroEnvio } = useFilaRevisao(idioma)
   const [revelado, setRevelado] = useState(false)
-
-  const lista = palavras.data ?? []
   const lingua = linguaDoIdioma(idioma)
-  const atual = lista.length ? lista[posicao % lista.length] : null
-  const proxima = () => {
+  const fila = consulta.data
+
+  const avaliar = (nota: 0 | 1 | 2 | 3) => {
+    responder(nota, 'cartao')
     setRevelado(false)
-    setPosicao((p) => p + 1)
   }
 
   return (
     <section aria-label="Revisão rápida" className="flex flex-col gap-4 rounded-2xl bg-marinho p-6 text-white">
       <div className="flex items-baseline justify-between gap-3">
         <h2 className="m-0 font-titulo text-secao font-bold">Revisão rápida</h2>
-        {atual && <span className="text-sm text-nevoa">{(posicao % lista.length) + 1} de {lista.length}</span>}
+        {atual && <span className="text-sm text-nevoa">{restantes} para hoje</span>}
       </div>
 
-      {palavras.isPending && <p className="m-0 text-nevoa">Carregando palavras...</p>}
+      {consulta.isPending && <p className="m-0 text-nevoa">Carregando palavras...</p>}
+      {consulta.error && <p className="m-0 text-nevoa">Não consegui carregar a revisão: {consulta.error.message}</p>}
 
-      {!palavras.isPending && !atual && (
-        <p className="m-0 text-nevoa">
-          Ainda não há palavras de {idioma.nome}.{' '}
-          <Link to="/vocabulario" className="font-bold text-white">Adicione no Vocabulário</Link> e elas aparecem aqui.
-        </p>
+      {fila && !atual && (
+        <div className="flex flex-col gap-2 text-nevoa">
+          {fila.total === 0 ? (
+            <p className="m-0">
+              Ainda não há palavras de {idioma.nome}.{' '}
+              <Link to="/vocabulario" className="font-bold text-white">
+                Adicione no Vocabulário
+              </Link>{' '}
+              e elas aparecem aqui.
+            </p>
+          ) : (
+            <p className="m-0 font-titulo text-lg font-bold text-white">Tudo revisado por hoje 🎉</p>
+          )}
+          {fila.novas_esperando > 0 && (
+            <p className="m-0 text-sm">
+              {fila.novas_esperando} {fila.novas_esperando === 1 ? 'palavra nova espera' : 'palavras novas esperam'} a vez: entram até 10
+              por dia, para a revisão não acumular.
+            </p>
+          )}
+        </div>
       )}
 
       {atual && (
         <>
+          {fila && (
+            <p className="-mt-2 m-0 text-xs text-nevoa">
+              {atual.proxima_revisao ? 'Revisão' : 'Palavra nova'}
+              {placar.certas + placar.erros > 0 &&
+                ` · ${contar(placar.certas, 'certa', 'certas')}, ${contar(placar.erros, 'erro', 'erros')} nesta sessão`}
+            </p>
+          )}
           <div className="flex min-h-44 flex-col items-center justify-center gap-1 rounded-2xl bg-creme p-6 text-center text-tinta">
-            <span className="text-titulo font-bold" lang={lingua ?? undefined}>{atual.termo}</span>
+            <span className="text-titulo font-bold" lang={lingua ?? undefined}>
+              {atual.termo}
+            </span>
             {lingua && (
               <span className="my-1">
                 <BotaoAudio texto={atual.termo} lingua={lingua} tamanho="g" />
@@ -54,13 +78,22 @@ export default function Revisao({ idioma }: { idioma: Idioma }) {
             )}
           </div>
           {revelado ? (
-            <div className="grid grid-cols-2 gap-2.5">
-              <button type="button" onClick={proxima} className="min-h-12 cursor-pointer rounded-xl border border-white/50 bg-transparent font-bold text-white">
-                Errei
-              </button>
-              <button type="button" onClick={proxima} className="min-h-12 cursor-pointer rounded-xl border-0 bg-white font-bold text-marinho">
-                Acertei
-              </button>
+            <div className="grid grid-cols-2 gap-2">
+              {BOTOES.map((b) => (
+                <button
+                  key={b.nota}
+                  type="button"
+                  onClick={() => avaliar(b.nota)}
+                  className={`flex min-h-13 cursor-pointer flex-col items-center justify-center rounded-xl font-bold ${
+                    b.nota === 0 ? 'border border-white/50 bg-transparent text-white' : 'border-0 bg-white text-marinho'
+                  }`}
+                >
+                  {b.rotulo}
+                  <span className={`text-xs font-semibold ${b.nota === 0 ? 'text-nevoa' : 'text-cinza'}`}>
+                    {b.nota === 0 ? 'de novo hoje' : quando(atual.previsto[b.nota])}
+                  </span>
+                </button>
+              ))}
             </div>
           ) : (
             <Botao variante="destaque" className="min-h-12" onClick={() => setRevelado(true)}>
@@ -68,6 +101,13 @@ export default function Revisao({ idioma }: { idioma: Idioma }) {
             </Botao>
           )}
         </>
+      )}
+
+      {erroEnvio && <p className="m-0 text-sm text-nevoa">Não salvou a última resposta: {erroEnvio.message}</p>}
+      {fila && (fila.itens.length > 0 || placar.certas + placar.erros > 0) && (
+        <Link to={`/treinar?idioma=${idioma.id}`} className="text-sm font-semibold text-white underline underline-offset-3">
+          Treinar com outros modos →
+        </Link>
       )}
     </section>
   )

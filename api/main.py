@@ -22,7 +22,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from api import curso, frances, hsk, russo
+from api import curso, frances, hsk, revisao, russo
 from api.cedict import pinyin_de_busca
 from api.openrussian import de_busca as busca_russo
 from api.db import conectar, criar_tabelas
@@ -106,11 +106,29 @@ class RegistroBackup(Entrada):
 
 
 class PalavraBackup(Entrada):
+    id: str | int | None = None  # para ligar o histórico de revisões à palavra (backups antigos não têm)
     idioma_id: str | int
     termo: str = Field(min_length=1, max_length=80)
     traducao: str = Field("", max_length=200)
     nota: str = ""
     criada_em: date
+    # Estado da revisão espaçada; backups antigos não têm: a palavra volta como "nova".
+    repeticoes: int = Field(0, ge=0)
+    intervalo: int = Field(0, ge=0)
+    facilidade: float = Field(revisao.FACILIDADE_INICIAL, ge=revisao.FACILIDADE_MINIMA)
+    proxima_revisao: date | None = None
+
+
+class RevisaoBackup(Entrada):
+    palavra_id: str | int
+    feita_em: date
+    nota: int = Field(ge=0, le=3)
+    modo: str = Field(pattern="^(cartao|escolha|digitar|ouvir)$")
+
+
+class RespostaRevisao(Entrada):
+    nota: int = Field(ge=0, le=3)  # 0 errei, 1 difícil, 2 bom, 3 fácil
+    modo: str = Field("cartao", pattern="^(cartao|escolha|digitar|ouvir)$")
 
 
 class CursoDiaBackup(Entrada):
@@ -125,6 +143,7 @@ class Backup(Entrada):
     registros: list[RegistroBackup]
     palavras: list[PalavraBackup] = []  # backups das fases 1 a 3 não têm palavras
     curso: list[CursoDiaBackup] = []  # backups antes do Curso A1 não têm
+    revisoes: list[RevisaoBackup] = []  # backups antes da revisão espaçada não têm
 
 
 # ---------- Ajudantes ----------
@@ -429,6 +448,64 @@ def apagar_palavra(palavra_id: int, db: psycopg.Connection = Depends(obter_db)):
     return Response(status_code=204)
 
 
+NOVAS_POR_DIA = 10  # palavras nunca revisadas que entram na fila por dia (para não afogar)
+
+
+@rotas.get("/revisao")
+def fila_de_revisao(idioma_id: int, novas: int = Query(NOVAS_POR_DIA, ge=0, le=100),
+                    db: psycopg.Connection = Depends(obter_db)):
+    """A fila de hoje: primeiro as atrasadas (a mais antiga antes), depois algumas palavras novas.
+
+    "novas" é o limite do DIA: as que você já começou hoje contam. Assim, recarregar a página
+    não traz mais 10 novas.
+    """
+    hoje = date.today()
+    devidas = db.execute(
+        """SELECT * FROM palavra
+           WHERE idioma_id = %s AND proxima_revisao <= %s
+           ORDER BY proxima_revisao, id""",
+        (idioma_id, hoje),
+    ).fetchall()
+    # Palavras cuja PRIMEIRA revisão foi hoje: já gastaram a cota de novas do dia.
+    comecadas_hoje = db.execute(
+        """SELECT COUNT(*) AS n FROM palavra p
+           WHERE p.idioma_id = %s AND (SELECT MIN(feita_em) FROM revisao r WHERE r.palavra_id = p.id) = %s""",
+        (idioma_id, hoje),
+    ).fetchone()["n"]
+    cota = max(0, novas - comecadas_hoje)
+    novas_hoje = db.execute(
+        "SELECT * FROM palavra WHERE idioma_id = %s AND proxima_revisao IS NULL ORDER BY criada_em, id LIMIT %s",
+        (idioma_id, cota),
+    ).fetchall()
+    # FILTER: conta só as linhas que passam na condição, na mesma consulta do total.
+    contagem = db.execute(
+        "SELECT COUNT(*) AS total, COUNT(*) FILTER (WHERE proxima_revisao IS NULL) AS novas"
+        " FROM palavra WHERE idioma_id = %s", (idioma_id,)
+    ).fetchone()
+    itens = [{**p, "previsto": revisao.prever(p["repeticoes"], p["intervalo"], p["facilidade"])}
+             for p in devidas + novas_hoje]
+    return {"total": contagem["total"], "devidas": len(devidas), "novas": len(novas_hoje),
+            "novas_esperando": contagem["novas"] - len(novas_hoje), "itens": itens}
+
+
+@rotas.post("/palavras/{palavra_id}/revisao")
+def responder_revisao(palavra_id: int, resposta: RespostaRevisao, db: psycopg.Connection = Depends(obter_db)):
+    """Guarda a resposta no histórico e reagenda a palavra pelo SM-2. Tudo ou nada."""
+    p = buscar_palavra(db, palavra_id)
+    hoje = date.today()
+    novo = revisao.agendar(p["repeticoes"], p["intervalo"], p["facilidade"], resposta.nota, hoje)
+    with db.transaction():
+        db.execute("INSERT INTO revisao (palavra_id, feita_em, nota, modo) VALUES (%s, %s, %s, %s)",
+                   (palavra_id, hoje, resposta.nota, resposta.modo))
+        db.execute(
+            """UPDATE palavra SET repeticoes = %(repeticoes)s, intervalo = %(intervalo)s,
+                   facilidade = %(facilidade)s, proxima_revisao = %(proxima_revisao)s
+               WHERE id = %(id)s""",
+            {**novo, "id": palavra_id},
+        )
+    return buscar_palavra(db, palavra_id)
+
+
 @rotas.get("/metas")
 def ver_metas(db: psycopg.Connection = Depends(obter_db)):
     """Para cada idioma ativo: meta da semana, quantas palavras novas já entraram e a porcentagem."""
@@ -453,12 +530,13 @@ def ver_metas(db: psycopg.Connection = Depends(obter_db)):
 @rotas.get("/exportar")
 def exportar(db: psycopg.Connection = Depends(obter_db)):
     return {
-        "versao": 4,
+        "versao": 5,
         "idiomas": listar_idiomas(db),
         "atividades": listar_atividades(db),
         "registros": listar_registros(None, None, db),
         "palavras": listar_palavras(None, None, db),
         "curso": db.execute("SELECT idioma_id, dia, concluido_em FROM curso_dia ORDER BY idioma_id, dia").fetchall(),
+        "revisoes": db.execute("SELECT palavra_id, feita_em, nota, modo FROM revisao ORDER BY id").fetchall(),
     }
 
 
@@ -497,15 +575,29 @@ def importar(backup: Backup, db: psycopg.Connection = Depends(obter_db)):
                     " ON CONFLICT DO NOTHING",
                     (r.data, idioma_id, atividade_id, r.minutos, r.nota),
                 )
+            nova_palavra = {}
             for p in backup.palavras:
                 idioma_id = novo_idioma.get(str(p.idioma_id))
                 if idioma_id is None:
                     ignorados += 1
                     continue
+                linha = db.execute(
+                    "INSERT INTO palavra (idioma_id, termo, traducao, nota, criada_em,"
+                    " repeticoes, intervalo, facilidade, proxima_revisao)"
+                    " VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s) ON CONFLICT DO NOTHING RETURNING id",
+                    (idioma_id, p.termo, p.traducao, p.nota, p.criada_em,
+                     p.repeticoes, p.intervalo, p.facilidade, p.proxima_revisao),
+                ).fetchone()
+                if linha and p.id is not None:  # None: palavra repetida no backup (ficou a primeira)
+                    nova_palavra[str(p.id)] = linha["id"]
+            for r in backup.revisoes:
+                palavra_id = nova_palavra.get(str(r.palavra_id))
+                if palavra_id is None:
+                    ignorados += 1
+                    continue
                 db.execute(
-                    "INSERT INTO palavra (idioma_id, termo, traducao, nota, criada_em) VALUES (%s, %s, %s, %s, %s)"
-                    " ON CONFLICT DO NOTHING",
-                    (idioma_id, p.termo, p.traducao, p.nota, p.criada_em),
+                    "INSERT INTO revisao (palavra_id, feita_em, nota, modo) VALUES (%s, %s, %s, %s)",
+                    (palavra_id, r.feita_em, r.nota, r.modo),
                 )
             for d in backup.curso:
                 idioma_id = novo_idioma.get(str(d.idioma_id))

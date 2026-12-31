@@ -138,6 +138,26 @@ CREATE TABLE IF NOT EXISTS curso_dia (
     PRIMARY KEY (idioma_id, dia)
 );
 
+-- ---------- Revisão espaçada (SM-2, regras em api/revisao.py) ----------
+-- "Estado + histórico": as colunas em palavra dizem O QUE revisar hoje; a tabela revisao guarda
+-- cada resposta (para estatísticas futuras). DEFAULT: as palavras que já existem viram "novas".
+ALTER TABLE palavra ADD COLUMN IF NOT EXISTS repeticoes INTEGER NOT NULL DEFAULT 0 CHECK (repeticoes >= 0);
+ALTER TABLE palavra ADD COLUMN IF NOT EXISTS intervalo  INTEGER NOT NULL DEFAULT 0 CHECK (intervalo >= 0);
+ALTER TABLE palavra ADD COLUMN IF NOT EXISTS facilidade DOUBLE PRECISION NOT NULL DEFAULT 2.5 CHECK (facilidade >= 1.3);
+-- NULL = palavra nova, nunca revisada.
+ALTER TABLE palavra ADD COLUMN IF NOT EXISTS proxima_revisao DATE;
+CREATE INDEX IF NOT EXISTS palavra_proxima_revisao ON palavra (idioma_id, proxima_revisao);
+
+CREATE TABLE IF NOT EXISTS revisao (
+    id         INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    -- ON DELETE CASCADE: apagar a palavra apaga junto o histórico dela.
+    palavra_id INTEGER  NOT NULL REFERENCES palavra (id) ON DELETE CASCADE,
+    feita_em   DATE     NOT NULL,
+    nota       SMALLINT NOT NULL CHECK (nota BETWEEN 0 AND 3),  -- 0 errei, 1 difícil, 2 bom, 3 fácil
+    modo       TEXT     NOT NULL CHECK (modo IN ('cartao', 'escolha', 'digitar', 'ouvir'))
+);
+CREATE INDEX IF NOT EXISTS revisao_palavra ON revisao (palavra_id, feita_em);
+
 -- Atividades padrão, só se a tabela estiver vazia (um backup importado pode ter as suas).
 INSERT INTO atividade (nome, ordem)
 SELECT nome, ordem
