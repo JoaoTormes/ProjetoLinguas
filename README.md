@@ -97,6 +97,12 @@ Toque numa palavra para ver a forma de dicionário, a tradução e o botão de a
 "Terminei de ler" marca "Ler um texto curto" no checklist. Um script de conferência garante que toda palavra
 dos textos tem glosa.
 
+No grupo **Dia a dia** da mesma aba ficam 10 documentos por idioma, desenhados como são de verdade: cardápio,
+conversa de WhatsApp, horário de trem, anúncio de apartamento, cartão-postal, ficha de hotel, folheto de
+mercado, previsão do tempo, horário de farmácia e placas do metrô. As palavras são clicáveis, e cada documento
+termina com 3 perguntas práticas ("Você tem 5 €. Dá para pedir...?"); responder todas marca "Ler um texto curto".
+Textos em `frontend/src/dados/cotidiano-frances.ts` e `cotidiano-russo.ts` (formato em `cotidiano.ts`).
+
 ## Revisão espaçada (SM-2)
 
 Cada palavra do Vocabulário tem uma data para voltar (`palavra.proxima_revisao`). Quando você
@@ -250,7 +256,7 @@ frontend/           o site em React + TypeScript (Vite)
   src/reconhecimento.ts  reconhecimento de voz do navegador (modo Falar)
   src/genero.ts     gênero dos substantivos (modo Gênero)
   src/hsk.ts        carrega todos os níveis do HSK (1 e 2) de uma vez
-  src/dados/        conteúdo escrito à mão: leituras, verbos, regras de leitura do russo...
+  src/dados/        conteúdo escrito à mão: leituras, documentos do dia a dia, verbos, regras do russo...
   src/index.css     paleta, fontes, escala de texto e animação do carimbo (tema do Tailwind)
   src/estilos.ts    classes de botão e de campo usadas em todas as telas
   src/carimbos.ts   texto, formato, inclinação e data de cada carimbo
