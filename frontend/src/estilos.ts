@@ -28,3 +28,9 @@ export function classeBotao(variante: VarianteBotao = 'secundario', tamanho: Tam
 export const classeCampo =
   'min-h-11 w-full min-w-0 rounded-xl border border-borda bg-white px-3.5 text-base font-normal text-tinta ' +
   'placeholder:text-[#8a8f99] hover:border-cinza focus:border-marinho'
+
+// Botão "pílula" de escolha (textos da Leitura, documentos do Dia a dia): marinho quando escolhido.
+export const classePilula = (ativa: boolean) =>
+  `inline-flex min-h-10 cursor-pointer items-center rounded-full border px-3.5 text-sm font-semibold ${
+    ativa ? 'border-marinho bg-marinho text-white' : 'border-borda bg-white text-tinta hover:border-cinza'
+  }`
