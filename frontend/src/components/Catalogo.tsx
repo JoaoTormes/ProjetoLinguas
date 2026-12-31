@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { api, type Curso, type Idioma, type Palavra } from '../api'
 import { chave } from '../catalogos'
 import { classeCampo } from '../estilos'
+import { useHsk } from '../hsk'
 import BotaoAudio from './BotaoAudio'
 import { BarraProgresso, Botao, Carregando, Erro, MensagemErro } from './ui'
 
@@ -24,12 +25,12 @@ type PropsComuns = { idioma: Idioma; minhas: Palavra[] }
 // ---------- Os dois catálogos: cada um busca a sua rota e converte para ItemCatalogo ----------
 
 export function CatalogoHsk(props: PropsComuns) {
-  const consulta = useQuery({ queryKey: ['catalogo', 'hsk', 1], queryFn: () => api.hsk(1), staleTime: Infinity })
-  const itens = consulta.data?.map((p) => ({ termo: p.hanzi, apoio: p.pinyin, traducao: p.traducao, nota: p.pinyin }))
+  const consulta = useHsk()
+  const itens = consulta.data?.map((p) => ({ termo: p.hanzi, apoio: `${p.pinyin} · HSK ${p.nivel}`, traducao: p.traducao, nota: p.pinyin }))
   return (
     <Catalogo
       {...props}
-      nome="HSK 1"
+      nome="HSK 1 e 2"
       lingua="zh-CN"
       itens={itens}
       erro={consulta.error}

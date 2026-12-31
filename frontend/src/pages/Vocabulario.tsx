@@ -5,6 +5,7 @@ import { CatalogoFrances, CatalogoHsk, CatalogoRusso } from '../components/Catal
 import LinhaPalavra from '../components/LinhaPalavra'
 import { Pinyin, Radicais } from '../components/Sons'
 import Cirilico from '../components/Cirilico'
+import Leitura from '../components/Leitura'
 import LeituraRusso from '../components/LeituraRusso'
 import Tracos from '../components/Tracos'
 import Curso, { Pronuncia } from '../components/curso/Curso'
@@ -14,7 +15,7 @@ import Revisao from '../components/Revisao'
 import { BarraProgresso, Botao, Carregando, Erro, MensagemErro, SeletorIdioma } from '../components/ui'
 import { classeCampo } from '../estilos'
 
-type Aba = 'minhas' | 'catalogo' | 'curso' | 'pronuncia' | 'pinyin' | 'radicais' | 'tracos' | 'alfabeto'
+type Aba = 'minhas' | 'catalogo' | 'curso' | 'leitura' | 'pronuncia' | 'pinyin' | 'radicais' | 'tracos' | 'alfabeto'
 
 const dataCurta = (iso: string) => iso.slice(8) + '/' + iso.slice(5, 7)
 
@@ -66,12 +67,13 @@ export default function Vocabulario() {
   const linguaCurso = frances ? 'frances' : russo ? 'russo' : null
   // Idiomas com dicionário local (sugestões ao digitar no campo Palavra).
   const dicionario: LinguaDicionario | null = chines ? 'zh' : russo ? 'ru' : null
-  const catalogo = chines ? 'HSK 1' : frances ? 'Francês A1' : russo ? 'Top 1000' : null
+  const catalogo = chines ? 'HSK' : frances ? 'Francês A1' : russo ? 'Top 1000' : null
   // As abas que este idioma tem; Pinyin e Radicais só existem no chinês.
   const abas: { id: Aba; rotulo: string; curto?: string }[] = [
     { id: 'minhas', rotulo: 'Minhas palavras', curto: 'Minhas' },
     ...(catalogo ? [{ id: 'catalogo' as const, rotulo: `Catálogo ${catalogo}`, curto: catalogo }] : []),
     ...(linguaCurso ? [{ id: 'curso' as const, rotulo: 'Curso A1', curto: 'Curso' }] : []),
+    ...(linguaCurso ? [{ id: 'leitura' as const, rotulo: 'Leitura' }] : []),
     ...(frances || russo ? [{ id: 'pronuncia' as const, rotulo: 'Pronúncia', curto: 'Sons' }] : []),
     ...(chines
       ? [
@@ -128,7 +130,11 @@ export default function Vocabulario() {
           className="flex min-w-0 flex-[999_1_560px] flex-col gap-3.5 rounded-2xl border border-borda bg-white p-6"
         >
           {abas.length > 1 && (
-            <div role="tablist" aria-label="O que mostrar" className="-mx-1 flex gap-4 overflow-x-auto overflow-y-hidden border-b border-areia px-1 sm:gap-6">
+            <div
+              role="tablist"
+              aria-label="O que mostrar"
+              className="-mx-1 flex gap-4 overflow-x-auto overflow-y-hidden border-b border-areia px-1 sm:gap-6"
+            >
               {abas.map((a) => (
                 <button
                   key={a.id}
@@ -161,8 +167,14 @@ export default function Vocabulario() {
             )
           ) : abaAtual === 'curso' && linguaCurso ? (
             <Curso key={idioma.id} idioma={idioma} lingua={linguaCurso} minhas={doIdioma} />
+          ) : abaAtual === 'leitura' && linguaCurso ? (
+            <Leitura key={idioma.id} idioma={idioma} lingua={linguaCurso} minhas={doIdioma} />
           ) : abaAtual === 'pronuncia' ? (
-            russo ? <LeituraRusso /> : <Pronuncia />
+            russo ? (
+              <LeituraRusso />
+            ) : (
+              <Pronuncia />
+            )
           ) : abaAtual === 'pinyin' ? (
             <Pinyin />
           ) : abaAtual === 'radicais' ? (

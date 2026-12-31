@@ -1,21 +1,24 @@
 import { useId, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { api, type Tracos as DadosTracos } from '../api'
+import { NIVEIS_HSK, useHsk } from '../hsk'
 import BotaoAudio from './BotaoAudio'
 import { Botao, Carregando, Erro } from './ui'
 import { Secao } from './Sons'
 
-// Aba "Traços" do chinês: a ordem de escrita de cada caractere do HSK 1, animada.
+// Aba "Traços" do chinês: a ordem de escrita de cada caractere do HSK 1 e 2, animada.
 // Dados: Make Me a Hanzi (Arphic Public License), recortados por api/hanzi.py.
 
 export default function Tracos() {
-  const hsk = useQuery({ queryKey: ['catalogo', 'hsk', 1], queryFn: () => api.hsk(1), staleTime: Infinity })
+  const hsk = useHsk()
   const [escolhido, setEscolhido] = useState<string | null>(null)
 
   if (hsk.error) return <Erro erro={hsk.error} />
   if (!hsk.data) return <Carregando />
-  // Os caracteres distintos das palavras do HSK 1, na ordem da lista.
-  const caracteres = [...new Set(hsk.data.flatMap((p) => [...p.hanzi]))]
+  // Os caracteres distintos, na ordem da lista; cada um fica no nível em que aparece primeiro.
+  const nivelDe = new Map<string, number>()
+  for (const p of hsk.data) for (const c of p.hanzi) if (!nivelDe.has(c)) nivelDe.set(c, p.nivel)
+  const caracteres = [...nivelDe.keys()]
   const atual = escolhido ?? caracteres[0]
   const palavras = hsk.data.filter((p) => p.hanzi.includes(atual))
 
@@ -25,14 +28,15 @@ export default function Tracos() {
         <Quadro key={atual} caractere={atual} />
         <div className="flex flex-col gap-3">
           <h3 className="m-0 font-titulo text-secao font-bold">
-            <span lang="zh-CN">{atual}</span> nas palavras do HSK 1
+            <span lang="zh-CN">{atual}</span> nas palavras do HSK
           </h3>
           <ul className="m-0 flex list-none flex-col gap-2 p-0">
             {palavras.map((p) => (
               <li key={p.hanzi} className="flex items-center gap-3 rounded-xl border border-borda bg-white px-3.5 py-2.5">
                 <span className="flex min-w-0 flex-1 flex-col">
                   <b lang="zh-CN" className="font-titulo text-lg">
-                    {p.hanzi} <span className="text-base font-semibold text-coral-escuro">{p.pinyin}</span>
+                    {p.hanzi} <span className="text-base font-semibold text-coral-escuro">{p.pinyin}</span>{' '}
+                    <span className="text-xs font-semibold text-cinza">HSK {p.nivel}</span>
                   </b>
                   <span className="truncate text-sm text-cinza" title={p.traducao}>
                     {p.traducao}
@@ -45,24 +49,33 @@ export default function Tracos() {
         </div>
       </div>
 
-      <Secao titulo={`Os ${caracteres.length} caracteres do HSK 1`} descricao="Escolha um para ver a ordem dos traços.">
-        <div role="group" aria-label="Caracteres" className="flex flex-wrap gap-1.5">
-          {caracteres.map((c) => (
-            <button
-              key={c}
-              type="button"
-              lang="zh-CN"
-              aria-pressed={c === atual}
-              onClick={() => setEscolhido(c)}
-              className={`size-11 cursor-pointer rounded-lg border font-titulo text-xl ${
-                c === atual ? 'border-marinho bg-marinho text-white' : 'border-borda bg-white text-tinta hover:border-cinza'
-              }`}
-            >
-              {c}
-            </button>
-          ))}
-        </div>
-      </Secao>
+      {NIVEIS_HSK.map((nivel) => {
+        const doNivel = caracteres.filter((c) => nivelDe.get(c) === nivel)
+        return (
+          <Secao
+            key={nivel}
+            titulo={nivel === 1 ? `Os ${doNivel.length} caracteres do HSK 1` : `HSK ${nivel}: mais ${doNivel.length} caracteres`}
+            descricao={nivel === 1 ? 'Escolha um para ver a ordem dos traços.' : `Os que aparecem pela primeira vez no HSK ${nivel}.`}
+          >
+            <div role="group" aria-label={`Caracteres do HSK ${nivel}`} className="flex flex-wrap gap-1.5">
+              {doNivel.map((c) => (
+                <button
+                  key={c}
+                  type="button"
+                  lang="zh-CN"
+                  aria-pressed={c === atual}
+                  onClick={() => setEscolhido(c)}
+                  className={`size-11 cursor-pointer rounded-lg border font-titulo text-xl ${
+                    c === atual ? 'border-marinho bg-marinho text-white' : 'border-borda bg-white text-tinta hover:border-cinza'
+                  }`}
+                >
+                  {c}
+                </button>
+              ))}
+            </div>
+          </Secao>
+        )
+      })}
 
       <p className="m-0 text-xs text-cinza">
         Traços:{' '}

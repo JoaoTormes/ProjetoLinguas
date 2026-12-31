@@ -9,10 +9,10 @@ from api import hanzi
 CAMINHO = re.compile(r"^[MLQCZ0-9 .\-]+$")
 
 
-def test_todo_caractere_do_hsk1_tem_tracos():
+def test_todo_caractere_do_hsk_tem_tracos():
     dados = hanzi.ler()
     assert list(dados) == hanzi.caracteres_do_hsk()
-    assert len(dados) == 178
+    assert len(dados) == 346  # 178 do HSK 1 + 168 novos do HSK 2
 
 
 def test_formato_dos_tracos():

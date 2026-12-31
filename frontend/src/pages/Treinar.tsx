@@ -22,9 +22,12 @@ import {
   type PalavraCatalogo,
 } from '../revisao'
 import { classeCampo } from '../estilos'
+import { useHsk } from '../hsk'
 import { falar, paraFalar, useVoz } from '../voz'
 import BotaoAudio from '../components/BotaoAudio'
 import Ditado from '../components/Ditado'
+import GeneroTreino from '../components/Genero'
+import VerbosTreino from '../components/Verbos'
 import { temReconhecimento, useReconhecimento } from '../reconhecimento'
 import { Botao, Carregando, Erro, MensagemErro, SeletorIdioma, TituloPagina } from '../components/ui'
 
@@ -38,9 +41,11 @@ import { Botao, Carregando, Erro, MensagemErro, SeletorIdioma, TituloPagina } fr
 // - Ouvir: a voz fala a palavra e você escolhe qual foi. Só com voz do idioma no navegador.
 // - Falar: você fala a palavra no microfone e o reconhecimento de voz do navegador confere (não vai para o SM-2).
 // - Ditado (francês e russo): frases do Curso A1, em components/Ditado.tsx.
+// - Gênero (francês e russo): masculino, feminino ou neutro, em components/Genero.tsx.
+// - Verbos (francês e russo): conjugação no presente, em components/Verbos.tsx.
 // Terminar uma rodada marca a atividade do dia no checklist (Vocabulário, Falar em voz alta ou Escrever frases).
 
-type ModoPagina = ModoRodada | 'ditado'
+type ModoPagina = ModoRodada | 'ditado' | 'genero' | 'verbos'
 
 const MODOS: { id: ModoPagina; rotulo: string }[] = [
   { id: 'cartao', rotulo: 'Cartão' },
@@ -49,11 +54,14 @@ const MODOS: { id: ModoPagina; rotulo: string }[] = [
   { id: 'ouvir', rotulo: 'Ouvir' },
   { id: 'falar', rotulo: 'Falar' },
   { id: 'ditado', rotulo: 'Ditado' },
+  { id: 'genero', rotulo: 'Gênero' },
+  { id: 'verbos', rotulo: 'Verbos' },
 ]
 
-// O Ditado usa as frases do Curso A1: só existe no francês e no russo.
+// Ditado, Gênero e Verbos usam dados do Curso A1: só existem no francês e no russo.
+const SO_NO_CURSO: ModoPagina[] = ['ditado', 'genero', 'verbos']
 const linguaDoCurso = (idioma: Idioma): LinguaCurso | null => (ehFrances(idioma) ? 'frances' : ehRusso(idioma) ? 'russo' : null)
-const modosDo = (idioma: Idioma) => MODOS.filter((m) => m.id !== 'ditado' || linguaDoCurso(idioma))
+const modosDo = (idioma: Idioma) => MODOS.filter((m) => !SO_NO_CURSO.includes(m.id) || linguaDoCurso(idioma))
 
 export default function Treinar() {
   const idiomas = useQuery({ queryKey: ['idiomas'], queryFn: api.idiomas })
@@ -105,6 +113,10 @@ function Modos({ idioma, modo }: { idioma: Idioma; modo: ModoPagina }) {
         <div key={m.id} hidden={m.id !== modo}>
           {m.id === 'ditado' ? (
             lingua && <Ditado idioma={idioma} lingua={lingua} codigo={linguaDoIdioma(idioma) ?? ''} />
+          ) : m.id === 'genero' ? (
+            lingua && <GeneroTreino idioma={idioma} lingua={lingua} />
+          ) : m.id === 'verbos' ? (
+            lingua && <VerbosTreino idioma={idioma} lingua={lingua} />
           ) : (
             <Sessao idioma={idioma} modo={m.id} />
           )}
@@ -115,13 +127,13 @@ function Modos({ idioma, modo }: { idioma: Idioma; modo: ModoPagina }) {
 }
 
 // O catálogo de onde vêm palavras novas para completar a rodada: o vocabulário do Curso A1
-// (francês e russo, com tradução em português) ou o HSK 1 (chinês). Os mesmos dados das abas do Vocabulário
+// (francês e russo, com tradução em português) ou o HSK 1 e 2 (chinês). Os mesmos dados das abas do Vocabulário
 // (a mesma chave do cache: não pede de novo). Se falhar, o treino segue só com as suas palavras.
 function useCatalogo(idioma: Idioma): { fonte: string; palavras: PalavraCatalogo[] | undefined } {
   const lingua = linguaDoCurso(idioma)
   const chines = ehChines(idioma)
   const curso = useQuery({ queryKey: ['curso', lingua], queryFn: () => api.curso(lingua!), enabled: lingua !== null, staleTime: Infinity })
-  const hsk = useQuery({ queryKey: ['catalogo', 'hsk', 1], queryFn: () => api.hsk(1), enabled: chines, staleTime: Infinity })
+  const hsk = useHsk(chines)
   if (lingua) {
     const palavras = curso.error
       ? []
@@ -129,7 +141,7 @@ function useCatalogo(idioma: Idioma): { fonte: string; palavras: PalavraCatalogo
     return { fonte: 'Curso A1', palavras }
   }
   if (chines)
-    return { fonte: 'HSK 1', palavras: hsk.error ? [] : hsk.data?.map((p) => ({ termo: p.hanzi, traducao: p.traducao, nota: p.pinyin })) }
+    return { fonte: 'HSK', palavras: hsk.error ? [] : hsk.data?.map((p) => ({ termo: p.hanzi, traducao: p.traducao, nota: p.pinyin })) }
   return { fonte: '', palavras: [] }
 }
 

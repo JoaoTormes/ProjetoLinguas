@@ -135,6 +135,7 @@ class RespostaRevisao(Entrada):
 ATIVIDADE_DO_TREINO = {
     "cartao": "Vocabulário", "escolha": "Vocabulário", "digitar": "Vocabulário", "ouvir": "Vocabulário",
     "falar": "Falar em voz alta", "ditado": "Escrever frases",
+    "genero": "Vocabulário", "verbos": "Escrever frases", "leitura": "Ler um texto curto",
 }
 
 
@@ -377,7 +378,7 @@ def buscar_dicionario_russo(q: str = Query(min_length=1, max_length=40), limite:
 
 @rotas.get("/tracos/{caractere}")
 def ver_tracos(caractere: str = FastApiPath(min_length=1, max_length=1)):
-    """Ordem dos traços de um hanzi do HSK 1 (dados/hanzi/tracos-hsk1.json, Make Me a Hanzi)."""
+    """Ordem dos traços de um hanzi do HSK 1 ou 2 (dados/hanzi/tracos-hsk.json, Make Me a Hanzi)."""
     dados = hanzi.ler().get(caractere)
     if dados is None:
         raise HTTPException(404, "Sem dados de traços para esse caractere (só os do HSK 1).")
