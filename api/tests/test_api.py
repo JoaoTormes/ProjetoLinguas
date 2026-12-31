@@ -26,7 +26,7 @@ def cliente(tmp_path):
     (tmp_path / "index.html").write_text("<!DOCTYPE html><title>LINGUAS</title>", encoding="utf-8")
     try:
         with psycopg.connect(URL_TESTE, autocommit=True, connect_timeout=3) as conn:
-            conn.execute("DROP TABLE IF EXISTS registro, revisao, palavra, curso_dia, idioma, atividade, hsk, lista_frances, lista_russo, dicionario_zh, dicionario_ru CASCADE")
+            conn.execute("DROP TABLE IF EXISTS registro, revisao, palavra, curso_dia, curso_questao, idioma, atividade, hsk, lista_frances, lista_russo, dicionario_zh, dicionario_ru CASCADE")
     except psycopg.OperationalError:
         if os.environ.get("CI"):  # o GitHub Actions define CI=true: lá, banco fora do ar é erro
             pytest.fail("Postgres de teste fora do ar no CI.")
@@ -557,6 +557,45 @@ def test_backup_leva_o_progresso_do_curso(cliente):
     assert [d["dia"] for d in cliente.get(f"/api/curso-progresso?idioma_id={novo_id}").json()] == [5]
 
 
+def test_questoes_do_curso_guardam_o_ultimo_resultado(cliente):
+    idioma = criar_ingles(cliente)
+    url = f"/api/curso-questoes/{idioma['id']}"
+    assert cliente.put(f"{url}/2/5", json={"certa": False}).status_code == 204
+    assert cliente.put(f"{url}/2/1", json={"certa": True}).status_code == 204
+    assert cliente.put(f"{url}/2/5", json={"certa": True}).status_code == 204  # acertou depois: substitui
+    assert cliente.put(f"{url}/3/1", json={"certa": False}).status_code == 204
+    questoes = cliente.get(f"/api/curso-questoes?idioma_id={idioma['id']}").json()
+    assert questoes == [
+        {"dia": 2, "numero": 1, "certa": True, "respondida_em": HOJE},
+        {"dia": 2, "numero": 5, "certa": True, "respondida_em": HOJE},
+        {"dia": 3, "numero": 1, "certa": False, "respondida_em": HOJE},
+    ]
+    assert cliente.delete(f"{url}/2").status_code == 204  # Recomeçar o dia 2
+    assert [q["dia"] for q in cliente.get(f"/api/curso-questoes?idioma_id={idioma['id']}").json()] == [3]
+
+
+def test_questao_do_curso_invalida(cliente):
+    idioma = criar_ingles(cliente)
+    url = f"/api/curso-questoes/{idioma['id']}"
+    assert cliente.put(f"{url}/29/1", json={"certa": True}).status_code == 422
+    assert cliente.put(f"{url}/1/31", json={"certa": True}).status_code == 422
+    assert cliente.put(f"{url}/1/1", json={}).status_code == 422  # falta o certa
+    assert cliente.put("/api/curso-questoes/999/1/1", json={"certa": True}).status_code == 404
+
+
+def test_backup_leva_as_questoes_do_curso(cliente):
+    idioma = criar_ingles(cliente)
+    cliente.put(f"/api/curso-questoes/{idioma['id']}/4/7", json={"certa": False})
+    exportado = cliente.get("/api/exportar").json()
+    assert exportado["questoes"] == [{"idioma_id": idioma["id"], "dia": 4, "numero": 7, "certa": False, "respondida_em": HOJE}]
+
+    cliente.post("/api/importar", json=exportado)
+    novo_id = cliente.get("/api/idiomas").json()[0]["id"]
+    assert cliente.get(f"/api/curso-questoes?idioma_id={novo_id}").json() == [
+        {"dia": 4, "numero": 7, "certa": False, "respondida_em": HOJE}
+    ]
+
+
 # ---------- Revisão espaçada ----------
 
 def fila(cliente, idioma_id, **params):
@@ -669,6 +708,7 @@ def test_modos_falar_e_ditado_marcam_outras_atividades(cliente):
     assert cliente.post("/api/treino", json={"idioma_id": idioma["id"], "modo": "verbos"}).json()["atividade"] == "Escrever frases"
     assert cliente.post("/api/treino", json={"idioma_id": idioma["id"], "modo": "genero"}).json()["atividade"] == "Vocabulário"
     assert cliente.post("/api/treino", json={"idioma_id": idioma["id"], "modo": "escuta"}).json()["atividade"] == "Ouvir áudio ou podcast"
+    assert cliente.post("/api/treino", json={"idioma_id": idioma["id"], "modo": "casos"}).json()["atividade"] == "Escrever frases"
 
 
 def test_treino_invalido(cliente):

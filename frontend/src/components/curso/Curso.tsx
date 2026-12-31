@@ -5,22 +5,26 @@ import { ContextoFala, useTocador } from '../../tocador'
 import { CatalogoCurso } from '../Catalogo'
 import { AvisoSemVoz } from '../Sons'
 import { Carregando, Erro } from '../ui'
+import { paraISO } from '../../datas'
+import Caderno from './Caderno'
 import Dialogos from './Dialogos'
 import Exercicios from './Exercicios'
 import FalsosAmigos from './FalsosAmigos'
+import { caderno, useQuestoes } from './questoes'
 import Roteiro, { type Destino } from './Roteiro'
 import TextoRico, { Blocos } from './TextoRico'
 
 // Aba "Curso A1" do Vocabulário (francês e russo). O conteúdo vem de GET /api/curso/<lingua>,
 // que lê o JSON gerado dos planos em docs/planos/ (python -m api.curso).
 
-type Parte = 'roteiro' | 'dialogos' | 'vocabulario' | 'falsos' | 'exercicios'
+type Parte = 'roteiro' | 'dialogos' | 'vocabulario' | 'falsos' | 'exercicios' | 'caderno'
 const PARTES: { id: Parte; rotulo: string }[] = [
   { id: 'roteiro', rotulo: 'Roteiro' },
   { id: 'dialogos', rotulo: 'Diálogos' },
   { id: 'vocabulario', rotulo: 'Vocabulário por tema' },
   { id: 'falsos', rotulo: 'Falsos amigos' },
   { id: 'exercicios', rotulo: 'Exercícios' },
+  { id: 'caderno', rotulo: 'Caderno de erros' },
 ]
 
 // Mesma consulta para o Curso e a Pronúncia: o React Query guarda e não busca duas vezes.
@@ -50,10 +54,13 @@ export default function Curso({ idioma, lingua, minhas }: Props) {
   const [parte, setParte] = useState<Parte>('roteiro')
   const [dialogo, setDialogo] = useState<number | null>(null)
   const [dia, setDia] = useState(1) // dia aberto na parte Exercícios
+  const questoes = useQuestoes(idioma).consulta.data
+  const [hoje] = useState(() => paraISO(new Date()))
 
   if (consulta.error) return <Erro erro={consulta.error} />
   if (!consulta.data) return <Carregando />
   const curso = consulta.data
+  const paraHoje = questoes ? caderno(questoes, hoje).paraHoje.length : 0
 
   const irPara = (d: Destino) => {
     if (d.parte === 'dialogos') setDialogo(d.numero)
@@ -81,6 +88,12 @@ export default function Curso({ idioma, lingua, minhas }: Props) {
               className={pilula(parte === p.id)}
             >
               {p.rotulo}
+              {/* Quantas questões do caderno esperam por você hoje */}
+              {p.id === 'caderno' && paraHoje > 0 && (
+                <span className={`ml-1.5 rounded-full px-1.5 text-xs ${parte === p.id ? 'bg-white text-coral' : 'bg-coral text-white'}`}>
+                  {paraHoje}
+                </span>
+              )}
             </button>
           ))}
         </div>
@@ -93,8 +106,10 @@ export default function Curso({ idioma, lingua, minhas }: Props) {
           <CatalogoCurso curso={curso} idioma={idioma} minhas={minhas} />
         ) : parte === 'falsos' ? (
           <FalsosAmigos curso={curso} />
+        ) : parte === 'exercicios' ? (
+          <Exercicios curso={curso} idioma={idioma} dia={dia} onDia={setDia} />
         ) : (
-          <Exercicios curso={curso} dia={dia} onDia={setDia} />
+          <Caderno curso={curso} idioma={idioma} irPara={(d) => irPara({ parte: 'exercicios', dia: d })} />
         )}
 
         <p className="m-0 text-xs text-cinza">

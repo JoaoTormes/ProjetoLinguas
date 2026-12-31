@@ -139,7 +139,7 @@ ATIVIDADE_DO_TREINO = {
     "cartao": "Vocabulário", "escolha": "Vocabulário", "digitar": "Vocabulário", "ouvir": "Vocabulário",
     "falar": "Falar em voz alta", "ditado": "Escrever frases",
     "genero": "Vocabulário", "verbos": "Escrever frases", "leitura": "Ler um texto curto",
-    "escuta": "Ouvir áudio ou podcast",
+    "escuta": "Ouvir áudio ou podcast", "casos": "Escrever frases",
 }
 
 
@@ -154,6 +154,18 @@ class CursoDiaBackup(Entrada):
     concluido_em: date
 
 
+class QuestaoBackup(Entrada):
+    idioma_id: str | int
+    dia: int = Field(ge=1, le=28)
+    numero: int = Field(ge=1, le=30)
+    certa: bool
+    respondida_em: date
+
+
+class RespostaQuestao(Entrada):
+    certa: bool  # o que você marcou: Acertei (true) ou Errei (false)
+
+
 class Backup(Entrada):
     idiomas: list[IdiomaBackup]
     atividades: list[AtividadeBackup] = Field(min_length=1)
@@ -161,6 +173,7 @@ class Backup(Entrada):
     palavras: list[PalavraBackup] = []  # backups das fases 1 a 3 não têm palavras
     curso: list[CursoDiaBackup] = []  # backups antes do Curso A1 não têm
     revisoes: list[RevisaoBackup] = []  # backups antes da revisão espaçada não têm
+    questoes: list[QuestaoBackup] = []  # backups antes do caderno de erros não têm
 
 
 # ---------- Ajudantes ----------
@@ -423,6 +436,44 @@ def desmarcar_dia(idioma_id: int, dia: int = FastApiPath(ge=1, le=28), db: psyco
     return Response(status_code=204)
 
 
+# ---------- Curso A1: questões dos exercícios (nota do dia e caderno de erros) ----------
+
+@rotas.get("/curso-questoes")
+def listar_questoes(idioma_id: int, db: psycopg.Connection = Depends(obter_db)):
+    """O último resultado de cada questão que você já marcou nesse idioma (o site monta as notas e o caderno)."""
+    return db.execute(
+        "SELECT dia, numero, certa, respondida_em FROM curso_questao WHERE idioma_id = %s ORDER BY dia, numero",
+        (idioma_id,),
+    ).fetchall()
+
+
+@rotas.put("/curso-questoes/{idioma_id}/{dia}/{numero}", status_code=204)
+def responder_questao(
+    resposta: RespostaQuestao,
+    idioma_id: int,
+    dia: int = FastApiPath(ge=1, le=28),
+    numero: int = FastApiPath(ge=1, le=30),
+    db: psycopg.Connection = Depends(obter_db),
+):
+    """Guarda o Acertei/Errei. Responder de novo SUBSTITUI o resultado anterior (e a data)."""
+    buscar_idioma(db, idioma_id)
+    # ON CONFLICT ... DO UPDATE: "insira; se a questão já existe, atualize" (o famoso upsert).
+    # EXCLUDED é a linha que tentamos inserir.
+    db.execute(
+        "INSERT INTO curso_questao (idioma_id, dia, numero, certa, respondida_em) VALUES (%s, %s, %s, %s, %s)"
+        " ON CONFLICT (idioma_id, dia, numero) DO UPDATE SET certa = EXCLUDED.certa, respondida_em = EXCLUDED.respondida_em",
+        (idioma_id, dia, numero, resposta.certa, date.today()),
+    )
+    return Response(status_code=204)
+
+
+@rotas.delete("/curso-questoes/{idioma_id}/{dia}", status_code=204)
+def recomecar_dia(idioma_id: int, dia: int = FastApiPath(ge=1, le=28), db: psycopg.Connection = Depends(obter_db)):
+    """Botão "Recomeçar": apaga os resultados do dia (e as erradas dele saem do caderno)."""
+    db.execute("DELETE FROM curso_questao WHERE idioma_id = %s AND dia = %s", (idioma_id, dia))
+    return Response(status_code=204)
+
+
 @rotas.get("/palavras")
 def listar_palavras(idioma_id: int | None = None, busca: str | None = None,
                     db: psycopg.Connection = Depends(obter_db)):
@@ -613,13 +664,16 @@ def ver_metas(db: psycopg.Connection = Depends(obter_db)):
 @rotas.get("/exportar")
 def exportar(db: psycopg.Connection = Depends(obter_db)):
     return {
-        "versao": 6,  # 6: palavras com "exemplo"
+        "versao": 7,  # 7: questões do curso (caderno de erros)
         "idiomas": listar_idiomas(db),
         "atividades": listar_atividades(db),
         "registros": listar_registros(None, None, db),
         "palavras": listar_palavras(None, None, db),
         "curso": db.execute("SELECT idioma_id, dia, concluido_em FROM curso_dia ORDER BY idioma_id, dia").fetchall(),
         "revisoes": db.execute("SELECT palavra_id, feita_em, nota, modo FROM revisao ORDER BY id").fetchall(),
+        "questoes": db.execute(
+            "SELECT idioma_id, dia, numero, certa, respondida_em FROM curso_questao ORDER BY idioma_id, dia, numero"
+        ).fetchall(),
     }
 
 
@@ -632,6 +686,7 @@ def importar(backup: Backup, db: psycopg.Connection = Depends(obter_db)):
             db.execute("DELETE FROM registro")
             db.execute("DELETE FROM palavra")
             db.execute("DELETE FROM curso_dia")  # antes do idioma: a chave estrangeira aponta para ele
+            db.execute("DELETE FROM curso_questao")
             db.execute("DELETE FROM idioma")
             db.execute("DELETE FROM atividade")
             novo_idioma = {}
@@ -690,6 +745,16 @@ def importar(backup: Backup, db: psycopg.Connection = Depends(obter_db)):
                 db.execute(
                     "INSERT INTO curso_dia (idioma_id, dia, concluido_em) VALUES (%s, %s, %s) ON CONFLICT DO NOTHING",
                     (idioma_id, d.dia, d.concluido_em),
+                )
+            for q in backup.questoes:
+                idioma_id = novo_idioma.get(str(q.idioma_id))
+                if idioma_id is None:
+                    ignorados += 1
+                    continue
+                db.execute(
+                    "INSERT INTO curso_questao (idioma_id, dia, numero, certa, respondida_em) VALUES (%s, %s, %s, %s, %s)"
+                    " ON CONFLICT DO NOTHING",
+                    (idioma_id, q.dia, q.numero, q.certa, q.respondida_em),
                 )
     except psycopg.IntegrityError as erro:
         raise HTTPException(400, f"Backup com dados repetidos ou inválidos ({erro.diag.message_primary}).")
