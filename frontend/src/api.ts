@@ -114,7 +114,7 @@ export type Palavra = {
 export type NotaRevisao = 0 | 1 | 2 | 3
 export type ModoTreino = 'cartao' | 'escolha' | 'digitar' | 'ouvir'
 // Modos que marcam atividade no checklist ao terminar (os de palavras + Falar e Ditado, que não usam o SM-2).
-export type ModoAtividade = ModoTreino | 'falar' | 'ditado'
+export type ModoAtividade = ModoTreino | 'falar' | 'ditado' | 'genero' | 'verbos' | 'leitura'
 export type TreinoConcluido = { atividade: string | null; marcou_agora: boolean }
 // previsto: para cada nota, daqui a quantos dias a palavra volta (as chaves chegam como texto no JSON).
 export type ItemRevisao = Palavra & { previsto: Record<string, number> }

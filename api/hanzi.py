@@ -1,8 +1,8 @@
 """Ordem dos traços dos hanzi do HSK 1, a partir do projeto Make Me a Hanzi.
 
 - Extract: baixa o graphics.txt (~30 MB, ~9.500 caracteres) para dados/hanzi-bruto/ (fora do Git: é grande).
-- Transform: fica só com os caracteres que aparecem nas palavras do HSK 1 (dados/hsk/hsk20-nivel1.json).
-- Load: grava dados/hanzi/tracos-hsk1.json (pequeno, vai para o Git). A API só lê esse JSON.
+- Transform: fica só com os caracteres que aparecem nas palavras do HSK 1 e 2 (dados/hsk/hsk20-nivel*.json).
+- Load: grava dados/hanzi/tracos-hsk.json (pequeno, vai para o Git). A API só lê esse JSON.
 
 Rodar uma vez (e de novo se a lista do HSK mudar):
     python -m api.hanzi
@@ -25,13 +25,13 @@ from pathlib import Path
 URL = "https://raw.githubusercontent.com/skishore/makemeahanzi/master/graphics.txt"
 RAIZ = Path(__file__).resolve().parent.parent / "dados"
 BRUTO = RAIZ / "hanzi-bruto" / "graphics.txt"
-HSK = RAIZ / "hsk" / "hsk20-nivel1.json"
-SAIDA = RAIZ / "hanzi" / "tracos-hsk1.json"
+HSK = [RAIZ / "hsk" / "hsk20-nivel1.json", RAIZ / "hsk" / "hsk20-nivel2.json"]
+SAIDA = RAIZ / "hanzi" / "tracos-hsk.json"
 
 
 def caracteres_do_hsk() -> list[str]:
-    """Os caracteres distintos das palavras do HSK 1, na ordem em que aparecem (爱, 八, 爸...)."""
-    palavras = json.loads(HSK.read_text(encoding="utf-8"))
+    """Os caracteres distintos das palavras do HSK 1 e depois do HSK 2, na ordem em que aparecem (爱, 八, 爸...)."""
+    palavras = [p for arquivo in HSK for p in json.loads(arquivo.read_text(encoding="utf-8"))]
     vistos: dict[str, None] = {}  # dict guarda a ordem de inserção e não repete
     for p in palavras:
         for c in p["simplified"]:
@@ -69,7 +69,7 @@ def gerar() -> dict:
     return {
         "aviso": (
             f"Recorte modificado do graphics.txt do Make Me a Hanzi (https://github.com/skishore/makemeahanzi), "
-            f"gerado em {date.today().isoformat()} por api/hanzi.py: só os caracteres do HSK 1, com as chaves "
+            f"gerado em {date.today().isoformat()} por api/hanzi.py: só os caracteres do HSK 1 e 2, com as chaves "
             "renomeadas (strokes -> tracos, medians -> medianas). Licença: Arphic Public License (ARPHICPL.TXT)."
         ),
         "caracteres": caracteres,

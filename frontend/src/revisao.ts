@@ -28,7 +28,7 @@ export function quando(dias: number): string {
 // deCatalogo: palavra que você ainda NÃO tem, tirada do curso (ex.: "Curso A1"); nada dela é salvo.
 export type ItemTreino = ItemRevisao & { extra?: boolean; deCatalogo?: string }
 
-// Palavra de um catálogo (vocabulário do Curso A1 ou HSK 1), no formato do campo de adicionar palavra.
+// Palavra de um catálogo (vocabulário do Curso A1 ou HSK 1 e 2), no formato do campo de adicionar palavra.
 export type PalavraCatalogo = { termo: string; traducao: string; nota: string }
 
 // Transforma a palavra do catálogo num item de treino. O id é NEGATIVO para nunca bater com o de uma palavra sua.
@@ -174,7 +174,7 @@ export function montarRodada(
 // ---------- Múltipla escolha e Ouvir: alternativas ----------
 
 // Embaralhamento "com semente": a mesma palavra sempre gera a mesma ordem (não pula a cada desenho).
-function embaralhar<T>(lista: T[], semente: number): T[] {
+export function embaralhar<T>(lista: T[], semente: number): T[] {
   const copia = [...lista]
   let s = semente * 9301 + 49297
   for (let i = copia.length - 1; i > 0; i--) {
@@ -221,7 +221,7 @@ export type Correcao = { nota: NotaRevisao; mensagem: string }
 
 // Exato = Bom; só os acentos errados = Difícil; diferente = Errei.
 // No chinês, digitar o pinyin (sem tons, com ou sem espaço) também vale: a nota da palavra guarda o pinyin.
-export function conferir(digitado: string, palavra: Palavra, chines: boolean): Correcao {
+export function conferir(digitado: string, palavra: Pick<Palavra, 'termo' | 'nota'>, chines: boolean): Correcao {
   const resposta = basico(digitado)
   if (!resposta) return { nota: 0, mensagem: 'Em branco.' }
   const alvos = variantes(palavra.termo)

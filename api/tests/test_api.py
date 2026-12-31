@@ -158,6 +158,17 @@ def test_correcoes_manuais_do_hsk(cliente):
     assert por_hanzi["爸爸"]["pinyin"] == "bàba"  # sílabas juntas
 
 
+def test_catalogo_hsk2(cliente):
+    palavras = cliente.get("/api/hsk", params={"nivel": 2}).json()
+    assert len(palavras) == 147
+    assert all(p["nivel"] == 2 and p["pinyin"] and p["traducao"] for p in palavras)
+    nivel1 = {p["hanzi"] for p in cliente.get("/api/hsk", params={"nivel": 1}).json()}
+    assert not nivel1 & {p["hanzi"] for p in palavras}  # os níveis não repetem palavra
+    por_hanzi = {p["hanzi"]: p for p in palavras}
+    assert por_hanzi["告诉"]["traducao"] == "to tell"  # a regra automática tinha pegado "prestar queixa"
+    assert por_hanzi["长"]["pinyin"] == "cháng"
+
+
 def test_carregar_hsk_de_novo_nao_duplica(cliente):
     from api import hsk
     from api.db import conectar
@@ -640,6 +651,9 @@ def test_modos_falar_e_ditado_marcam_outras_atividades(cliente):
     idioma = criar_ingles(cliente)
     assert cliente.post("/api/treino", json={"idioma_id": idioma["id"], "modo": "falar"}).json()["atividade"] == "Falar em voz alta"
     assert cliente.post("/api/treino", json={"idioma_id": idioma["id"], "modo": "ditado"}).json()["atividade"] == "Escrever frases"
+    assert cliente.post("/api/treino", json={"idioma_id": idioma["id"], "modo": "leitura"}).json()["atividade"] == "Ler um texto curto"
+    assert cliente.post("/api/treino", json={"idioma_id": idioma["id"], "modo": "verbos"}).json()["atividade"] == "Escrever frases"
+    assert cliente.post("/api/treino", json={"idioma_id": idioma["id"], "modo": "genero"}).json()["atividade"] == "Vocabulário"
 
 
 def test_treino_invalido(cliente):

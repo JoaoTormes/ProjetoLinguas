@@ -92,6 +92,11 @@ A API só lê o JSON (`GET /api/curso/frances`); no banco fica apenas o seu prog
 (tabela `curso_dia`, que também vai no backup). Editou um plano? Rode o comando de novo: o teste
 `test_json_do_git_esta_atualizado` falha se o JSON ficar desatualizado.
 
+A aba **Leitura** (francês e russo) tem textos curtos A1 escritos para o projeto (`frontend/src/dados/leituras.ts`).
+Toque numa palavra para ver a forma de dicionário, a tradução e o botão de adicionar ao vocabulário;
+"Terminei de ler" marca "Ler um texto curto" no checklist. Um script de conferência garante que toda palavra
+dos textos tem glosa.
+
 ## Revisão espaçada (SM-2)
 
 Cada palavra do Vocabulário tem uma data para voltar (`palavra.proxima_revisao`). Quando você
@@ -113,7 +118,7 @@ responde, o algoritmo **SM-2** (o mesmo do Anki, com pequenos ajustes) decide qu
 - A **Revisão rápida** (Hoje e Vocabulário) usa o modo cartão. A página **Treinar** (no menu) faz rodadas de
   10 palavras por modo: primeiro as que a revisão de hoje pede (vão para o SM-2); as vagas que sobram se
   dividem entre outras palavras suas (**treino extra**, não mudam a agenda) e palavras que você ainda não tem,
-  do vocabulário do **Curso A1** (francês, russo) ou do **HSK 1** (chinês), em ordem. Essas têm o botão
+  do vocabulário do **Curso A1** (francês, russo) ou do **HSK 1 e 2** (chinês), em ordem. Essas têm o botão
   "Adicionar ao meu vocabulário"; sem adicionar, nada é salvo. Além do cartão, tem **Múltipla escolha**, **Digitar** (acento errado conta como "difícil";
   no chinês vale o pinyin sem tons) e **Ouvir** (precisa da voz do idioma no navegador).
 - Mais dois modos que não mexem na agenda do SM-2:
@@ -121,22 +126,28 @@ responde, o algoritmo **SM-2** (o mesmo do Anki, com pequenos ajustes) decide qu
     navegador envia o áudio para o serviço dele (Google no Chrome, Microsoft no Edge); o microfone só liga no botão.
   - **Ditado** (francês e russo): a voz lê uma frase do Curso A1, você escreve e o site marca palavra por palavra
     (certa, só o acento, faltou). Tem o botão "Devagar".
+  - **Gênero** (francês e russo): a palavra aparece sem artigo e você escolhe masculino, feminino (ou neutro, no
+    russo). No francês o gênero vem do artigo do Curso A1; no russo, da terminação, com as exceções marcadas
+    na nota (мужчи́на, ко́фе, palavras em -ь). Regras em `frontend/src/genero.ts`.
+  - **Verbos** (francês e russo): conjugação no presente de 13 verbos essenciais em cada idioma
+    (`frontend/src/dados/verbos.ts`), com exercício de completar e as tabelas para consulta.
 - Terminar uma rodada (ou toda a Revisão rápida do dia) **marca a atividade no checklist** e conta para o streak
-  (`POST /api/treino`): os modos de palavras marcam "Vocabulário"; Falar, "Falar em voz alta"; Ditado, "Escrever frases".
+  (`POST /api/treino`): os modos de palavras e o Gênero marcam "Vocabulário"; Falar, "Falar em voz alta"; Ditado e Verbos, "Escrever frases";
+  a Leitura, "Ler um texto curto".
 - Na página **Estatísticas**, o bloco da revisão mostra as revisões dos próximos 14 dias, a % de acerto e quantas
   palavras estão novas, aprendendo ou maduras (intervalo de 21 dias ou mais) (`GET /api/revisao/estatisticas`).
 
 ## Ordem dos traços (chinês)
 
-A aba **Traços** do Vocabulário anima a ordem de escrita dos 178 caracteres do HSK 1. Os dados vêm do
+A aba **Traços** do Vocabulário anima a ordem de escrita dos 346 caracteres do HSK 1 e 2. Os dados vêm do
 [Make Me a Hanzi](https://github.com/skishore/makemeahanzi) (Arphic Public License) e seguem o padrão de ETL:
 
 ```powershell
 python -m api.hanzi
 ```
 
-baixa o arquivo completo (30 MB) para `dados/hanzi-bruto/` (fora do Git) e grava só o recorte do HSK 1 em
-`dados/hanzi/tracos-hsk1.json`. A API serve um caractere por vez: `GET /api/tracos/好`.
+baixa o arquivo completo (30 MB) para `dados/hanzi-bruto/` (fora do Git) e grava só o recorte do HSK 1 e 2 em
+`dados/hanzi/tracos-hsk.json`. A API serve um caractere por vez: `GET /api/tracos/好`.
 
 ## Desenvolvimento sem Docker na API
 
@@ -223,12 +234,12 @@ api/                a API
   openrussian.py    ETL do dicionário russo com frequência (python -m api.openrussian)
   russo.py          carga do catálogo Top 1000 do russo (python -m api.russo mostra a lista)
   revisao.py        revisão espaçada: o SM-2 (quando cada palavra volta)
-  hanzi.py          ETL da ordem dos traços: Make Me a Hanzi -> dados/hanzi/tracos-hsk1.json (python -m api.hanzi)
+  hanzi.py          ETL da ordem dos traços: Make Me a Hanzi -> dados/hanzi/tracos-hsk.json (python -m api.hanzi)
   curso.py          ETL do Curso A1: docs/planos/*.md -> dados/*/curso-a1.json (python -m api.curso)
   tests/            testes do pytest
 dados/hsk/          lista do HSK (arquivo bruto + FONTE.md com origem e licenças)
 dados/frances/      lista A1 de francês (escrita para o projeto, não oficial) e curso-a1.json
-dados/hanzi/        ordem dos traços do HSK 1 (recorte do Make Me a Hanzi + licença Arphic)
+dados/hanzi/        ordem dos traços do HSK 1 e 2 (recorte do Make Me a Hanzi + licença Arphic)
 dados/russo/        top 1000 do russo (gerado pelo api/openrussian.py + FONTE.md com créditos) e curso-a1.json
 frontend/           o site em React + TypeScript (Vite)
   vite.config.ts    plugins e proxy /api → porta 8000
@@ -237,6 +248,9 @@ frontend/           o site em React + TypeScript (Vite)
   src/datas.ts      ajudantes de data (sempre no horário local)
   src/revisao.ts    fila da sessão de revisão, rodadas e correção dos modos de treino (inclui Falar e Ditado)
   src/reconhecimento.ts  reconhecimento de voz do navegador (modo Falar)
+  src/genero.ts     gênero dos substantivos (modo Gênero)
+  src/hsk.ts        carrega todos os níveis do HSK (1 e 2) de uma vez
+  src/dados/        conteúdo escrito à mão: leituras, verbos, regras de leitura do russo...
   src/index.css     paleta, fontes, escala de texto e animação do carimbo (tema do Tailwind)
   src/estilos.ts    classes de botão e de campo usadas em todas as telas
   src/carimbos.ts   texto, formato, inclinação e data de cada carimbo
@@ -254,7 +268,7 @@ Os **dados de terceiros** em `dados/` seguem as licenças de origem (detalhes no
 |---|---|---|
 | `dados/hsk/` | lista HSK 2.0 (drkameleon) + traduções do CC-CEDICT | MIT (lista) e CC BY-SA 4.0 (traduções) |
 | `dados/russo/top1000.json` | OpenRussian + FrequencyWords | CC BY-SA 4.0 |
-| `dados/hanzi/tracos-hsk1.json` | Make Me a Hanzi (fontes Arphic) | Arphic Public License (`dados/hanzi/ARPHICPL.TXT`) |
+| `dados/hanzi/tracos-hsk.json` | Make Me a Hanzi (fontes Arphic) | Arphic Public License (`dados/hanzi/ARPHICPL.TXT`) |
 | `dados/frances/`, `dados/*/curso-a1.json` | escritos para o projeto | MIT, como o código |
 
 Os arquivos completos (CC-CEDICT, OpenRussian, Make Me a Hanzi) são baixados pelos ETLs e **não** vão para o Git.
