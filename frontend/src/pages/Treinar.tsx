@@ -31,6 +31,7 @@ import Exemplo from '../components/Exemplo'
 import GeneroTreino from '../components/Genero'
 import VerbosTreino from '../components/Verbos'
 import CasosTreino from '../components/Casos'
+import Professor from '../components/Professor'
 import { temReconhecimento, useReconhecimento } from '../reconhecimento'
 import { Botao, Carregando, Erro, MensagemErro, SeletorIdioma, TituloPagina } from '../components/ui'
 
@@ -48,9 +49,10 @@ import { Botao, Carregando, Erro, MensagemErro, SeletorIdioma, TituloPagina } fr
 // - Verbos (francês e russo): conjugação no presente, em components/Verbos.tsx.
 // - Escuta (francês e russo): ouvir um diálogo sem texto e responder, em components/Escuta.tsx.
 // - Casos (só russo): a palavra no genitivo, acusativo ou prepositivo, em components/Casos.tsx.
+// - Professor (IA): uma IA local (Ollama) corrige a frase que você escreve, em components/Professor.tsx.
 // Terminar uma rodada marca a atividade do dia no checklist (Vocabulário, Falar em voz alta ou Escrever frases).
 
-type ModoPagina = ModoRodada | 'ditado' | 'escuta' | 'genero' | 'verbos' | 'casos'
+type ModoPagina = ModoRodada | 'ditado' | 'escuta' | 'genero' | 'verbos' | 'casos' | 'professor'
 
 const MODOS: { id: ModoPagina; rotulo: string }[] = [
   { id: 'cartao', rotulo: 'Cartão' },
@@ -63,6 +65,7 @@ const MODOS: { id: ModoPagina; rotulo: string }[] = [
   { id: 'genero', rotulo: 'Gênero' },
   { id: 'verbos', rotulo: 'Verbos' },
   { id: 'casos', rotulo: 'Casos' },
+  { id: 'professor', rotulo: 'Professor (IA)' },
 ]
 
 // Ditado, Escuta, Gênero e Verbos usam dados do Curso A1: só existem no francês e no russo.
@@ -130,6 +133,8 @@ function Modos({ idioma, modo }: { idioma: Idioma; modo: ModoPagina }) {
             lingua && <VerbosTreino idioma={idioma} lingua={lingua} />
           ) : m.id === 'casos' ? (
             <CasosTreino idioma={idioma} />
+          ) : m.id === 'professor' ? (
+            <Professor idioma={idioma} />
           ) : (
             <Sessao idioma={idioma} modo={m.id} />
           )}

@@ -596,6 +596,38 @@ def test_backup_leva_as_questoes_do_curso(cliente):
     ]
 
 
+def test_professor_corrige_com_o_nome_do_idioma(cliente, monkeypatch):
+    from api import professor
+    chamadas = []
+
+    def falso(idioma, frase):  # no lugar do Ollama: o teste não depende da IA
+        chamadas.append((idioma, frase))
+        return {"correta": True, "corrigida": frase, "erros": [], "dica": "", "descartados": 0, "modelo": "falso"}
+
+    monkeypatch.setattr(professor, "corrigir", falso)
+    idioma = criar_ingles(cliente)
+    r = cliente.post("/api/professor/corrigir", json={"idioma_id": idioma["id"], "frase": "  I am happy.  "})
+    assert r.status_code == 200 and r.json()["correta"] is True
+    assert chamadas == [("Inglês", "I am happy.")]  # vai o nome do idioma e a frase sem espaços nas pontas
+
+
+def test_professor_valida_o_pedido(cliente, monkeypatch):
+    from api import professor
+
+    def desligado(idioma, frase):
+        raise professor.ProfessorIndisponivel("O Ollama não está rodando.")
+
+    monkeypatch.setattr(professor, "corrigir", desligado)
+    idioma = criar_ingles(cliente)
+    url = "/api/professor/corrigir"
+    assert cliente.post(url, json={"idioma_id": idioma["id"], "frase": ""}).status_code == 422
+    assert cliente.post(url, json={"idioma_id": idioma["id"], "frase": "   "}).status_code == 422
+    assert cliente.post(url, json={"idioma_id": idioma["id"], "frase": "x" * 301}).status_code == 422
+    assert cliente.post(url, json={"idioma_id": 999, "frase": "oi"}).status_code == 404
+    r = cliente.post(url, json={"idioma_id": idioma["id"], "frase": "oi"})
+    assert r.status_code == 503 and "não está rodando" in r.json()["detail"]
+
+
 # ---------- Revisão espaçada ----------
 
 def fila(cliente, idioma_id, **params):

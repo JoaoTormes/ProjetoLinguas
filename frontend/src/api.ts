@@ -95,6 +95,10 @@ export type Curso = {
   } | null
 }
 export type DiaConcluido = { dia: number; concluido_em: string }
+// Professor com IA local (Ollama): a correção de uma frase. Ver api/professor.py.
+export type ErroFrase = { trecho_original: string; correcao: string; explicacao: string }
+export type CorrecaoFrase = { correta: boolean; corrigida: string; erros: ErroFrase[]; dica: string; descartados: number; modelo: string }
+export type SituacaoProfessor = { disponivel: boolean; modelo: string; motivo: string }
 // Último Acertei/Errei de uma questão dos exercícios do Curso A1 (tabela curso_questao).
 export type QuestaoRespondida = { dia: number; numero: number; certa: boolean; respondida_em: string }
 
@@ -179,6 +183,9 @@ export const api = {
   diasConcluidos: (idiomaId: number) => pedir<DiaConcluido[]>(`/curso-progresso?idioma_id=${idiomaId}`),
   concluirDia: (idiomaId: number, dia: number) => pedir<void>(`/curso-progresso/${idiomaId}/${dia}`, enviar('PUT')),
   desmarcarDia: (idiomaId: number, dia: number) => pedir<void>(`/curso-progresso/${idiomaId}/${dia}`, enviar('DELETE')),
+  situacaoProfessor: () => pedir<SituacaoProfessor>('/professor'),
+  corrigirFrase: (idiomaId: number, frase: string) =>
+    pedir<CorrecaoFrase>('/professor/corrigir', enviar('POST', { idioma_id: idiomaId, frase })),
   questoesCurso: (idiomaId: number) => pedir<QuestaoRespondida[]>(`/curso-questoes?idioma_id=${idiomaId}`),
   responderQuestao: (idiomaId: number, dia: number, numero: number, certa: boolean) =>
     pedir<void>(`/curso-questoes/${idiomaId}/${dia}/${numero}`, enviar('PUT', { certa })),
