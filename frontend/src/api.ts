@@ -113,8 +113,18 @@ export type Palavra = {
 // Nota da revisão: 0 errei, 1 difícil, 2 bom, 3 fácil. Modo: como você treinou.
 export type NotaRevisao = 0 | 1 | 2 | 3
 export type ModoTreino = 'cartao' | 'escolha' | 'digitar' | 'ouvir'
+// Modos que marcam atividade no checklist ao terminar (os de palavras + Falar e Ditado, que não usam o SM-2).
+export type ModoAtividade = ModoTreino | 'falar' | 'ditado'
+export type TreinoConcluido = { atividade: string | null; marcou_agora: boolean }
 // previsto: para cada nota, daqui a quantos dias a palavra volta (as chaves chegam como texto no JSON).
 export type ItemRevisao = Palavra & { previsto: Record<string, number> }
+export type EstatisticasRevisao = {
+  por_dia: { data: string; idioma_id: number; revisoes: number; acertos: number }[]
+  previsao: { data: string; idioma_id: number; n: number }[]
+  estados: { idioma_id: number; novas: number; aprendendo: number; maduras: number }[]
+}
+// Ordem dos traços de um hanzi: contorno (caminho SVG) e linha do meio (pontos) de cada traço, na ordem de escrita.
+export type Tracos = { caractere: string; tracos: string[]; medianas: [number, number][][] }
 export type FilaRevisao = { total: number; devidas: number; novas: number; novas_esperando: number; itens: ItemRevisao[] }
 
 // Faz o pedido e devolve o JSON já com o tipo certo.
@@ -166,7 +176,11 @@ export const api = {
   diasConcluidos: (idiomaId: number) => pedir<DiaConcluido[]>(`/curso-progresso?idioma_id=${idiomaId}`),
   concluirDia: (idiomaId: number, dia: number) => pedir<void>(`/curso-progresso/${idiomaId}/${dia}`, enviar('PUT')),
   desmarcarDia: (idiomaId: number, dia: number) => pedir<void>(`/curso-progresso/${idiomaId}/${dia}`, enviar('DELETE')),
+  estatisticasRevisao: () => pedir<EstatisticasRevisao>('/revisao/estatisticas'),
+  tracos: (caractere: string) => pedir<Tracos>(`/tracos/${encodeURIComponent(caractere)}`),
   filaRevisao: (idiomaId: number) => pedir<FilaRevisao>(`/revisao?idioma_id=${idiomaId}`),
+  concluirTreino: (idiomaId: number, modo: ModoAtividade) =>
+    pedir<TreinoConcluido>('/treino', enviar('POST', { idioma_id: idiomaId, modo })),
   responderRevisao: (id: number, nota: NotaRevisao, modo: ModoTreino) =>
     pedir<Palavra>(`/palavras/${id}/revisao`, enviar('POST', { nota, modo })),
   criarPalavra: (nova: { idioma_id: number; termo: string; traducao: string; nota: string }) =>

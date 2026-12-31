@@ -1,25 +1,31 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { useIsMutating, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { api, type Idioma, type LinguaCurso, type ModoTreino, type NotaRevisao, type Palavra } from '../api'
+import { api, type Idioma, type LinguaCurso, type NotaRevisao, type Palavra } from '../api'
 import { chave, ehChines, ehFrances, ehRusso, linguaDoIdioma } from '../catalogos'
 import {
   alternativas,
   BOTOES,
   conferir,
+  conferirFala,
+  avisoTreino,
   contar,
   doCatalogo,
   montarRodada,
   quando,
   useConsultaFila,
+  useMarcarTreino,
   useRodada,
   type Correcao,
   type ItemTreino,
+  type ModoRodada,
   type PalavraCatalogo,
 } from '../revisao'
 import { classeCampo } from '../estilos'
 import { falar, paraFalar, useVoz } from '../voz'
 import BotaoAudio from '../components/BotaoAudio'
+import Ditado from '../components/Ditado'
+import { temReconhecimento, useReconhecimento } from '../reconhecimento'
 import { Botao, Carregando, Erro, MensagemErro, SeletorIdioma, TituloPagina } from '../components/ui'
 
 // Treinar: cada modo é uma RODADA própria, com placar próprio.
@@ -30,24 +36,37 @@ import { Botao, Carregando, Erro, MensagemErro, SeletorIdioma, TituloPagina } fr
 // - Múltipla escolha: a palavra e 4 traduções (as erradas vêm das suas outras palavras). Nota automática.
 // - Digitar: a tradução, e você escreve a palavra. Nota automática (acento errado = "difícil").
 // - Ouvir: a voz fala a palavra e você escolhe qual foi. Só com voz do idioma no navegador.
+// - Falar: você fala a palavra no microfone e o reconhecimento de voz do navegador confere (não vai para o SM-2).
+// - Ditado (francês e russo): frases do Curso A1, em components/Ditado.tsx.
+// Terminar uma rodada marca a atividade do dia no checklist (Vocabulário, Falar em voz alta ou Escrever frases).
 
-const MODOS: { id: ModoTreino; rotulo: string }[] = [
+type ModoPagina = ModoRodada | 'ditado'
+
+const MODOS: { id: ModoPagina; rotulo: string }[] = [
   { id: 'cartao', rotulo: 'Cartão' },
   { id: 'escolha', rotulo: 'Múltipla escolha' },
   { id: 'digitar', rotulo: 'Digitar' },
   { id: 'ouvir', rotulo: 'Ouvir' },
+  { id: 'falar', rotulo: 'Falar' },
+  { id: 'ditado', rotulo: 'Ditado' },
 ]
+
+// O Ditado usa as frases do Curso A1: só existe no francês e no russo.
+const linguaDoCurso = (idioma: Idioma): LinguaCurso | null => (ehFrances(idioma) ? 'frances' : ehRusso(idioma) ? 'russo' : null)
+const modosDo = (idioma: Idioma) => MODOS.filter((m) => m.id !== 'ditado' || linguaDoCurso(idioma))
 
 export default function Treinar() {
   const idiomas = useQuery({ queryKey: ['idiomas'], queryFn: api.idiomas })
   const [parametros, setParametros] = useSearchParams()
-  const [modo, setModo] = useState<ModoTreino>('cartao')
+  const [escolhido, setModo] = useState<ModoPagina>('cartao')
 
   if (idiomas.error) return <Erro erro={idiomas.error} />
   if (!idiomas.data) return <Carregando />
   const ativos = idiomas.data.filter((i) => i.ativo)
   const idioma = ativos.find((i) => i.id === Number(parametros.get('idioma'))) ?? ativos[0]
   if (!idioma) return <p className="text-cinza">Nenhum idioma ativo.</p>
+  const modos = modosDo(idioma)
+  const modo = modos.some((m) => m.id === escolhido) ? escolhido : 'cartao' // ex.: estava no Ditado e trocou para o chinês
 
   const pilula = (ativo: boolean) =>
     `inline-flex min-h-10 cursor-pointer items-center rounded-full border px-3.5 text-sm font-semibold whitespace-nowrap ${
@@ -60,7 +79,7 @@ export default function Treinar() {
         Treinar
       </TituloPagina>
       <div role="group" aria-label="Modo de treino" className="flex flex-wrap gap-2">
-        {MODOS.map((m) => (
+        {modos.map((m) => (
           <button key={m.id} type="button" aria-pressed={modo === m.id} onClick={() => setModo(m.id)} className={pilula(modo === m.id)}>
             {m.rotulo}
           </button>
@@ -75,15 +94,20 @@ export default function Treinar() {
 // Guarda a rodada de cada modo: trocar de modo só ESCONDE a rodada (atributo hidden), não a apaga.
 // Assim, ao voltar, você continua na mesma palavra e com o mesmo placar.
 // Cada modo só é montado na primeira vez que você o abre ("abertos").
-function Modos({ idioma, modo }: { idioma: Idioma; modo: ModoTreino }) {
-  const [abertos, setAbertos] = useState<ModoTreino[]>([modo])
+function Modos({ idioma, modo }: { idioma: Idioma; modo: ModoPagina }) {
+  const [abertos, setAbertos] = useState<ModoPagina[]>([modo])
+  const lingua = linguaDoCurso(idioma)
   if (!abertos.includes(modo)) setAbertos([...abertos, modo]) // mudança condicional durante o desenho: permitida
 
   return (
     <>
       {MODOS.filter((m) => abertos.includes(m.id)).map((m) => (
         <div key={m.id} hidden={m.id !== modo}>
-          <Sessao idioma={idioma} modo={m.id} />
+          {m.id === 'ditado' ? (
+            lingua && <Ditado idioma={idioma} lingua={lingua} codigo={linguaDoIdioma(idioma) ?? ''} />
+          ) : (
+            <Sessao idioma={idioma} modo={m.id} />
+          )}
         </div>
       ))}
     </>
@@ -94,7 +118,7 @@ function Modos({ idioma, modo }: { idioma: Idioma; modo: ModoTreino }) {
 // (francês e russo, com tradução em português) ou o HSK 1 (chinês). Os mesmos dados das abas do Vocabulário
 // (a mesma chave do cache: não pede de novo). Se falhar, o treino segue só com as suas palavras.
 function useCatalogo(idioma: Idioma): { fonte: string; palavras: PalavraCatalogo[] | undefined } {
-  const lingua: LinguaCurso | null = ehFrances(idioma) ? 'frances' : ehRusso(idioma) ? 'russo' : null
+  const lingua = linguaDoCurso(idioma)
   const chines = ehChines(idioma)
   const curso = useQuery({ queryKey: ['curso', lingua], queryFn: () => api.curso(lingua!), enabled: lingua !== null, staleTime: Infinity })
   const hsk = useQuery({ queryKey: ['catalogo', 'hsk', 1], queryFn: () => api.hsk(1), enabled: chines, staleTime: Infinity })
@@ -111,7 +135,7 @@ function useCatalogo(idioma: Idioma): { fonte: string; palavras: PalavraCatalogo
 
 // Carrega os dados e monta a rodada UMA vez. Espera respostas pendentes e recargas da fila terminarem:
 // senão uma palavra que você acabou de responder (em outro modo) poderia voltar como "de hoje".
-function Sessao({ idioma, modo }: { idioma: Idioma; modo: ModoTreino }) {
+function Sessao({ idioma, modo }: { idioma: Idioma; modo: ModoRodada }) {
   const fila = useConsultaFila(idioma)
   // Todas as palavras do idioma: de onde saem os extras e as alternativas erradas.
   const todas = useQuery({ queryKey: ['palavras', idioma.id], queryFn: () => api.palavras(idioma.id) })
@@ -148,20 +172,22 @@ function Sessao({ idioma, modo }: { idioma: Idioma; modo: ModoTreino }) {
 }
 
 // conta: a resposta ainda vai para o SM-2 (a palavra está na fila de hoje).
-const rotuloItem = (item: ItemTreino, jaTenho: boolean, conta: boolean) =>
+const rotuloItem = (item: ItemTreino, jaTenho: boolean, conta: boolean, modo: ModoRodada) =>
   item.deCatalogo
     ? `Do ${item.deCatalogo}${jaTenho ? '' : ' · ainda não está no seu vocabulário'}`
     : !conta
-      ? item.extra
-        ? 'Treino extra · não muda a agenda'
-        : 'Já revisada hoje · agora é treino extra'
+      ? modo === 'falar'
+        ? 'Pronúncia · não muda a agenda'
+        : item.extra
+          ? 'Treino extra · não muda a agenda'
+          : 'Já revisada hoje · agora é treino extra'
       : item.proxima_revisao
         ? 'Revisão de hoje'
         : 'Palavra nova'
 
 type PropsRodada = {
   idioma: Idioma
-  modo: ModoTreino
+  modo: ModoRodada
   itens: ItemTreino[]
   todas: Palavra[]
   catalogo: PalavraCatalogo[]
@@ -169,7 +195,7 @@ type PropsRodada = {
 }
 
 function Rodada({ idioma, modo, itens, todas, catalogo, onNova }: PropsRodada) {
-  const { atual, restantes, placar, responder, contaParaRevisao, erroEnvio } = useRodada(idioma, itens)
+  const { atual, restantes, placar, responder, contaParaRevisao, erroEnvio } = useRodada(idioma, itens, modo)
   // De onde saem as alternativas erradas: as suas palavras + as do catálogo (assim há opções mesmo com poucas palavras).
   const opcoes = useMemo(() => [...todas, ...catalogo.map((p, i) => doCatalogo(p, i, ''))], [todas, catalogo])
   const tenho = new Set(todas.map((p) => chave(p.termo)))
@@ -177,9 +203,11 @@ function Rodada({ idioma, modo, itens, todas, catalogo, onNova }: PropsRodada) {
   // Quantas palavras desta rodada contaram para a revisão (calculado no fim: aí todas já foram respondidas).
   const [contadas, setContadas] = useState<Set<number>>(new Set())
   const doDia = contadas.size
+  const marcar = useMarcarTreino(idioma, modo, !atual && itens.length > 0)
+  const aviso = avisoTreino(marcar.data)
   const responderEContar = (nota: NotaRevisao) => {
     if (atual && contaParaRevisao(atual)) setContadas((c) => new Set(c).add(atual.id))
-    responder(nota, modo)
+    responder(nota)
   }
 
   return (
@@ -198,7 +226,7 @@ function Rodada({ idioma, modo, itens, todas, catalogo, onNova }: PropsRodada) {
             </span>
           )}
           <span className={`basis-full text-xs font-semibold uppercase ${contaParaRevisao(atual) ? 'text-coral-escuro' : 'text-cinza'}`}>
-            {rotuloItem(atual, tenho.has(chave(atual.termo)), contaParaRevisao(atual))}
+            {rotuloItem(atual, tenho.has(chave(atual.termo)), contaParaRevisao(atual), modo)}
           </span>
           {/* key: o botão de cada palavra começa do zero */}
           {atual.deCatalogo && <Adicionar key={atual.termo} item={atual} idioma={idioma} jaTenho={tenho.has(chave(atual.termo))} />}
@@ -223,12 +251,15 @@ function Rodada({ idioma, modo, itens, todas, catalogo, onNova }: PropsRodada) {
           <p className="m-0 font-titulo text-secao font-bold">Rodada concluída 🎉</p>
           <p className="m-0 text-cinza">
             {contar(placar.certas, 'certa', 'certas')} e {contar(placar.erros, 'erro', 'erros')}.{' '}
-            {doDia === 0
-              ? 'Foi só treino extra: a agenda das palavras não mudou.'
-              : doDia === itens.length
-                ? 'Todas contaram para a revisão de hoje.'
-                : `${doDia} ${doDia === 1 ? 'contou' : 'contaram'} para a revisão de hoje; as outras foram treino extra.`}
+            {modo === 'falar'
+              ? 'Treino de pronúncia: a agenda das palavras não muda.'
+              : doDia === 0
+                ? 'Foi só treino extra: a agenda das palavras não mudou.'
+                : doDia === itens.length
+                  ? 'Todas contaram para a revisão de hoje.'
+                  : `${doDia} ${doDia === 1 ? 'contou' : 'contaram'} para a revisão de hoje; as outras foram treino extra.`}
           </p>
+          {aviso && <p className="m-0 text-sm font-semibold text-marinho">{aviso}</p>}
           <Botao variante="destaque" className="mt-2 min-h-12 self-stretch" onClick={onNova}>
             Nova rodada
           </Botao>
@@ -261,12 +292,13 @@ function Adicionar({ item, idioma, jaTenho }: { item: ItemTreino; idioma: Idioma
   )
 }
 
-type PropsPergunta = { item: ItemTreino; todas: Palavra[]; idioma: Idioma; modo: ModoTreino; onResponder: (n: NotaRevisao) => void }
+type PropsPergunta = { item: ItemTreino; todas: Palavra[]; idioma: Idioma; modo: ModoRodada; onResponder: (n: NotaRevisao) => void }
 
 function Pergunta(props: PropsPergunta) {
   if (props.modo === 'escolha') return <Escolha {...props} campo="traducao" />
   if (props.modo === 'ouvir') return <Escolha {...props} campo="termo" />
   if (props.modo === 'digitar') return <Digitar {...props} />
+  if (props.modo === 'falar') return <Falar {...props} />
   return <Cartao {...props} />
 }
 
@@ -446,5 +478,67 @@ function Digitar({ item, idioma, onResponder }: PropsPergunta) {
         </div>
       )}
     </form>
+  )
+}
+
+// Falar: você fala a palavra no microfone; o reconhecimento de voz do navegador devolve o que entendeu.
+// Acertou na hora = Bom; precisou tentar de novo = Difícil; desistiu = Errei (só para o placar: não vai para o SM-2).
+function Falar({ item, idioma, onResponder }: PropsPergunta) {
+  const lingua = linguaDoIdioma(idioma)
+  const { ouvindo, erro, ouvir } = useReconhecimento(lingua ?? '')
+  const [tentativas, setTentativas] = useState(0)
+  const [ouvido, setOuvido] = useState<{ texto: string; acertou: boolean } | null>(null)
+
+  if (!temReconhecimento || !lingua) {
+    return (
+      <p className="m-0 text-cinza">
+        Este navegador não tem reconhecimento de voz{lingua ? '' : ` para ${idioma.nome}`}. Use o Chrome ou o Edge para o modo Falar.
+      </p>
+    )
+  }
+
+  const falarAgora = () =>
+    ouvir((alternativas) => {
+      setTentativas((t) => t + 1)
+      setOuvido({ texto: alternativas[0] ?? '', acertou: conferirFala(alternativas, item) })
+    })
+
+  return (
+    <>
+      <Destaque item={item} idioma={idioma} />
+      <p className="m-0 text-center text-cinza">
+        {item.traducao}
+        {item.nota && ` · ${item.nota}`}
+      </p>
+      {ouvido?.acertou ? (
+        <div className="flex flex-col items-center gap-2">
+          <p className="m-0 font-bold text-marinho">Certo! Entendi "{ouvido.texto}"</p>
+          <Botao variante="destaque" className="min-h-12 self-stretch" onClick={() => onResponder(tentativas > 1 ? 1 : 2)}>
+            Continuar
+          </Botao>
+        </div>
+      ) : (
+        <div className="flex flex-col items-center gap-2">
+          <Botao variante="destaque" className="min-h-14 self-stretch text-lg" onClick={falarAgora} disabled={ouvindo}>
+            {ouvindo ? '🎙 Ouvindo... fale agora' : ouvido ? '🎙 Tentar de novo' : '🎙 Falar'}
+          </Botao>
+          {ouvido && (
+            <p className="m-0 text-center text-coral-escuro">
+              {ouvido.texto ? `Entendi "${ouvido.texto}".` : 'Não entendi.'} Ouça o exemplo e tente de novo.
+            </p>
+          )}
+          {erro && <MensagemErro>{erro}</MensagemErro>}
+          {ouvido && (
+            <Botao variante="fantasma" tamanho="p" onClick={() => onResponder(0)}>
+              Pular esta palavra
+            </Botao>
+          )}
+          <p className="m-0 text-center text-xs text-cinza">
+            O navegador envia o áudio para o serviço de reconhecimento dele (Google no Chrome, Microsoft no Edge). O microfone só liga
+            quando você aperta o botão.
+          </p>
+        </div>
+      )}
+    </>
   )
 }

@@ -29,3 +29,6 @@ dados/cedict/
 
 # Dicionário OpenRussian: grande, baixado pelo python -m api.openrussian
 dados/openrussian/
+
+# Traços dos hanzi (Make Me a Hanzi): grande, baixado pelo python -m api.hanzi
+dados/hanzi-bruto/

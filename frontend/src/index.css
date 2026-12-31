@@ -75,3 +75,10 @@ h1, h2 {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Ordem dos traços dos hanzi (components/Tracos.tsx): a "caneta" percorre a linha do meio de cada traço.
+   Com pathLength=1 no SVG, o comprimento do traço vale 1: o tracejado vai de escondido (1) a inteiro (0). */
+@keyframes tracar {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}

@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query'
 import { api, type Idioma } from '../api'
 import { paraISO, segundaDaSemana, somarDias } from '../datas'
 import { Cartao, Carregando, Erro, TituloPagina } from '../components/ui'
+import EstatisticasRevisao from '../components/EstatisticasRevisao'
 
 // Observação: o checklist não grava minutos, então as estatísticas contam ATIVIDADES marcadas.
 // Regras de gráfico seguidas aqui (skill dataviz): barras de até 24px, 2px entre pedaços empilhados,
@@ -290,6 +291,9 @@ export default function Estatisticas() {
           )}
         </Cartao>
       </div>
+
+      {/* ---------- Revisão espaçada (o mesmo filtro de idioma vale aqui) ---------- */}
+      <EstatisticasRevisao idiomas={idiomas.data} filtro={filtro} />
     </>
   )
 }

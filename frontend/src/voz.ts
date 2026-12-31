@@ -24,12 +24,13 @@ export function useVoz(lingua: string): SpeechSynthesisVoice | null {
 }
 
 // Fala o texto. aoMudar(true) quando começa e aoMudar(false) quando termina (para o efeito visual).
-export function falar(voz: SpeechSynthesisVoice, texto: string, aoMudar?: (falando: boolean) => void) {
+// velocidade: 0.8 por padrão (um pouco mais devagar que o normal: melhor para aprender).
+export function falar(voz: SpeechSynthesisVoice, texto: string, aoMudar?: (falando: boolean) => void, velocidade = 0.8) {
   speechSynthesis.cancel() // para o que estiver tocando antes de começar
   const fala = new SpeechSynthesisUtterance(texto)
   fala.voice = voz
   fala.lang = voz.lang
-  fala.rate = 0.8 // um pouco mais devagar que o normal: melhor para aprender
+  fala.rate = velocidade
   fala.onstart = () => aoMudar?.(true)
   fala.onend = fala.onerror = () => aoMudar?.(false)
   speechSynthesis.speak(fala)

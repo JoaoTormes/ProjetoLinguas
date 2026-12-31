@@ -11,7 +11,7 @@ Depois abrir http://localhost:8000 (site) ou http://localhost:8000/docs (documen
 import os
 import re
 from contextlib import asynccontextmanager
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 import psycopg
@@ -22,7 +22,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from api import curso, frances, hsk, revisao, russo
+from api import curso, frances, hanzi, hsk, revisao, russo
 from api.cedict import pinyin_de_busca
 from api.openrussian import de_busca as busca_russo
 from api.db import conectar, criar_tabelas
@@ -129,6 +129,18 @@ class RevisaoBackup(Entrada):
 class RespostaRevisao(Entrada):
     nota: int = Field(ge=0, le=3)  # 0 errei, 1 difícil, 2 bom, 3 fácil
     modo: str = Field("cartao", pattern="^(cartao|escolha|digitar|ouvir)$")
+
+
+# Qual atividade do checklist cada modo de treino marca. Os de palavras contam como "Vocabulário".
+ATIVIDADE_DO_TREINO = {
+    "cartao": "Vocabulário", "escolha": "Vocabulário", "digitar": "Vocabulário", "ouvir": "Vocabulário",
+    "falar": "Falar em voz alta", "ditado": "Escrever frases",
+}
+
+
+class TreinoConcluido(Entrada):
+    idioma_id: int
+    modo: str = Field(pattern="^(" + "|".join(ATIVIDADE_DO_TREINO) + ")$")
 
 
 class CursoDiaBackup(Entrada):
@@ -363,6 +375,15 @@ def buscar_dicionario_russo(q: str = Query(min_length=1, max_length=40), limite:
     return db.execute(sql, {"trecho": f"%{termo}%", "comeco": termo + "%", "limite": limite}).fetchall()
 
 
+@rotas.get("/tracos/{caractere}")
+def ver_tracos(caractere: str = FastApiPath(min_length=1, max_length=1)):
+    """Ordem dos traços de um hanzi do HSK 1 (dados/hanzi/tracos-hsk1.json, Make Me a Hanzi)."""
+    dados = hanzi.ler().get(caractere)
+    if dados is None:
+        raise HTTPException(404, "Sem dados de traços para esse caractere (só os do HSK 1).")
+    return {"caractere": caractere, **dados}
+
+
 @rotas.get("/curso/{lingua}")
 def ver_curso(lingua: curso.Lingua):
     """Curso A1 (roteiro, diálogos, vocabulário por tema, falsos amigos, exercícios e, no francês, pronúncia).
@@ -504,6 +525,63 @@ def responder_revisao(palavra_id: int, resposta: RespostaRevisao, db: psycopg.Co
             {**novo, "id": palavra_id},
         )
     return buscar_palavra(db, palavra_id)
+
+
+MADURA_A_PARTIR_DE = 21  # dias de intervalo: a partir daqui a palavra conta como "madura" (critério do Anki)
+
+
+@rotas.get("/revisao/estatisticas")
+def estatisticas_da_revisao(dias: int = Query(14, ge=1, le=90), db: psycopg.Connection = Depends(obter_db)):
+    """Números da revisão espaçada, por idioma (o site filtra):
+    - por_dia: revisões e acertos (nota > 0) nos últimos "dias" dias;
+    - previsao: quantas palavras vencem em cada um dos próximos "dias" dias (as atrasadas contam em hoje);
+    - estados: novas (nunca revisadas), aprendendo (intervalo curto) e maduras.
+    """
+    hoje = date.today()
+    por_dia = db.execute(
+        """SELECT r.feita_em AS data, p.idioma_id, COUNT(*) AS revisoes, COUNT(*) FILTER (WHERE r.nota > 0) AS acertos
+           FROM revisao r JOIN palavra p ON p.id = r.palavra_id
+           WHERE r.feita_em > %s
+           GROUP BY r.feita_em, p.idioma_id ORDER BY r.feita_em, p.idioma_id""",
+        (hoje - timedelta(days=dias),),
+    ).fetchall()
+    # GREATEST: uma palavra atrasada (data no passado) aparece como "para hoje".
+    previsao = db.execute(
+        """SELECT GREATEST(proxima_revisao, %(hoje)s) AS data, idioma_id, COUNT(*) AS n
+           FROM palavra
+           WHERE proxima_revisao IS NOT NULL AND proxima_revisao < %(fim)s
+           GROUP BY 1, idioma_id ORDER BY 1, idioma_id""",
+        {"hoje": hoje, "fim": hoje + timedelta(days=dias)},
+    ).fetchall()
+    estados = db.execute(
+        """SELECT idioma_id,
+                  COUNT(*) FILTER (WHERE proxima_revisao IS NULL) AS novas,
+                  COUNT(*) FILTER (WHERE proxima_revisao IS NOT NULL AND intervalo < %(madura)s) AS aprendendo,
+                  COUNT(*) FILTER (WHERE intervalo >= %(madura)s) AS maduras
+           FROM palavra GROUP BY idioma_id ORDER BY idioma_id""",
+        {"madura": MADURA_A_PARTIR_DE},
+    ).fetchall()
+    return {"por_dia": por_dia, "previsao": previsao, "estados": estados}
+
+
+@rotas.post("/treino")
+def concluir_treino(treino: TreinoConcluido, db: psycopg.Connection = Depends(obter_db)):
+    """Terminou uma rodada: marca a atividade do dia no checklist (e assim conta para o streak).
+
+    ON CONFLICT DO NOTHING: se já estava marcada hoje, não faz nada (nem dá erro).
+    Se você renomeou ou apagou a atividade nos Ajustes, não há o que marcar: devolve atividade None.
+    """
+    buscar_idioma(db, treino.idioma_id)
+    nome = ATIVIDADE_DO_TREINO[treino.modo]
+    atividade = db.execute("SELECT id FROM atividade WHERE nome = %s", (nome,)).fetchone()
+    if atividade is None:
+        return {"atividade": None, "marcou_agora": False}
+    novo = db.execute(
+        "INSERT INTO registro (data, idioma_id, atividade_id) VALUES (%s, %s, %s)"
+        " ON CONFLICT DO NOTHING RETURNING id",
+        (date.today(), treino.idioma_id, atividade["id"]),
+    ).fetchone()
+    return {"atividade": nome, "marcou_agora": novo is not None}
 
 
 @rotas.get("/metas")

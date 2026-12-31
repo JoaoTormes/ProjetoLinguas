@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { api, type Idioma, type ItemRevisao, type ModoTreino, type NotaRevisao, type Palavra } from './api'
+import { api, type Idioma, type ItemRevisao, type ModoAtividade, type ModoTreino, type NotaRevisao, type Palavra } from './api'
 import { chave } from './catalogos'
 
 // Lógica da revisão espaçada no site, usada pela "Revisão rápida" e pela página Treinar.
@@ -99,15 +99,41 @@ export function useFilaRevisao(idioma: Idioma) {
 // "Ainda": a mesma palavra pode estar na rodada de dois modos. Respondida num, ela sai da fila e, no outro,
 // passa a valer como treino extra (senão o SM-2 a reagendaria duas vezes no mesmo dia).
 // Vale também para a palavra que você errou e repete no fim da rodada: o SM-2 já a mandou para amanhã.
-export function useRodada(idioma: Idioma, itens: ItemTreino[]) {
+// O modo Falar nunca vai para o SM-2: o reconhecimento de voz erra demais para decidir a agenda.
+export type ModoRodada = ModoTreino | 'falar'
+
+export function useRodada(idioma: Idioma, itens: ItemTreino[], modo: ModoRodada) {
   const fila = useConsultaFila(idioma)
   const deHoje = new Set(fila.data?.itens.map((i) => i.id))
-  const contaParaRevisao = (item: ItemTreino) => !item.extra && deHoje.has(item.id)
+  const contaParaRevisao = (item: ItemTreino) => modo !== 'falar' && !item.extra && deHoje.has(item.id)
   const enviar = useEnviarResposta(idioma)
-  const sessao = useSessao(itens, (item, nota, modo) => {
-    if (contaParaRevisao(item)) enviar.mutate({ id: item.id, nota, modo })
+  const sessao = useSessao(itens, (item, nota, modoResposta) => {
+    if (contaParaRevisao(item)) enviar.mutate({ id: item.id, nota, modo: modoResposta })
   })
-  return { ...sessao, contaParaRevisao, erroEnvio: enviar.error }
+  const responder = (nota: NotaRevisao) => sessao.responder(nota, modo === 'falar' ? 'cartao' : modo)
+  return { ...sessao, responder, contaParaRevisao, erroEnvio: enviar.error }
+}
+
+// Quando "terminou" vira verdadeiro, marca a atividade do dia no checklist (conta para o streak).
+// Devolve o resultado para a tela mostrar "✓ Vocabulário marcado no Hoje".
+export function useMarcarTreino(idioma: Idioma, modo: ModoAtividade, terminou: boolean) {
+  const cliente = useQueryClient()
+  const marcar = useMutation({
+    mutationFn: () => api.concluirTreino(idioma.id, modo),
+    onSuccess: () =>
+      Promise.all([cliente.invalidateQueries({ queryKey: ['registros'] }), cliente.invalidateQueries({ queryKey: ['streak'] })]),
+  })
+  const { mutate, isIdle } = marcar
+  useEffect(() => {
+    if (terminou && isIdle) mutate() // isIdle: só uma vez por rodada
+  }, [terminou, isIdle, mutate])
+  return marcar
+}
+
+// Texto para a tela depois de marcar: diz o que aconteceu no checklist.
+export function avisoTreino(r: { atividade: string | null; marcou_agora: boolean } | undefined): string | null {
+  if (!r?.atividade) return null
+  return r.marcou_agora ? `✓ "${r.atividade}" marcado no Hoje: conta para o streak` : `"${r.atividade}" já estava marcado hoje`
 }
 
 export const TAMANHO_RODADA = 10
@@ -206,4 +232,46 @@ export function conferir(digitado: string, palavra: Palavra, chines: boolean): C
   }
   if (alvos.some((a) => semAcentos(a) === semAcentos(resposta))) return { nota: 1, mensagem: 'Quase: confira os acentos.' }
   return { nota: 0, mensagem: 'Não foi dessa vez.' }
+}
+
+// ---------- Falar: correção ----------
+
+// O reconhecimento devolve algumas tentativas ("alternativas"). Vale se alguma for a palavra, ignorando
+// maiúsculas, pontuação e acentos. Também vale dizer só o substantivo sem o artigo ("pain" para "le pain").
+export function conferirFala(ouvidas: string[], palavra: Palavra): boolean {
+  const alvos = variantes(palavra.termo).map(semAcentos)
+  return ouvidas.map(semAcentos).some((o) => o && alvos.some((a) => a === o || ` ${a} `.includes(` ${o} `) || ` ${o} `.includes(` ${a} `)))
+}
+
+// ---------- Ditado: comparação palavra por palavra ----------
+
+export type PalavraDitado = { texto: string; estado: 'certa' | 'acento' | 'faltou' }
+
+// Compara a frase digitada com a esperada. Usa a "maior subsequência comum" (LCS): acha o maior número de
+// palavras que aparecem nas duas, na mesma ordem. Assim uma palavra a mais ou a menos não estraga o resto.
+// Cada palavra da frase esperada sai marcada: certa, só o acento errado, ou faltou (errada ou ausente).
+export function compararFrase(esperada: string, digitada: string): { palavras: PalavraDitado[]; acertos: number } {
+  const originais = esperada.split(/\s+/).filter((p) => basico(p))
+  const alvo = originais.map(semAcentos)
+  const escrito = digitada.split(/\s+/).filter((p) => basico(p))
+  const escritoSem = escrito.map(semAcentos)
+
+  // tabela[i][j] = tamanho da LCS entre alvo[i..] e escritoSem[j..]
+  const tabela = Array.from({ length: alvo.length + 1 }, () => new Array<number>(escrito.length + 1).fill(0))
+  for (let i = alvo.length - 1; i >= 0; i--)
+    for (let j = escrito.length - 1; j >= 0; j--)
+      tabela[i][j] = alvo[i] === escritoSem[j] ? tabela[i + 1][j + 1] + 1 : Math.max(tabela[i + 1][j], tabela[i][j + 1])
+
+  const palavras: PalavraDitado[] = []
+  let i = 0
+  let j = 0
+  while (i < alvo.length) {
+    if (j < escrito.length && alvo[i] === escritoSem[j]) {
+      palavras.push({ texto: originais[i], estado: basico(originais[i]) === basico(escrito[j]) ? 'certa' : 'acento' })
+      i++
+      j++
+    } else if (j < escrito.length && tabela[i][j + 1] >= tabela[i + 1][j]) j++
+    else palavras.push({ texto: originais[i++], estado: 'faltou' })
+  }
+  return { palavras, acertos: palavras.filter((p) => p.estado !== 'faltou').length }
 }

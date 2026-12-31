@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router'
 import type { Idioma } from '../api'
 import { linguaDoIdioma } from '../catalogos'
-import { BOTOES, contar, quando, useFilaRevisao } from '../revisao'
+import { avisoTreino, BOTOES, contar, quando, useFilaRevisao, useMarcarTreino } from '../revisao'
 import BotaoAudio from './BotaoAudio'
 import { Botao } from './ui'
 
@@ -11,6 +11,9 @@ import { Botao } from './ui'
 // Errou? Ela volta no fim da fila de hoje, para você tentar de novo.
 export default function Revisao({ idioma }: { idioma: Idioma }) {
   const { consulta, atual, restantes, placar, responder, erroEnvio } = useFilaRevisao(idioma)
+  // Revisou tudo o que havia hoje (respondendo pelo menos uma): marca o Vocabulário do dia.
+  const marcar = useMarcarTreino(idioma, 'cartao', !atual && placar.certas + placar.erros > 0)
+  const aviso = avisoTreino(marcar.data)
   const [revelado, setRevelado] = useState(false)
   const lingua = linguaDoIdioma(idioma)
   const fila = consulta.data
@@ -43,6 +46,7 @@ export default function Revisao({ idioma }: { idioma: Idioma }) {
           ) : (
             <p className="m-0 font-titulo text-lg font-bold text-white">Tudo revisado por hoje 🎉</p>
           )}
+          {aviso && <p className="m-0 text-sm font-semibold text-white">{aviso}</p>}
           {fila.novas_esperando > 0 && (
             <p className="m-0 text-sm">
               {fila.novas_esperando} {fila.novas_esperando === 1 ? 'palavra nova espera' : 'palavras novas esperam'} a vez: entram até 10
