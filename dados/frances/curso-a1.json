@@ -1,0 +1,3287 @@
+{
+ "lingua": "frances",
+ "titulo": "Plano de francês A1 em 4 semanas",
+ "roteiro": {
+  "intro": "Todo dia: 5 min de revisão, 10 min de conteúdo novo, 12 min de prática, 3 min de resumo. Leia sempre em voz alta.",
+  "semanas": [
+   {
+    "numero": 1,
+    "titulo": "sons, cumprimentos, apresentar-se, números",
+    "dias": [
+     {
+      "dia": 1,
+      "conteudo": "Vogais: *u*, *ou*, *é*, *è*, *eu*, *oi*",
+      "pratica": "Ler as tabelas da seção 2 em voz alta"
+     },
+     {
+      "dia": 2,
+      "conteudo": "Nasais e letras finais mudas",
+      "pratica": "Ditado escrito de 10 palavras"
+     },
+     {
+      "dia": 3,
+      "conteudo": "Cumprimentos e cortesia; *tu* e *vous*",
+      "pratica": "Diálogo 1"
+     },
+     {
+      "dia": 4,
+      "conteudo": "*Je m'appelle, je suis, j'habite à, je viens de*",
+      "pratica": "Escrever 5 frases sobre você"
+     },
+     {
+      "dia": 5,
+      "conteudo": "Números de 0 a 20",
+      "pratica": "Dizer seu telefone, dígito por dígito"
+     },
+     {
+      "dia": 6,
+      "conteudo": "Números de 21 a 100; idade com *avoir*",
+      "pratica": "Dizer 10 preços"
+     },
+     {
+      "dia": 7,
+      "conteudo": "Revisão",
+      "pratica": "Exercícios da semana 1 e \"prova da semana\""
+     }
+    ]
+   },
+   {
+    "numero": 2,
+    "titulo": "*être* e *avoir*, artigos e gênero, família, comida",
+    "dias": [
+     {
+      "dia": 8,
+      "conteudo": "*Être* no presente; profissões sem artigo",
+      "pratica": "Descrever 5 pessoas"
+     },
+     {
+      "dia": 9,
+      "conteudo": "*Avoir* no presente; *j'ai faim, j'ai soif*",
+      "pratica": "Traduzir 8 frases"
+     },
+     {
+      "dia": 10,
+      "conteudo": "*Le, la, les, un, une, des* e gênero",
+      "pratica": "Pôr artigo em 15 palavras"
+     },
+     {
+      "dia": 11,
+      "conteudo": "Família e possessivos (*mon, ma, mes*)",
+      "pratica": "Descrever sua família"
+     },
+     {
+      "dia": 12,
+      "conteudo": "Comida e partitivo (*du, de la, des*)",
+      "pratica": "Listar o que você come no dia"
+     },
+     {
+      "dia": 13,
+      "conteudo": "Negação *ne... pas*; *je voudrais*",
+      "pratica": "Diálogo 2"
+     },
+     {
+      "dia": 14,
+      "conteudo": "Revisão",
+      "pratica": "Exercícios da semana 2 e \"prova da semana\""
+     }
+    ]
+   },
+   {
+    "numero": 3,
+    "titulo": "verbos em *-er*, perguntas, horas, rotina",
+    "dias": [
+     {
+      "dia": 15,
+      "conteudo": "Verbos em *-er* (*parler, habiter, aimer*)",
+      "pratica": "Conjugar 3 verbos"
+     },
+     {
+      "dia": 16,
+      "conteudo": "*Manger, commencer, acheter, préférer*",
+      "pratica": "8 frases sobre gostos"
+     },
+     {
+      "dia": 17,
+      "conteudo": "Três jeitos de perguntar",
+      "pratica": "Transformar 6 frases em perguntas"
+     },
+     {
+      "dia": 18,
+      "conteudo": "*Où, quand, comment, combien, pourquoi*",
+      "pratica": "Entrevistar o Claude com 6 perguntas"
+     },
+     {
+      "dia": 19,
+      "conteudo": "Horas, dias e meses",
+      "pratica": "Dizer 10 horários"
+     },
+     {
+      "dia": 20,
+      "conteudo": "Rotina e verbos com *se* (*se lever*)",
+      "pratica": "Diálogo 3 e escrever seu dia"
+     },
+     {
+      "dia": 21,
+      "conteudo": "Revisão",
+      "pratica": "Exercícios da semana 3 e \"prova da semana\""
+     }
+    ]
+   },
+   {
+    "numero": 4,
+    "titulo": "*aller*, *faire*, *vouloir*, futuro próximo, viagem",
+    "dias": [
+     {
+      "dia": 22,
+      "conteudo": "*Aller* e *au, à la, à l', aux*",
+      "pratica": "Dizer aonde você vai em 6 frases"
+     },
+     {
+      "dia": 23,
+      "conteudo": "*Faire* e suas expressões",
+      "pratica": "Traduzir 8 frases"
+     },
+     {
+      "dia": 24,
+      "conteudo": "*Vouloir* e *pouvoir*",
+      "pratica": "Fazer 5 pedidos educados"
+     },
+     {
+      "dia": 25,
+      "conteudo": "Futuro próximo (*aller* + infinitivo)",
+      "pratica": "Contar seus planos para amanhã"
+     },
+     {
+      "dia": 26,
+      "conteudo": "Hotel, transporte e caminho",
+      "pratica": "Diálogo 4"
+     },
+     {
+      "dia": 27,
+      "conteudo": "Restaurante, farmácia e emergência",
+      "pratica": "Simular as três situações"
+     },
+     {
+      "dia": 28,
+      "conteudo": "Revisão geral",
+      "pratica": "Exercícios da semana 4 e \"prova da semana\""
+     }
+    ]
+   }
+  ],
+  "curto_intro": "Faça duas sessões por dia e fique com o que mais rende numa conversa:",
+  "curto": [
+   {
+    "dia": 1,
+    "foco": "Pronúncia inteira (dias 1 e 2)"
+   },
+   {
+    "dia": 2,
+    "foco": "Cumprimentos e apresentação (dias 3 e 4)"
+   },
+   {
+    "dia": 3,
+    "foco": "Números, idade e preços (dias 5 e 6)"
+   },
+   {
+    "dia": 4,
+    "foco": "*Être*, *avoir* e artigos (dias 8 a 10)"
+   },
+   {
+    "dia": 5,
+    "foco": "Comida, *je voudrais* e negação (dias 12 e 13)"
+   },
+   {
+    "dia": 6,
+    "foco": "Verbos em *-er* e perguntas (dias 15, 17 e 18)"
+   },
+   {
+    "dia": 7,
+    "foco": "*Aller*, futuro próximo e viagem (dias 22, 25 e 26)"
+   }
+  ]
+ },
+ "dialogos": [
+  {
+   "numero": 1,
+   "titulo": "conhecendo alguém",
+   "semana": 1,
+   "falas": [
+    {
+     "quem": "Léa",
+     "voce": false,
+     "texto": "Bonjour ! Je m'appelle Léa. Et vous ?",
+     "som": "",
+     "traducao": "Olá! Eu me chamo Léa. E o senhor / a senhora?"
+    },
+    {
+     "quem": "Vous",
+     "voce": true,
+     "texto": "Bonjour, je m'appelle Alex. Enchanté(e).",
+     "som": "",
+     "traducao": "Olá, eu me chamo Alex. Prazer."
+    },
+    {
+     "quem": "Léa",
+     "voce": false,
+     "texto": "Vous venez d'où ?",
+     "som": "",
+     "traducao": "De onde vem?"
+    },
+    {
+     "quem": "Vous",
+     "voce": true,
+     "texto": "Je viens du Brésil. J'habite à Recife.",
+     "som": "",
+     "traducao": "Venho do Brasil. Moro em Recife."
+    },
+    {
+     "quem": "Léa",
+     "voce": false,
+     "texto": "Vous parlez bien français !",
+     "som": "",
+     "traducao": "Fala bem francês!"
+    },
+    {
+     "quem": "Vous",
+     "voce": true,
+     "texto": "Merci, un petit peu seulement.",
+     "som": "",
+     "traducao": "Obrigado(a), só um pouquinho."
+    }
+   ],
+   "nota": "Na escrita, homem usa *enchanté* e mulher usa *enchantée*. O som é o mesmo."
+  },
+  {
+   "numero": 2,
+   "titulo": "no café",
+   "semana": 2,
+   "falas": [
+    {
+     "quem": "Serveur",
+     "voce": false,
+     "texto": "Bonjour, vous désirez ?",
+     "som": "",
+     "traducao": "Olá, o que deseja?"
+    },
+    {
+     "quem": "Vous",
+     "voce": true,
+     "texto": "Bonjour. Je voudrais un café et un croissant, s'il vous plaît.",
+     "som": "",
+     "traducao": "Olá. Eu queria um café e um croissant, por favor."
+    },
+    {
+     "quem": "Serveur",
+     "voce": false,
+     "texto": "Avec du sucre ?",
+     "som": "",
+     "traducao": "Com açúcar?"
+    },
+    {
+     "quem": "Vous",
+     "voce": true,
+     "texto": "Non merci, pas de sucre. L'addition, s'il vous plaît.",
+     "som": "",
+     "traducao": "Não, obrigado(a), sem açúcar. A conta, por favor."
+    },
+    {
+     "quem": "Serveur",
+     "voce": false,
+     "texto": "Ça fait quatre euros cinquante.",
+     "som": "",
+     "traducao": "São quatro euros e cinquenta."
+    }
+   ],
+   "nota": "*Un café*, na França, é um expresso."
+  },
+  {
+   "numero": 3,
+   "titulo": "a rotina",
+   "semana": 3,
+   "falas": [
+    {
+     "quem": "Paul",
+     "voce": false,
+     "texto": "Tu te lèves à quelle heure ?",
+     "som": "",
+     "traducao": "A que horas você se levanta?"
+    },
+    {
+     "quem": "Vous",
+     "voce": true,
+     "texto": "Je me lève à sept heures. Et toi ?",
+     "som": "",
+     "traducao": "Eu me levanto às sete. E você?"
+    },
+    {
+     "quem": "Paul",
+     "voce": false,
+     "texto": "À huit heures et demie. Je commence à dix heures.",
+     "som": "",
+     "traducao": "Às oito e meia. Começo às dez."
+    },
+    {
+     "quem": "Vous",
+     "voce": true,
+     "texto": "Qu'est-ce que tu fais le soir ?",
+     "som": "",
+     "traducao": "O que você faz à noite?"
+    },
+    {
+     "quem": "Paul",
+     "voce": false,
+     "texto": "Je dîne, je regarde un film et je me couche à minuit.",
+     "som": "",
+     "traducao": "Janto, vejo um filme e me deito à meia-noite."
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "numero": 4,
+   "titulo": "viagem",
+   "semana": 4,
+   "falas": [
+    {
+     "quem": "Vous",
+     "voce": true,
+     "texto": "Excusez-moi, je cherche la gare.",
+     "som": "",
+     "traducao": "Com licença, estou procurando a estação."
+    },
+    {
+     "quem": "Passante",
+     "voce": false,
+     "texto": "Allez tout droit, puis tournez à gauche.",
+     "som": "",
+     "traducao": "Siga em frente, depois vire à esquerda."
+    },
+    {
+     "quem": "Vous",
+     "voce": true,
+     "texto": "C'est loin ?",
+     "som": "",
+     "traducao": "É longe?"
+    },
+    {
+     "quem": "Passante",
+     "voce": false,
+     "texto": "Non, c'est à cinq minutes à pied.",
+     "som": "",
+     "traducao": "Não, são cinco minutos a pé."
+    },
+    {
+     "quem": "Vous (à la gare)",
+     "voce": true,
+     "texto": "Bonjour, je voudrais un aller-retour pour Lyon, s'il vous plaît.",
+     "som": "",
+     "traducao": "Olá, eu queria uma ida e volta para Lyon, por favor."
+    },
+    {
+     "quem": "Employé",
+     "voce": false,
+     "texto": "Vous partez quand ?",
+     "som": "",
+     "traducao": "Quando o senhor / a senhora parte?"
+    },
+    {
+     "quem": "Vous",
+     "voce": true,
+     "texto": "Je vais partir demain matin.",
+     "som": "",
+     "traducao": "Vou partir amanhã de manhã."
+    }
+   ],
+   "nota": ""
+  }
+ ],
+ "socorro": {
+  "frases": [
+   {
+    "texto": "Je ne comprends pas.",
+    "som": "",
+    "traducao": "Não entendo."
+   },
+   {
+    "texto": "Vous pouvez répéter, s'il vous plaît ?",
+    "som": "",
+    "traducao": "Pode repetir, por favor?"
+   },
+   {
+    "texto": "Plus lentement, s'il vous plaît.",
+    "som": "",
+    "traducao": "Mais devagar, por favor."
+   },
+   {
+    "texto": "Comment on dit... en français ?",
+    "som": "",
+    "traducao": "Como se diz... em francês?"
+   },
+   {
+    "texto": "Vous parlez portugais ou anglais ?",
+    "som": "",
+    "traducao": "Fala português ou inglês?"
+   },
+   {
+    "texto": "Où sont les toilettes ?",
+    "som": "",
+    "traducao": "Onde fica o banheiro?"
+   },
+   {
+    "texto": "C'est combien ?",
+    "som": "",
+    "traducao": "Quanto é?"
+   },
+   {
+    "texto": "J'ai une réservation au nom de...",
+    "som": "",
+    "traducao": "Tenho uma reserva em nome de..."
+   },
+   {
+    "texto": "Je suis allergique à...",
+    "som": "",
+    "traducao": "Sou alérgico(a) a..."
+   },
+   {
+    "texto": "Aidez-moi ! Appelez le 112 !",
+    "som": "",
+    "traducao": "Ajude-me! Ligue para o 112!"
+   }
+  ],
+  "nota": "O 112 é o número de emergência em toda a União Europeia."
+ },
+ "vocabulario": [
+  {
+   "tema": "Cumprimentos e cortesia",
+   "nota": "",
+   "palavras": [
+    {
+     "termo": "bonjour",
+     "exibir": "",
+     "traducao": "bom dia, olá",
+     "nota": ""
+    },
+    {
+     "termo": "bonsoir",
+     "exibir": "",
+     "traducao": "boa noite (ao chegar)",
+     "nota": ""
+    },
+    {
+     "termo": "bonne nuit",
+     "exibir": "",
+     "traducao": "boa noite (ao dormir)",
+     "nota": ""
+    },
+    {
+     "termo": "salut",
+     "exibir": "",
+     "traducao": "oi, tchau",
+     "nota": ""
+    },
+    {
+     "termo": "au revoir",
+     "exibir": "",
+     "traducao": "até logo",
+     "nota": ""
+    },
+    {
+     "termo": "à bientôt",
+     "exibir": "",
+     "traducao": "até breve",
+     "nota": ""
+    },
+    {
+     "termo": "à demain",
+     "exibir": "",
+     "traducao": "até amanhã",
+     "nota": ""
+    },
+    {
+     "termo": "merci",
+     "exibir": "",
+     "traducao": "obrigado(a)",
+     "nota": ""
+    },
+    {
+     "termo": "merci beaucoup",
+     "exibir": "",
+     "traducao": "muito obrigado(a)",
+     "nota": ""
+    },
+    {
+     "termo": "de rien",
+     "exibir": "",
+     "traducao": "de nada",
+     "nota": ""
+    },
+    {
+     "termo": "s'il vous plaît",
+     "exibir": "",
+     "traducao": "por favor (formal)",
+     "nota": ""
+    },
+    {
+     "termo": "s'il te plaît",
+     "exibir": "",
+     "traducao": "por favor (informal)",
+     "nota": ""
+    },
+    {
+     "termo": "pardon",
+     "exibir": "",
+     "traducao": "perdão, licença",
+     "nota": ""
+    },
+    {
+     "termo": "excusez-moi",
+     "exibir": "",
+     "traducao": "com licença",
+     "nota": ""
+    },
+    {
+     "termo": "désolé(e)",
+     "exibir": "",
+     "traducao": "sinto muito",
+     "nota": ""
+    },
+    {
+     "termo": "enchanté(e)",
+     "exibir": "",
+     "traducao": "prazer",
+     "nota": ""
+    },
+    {
+     "termo": "oui",
+     "exibir": "",
+     "traducao": "sim",
+     "nota": ""
+    },
+    {
+     "termo": "non",
+     "exibir": "",
+     "traducao": "não",
+     "nota": ""
+    },
+    {
+     "termo": "d'accord",
+     "exibir": "",
+     "traducao": "tudo bem, certo",
+     "nota": ""
+    },
+    {
+     "termo": "ça va ?",
+     "exibir": "",
+     "traducao": "tudo bem?",
+     "nota": ""
+    }
+   ]
+  },
+  {
+   "tema": "Pessoas e família",
+   "nota": "",
+   "palavras": [
+    {
+     "termo": "l'homme",
+     "exibir": "",
+     "traducao": "o homem",
+     "nota": "masculino"
+    },
+    {
+     "termo": "la femme",
+     "exibir": "",
+     "traducao": "a mulher, a esposa",
+     "nota": ""
+    },
+    {
+     "termo": "l'enfant",
+     "exibir": "",
+     "traducao": "a criança",
+     "nota": "masculino ou feminino"
+    },
+    {
+     "termo": "le garçon",
+     "exibir": "",
+     "traducao": "o menino",
+     "nota": ""
+    },
+    {
+     "termo": "la fille",
+     "exibir": "",
+     "traducao": "a menina, a filha",
+     "nota": ""
+    },
+    {
+     "termo": "le fils",
+     "exibir": "",
+     "traducao": "o filho",
+     "nota": ""
+    },
+    {
+     "termo": "le père",
+     "exibir": "",
+     "traducao": "o pai",
+     "nota": ""
+    },
+    {
+     "termo": "la mère",
+     "exibir": "",
+     "traducao": "a mãe",
+     "nota": ""
+    },
+    {
+     "termo": "les parents",
+     "exibir": "",
+     "traducao": "os pais",
+     "nota": "masculino"
+    },
+    {
+     "termo": "le frère",
+     "exibir": "",
+     "traducao": "o irmão",
+     "nota": ""
+    },
+    {
+     "termo": "la sœur",
+     "exibir": "",
+     "traducao": "a irmã",
+     "nota": ""
+    },
+    {
+     "termo": "le mari",
+     "exibir": "",
+     "traducao": "o marido",
+     "nota": ""
+    },
+    {
+     "termo": "le grand-père",
+     "exibir": "",
+     "traducao": "o avô",
+     "nota": ""
+    },
+    {
+     "termo": "la grand-mère",
+     "exibir": "",
+     "traducao": "a avó",
+     "nota": ""
+    },
+    {
+     "termo": "l'oncle",
+     "exibir": "",
+     "traducao": "o tio",
+     "nota": "masculino"
+    },
+    {
+     "termo": "la tante",
+     "exibir": "",
+     "traducao": "a tia",
+     "nota": ""
+    },
+    {
+     "termo": "le cousin",
+     "exibir": "",
+     "traducao": "o primo",
+     "nota": ""
+    },
+    {
+     "termo": "la cousine",
+     "exibir": "",
+     "traducao": "a prima",
+     "nota": ""
+    },
+    {
+     "termo": "l'ami",
+     "exibir": "",
+     "traducao": "o amigo",
+     "nota": "masculino"
+    },
+    {
+     "termo": "l'amie",
+     "exibir": "",
+     "traducao": "a amiga",
+     "nota": "feminino"
+    },
+    {
+     "termo": "le voisin",
+     "exibir": "",
+     "traducao": "o vizinho",
+     "nota": ""
+    },
+    {
+     "termo": "les gens",
+     "exibir": "",
+     "traducao": "as pessoas",
+     "nota": "masculino"
+    },
+    {
+     "termo": "le prénom",
+     "exibir": "",
+     "traducao": "o primeiro nome",
+     "nota": ""
+    },
+    {
+     "termo": "le nom",
+     "exibir": "",
+     "traducao": "o nome, o sobrenome",
+     "nota": ""
+    }
+   ]
+  },
+  {
+   "tema": "Comida e bebida",
+   "nota": "",
+   "palavras": [
+    {
+     "termo": "le pain",
+     "exibir": "",
+     "traducao": "o pão",
+     "nota": ""
+    },
+    {
+     "termo": "le beurre",
+     "exibir": "",
+     "traducao": "a manteiga",
+     "nota": ""
+    },
+    {
+     "termo": "le fromage",
+     "exibir": "",
+     "traducao": "o queijo",
+     "nota": ""
+    },
+    {
+     "termo": "le jambon",
+     "exibir": "",
+     "traducao": "o presunto",
+     "nota": ""
+    },
+    {
+     "termo": "l'œuf",
+     "exibir": "",
+     "traducao": "o ovo",
+     "nota": "masculino"
+    },
+    {
+     "termo": "la viande",
+     "exibir": "",
+     "traducao": "a carne",
+     "nota": ""
+    },
+    {
+     "termo": "le poulet",
+     "exibir": "",
+     "traducao": "o frango",
+     "nota": ""
+    },
+    {
+     "termo": "le poisson",
+     "exibir": "",
+     "traducao": "o peixe",
+     "nota": ""
+    },
+    {
+     "termo": "le riz",
+     "exibir": "",
+     "traducao": "o arroz",
+     "nota": ""
+    },
+    {
+     "termo": "les haricots",
+     "exibir": "",
+     "traducao": "o feijão",
+     "nota": "masculino"
+    },
+    {
+     "termo": "les pâtes",
+     "exibir": "",
+     "traducao": "o macarrão, as massas",
+     "nota": "feminino"
+    },
+    {
+     "termo": "les frites",
+     "exibir": "",
+     "traducao": "as batatas fritas",
+     "nota": "feminino"
+    },
+    {
+     "termo": "la pomme de terre",
+     "exibir": "",
+     "traducao": "a batata",
+     "nota": ""
+    },
+    {
+     "termo": "la tomate",
+     "exibir": "",
+     "traducao": "o tomate",
+     "nota": ""
+    },
+    {
+     "termo": "l'oignon",
+     "exibir": "",
+     "traducao": "a cebola",
+     "nota": "masculino"
+    },
+    {
+     "termo": "la carotte",
+     "exibir": "",
+     "traducao": "a cenoura",
+     "nota": ""
+    },
+    {
+     "termo": "le légume",
+     "exibir": "",
+     "traducao": "o legume, a verdura",
+     "nota": ""
+    },
+    {
+     "termo": "le fruit",
+     "exibir": "",
+     "traducao": "a fruta",
+     "nota": ""
+    },
+    {
+     "termo": "la pomme",
+     "exibir": "",
+     "traducao": "a maçã",
+     "nota": ""
+    },
+    {
+     "termo": "l'orange",
+     "exibir": "",
+     "traducao": "a laranja",
+     "nota": "feminino"
+    },
+    {
+     "termo": "la fraise",
+     "exibir": "",
+     "traducao": "o morango",
+     "nota": ""
+    },
+    {
+     "termo": "le citron",
+     "exibir": "",
+     "traducao": "o limão",
+     "nota": ""
+    },
+    {
+     "termo": "le sucre",
+     "exibir": "",
+     "traducao": "o açúcar",
+     "nota": ""
+    },
+    {
+     "termo": "le sel",
+     "exibir": "",
+     "traducao": "o sal",
+     "nota": ""
+    },
+    {
+     "termo": "la soupe",
+     "exibir": "",
+     "traducao": "a sopa",
+     "nota": ""
+    },
+    {
+     "termo": "la glace",
+     "exibir": "",
+     "traducao": "o sorvete, o gelo",
+     "nota": ""
+    },
+    {
+     "termo": "l'eau",
+     "exibir": "",
+     "traducao": "a água",
+     "nota": "feminino"
+    },
+    {
+     "termo": "le café",
+     "exibir": "",
+     "traducao": "o café",
+     "nota": ""
+    },
+    {
+     "termo": "le thé",
+     "exibir": "",
+     "traducao": "o chá",
+     "nota": ""
+    },
+    {
+     "termo": "le lait",
+     "exibir": "",
+     "traducao": "o leite",
+     "nota": ""
+    },
+    {
+     "termo": "le jus",
+     "exibir": "",
+     "traducao": "o suco",
+     "nota": ""
+    },
+    {
+     "termo": "le vin",
+     "exibir": "",
+     "traducao": "o vinho",
+     "nota": ""
+    },
+    {
+     "termo": "la bière",
+     "exibir": "",
+     "traducao": "a cerveja",
+     "nota": ""
+    },
+    {
+     "termo": "le petit-déjeuner",
+     "exibir": "",
+     "traducao": "o café da manhã",
+     "nota": ""
+    },
+    {
+     "termo": "le déjeuner",
+     "exibir": "",
+     "traducao": "o almoço",
+     "nota": ""
+    },
+    {
+     "termo": "le dîner",
+     "exibir": "",
+     "traducao": "o jantar",
+     "nota": ""
+    },
+    {
+     "termo": "l'entrée",
+     "exibir": "",
+     "traducao": "a entrada",
+     "nota": "feminino"
+    },
+    {
+     "termo": "le plat",
+     "exibir": "",
+     "traducao": "o prato (principal)",
+     "nota": ""
+    },
+    {
+     "termo": "le dessert",
+     "exibir": "",
+     "traducao": "a sobremesa",
+     "nota": ""
+    },
+    {
+     "termo": "l'addition",
+     "exibir": "",
+     "traducao": "a conta",
+     "nota": "feminino"
+    }
+   ]
+  },
+  {
+   "tema": "Casa e objetos",
+   "nota": "",
+   "palavras": [
+    {
+     "termo": "la maison",
+     "exibir": "",
+     "traducao": "a casa",
+     "nota": ""
+    },
+    {
+     "termo": "l'appartement",
+     "exibir": "",
+     "traducao": "o apartamento",
+     "nota": "masculino"
+    },
+    {
+     "termo": "la chambre",
+     "exibir": "",
+     "traducao": "o quarto",
+     "nota": ""
+    },
+    {
+     "termo": "la cuisine",
+     "exibir": "",
+     "traducao": "a cozinha",
+     "nota": ""
+    },
+    {
+     "termo": "la salle de bains",
+     "exibir": "",
+     "traducao": "o banheiro (de banho)",
+     "nota": ""
+    },
+    {
+     "termo": "les toilettes",
+     "exibir": "",
+     "traducao": "o banheiro (sanitário)",
+     "nota": "feminino"
+    },
+    {
+     "termo": "le salon",
+     "exibir": "",
+     "traducao": "a sala de estar",
+     "nota": ""
+    },
+    {
+     "termo": "la porte",
+     "exibir": "",
+     "traducao": "a porta",
+     "nota": ""
+    },
+    {
+     "termo": "la fenêtre",
+     "exibir": "",
+     "traducao": "a janela",
+     "nota": ""
+    },
+    {
+     "termo": "le lit",
+     "exibir": "",
+     "traducao": "a cama",
+     "nota": ""
+    },
+    {
+     "termo": "la table",
+     "exibir": "",
+     "traducao": "a mesa",
+     "nota": ""
+    },
+    {
+     "termo": "la chaise",
+     "exibir": "",
+     "traducao": "a cadeira",
+     "nota": ""
+    },
+    {
+     "termo": "la clé",
+     "exibir": "",
+     "traducao": "a chave",
+     "nota": ""
+    },
+    {
+     "termo": "le livre",
+     "exibir": "",
+     "traducao": "o livro",
+     "nota": ""
+    },
+    {
+     "termo": "le stylo",
+     "exibir": "",
+     "traducao": "a caneta",
+     "nota": ""
+    },
+    {
+     "termo": "l'ordinateur",
+     "exibir": "",
+     "traducao": "o computador",
+     "nota": "masculino"
+    },
+    {
+     "termo": "le téléphone",
+     "exibir": "",
+     "traducao": "o telefone",
+     "nota": ""
+    },
+    {
+     "termo": "le sac",
+     "exibir": "",
+     "traducao": "a bolsa, a sacola",
+     "nota": ""
+    },
+    {
+     "termo": "le verre",
+     "exibir": "",
+     "traducao": "o copo",
+     "nota": ""
+    },
+    {
+     "termo": "l'assiette",
+     "exibir": "",
+     "traducao": "o prato (louça)",
+     "nota": "feminino"
+    },
+    {
+     "termo": "la fourchette",
+     "exibir": "",
+     "traducao": "o garfo",
+     "nota": ""
+    },
+    {
+     "termo": "le couteau",
+     "exibir": "",
+     "traducao": "a faca",
+     "nota": ""
+    },
+    {
+     "termo": "la cuillère",
+     "exibir": "",
+     "traducao": "a colher",
+     "nota": ""
+    },
+    {
+     "termo": "les vêtements",
+     "exibir": "",
+     "traducao": "as roupas",
+     "nota": "masculino"
+    }
+   ]
+  },
+  {
+   "tema": "Cidade e transporte",
+   "nota": "",
+   "palavras": [
+    {
+     "termo": "la ville",
+     "exibir": "",
+     "traducao": "a cidade",
+     "nota": ""
+    },
+    {
+     "termo": "la rue",
+     "exibir": "",
+     "traducao": "a rua",
+     "nota": ""
+    },
+    {
+     "termo": "la place",
+     "exibir": "",
+     "traducao": "a praça, o lugar",
+     "nota": ""
+    },
+    {
+     "termo": "le pont",
+     "exibir": "",
+     "traducao": "a ponte",
+     "nota": ""
+    },
+    {
+     "termo": "la gare",
+     "exibir": "",
+     "traducao": "a estação de trem",
+     "nota": ""
+    },
+    {
+     "termo": "l'aéroport",
+     "exibir": "",
+     "traducao": "o aeroporto",
+     "nota": "masculino"
+    },
+    {
+     "termo": "le train",
+     "exibir": "",
+     "traducao": "o trem",
+     "nota": ""
+    },
+    {
+     "termo": "le métro",
+     "exibir": "",
+     "traducao": "o metrô",
+     "nota": ""
+    },
+    {
+     "termo": "le bus",
+     "exibir": "",
+     "traducao": "o ônibus",
+     "nota": ""
+    },
+    {
+     "termo": "l'avion",
+     "exibir": "",
+     "traducao": "o avião",
+     "nota": "masculino"
+    },
+    {
+     "termo": "la voiture",
+     "exibir": "",
+     "traducao": "o carro",
+     "nota": ""
+    },
+    {
+     "termo": "le vélo",
+     "exibir": "",
+     "traducao": "a bicicleta",
+     "nota": ""
+    },
+    {
+     "termo": "l'arrêt",
+     "exibir": "",
+     "traducao": "o ponto, a parada",
+     "nota": "masculino"
+    },
+    {
+     "termo": "le billet",
+     "exibir": "",
+     "traducao": "a passagem, o ingresso",
+     "nota": ""
+    },
+    {
+     "termo": "le magasin",
+     "exibir": "",
+     "traducao": "a loja",
+     "nota": ""
+    },
+    {
+     "termo": "le marché",
+     "exibir": "",
+     "traducao": "a feira, o mercado",
+     "nota": ""
+    },
+    {
+     "termo": "la boulangerie",
+     "exibir": "",
+     "traducao": "a padaria",
+     "nota": ""
+    },
+    {
+     "termo": "le supermarché",
+     "exibir": "",
+     "traducao": "o supermercado",
+     "nota": ""
+    },
+    {
+     "termo": "la banque",
+     "exibir": "",
+     "traducao": "o banco",
+     "nota": ""
+    },
+    {
+     "termo": "la poste",
+     "exibir": "",
+     "traducao": "o correio",
+     "nota": ""
+    },
+    {
+     "termo": "l'école",
+     "exibir": "",
+     "traducao": "a escola",
+     "nota": "feminino"
+    },
+    {
+     "termo": "le musée",
+     "exibir": "",
+     "traducao": "o museu",
+     "nota": ""
+    },
+    {
+     "termo": "l'église",
+     "exibir": "",
+     "traducao": "a igreja",
+     "nota": "feminino"
+    },
+    {
+     "termo": "la plage",
+     "exibir": "",
+     "traducao": "a praia",
+     "nota": ""
+    },
+    {
+     "termo": "à gauche",
+     "exibir": "",
+     "traducao": "à esquerda",
+     "nota": ""
+    },
+    {
+     "termo": "à droite",
+     "exibir": "",
+     "traducao": "à direita",
+     "nota": ""
+    },
+    {
+     "termo": "tout droit",
+     "exibir": "",
+     "traducao": "em frente, reto",
+     "nota": ""
+    },
+    {
+     "termo": "près",
+     "exibir": "",
+     "traducao": "perto",
+     "nota": ""
+    },
+    {
+     "termo": "loin",
+     "exibir": "",
+     "traducao": "longe",
+     "nota": ""
+    },
+    {
+     "termo": "ici",
+     "exibir": "",
+     "traducao": "aqui",
+     "nota": ""
+    }
+   ]
+  },
+  {
+   "tema": "Dias, meses e tempo",
+   "nota": "",
+   "palavras": [
+    {
+     "termo": "lundi",
+     "exibir": "",
+     "traducao": "segunda-feira",
+     "nota": ""
+    },
+    {
+     "termo": "mardi",
+     "exibir": "",
+     "traducao": "terça-feira",
+     "nota": ""
+    },
+    {
+     "termo": "mercredi",
+     "exibir": "",
+     "traducao": "quarta-feira",
+     "nota": ""
+    },
+    {
+     "termo": "jeudi",
+     "exibir": "",
+     "traducao": "quinta-feira",
+     "nota": ""
+    },
+    {
+     "termo": "vendredi",
+     "exibir": "",
+     "traducao": "sexta-feira",
+     "nota": ""
+    },
+    {
+     "termo": "samedi",
+     "exibir": "",
+     "traducao": "sábado",
+     "nota": ""
+    },
+    {
+     "termo": "dimanche",
+     "exibir": "",
+     "traducao": "domingo",
+     "nota": ""
+    },
+    {
+     "termo": "janvier",
+     "exibir": "",
+     "traducao": "janeiro",
+     "nota": ""
+    },
+    {
+     "termo": "février",
+     "exibir": "",
+     "traducao": "fevereiro",
+     "nota": ""
+    },
+    {
+     "termo": "mars",
+     "exibir": "",
+     "traducao": "março",
+     "nota": ""
+    },
+    {
+     "termo": "avril",
+     "exibir": "",
+     "traducao": "abril",
+     "nota": ""
+    },
+    {
+     "termo": "mai",
+     "exibir": "",
+     "traducao": "maio",
+     "nota": ""
+    },
+    {
+     "termo": "juin",
+     "exibir": "",
+     "traducao": "junho",
+     "nota": ""
+    },
+    {
+     "termo": "juillet",
+     "exibir": "",
+     "traducao": "julho",
+     "nota": ""
+    },
+    {
+     "termo": "août",
+     "exibir": "",
+     "traducao": "agosto",
+     "nota": ""
+    },
+    {
+     "termo": "septembre",
+     "exibir": "",
+     "traducao": "setembro",
+     "nota": ""
+    },
+    {
+     "termo": "octobre",
+     "exibir": "",
+     "traducao": "outubro",
+     "nota": ""
+    },
+    {
+     "termo": "novembre",
+     "exibir": "",
+     "traducao": "novembro",
+     "nota": ""
+    },
+    {
+     "termo": "décembre",
+     "exibir": "",
+     "traducao": "dezembro",
+     "nota": ""
+    },
+    {
+     "termo": "aujourd'hui",
+     "exibir": "",
+     "traducao": "hoje",
+     "nota": ""
+    },
+    {
+     "termo": "demain",
+     "exibir": "",
+     "traducao": "amanhã",
+     "nota": ""
+    },
+    {
+     "termo": "hier",
+     "exibir": "",
+     "traducao": "ontem",
+     "nota": ""
+    },
+    {
+     "termo": "maintenant",
+     "exibir": "",
+     "traducao": "agora",
+     "nota": ""
+    },
+    {
+     "termo": "le matin",
+     "exibir": "",
+     "traducao": "a manhã",
+     "nota": ""
+    },
+    {
+     "termo": "l'après-midi",
+     "exibir": "",
+     "traducao": "a tarde",
+     "nota": "masculino ou feminino"
+    },
+    {
+     "termo": "le soir",
+     "exibir": "",
+     "traducao": "a noite (até dormir)",
+     "nota": ""
+    },
+    {
+     "termo": "la semaine",
+     "exibir": "",
+     "traducao": "a semana",
+     "nota": ""
+    },
+    {
+     "termo": "l'année",
+     "exibir": "",
+     "traducao": "o ano",
+     "nota": "feminino"
+    }
+   ]
+  },
+  {
+   "tema": "Verbos do dia a dia",
+   "nota": "",
+   "palavras": [
+    {
+     "termo": "parler",
+     "exibir": "",
+     "traducao": "falar",
+     "nota": ""
+    },
+    {
+     "termo": "habiter",
+     "exibir": "",
+     "traducao": "morar",
+     "nota": ""
+    },
+    {
+     "termo": "travailler",
+     "exibir": "",
+     "traducao": "trabalhar",
+     "nota": ""
+    },
+    {
+     "termo": "étudier",
+     "exibir": "",
+     "traducao": "estudar",
+     "nota": ""
+    },
+    {
+     "termo": "aimer",
+     "exibir": "",
+     "traducao": "gostar, amar",
+     "nota": ""
+    },
+    {
+     "termo": "manger",
+     "exibir": "",
+     "traducao": "comer",
+     "nota": ""
+    },
+    {
+     "termo": "boire",
+     "exibir": "",
+     "traducao": "beber",
+     "nota": ""
+    },
+    {
+     "termo": "acheter",
+     "exibir": "",
+     "traducao": "comprar",
+     "nota": ""
+    },
+    {
+     "termo": "payer",
+     "exibir": "",
+     "traducao": "pagar",
+     "nota": ""
+    },
+    {
+     "termo": "regarder",
+     "exibir": "",
+     "traducao": "olhar, assistir",
+     "nota": ""
+    },
+    {
+     "termo": "écouter",
+     "exibir": "",
+     "traducao": "escutar",
+     "nota": ""
+    },
+    {
+     "termo": "chercher",
+     "exibir": "",
+     "traducao": "procurar",
+     "nota": ""
+    },
+    {
+     "termo": "trouver",
+     "exibir": "",
+     "traducao": "encontrar, achar",
+     "nota": ""
+    },
+    {
+     "termo": "demander",
+     "exibir": "",
+     "traducao": "pedir, perguntar",
+     "nota": ""
+    },
+    {
+     "termo": "donner",
+     "exibir": "",
+     "traducao": "dar",
+     "nota": ""
+    },
+    {
+     "termo": "prendre",
+     "exibir": "",
+     "traducao": "pegar, tomar",
+     "nota": ""
+    },
+    {
+     "termo": "comprendre",
+     "exibir": "",
+     "traducao": "entender",
+     "nota": ""
+    },
+    {
+     "termo": "savoir",
+     "exibir": "",
+     "traducao": "saber",
+     "nota": ""
+    },
+    {
+     "termo": "voir",
+     "exibir": "",
+     "traducao": "ver",
+     "nota": ""
+    },
+    {
+     "termo": "lire",
+     "exibir": "",
+     "traducao": "ler",
+     "nota": ""
+    },
+    {
+     "termo": "écrire",
+     "exibir": "",
+     "traducao": "escrever",
+     "nota": ""
+    },
+    {
+     "termo": "dormir",
+     "exibir": "",
+     "traducao": "dormir",
+     "nota": ""
+    },
+    {
+     "termo": "se lever",
+     "exibir": "",
+     "traducao": "levantar-se",
+     "nota": ""
+    },
+    {
+     "termo": "se coucher",
+     "exibir": "",
+     "traducao": "deitar-se",
+     "nota": ""
+    },
+    {
+     "termo": "se laver",
+     "exibir": "",
+     "traducao": "lavar-se",
+     "nota": ""
+    },
+    {
+     "termo": "arriver",
+     "exibir": "",
+     "traducao": "chegar",
+     "nota": ""
+    },
+    {
+     "termo": "partir",
+     "exibir": "",
+     "traducao": "partir, ir embora",
+     "nota": ""
+    },
+    {
+     "termo": "venir",
+     "exibir": "",
+     "traducao": "vir",
+     "nota": ""
+    },
+    {
+     "termo": "ouvrir",
+     "exibir": "",
+     "traducao": "abrir",
+     "nota": ""
+    },
+    {
+     "termo": "fermer",
+     "exibir": "",
+     "traducao": "fechar",
+     "nota": ""
+    },
+    {
+     "termo": "commencer",
+     "exibir": "",
+     "traducao": "começar",
+     "nota": ""
+    },
+    {
+     "termo": "finir",
+     "exibir": "",
+     "traducao": "terminar",
+     "nota": ""
+    }
+   ]
+  },
+  {
+   "tema": "Adjetivos e cores",
+   "nota": "",
+   "palavras": [
+    {
+     "termo": "grand(e)",
+     "exibir": "",
+     "traducao": "grande, alto(a)",
+     "nota": ""
+    },
+    {
+     "termo": "petit(e)",
+     "exibir": "",
+     "traducao": "pequeno(a)",
+     "nota": ""
+    },
+    {
+     "termo": "bon, bonne",
+     "exibir": "",
+     "traducao": "bom, boa",
+     "nota": ""
+    },
+    {
+     "termo": "mauvais(e)",
+     "exibir": "",
+     "traducao": "ruim",
+     "nota": ""
+    },
+    {
+     "termo": "beau, belle",
+     "exibir": "",
+     "traducao": "bonito(a)",
+     "nota": ""
+    },
+    {
+     "termo": "nouveau, nouvelle",
+     "exibir": "",
+     "traducao": "novo(a)",
+     "nota": ""
+    },
+    {
+     "termo": "vieux, vieille",
+     "exibir": "",
+     "traducao": "velho(a)",
+     "nota": ""
+    },
+    {
+     "termo": "jeune",
+     "exibir": "",
+     "traducao": "jovem",
+     "nota": ""
+    },
+    {
+     "termo": "chaud(e)",
+     "exibir": "",
+     "traducao": "quente",
+     "nota": ""
+    },
+    {
+     "termo": "froid(e)",
+     "exibir": "",
+     "traducao": "frio(a)",
+     "nota": ""
+    },
+    {
+     "termo": "cher, chère",
+     "exibir": "",
+     "traducao": "caro(a)",
+     "nota": ""
+    },
+    {
+     "termo": "gratuit(e)",
+     "exibir": "",
+     "traducao": "grátis",
+     "nota": ""
+    },
+    {
+     "termo": "facile",
+     "exibir": "",
+     "traducao": "fácil",
+     "nota": ""
+    },
+    {
+     "termo": "difficile",
+     "exibir": "",
+     "traducao": "difícil",
+     "nota": ""
+    },
+    {
+     "termo": "content(e)",
+     "exibir": "",
+     "traducao": "contente",
+     "nota": ""
+    },
+    {
+     "termo": "fatigué(e)",
+     "exibir": "",
+     "traducao": "cansado(a)",
+     "nota": ""
+    },
+    {
+     "termo": "malade",
+     "exibir": "",
+     "traducao": "doente",
+     "nota": ""
+    },
+    {
+     "termo": "ouvert(e)",
+     "exibir": "",
+     "traducao": "aberto(a)",
+     "nota": ""
+    },
+    {
+     "termo": "fermé(e)",
+     "exibir": "",
+     "traducao": "fechado(a)",
+     "nota": ""
+    },
+    {
+     "termo": "libre",
+     "exibir": "",
+     "traducao": "livre",
+     "nota": ""
+    },
+    {
+     "termo": "blanc, blanche",
+     "exibir": "",
+     "traducao": "branco(a)",
+     "nota": ""
+    },
+    {
+     "termo": "noir(e)",
+     "exibir": "",
+     "traducao": "preto(a)",
+     "nota": ""
+    },
+    {
+     "termo": "rouge",
+     "exibir": "",
+     "traducao": "vermelho(a)",
+     "nota": ""
+    },
+    {
+     "termo": "bleu(e)",
+     "exibir": "",
+     "traducao": "azul",
+     "nota": ""
+    },
+    {
+     "termo": "vert(e)",
+     "exibir": "",
+     "traducao": "verde",
+     "nota": ""
+    },
+    {
+     "termo": "jaune",
+     "exibir": "",
+     "traducao": "amarelo(a)",
+     "nota": ""
+    }
+   ]
+  },
+  {
+   "tema": "Viagem, hotel e saúde",
+   "nota": "",
+   "palavras": [
+    {
+     "termo": "le voyage",
+     "exibir": "",
+     "traducao": "a viagem",
+     "nota": ""
+    },
+    {
+     "termo": "la valise",
+     "exibir": "",
+     "traducao": "a mala",
+     "nota": ""
+    },
+    {
+     "termo": "le passeport",
+     "exibir": "",
+     "traducao": "o passaporte",
+     "nota": ""
+    },
+    {
+     "termo": "l'hôtel",
+     "exibir": "",
+     "traducao": "o hotel",
+     "nota": "masculino"
+    },
+    {
+     "termo": "la réservation",
+     "exibir": "",
+     "traducao": "a reserva",
+     "nota": ""
+    },
+    {
+     "termo": "l'étage",
+     "exibir": "",
+     "traducao": "o andar",
+     "nota": "masculino"
+    },
+    {
+     "termo": "l'ascenseur",
+     "exibir": "",
+     "traducao": "o elevador",
+     "nota": "masculino"
+    },
+    {
+     "termo": "la carte",
+     "exibir": "",
+     "traducao": "o mapa, o cartão, o cardápio",
+     "nota": ""
+    },
+    {
+     "termo": "l'argent",
+     "exibir": "",
+     "traducao": "o dinheiro",
+     "nota": "masculino"
+    },
+    {
+     "termo": "le prix",
+     "exibir": "",
+     "traducao": "o preço",
+     "nota": ""
+    },
+    {
+     "termo": "l'aller simple",
+     "exibir": "",
+     "traducao": "a passagem só de ida",
+     "nota": "masculino"
+    },
+    {
+     "termo": "l'aller-retour",
+     "exibir": "",
+     "traducao": "a ida e volta",
+     "nota": "masculino"
+    },
+    {
+     "termo": "la sortie",
+     "exibir": "",
+     "traducao": "a saída",
+     "nota": ""
+    },
+    {
+     "termo": "le quai",
+     "exibir": "",
+     "traducao": "a plataforma",
+     "nota": ""
+    },
+    {
+     "termo": "la pharmacie",
+     "exibir": "",
+     "traducao": "a farmácia",
+     "nota": ""
+    },
+    {
+     "termo": "le médecin",
+     "exibir": "",
+     "traducao": "o médico, a médica",
+     "nota": ""
+    },
+    {
+     "termo": "l'hôpital",
+     "exibir": "",
+     "traducao": "o hospital",
+     "nota": "masculino"
+    },
+    {
+     "termo": "la tête",
+     "exibir": "",
+     "traducao": "a cabeça",
+     "nota": ""
+    },
+    {
+     "termo": "le ventre",
+     "exibir": "",
+     "traducao": "a barriga",
+     "nota": ""
+    },
+    {
+     "termo": "la fièvre",
+     "exibir": "",
+     "traducao": "a febre",
+     "nota": ""
+    },
+    {
+     "termo": "le médicament",
+     "exibir": "",
+     "traducao": "o remédio",
+     "nota": ""
+    },
+    {
+     "termo": "l'aide",
+     "exibir": "",
+     "traducao": "a ajuda",
+     "nota": "feminino"
+    }
+   ]
+  },
+  {
+   "tema": "Palavras que ligam a conversa",
+   "nota": "",
+   "palavras": [
+    {
+     "termo": "qui",
+     "exibir": "",
+     "traducao": "quem",
+     "nota": ""
+    },
+    {
+     "termo": "que / quoi",
+     "exibir": "",
+     "traducao": "que, o quê",
+     "nota": ""
+    },
+    {
+     "termo": "où",
+     "exibir": "",
+     "traducao": "onde",
+     "nota": ""
+    },
+    {
+     "termo": "quand",
+     "exibir": "",
+     "traducao": "quando",
+     "nota": ""
+    },
+    {
+     "termo": "comment",
+     "exibir": "",
+     "traducao": "como",
+     "nota": ""
+    },
+    {
+     "termo": "combien",
+     "exibir": "",
+     "traducao": "quanto(s)",
+     "nota": ""
+    },
+    {
+     "termo": "pourquoi",
+     "exibir": "",
+     "traducao": "por que",
+     "nota": ""
+    },
+    {
+     "termo": "parce que",
+     "exibir": "",
+     "traducao": "porque",
+     "nota": ""
+    },
+    {
+     "termo": "et",
+     "exibir": "",
+     "traducao": "e",
+     "nota": ""
+    },
+    {
+     "termo": "ou",
+     "exibir": "",
+     "traducao": "ou",
+     "nota": ""
+    },
+    {
+     "termo": "mais",
+     "exibir": "",
+     "traducao": "mas",
+     "nota": ""
+    },
+    {
+     "termo": "donc",
+     "exibir": "",
+     "traducao": "portanto, então",
+     "nota": ""
+    },
+    {
+     "termo": "avec",
+     "exibir": "",
+     "traducao": "com",
+     "nota": ""
+    },
+    {
+     "termo": "sans",
+     "exibir": "",
+     "traducao": "sem",
+     "nota": ""
+    },
+    {
+     "termo": "pour",
+     "exibir": "",
+     "traducao": "para, por",
+     "nota": ""
+    },
+    {
+     "termo": "dans",
+     "exibir": "",
+     "traducao": "dentro de, em",
+     "nota": ""
+    },
+    {
+     "termo": "sur",
+     "exibir": "",
+     "traducao": "sobre, em cima de",
+     "nota": ""
+    },
+    {
+     "termo": "sous",
+     "exibir": "",
+     "traducao": "embaixo de",
+     "nota": ""
+    },
+    {
+     "termo": "avant",
+     "exibir": "",
+     "traducao": "antes",
+     "nota": ""
+    },
+    {
+     "termo": "après",
+     "exibir": "",
+     "traducao": "depois",
+     "nota": ""
+    },
+    {
+     "termo": "très",
+     "exibir": "",
+     "traducao": "muito (intensidade)",
+     "nota": ""
+    },
+    {
+     "termo": "beaucoup",
+     "exibir": "",
+     "traducao": "muito (quantidade)",
+     "nota": ""
+    },
+    {
+     "termo": "un peu",
+     "exibir": "",
+     "traducao": "um pouco",
+     "nota": ""
+    },
+    {
+     "termo": "trop",
+     "exibir": "",
+     "traducao": "demais",
+     "nota": ""
+    },
+    {
+     "termo": "toujours",
+     "exibir": "",
+     "traducao": "sempre",
+     "nota": ""
+    },
+    {
+     "termo": "jamais",
+     "exibir": "",
+     "traducao": "nunca",
+     "nota": ""
+    },
+    {
+     "termo": "aussi",
+     "exibir": "",
+     "traducao": "também",
+     "nota": ""
+    },
+    {
+     "termo": "peut-être",
+     "exibir": "",
+     "traducao": "talvez",
+     "nota": ""
+    }
+   ]
+  }
+ ],
+ "falsos_amigos": {
+  "itens": [
+   {
+    "termo": "attendre",
+    "parece": "atender",
+    "significa": "esperar",
+    "certa": "atender o telefone = répondre"
+   },
+   {
+    "termo": "prétendre",
+    "parece": "pretender",
+    "significa": "afirmar, alegar",
+    "certa": "pretender = avoir l'intention de"
+   },
+   {
+    "termo": "la salade",
+    "parece": "só salada",
+    "significa": "salada e também alface",
+    "certa": "sala = la salle, le salon"
+   },
+   {
+    "termo": "entendre",
+    "parece": "entender",
+    "significa": "ouvir",
+    "certa": "entender = comprendre"
+   },
+   {
+    "termo": "subir",
+    "parece": "subir",
+    "significa": "sofrer (algo)",
+    "certa": "subir = monter"
+   },
+   {
+    "termo": "depuis",
+    "parece": "depois",
+    "significa": "desde, há (tempo)",
+    "certa": "depois = après"
+   },
+   {
+    "termo": "pourtant",
+    "parece": "portanto",
+    "significa": "no entanto",
+    "certa": "portanto = donc"
+   },
+   {
+    "termo": "exquis",
+    "parece": "esquisito",
+    "significa": "delicioso",
+    "certa": "esquisito = bizarre"
+   },
+   {
+    "termo": "le gâteau",
+    "parece": "gato",
+    "significa": "bolo",
+    "certa": "gato = le chat"
+   },
+   {
+    "termo": "la course",
+    "parece": "curso",
+    "significa": "corrida",
+    "certa": "curso = le cours"
+   },
+   {
+    "termo": "le costume",
+    "parece": "costume",
+    "significa": "terno",
+    "certa": "costume = l'habitude (f)"
+   },
+   {
+    "termo": "tirer",
+    "parece": "tirar",
+    "significa": "puxar, atirar",
+    "certa": "tirar = enlever"
+   },
+   {
+    "termo": "pousser",
+    "parece": "pousar",
+    "significa": "empurrar",
+    "certa": "pousar = atterrir"
+   },
+   {
+    "termo": "le nombre",
+    "parece": "nome",
+    "significa": "número, quantidade",
+    "certa": "nome = le nom"
+   },
+   {
+    "termo": "la chance",
+    "parece": "chance",
+    "significa": "sorte",
+    "certa": "chance = l'occasion (f)"
+   },
+   {
+    "termo": "quitter",
+    "parece": "quitar",
+    "significa": "deixar, sair de",
+    "certa": "quitar = rembourser"
+   },
+   {
+    "termo": "embrasser",
+    "parece": "abraçar",
+    "significa": "beijar",
+    "certa": "abraçar = serrer dans ses bras"
+   },
+   {
+    "termo": "sale",
+    "parece": "sala, sal",
+    "significa": "sujo",
+    "certa": "sal = le sel"
+   }
+  ],
+  "nota": "Parecem português, mas enganam. Nas portas: ***Tirez*** é \"puxe\" e ***Poussez*** é \"empurre\"."
+ },
+ "exercicios": [
+  {
+   "semana": 1,
+   "questoes": [
+    {
+     "numero": 1,
+     "pergunta": "Traduza: \"Eu me chamo Ana. Moro em Recife.\"",
+     "resposta": "*Je m'appelle Ana. J'habite à Recife.*"
+    },
+    {
+     "numero": 2,
+     "pergunta": "Escreva por extenso: 17, 71, 80, 95.",
+     "resposta": "*dix-sept, soixante et onze, quatre-vingts, quatre-vingt-quinze*"
+    },
+    {
+     "numero": 3,
+     "pergunta": "Corrija: *Je suis 30 ans.*",
+     "resposta": "*J'ai 30 ans.* Idade usa *avoir*."
+    },
+    {
+     "numero": 4,
+     "pergunta": "Você entra numa loja às 19h. Que cumprimento usa?",
+     "resposta": "*Bonsoir.* *Bonne nuit* é só para quem vai dormir."
+    },
+    {
+     "numero": 5,
+     "pergunta": "Quais letras finais são mudas em *petit, avec, Paris, vous*?",
+     "resposta": "O *t* de *petit*, o *s* de *Paris* e o *s* de *vous*. Em *avec*, o *c* é pronunciado."
+    }
+   ]
+  },
+  {
+   "semana": 2,
+   "questoes": [
+    {
+     "numero": 1,
+     "pergunta": "Complete com *être* ou *avoir*: *Nous ___ brésiliens. Ils ___ deux enfants. J'___ faim.*",
+     "resposta": "*sommes, ont, ai*"
+    },
+    {
+     "numero": 2,
+     "pergunta": "Ponha *le, la* ou *l'*: *___ voiture, ___ fromage, ___ eau, ___ voyage.*",
+     "resposta": "*la voiture, le fromage, l'eau, le voyage*"
+    },
+    {
+     "numero": 3,
+     "pergunta": "Complete: *Je mange ___ pain et je bois ___ eau.*",
+     "resposta": "*du pain, de l'eau*"
+    },
+    {
+     "numero": 4,
+     "pergunta": "Passe para a negativa: *J'ai une sœur.*",
+     "resposta": "*Je n'ai pas de sœur.* Na negação, *une* vira *de*."
+    },
+    {
+     "numero": 5,
+     "pergunta": "Traduza: \"Minha mãe e meus irmãos.\"",
+     "resposta": "*Ma mère et mes frères.*"
+    }
+   ]
+  },
+  {
+   "semana": 3,
+   "questoes": [
+    {
+     "numero": 1,
+     "pergunta": "Conjugue: *Nous (manger) ___ à midi. Elles (travailler) ___ ici. Tu (acheter) ___ du pain.*",
+     "resposta": "*mangeons, travaillent, achètes*"
+    },
+    {
+     "numero": 2,
+     "pergunta": "Pergunte com *est-ce que*: *Tu parles français.*",
+     "resposta": "*Est-ce que tu parles français ?*"
+    },
+    {
+     "numero": 3,
+     "pergunta": "Escreva por extenso: 7h15, 9h30, 10h45.",
+     "resposta": "*sept heures et quart, neuf heures et demie, onze heures moins le quart*"
+    },
+    {
+     "numero": 4,
+     "pergunta": "Traduza: \"Eu me levanto às seis horas.\"",
+     "resposta": "*Je me lève à six heures.*"
+    },
+    {
+     "numero": 5,
+     "pergunta": "Pergunte onde a pessoa mora, usando *vous*.",
+     "resposta": "*Où est-ce que vous habitez ?* ou *Vous habitez où ?*"
+    }
+   ]
+  },
+  {
+   "semana": 4,
+   "questoes": [
+    {
+     "numero": 1,
+     "pergunta": "Complete com *au, à la, à l'* ou *aux*: *Je vais ___ gare, ___ musée, ___ hôtel, ___ toilettes.*",
+     "resposta": "*à la gare, au musée, à l'hôtel, aux toilettes*"
+    },
+    {
+     "numero": 2,
+     "pergunta": "Passe para o futuro próximo: *Je visite Paris.*",
+     "resposta": "*Je vais visiter Paris.*"
+    },
+    {
+     "numero": 3,
+     "pergunta": "Conjugue *vouloir*: *Je ___, vous ___, ils ___.*",
+     "resposta": "*veux, voulez, veulent*"
+    },
+    {
+     "numero": 4,
+     "pergunta": "Traduza: \"Eu queria um quarto para duas pessoas, por favor.\"",
+     "resposta": "*Je voudrais une chambre pour deux personnes, s'il vous plaît.*"
+    },
+    {
+     "numero": 5,
+     "pergunta": "Traduza: \"Não vamos comer agora.\"",
+     "resposta": "*Nous n'allons pas manger maintenant.* ou *On ne va pas manger maintenant.*"
+    }
+   ]
+  }
+ ],
+ "pronuncia": {
+  "titulo": "Como o francês soa: guia de pronúncia",
+  "intro": [
+   {
+    "tipo": "texto",
+    "texto": "Só sons: o que se corta, o que muda e o que se junta. Os sons entre aspas são aproximações para quem fala português do Brasil.",
+    "itens": [],
+    "colunas": [],
+    "linhas": []
+   },
+   {
+    "tipo": "texto",
+    "texto": "**Como ler os sons**",
+    "itens": [],
+    "colunas": [],
+    "linhas": []
+   },
+   {
+    "tipo": "tabela",
+    "texto": "",
+    "itens": [],
+    "colunas": [
+     "Sinal",
+     "Como fazer"
+    ],
+    "linhas": [
+     [
+      "**ü**",
+      "Boca de \"u\", mas diga \"i\""
+     ],
+     [
+      "**ö**",
+      "Boca de \"ô\", mas diga \"ê\""
+     ],
+     [
+      "**ã, õ, ẽ**",
+      "Som pelo nariz, sem pronunciar \"n\" ou \"m\". O **ẽ** é um \"é\" nasal"
+     ],
+     [
+      "**r**",
+      "Sempre na garganta, como o \"rr\" de \"carro\", mas mais leve no fim da palavra"
+     ],
+     [
+      "**y**",
+      "\"i\" bem curto"
+     ],
+     [
+      "**'**",
+      "Vogal que sumiu"
+     ]
+    ]
+   },
+   {
+    "tipo": "texto",
+    "texto": "A força vai sempre na última sílaba: *bonjour* é \"bõ-JUR\".",
+    "itens": [],
+    "colunas": [],
+    "linhas": []
+   }
+  ],
+  "secoes": [
+   {
+    "titulo": "O que se corta",
+    "blocos": [],
+    "subsecoes": [
+     {
+      "titulo": "Consoantes no fim da palavra",
+      "blocos": [
+       {
+        "tipo": "texto",
+        "texto": "Em geral, **s, t, d, x, z, p** e **g** ficam mudos no fim.",
+        "itens": [],
+        "colunas": [],
+        "linhas": []
+       },
+       {
+        "tipo": "tabela",
+        "texto": "",
+        "itens": [],
+        "colunas": [
+         "Letra",
+         "Exemplos"
+        ],
+        "linhas": [
+         [
+          "**-s**",
+          "*vous* \"vu\", *Paris* \"pa-ri\", *temps* \"tã\""
+         ],
+         [
+          "**-t**",
+          "*petit* \"p'ti\", *salut* \"sa-lü\", *nuit* \"nüi\""
+         ],
+         [
+          "**-d**",
+          "*grand* \"grã\", *froid* \"fruá\", *d'accord* \"da-kór\""
+         ],
+         [
+          "**-x**",
+          "*deux* \"dö\", *prix* \"pri\", *voix* \"vuá\""
+         ],
+         [
+          "**-z**",
+          "*chez* \"xê\", *riz* \"ri\""
+         ],
+         [
+          "**-p**",
+          "*beaucoup* \"bô-ku\", *trop* \"trô\""
+         ],
+         [
+          "**-g**",
+          "*long* \"lõ\", *sang* \"sã\""
+         ]
+        ]
+       },
+       {
+        "tipo": "texto",
+        "texto": "**C, r, f, l** costumam soar: *avec* \"a-vék\", *bonjour* \"bõ-jur\", *neuf* \"nöf\", *hôtel* \"ô-tél\".",
+        "itens": [],
+        "colunas": [],
+        "linhas": []
+       },
+       {
+        "tipo": "texto",
+        "texto": "Exceções comuns:",
+        "itens": [],
+        "colunas": [],
+        "linhas": []
+       },
+       {
+        "tipo": "lista",
+        "texto": "",
+        "itens": [
+         "O **-r** some no **-er** dos verbos: *parler* \"par-lê\", *manger* \"mã-jê\".",
+         "Também são mudos: *blanc* \"blã\", *tabac* \"ta-bá\", *gentil* \"jã-ti\", *monsieur* \"mö-siö\".",
+         "Soam, apesar da regra: *fils* (filho) \"fiss\", *bus* \"büss\", *sept* \"sét\" (o \"p\" é mudo), *huit* \"üit\"."
+        ],
+        "colunas": [],
+        "linhas": []
+       }
+      ]
+     },
+     {
+      "titulo": "O \"e\" sem acento",
+      "blocos": [
+       {
+        "tipo": "texto",
+        "texto": "No fim da palavra, ele some, mas faz a consoante antes dele soar:",
+        "itens": [],
+        "colunas": [],
+        "linhas": []
+       },
+       {
+        "tipo": "tabela",
+        "texto": "",
+        "itens": [],
+        "colunas": [
+         "Sem -e",
+         "Com -e"
+        ],
+        "linhas": [
+         [
+          "*petit* \"p'ti\"",
+          "*petite* \"p'tit\""
+         ],
+         [
+          "*grand* \"grã\"",
+          "*grande* \"grãd\""
+         ],
+         [
+          "*vert* \"vér\"",
+          "*verte* \"vért\""
+         ],
+         [
+          "*français* \"frã-sé\"",
+          "*française* \"frã-séz\""
+         ]
+        ]
+       },
+       {
+        "tipo": "texto",
+        "texto": "No meio, ele some muito: *samedi* \"sam-di\", *maintenant* \"mẽt-nã\", *boulangerie* \"bu-lãj-ri\".",
+        "itens": [],
+        "colunas": [],
+        "linhas": []
+       },
+       {
+        "tipo": "texto",
+        "texto": "Em palavras curtas, é um \"ö\" fraco: *le* \"lö\", *je* \"jö\", *de* \"dö\".",
+        "itens": [],
+        "colunas": [],
+        "linhas": []
+       }
+      ]
+     },
+     {
+      "titulo": "Finais de verbo",
+      "blocos": [
+       {
+        "tipo": "lista",
+        "texto": "",
+        "itens": [
+         "**-e, -es, -ent** são mudos: *parle, parles, parlent* soam todos \"parl\".",
+         "**-er, -ez, -é** soam \"ê\": *parler, parlez, parlé* soam todos \"par-lê\".",
+         "**-ons** soa \"õ\": *parlons* \"par-lõ\"."
+        ],
+        "colunas": [],
+        "linhas": []
+       },
+       {
+        "tipo": "texto",
+        "texto": "O **-ent** só é mudo em verbo com *ils* ou *elles*. Em outras palavras, soa \"ã\": *moment* \"mo-mã\", *comment* \"ko-mã\".",
+        "itens": [],
+        "colunas": [],
+        "linhas": []
+       }
+      ]
+     },
+     {
+      "titulo": "O \"h\"",
+      "blocos": [
+       {
+        "tipo": "texto",
+        "texto": "Nunca soa: *homme* \"óm\", *hôtel* \"ô-tél\", *heure* \"ör\".",
+        "itens": [],
+        "colunas": [],
+        "linhas": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Letras que juntas mudam de som",
+    "blocos": [],
+    "subsecoes": [
+     {
+      "titulo": "Vogais",
+      "blocos": [
+       {
+        "tipo": "tabela",
+        "texto": "",
+        "itens": [],
+        "colunas": [
+         "Escrita",
+         "Som",
+         "Exemplos"
+        ],
+        "linhas": [
+         [
+          "**u**",
+          "\"ü\"",
+          "*tu* \"tü\", *rue* \"rü\""
+         ],
+         [
+          "**ou**",
+          "\"u\"",
+          "*vous* \"vu\", *jour* \"jur\", *rouge* \"ruj\""
+         ],
+         [
+          "**oi**",
+          "\"uá\"",
+          "*moi* \"muá\", *trois* \"truá\", *au revoir* \"ôr-vuár\""
+         ],
+         [
+          "**au, eau**",
+          "\"ô\"",
+          "*eau* \"ô\", *beau* \"bô\", *gauche* \"gôx\""
+         ],
+         [
+          "**ai, è, ê**",
+          "\"é\"",
+          "*lait* \"lé\", *mère* \"mér\", *tête* \"tét\""
+         ],
+         [
+          "**é**",
+          "\"ê\"",
+          "*été* \"ê-tê\", *café* \"ka-fê\""
+         ],
+         [
+          "**eu, œu**",
+          "\"ö\"",
+          "*deux* \"dö\", *fleur* \"flör\", *sœur* \"sör\""
+         ],
+         [
+          "**ui**",
+          "\"üi\"",
+          "*nuit* \"nüi\", *huit* \"üit\""
+         ]
+        ]
+       },
+       {
+        "tipo": "texto",
+        "texto": "O acento engana: **é** soa como o nosso \"ê\", e **è / ê** soam como o nosso \"é\".",
+        "itens": [],
+        "colunas": [],
+        "linhas": []
+       }
+      ]
+     },
+     {
+      "titulo": "Vogais nasais",
+      "blocos": [
+       {
+        "tipo": "tabela",
+        "texto": "",
+        "itens": [],
+        "colunas": [
+         "Escrita",
+         "Som",
+         "Exemplos"
+        ],
+        "linhas": [
+         [
+          "**an, am, en, em**",
+          "\"ã\"",
+          "*France* \"frãss\", *enfant* \"ã-fã\", *chambre* \"xãbr\""
+         ],
+         [
+          "**on, om**",
+          "\"õ\"",
+          "*bon* \"bõ\", *nom* \"nõ\", *maison* \"mé-zõ\""
+         ],
+         [
+          "**in, im, ain, ein, un**",
+          "\"ẽ\"",
+          "*vin* \"vẽ\", *pain* \"pẽ\", *un* \"ẽ\""
+         ],
+         [
+          "**ien**",
+          "\"iẽ\"",
+          "*bien* \"biẽ\", *rien* \"riẽ\""
+         ]
+        ]
+       },
+       {
+        "tipo": "texto",
+        "texto": "Com vogal ou outro *n/m* depois, o nasal em geral desaparece: *bon* \"bõ\", mas *bonne* \"bón\"; *un* \"ẽ\", mas *une* \"ün\".",
+        "itens": [],
+        "colunas": [],
+        "linhas": []
+       }
+      ]
+     },
+     {
+      "titulo": "Consoantes",
+      "blocos": [
+       {
+        "tipo": "tabela",
+        "texto": "",
+        "itens": [],
+        "colunas": [
+         "Escrita",
+         "Som",
+         "Exemplos"
+        ],
+        "linhas": [
+         [
+          "**ch**",
+          "\"x\" de \"xícara\"",
+          "*chat* \"xá\", *chaud* \"xô\""
+         ],
+         [
+          "**j, ge, gi**",
+          "\"j\"",
+          "*je* \"jö\", *manger* \"mã-jê\""
+         ],
+         [
+          "**gn**",
+          "\"nh\"",
+          "*montagne* \"mõ-tanh\""
+         ],
+         [
+          "**qu**",
+          "\"k\"",
+          "*qui* \"ki\", *quatre* \"katr\""
+         ],
+         [
+          "**ph**",
+          "\"f\"",
+          "*pharmacie* \"far-ma-si\""
+         ],
+         [
+          "**th**",
+          "\"t\"",
+          "*thé* \"tê\""
+         ],
+         [
+          "**ç**",
+          "\"ss\"",
+          "*ça* \"sá\", *garçon* \"gar-sõ\""
+         ],
+         [
+          "**s** entre vogais",
+          "\"z\"",
+          "*poison* \"puá-zõ\" (veneno)"
+         ],
+         [
+          "**ss**",
+          "\"ss\"",
+          "*poisson* \"puá-sõ\" (peixe)"
+         ],
+         [
+          "**-tion**",
+          "\"siõ\"",
+          "*station* \"sta-siõ\""
+         ],
+         [
+          "**-ille**",
+          "\"iy\"",
+          "*fille* \"fiy\", *famille* \"fa-miy\""
+         ],
+         [
+          "**-ail, -eil**",
+          "\"ay\", \"éy\"",
+          "*travail* \"tra-vay\", *soleil* \"so-léy\""
+         ]
+        ]
+       },
+       {
+        "tipo": "texto",
+        "texto": "Exceções do **-ille**: *ville* \"vil\", *mille* \"mil\", *tranquille* \"trã-kil\".",
+        "itens": [],
+        "colunas": [],
+        "linhas": []
+       },
+       {
+        "tipo": "texto",
+        "texto": "**T** e **d** são sempre secos, nunca \"tchi\" ou \"dji\": *petit* \"p'ti\", *dix* \"diss\".",
+        "itens": [],
+        "colunas": [],
+        "linhas": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "O que se junta na fala",
+    "blocos": [],
+    "subsecoes": [
+     {
+      "titulo": "A letra muda que volta (*liaison*)",
+      "blocos": [
+       {
+        "tipo": "texto",
+        "texto": "Antes de vogal ou *h* mudo, a consoante final muda pode voltar e grudar na palavra seguinte.",
+        "itens": [],
+        "colunas": [],
+        "linhas": []
+       },
+       {
+        "tipo": "tabela",
+        "texto": "",
+        "itens": [],
+        "colunas": [
+         "Final",
+         "Vira",
+         "Exemplos"
+        ],
+        "linhas": [
+         [
+          "**-s, -x**",
+          "\"z\"",
+          "*vous avez* \"vu-za-vê\", *les amis* \"lê-za-mi\", *deux heures* \"dö-zör\""
+         ],
+         [
+          "**-t, -d**",
+          "\"t\"",
+          "*c'est ici* \"sé-ti-si\", *grand homme* \"grã-tóm\""
+         ],
+         [
+          "**-n**",
+          "\"n\"",
+          "*un ami* \"ẽ-na-mi\", *on a* \"õ-na\""
+         ]
+        ]
+       },
+       {
+        "tipo": "texto",
+        "texto": "Não há ligação:",
+        "itens": [],
+        "colunas": [],
+        "linhas": []
+       },
+       {
+        "tipo": "lista",
+        "texto": "",
+        "itens": [
+         "depois de *et*: *et un café* \"ê ẽ ka-fê\";",
+         "antes de alguns *h*, que é preciso decorar: *les haricots* \"lê a-ri-kô\"."
+        ],
+        "colunas": [],
+        "linhas": []
+       }
+      ]
+     },
+     {
+      "titulo": "A consoante que já soa e gruda",
+      "blocos": [
+       {
+        "tipo": "texto",
+        "texto": "*Avec elle* \"a-vé-kél\", *elle a* \"é-la\", *il est* \"i-lé\".",
+        "itens": [],
+        "colunas": [],
+        "linhas": []
+       }
+      ]
+     },
+     {
+      "titulo": "O apóstrofo",
+      "blocos": [
+       {
+        "tipo": "texto",
+        "texto": "A vogal cai na escrita e na fala: *je ai* vira ***j'ai*** \"jê\", *le ami* vira ***l'ami*** \"la-mi\", *ce est* vira ***c'est*** \"sé\".",
+        "itens": [],
+        "colunas": [],
+        "linhas": []
+       }
+      ]
+     },
+     {
+      "titulo": "Cortes da fala rápida",
+      "blocos": [
+       {
+        "tipo": "texto",
+        "texto": "Para reconhecer ouvindo. Ao escrever, use a forma completa.",
+        "itens": [],
+        "colunas": [],
+        "linhas": []
+       },
+       {
+        "tipo": "tabela",
+        "texto": "",
+        "itens": [],
+        "colunas": [
+         "Escrita",
+         "Fala cuidada",
+         "Fala rápida"
+        ],
+        "linhas": [
+         [
+          "*je suis*",
+          "\"jö süi\"",
+          "\"xüi\""
+         ],
+         [
+          "*je ne sais pas*",
+          "\"jö nö sé pá\"",
+          "\"xé pá\""
+         ],
+         [
+          "*tu as*",
+          "\"tü á\"",
+          "\"tá\""
+         ],
+         [
+          "*il y a*",
+          "\"i-li-á\"",
+          "\"iá\""
+         ],
+         [
+          "*peut-être*",
+          "\"pö-tétr\"",
+          "\"p'tét\""
+         ],
+         [
+          "*parce que*",
+          "\"par-sö-kö\"",
+          "\"pas-kö\""
+         ],
+         [
+          "*s'il vous plaît*",
+          "\"sil vu plé\"",
+          "\"si-vu-plé\""
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "Palavras que mudam de som",
+    "blocos": [
+     {
+      "tipo": "tabela",
+      "texto": "",
+      "itens": [],
+      "colunas": [
+       "Palavra",
+       "Quando",
+       "Som"
+      ],
+      "linhas": [
+       [
+        "***plus***",
+        "\"não mais\": *je ne fume plus*",
+        "\"plü\""
+       ],
+       [
+        "",
+        "\"mais\" (quantidade), no fim: *j'en veux plus*",
+        "\"plüss\""
+       ],
+       [
+        "***tous***",
+        "antes de nome: *tous les jours*",
+        "\"tu\""
+       ],
+       [
+        "",
+        "sozinho (todos eles): *ils sont tous là*",
+        "\"tuss\""
+       ],
+       [
+        "***six, dix***",
+        "sozinhos",
+        "\"siss\", \"diss\""
+       ],
+       [
+        "",
+        "antes de consoante: *dix jours*",
+        "\"si\", \"di\""
+       ],
+       [
+        "",
+        "antes de vogal: *dix euros*",
+        "\"siz\", \"diz\""
+       ],
+       [
+        "***huit***",
+        "sozinho ou antes de vogal",
+        "\"üit\""
+       ],
+       [
+        "",
+        "antes de consoante: *huit jours*",
+        "\"üi\""
+       ],
+       [
+        "***vingt***",
+        "sozinho",
+        "\"vẽ\""
+       ],
+       [
+        "",
+        "de 21 a 29: *vingt-deux*",
+        "\"vẽt\""
+       ],
+       [
+        "***œuf / œufs***",
+        "singular / plural",
+        "\"öf\" / \"ö\""
+       ]
+      ]
+     }
+    ],
+    "subsecoes": []
+   },
+   {
+    "titulo": "Lista rápida",
+    "blocos": [],
+    "subsecoes": [
+     {
+      "titulo": "Dia a dia",
+      "blocos": [
+       {
+        "tipo": "tabela",
+        "texto": "",
+        "itens": [],
+        "colunas": [
+         "Escrita",
+         "Som",
+         "Significado"
+        ],
+        "linhas": [
+         [
+          "bonjour",
+          "\"bõ-jur\"",
+          "bom dia, olá"
+         ],
+         [
+          "bonsoir",
+          "\"bõ-suár\"",
+          "boa noite (ao chegar)"
+         ],
+         [
+          "bonne nuit",
+          "\"bón nüi\"",
+          "boa noite (ao dormir)"
+         ],
+         [
+          "salut",
+          "\"sa-lü\"",
+          "oi, tchau"
+         ],
+         [
+          "au revoir",
+          "\"ôr-vuár\"",
+          "até logo"
+         ],
+         [
+          "merci beaucoup",
+          "\"mér-si bô-ku\"",
+          "muito obrigado(a)"
+         ],
+         [
+          "de rien",
+          "\"dö riẽ\"",
+          "de nada"
+         ],
+         [
+          "s'il vous plaît",
+          "\"sil vu plé\"",
+          "por favor"
+         ],
+         [
+          "excusez-moi",
+          "\"éks-kü-zê muá\"",
+          "com licença"
+         ],
+         [
+          "enchanté(e)",
+          "\"ã-xã-tê\"",
+          "prazer"
+         ],
+         [
+          "oui / non",
+          "\"ui\" / \"nõ\"",
+          "sim / não"
+         ],
+         [
+          "ça va ?",
+          "\"sa vá\"",
+          "tudo bem?"
+         ],
+         [
+          "comment allez-vous ?",
+          "\"ko-mã-ta-lê-vu\"",
+          "como vai?"
+         ],
+         [
+          "je m'appelle",
+          "\"jö ma-pél\"",
+          "eu me chamo"
+         ],
+         [
+          "je voudrais",
+          "\"jö vu-dré\"",
+          "eu queria"
+         ],
+         [
+          "je ne comprends pas",
+          "\"jö nö kõ-prã pá\"",
+          "não entendo"
+         ],
+         [
+          "qu'est-ce que c'est ?",
+          "\"kés-kö-sé\"",
+          "o que é isso?"
+         ],
+         [
+          "aujourd'hui",
+          "\"ô-jur-düi\"",
+          "hoje"
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "titulo": "As que mais enganam",
+      "blocos": [
+       {
+        "tipo": "tabela",
+        "texto": "",
+        "itens": [],
+        "colunas": [
+         "Escrita",
+         "Som",
+         "Significado"
+        ],
+        "linhas": [
+         [
+          "monsieur",
+          "\"mö-siö\"",
+          "senhor"
+         ],
+         [
+          "femme",
+          "\"fam\"",
+          "mulher"
+         ],
+         [
+          "oignon",
+          "\"o-nhõ\"",
+          "cebola"
+         ],
+         [
+          "août",
+          "\"ut\" ou \"u\"",
+          "agosto"
+         ],
+         [
+          "second",
+          "\"sö-gõ\"",
+          "segundo"
+         ],
+         [
+          "eau",
+          "\"ô\"",
+          "água"
+         ],
+         [
+          "oiseau",
+          "\"uá-zô\"",
+          "pássaro"
+         ],
+         [
+          "yeux",
+          "\"yö\"",
+          "olhos"
+         ],
+         [
+          "corps",
+          "\"kór\"",
+          "corpo"
+         ],
+         [
+          "les gens",
+          "\"lê jã\"",
+          "as pessoas"
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "titulo": "Pares parecidos",
+      "blocos": [
+       {
+        "tipo": "tabela",
+        "texto": "",
+        "itens": [],
+        "colunas": [
+         "Um",
+         "Outro"
+        ],
+        "linhas": [
+         [
+          "*tu* \"tü\" (você)",
+          "*tout* \"tu\" (tudo)"
+         ],
+         [
+          "*rue* \"rü\" (rua)",
+          "*roue* \"ru\" (roda)"
+         ],
+         [
+          "*et* \"ê\" (e)",
+          "*est* \"é\" (é, está)"
+         ],
+         [
+          "*le* \"lö\" (o)",
+          "*les* \"lê\" (os, as)"
+         ],
+         [
+          "*fils* \"fiss\" (filho)",
+          "*fille* \"fiy\" (filha)"
+         ],
+         [
+          "*vin* \"vẽ\" (vinho)",
+          "*vent* \"vã\" (vento)"
+         ],
+         [
+          "*ils sont* \"il sõ\" (eles são)",
+          "*ils ont* \"il-zõ\" (eles têm)"
+         ]
+        ]
+       },
+       {
+        "tipo": "texto",
+        "texto": "Para ouvir o som real, procure a palavra no [Forvo](https://forvo.com/languages/fr/) ou use o alto-falante do Google Tradutor. A aproximação em português ajuda a começar, mas **ü, ö, r** e as nasais só se acertam ouvindo.",
+        "itens": [],
+        "colunas": [],
+        "linhas": []
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

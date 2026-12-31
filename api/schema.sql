@@ -128,6 +128,16 @@ CREATE INDEX IF NOT EXISTS dicionario_ru_busca ON dicionario_ru (busca text_patt
 CREATE INDEX IF NOT EXISTS dicionario_ru_significados ON dicionario_ru USING gin (significados gin_trgm_ops);
 CREATE INDEX IF NOT EXISTS dicionario_ru_posicao ON dicionario_ru (posicao);
 
+-- ---------- Curso A1: dias concluídos do roteiro de 28 dias ----------
+-- O conteúdo do curso é fixo (dados/*/curso-a1.json); no banco fica só o SEU progresso.
+-- Chave primária composta: cada dia aparece no máximo uma vez por idioma.
+CREATE TABLE IF NOT EXISTS curso_dia (
+    idioma_id    INTEGER  NOT NULL REFERENCES idioma (id),
+    dia          SMALLINT NOT NULL CHECK (dia BETWEEN 1 AND 28),
+    concluido_em DATE     NOT NULL,
+    PRIMARY KEY (idioma_id, dia)
+);
+
 -- Atividades padrão, só se a tabela estiver vazia (um backup importado pode ter as suas).
 INSERT INTO atividade (nome, ordem)
 SELECT nome, ordem

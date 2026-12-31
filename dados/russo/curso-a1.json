@@ -1,0 +1,2419 @@
+{
+ "lingua": "russo",
+ "titulo": "Plano de russo A1 em 4 semanas",
+ "roteiro": {
+  "intro": "Todo dia: 5 min de revisão, 10 min de conteúdo novo, 12 min de prática, 3 min de resumo. Leia sempre em voz alta.",
+  "semanas": [
+   {
+    "numero": 1,
+    "titulo": "alfabeto, cumprimentos, apresentar-se",
+    "dias": [
+     {
+      "dia": 1,
+      "conteudo": "Letras iguais e letras que enganam (grupos 1 e 2)",
+      "pratica": "Ler 10 palavras e copiá-las à mão"
+     },
+     {
+      "dia": 2,
+      "conteudo": "Letras novas (grupo 3)",
+      "pratica": "Ler 10 palavras; instalar o teclado russo"
+     },
+     {
+      "dia": 3,
+      "conteudo": "**Ж, Ц, Ч, Ш, Щ, Ы, Ь, Ъ** e vogais com \"i\" (grupos 4 e 5)",
+      "pratica": "Escrever seu nome em cirílico"
+     },
+     {
+      "dia": 4,
+      "conteudo": "Sílaba forte, **о** que vira \"a\", consoante final surda",
+      "pratica": "Ditado escrito de 10 palavras"
+     },
+     {
+      "dia": 5,
+      "conteudo": "Cumprimentos e cortesia; **ты** e **вы**",
+      "pratica": "Diálogo 1"
+     },
+     {
+      "dia": 6,
+      "conteudo": "**Меня́ зову́т, я из, я живу́ в**; frases sem \"ser\"",
+      "pratica": "Escrever 5 frases sobre você"
+     },
+     {
+      "dia": 7,
+      "conteudo": "Revisão",
+      "pratica": "Exercícios da semana 1 e \"prova da semana\""
+     }
+    ]
+   },
+   {
+    "numero": 2,
+    "titulo": "números, gênero, família, comida",
+    "dias": [
+     {
+      "dia": 8,
+      "conteudo": "Números de 0 a 20",
+      "pratica": "Dizer seu telefone, dígito por dígito"
+     },
+     {
+      "dia": 9,
+      "conteudo": "Números de 21 a 1000; preços e idade",
+      "pratica": "Dizer 10 preços e a idade de 3 pessoas"
+     },
+     {
+      "dia": 10,
+      "conteudo": "Gênero e plural; **э́то**",
+      "pratica": "Separar 15 palavras por gênero"
+     },
+     {
+      "dia": 11,
+      "conteudo": "Família e possessivos (**мой, моя́, моё, мои́**)",
+      "pratica": "Descrever sua família"
+     },
+     {
+      "dia": 12,
+      "conteudo": "**У меня́ есть** (eu tenho) e **у меня́ нет** (não tenho)",
+      "pratica": "Traduzir 8 frases"
+     },
+     {
+      "dia": 13,
+      "conteudo": "Comida, **хочу́**, **мо́жно** e o acusativo",
+      "pratica": "Diálogo 2"
+     },
+     {
+      "dia": 14,
+      "conteudo": "Revisão",
+      "pratica": "Exercícios da semana 2 e \"prova da semana\""
+     }
+    ]
+   },
+   {
+    "numero": 3,
+    "titulo": "verbos, perguntas, lugar, horas, rotina",
+    "dias": [
+     {
+      "dia": 15,
+      "conteudo": "Verbos do grupo 1 (**рабо́тать, знать, жить**)",
+      "pratica": "Conjugar 3 verbos"
+     },
+     {
+      "dia": 16,
+      "conteudo": "Verbos do grupo 2 (**говори́ть, люби́ть**)",
+      "pratica": "8 frases sobre gostos"
+     },
+     {
+      "dia": 17,
+      "conteudo": "Perguntas e negação com **не**",
+      "pratica": "Entrevistar o Claude com 6 perguntas"
+     },
+     {
+      "dia": 18,
+      "conteudo": "Onde? **в** e **на** com o prepositivo",
+      "pratica": "Dizer onde estão 8 coisas"
+     },
+     {
+      "dia": 19,
+      "conteudo": "Horas, dias e meses",
+      "pratica": "Dizer 10 horários"
+     },
+     {
+      "dia": 20,
+      "conteudo": "Rotina e verbos em **-ся**",
+      "pratica": "Diálogo 3 e escrever seu dia"
+     },
+     {
+      "dia": 21,
+      "conteudo": "Revisão",
+      "pratica": "Exercícios da semana 3 e \"prova da semana\""
+     }
+    ]
+   },
+   {
+    "numero": 4,
+    "titulo": "ir, passado, futuro, viagem",
+    "dias": [
+     {
+      "dia": 22,
+      "conteudo": "**Идти́** e **е́хать**; para onde?",
+      "pratica": "Dizer aonde você vai em 6 frases"
+     },
+     {
+      "dia": 23,
+      "conteudo": "Passado",
+      "pratica": "Contar o que fez ontem"
+     },
+     {
+      "dia": 24,
+      "conteudo": "Futuro com **бу́ду**",
+      "pratica": "Contar seus planos para amanhã"
+     },
+     {
+      "dia": 25,
+      "conteudo": "**Мочь**, **хоте́ть** e **ну́жно**",
+      "pratica": "Fazer 5 pedidos educados"
+     },
+     {
+      "dia": 26,
+      "conteudo": "Hotel, transporte e caminho",
+      "pratica": "Diálogo 4"
+     },
+     {
+      "dia": 27,
+      "conteudo": "Restaurante, farmácia e emergência",
+      "pratica": "Simular as três situações"
+     },
+     {
+      "dia": 28,
+      "conteudo": "Revisão geral",
+      "pratica": "Exercícios da semana 4 e \"prova da semana\""
+     }
+    ]
+   }
+  ],
+  "curto_intro": "Faça duas sessões por dia. O alfabeto vem primeiro, porque tudo depende dele:",
+  "curto": [
+   {
+    "dia": 1,
+    "foco": "Alfabeto inteiro (dias 1 a 3)"
+   },
+   {
+    "dia": 2,
+    "foco": "Sílaba forte e cumprimentos (dias 4 e 5)"
+   },
+   {
+    "dia": 3,
+    "foco": "Apresentação e números até 20 (dias 6 e 8)"
+   },
+   {
+    "dia": 4,
+    "foco": "Preços, idade e gênero (dias 9 e 10)"
+   },
+   {
+    "dia": 5,
+    "foco": "**У меня́ есть**, comida e pedidos (dias 12 e 13)"
+   },
+   {
+    "dia": 6,
+    "foco": "Verbos e perguntas (dias 15 a 17)"
+   },
+   {
+    "dia": 7,
+    "foco": "Lugares, ir e viagem (dias 18, 22 e 26)"
+   }
+  ]
+ },
+ "dialogos": [
+  {
+   "numero": 1,
+   "titulo": "conhecendo alguém",
+   "semana": 1,
+   "falas": [
+    {
+     "quem": "А́нна",
+     "voce": false,
+     "texto": "Здра́вствуйте! Меня́ зову́т А́нна. А вас?",
+     "som": "ZDRÁST-vui-tie! Mi-NIÁ za-VUT Á-na. A vas?",
+     "traducao": "Olá! Eu me chamo Anna. E o senhor / a senhora?"
+    },
+    {
+     "quem": "Вы",
+     "voce": true,
+     "texto": "Здра́вствуйте! Меня́ зову́т А́лекс. О́чень прия́тно.",
+     "som": "ZDRÁST-vui-tie! Mi-NIÁ za-VUT Á-lieks. Ó-tchiñ pri-IÁT-na.",
+     "traducao": "Olá! Eu me chamo Alex. Muito prazer."
+    },
+    {
+     "quem": "А́нна",
+     "voce": false,
+     "texto": "Отку́да вы?",
+     "som": "at-KU-da vï?",
+     "traducao": "De onde o senhor / a senhora é?"
+    },
+    {
+     "quem": "Вы",
+     "voce": true,
+     "texto": "Я из Брази́лии. Я живу́ в Реси́фи.",
+     "som": "iá iz bra-ZI-lii. iá ji-VU v ri-SSI-fi.",
+     "traducao": "Sou do Brasil. Moro em Recife."
+    },
+    {
+     "quem": "А́нна",
+     "voce": false,
+     "texto": "Вы хорошо́ говори́те по-ру́сски!",
+     "som": "vï rra-ra-XÓ ga-va-RI-tie pa-RUS-ki!",
+     "traducao": "Fala bem russo!"
+    },
+    {
+     "quem": "Вы",
+     "voce": true,
+     "texto": "Спаси́бо! Я то́лько начина́ю.",
+     "som": "spa-SSI-ba! iá TÓL-ka na-tchi-NÁ-iu.",
+     "traducao": "Obrigado(a)! Estou só começando."
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "numero": 2,
+   "titulo": "no café",
+   "semana": 2,
+   "falas": [
+    {
+     "quem": "Официа́нт",
+     "voce": false,
+     "texto": "Здра́вствуйте! Что бу́дете зака́зывать?",
+     "som": "",
+     "traducao": "Olá! O que vai pedir?"
+    },
+    {
+     "quem": "Вы",
+     "voce": true,
+     "texto": "Здра́вствуйте! Мне, пожа́луйста, ко́фе и блины́.",
+     "som": "",
+     "traducao": "Olá! Para mim, por favor, um café e panquecas."
+    },
+    {
+     "quem": "Официа́нт",
+     "voce": false,
+     "texto": "Ко́фе с са́харом?",
+     "som": "",
+     "traducao": "Café com açúcar?"
+    },
+    {
+     "quem": "Вы",
+     "voce": true,
+     "texto": "Нет, спаси́бо, без са́хара. Мо́жно счёт, пожа́луйста?",
+     "som": "",
+     "traducao": "Não, obrigado(a), sem açúcar. Pode trazer a conta, por favor?"
+    },
+    {
+     "quem": "Официа́нт",
+     "voce": false,
+     "texto": "С вас четы́реста пятьдеся́т рубле́й.",
+     "som": "",
+     "traducao": "São 450 rublos."
+    }
+   ],
+   "nota": "**Что** se pronuncia \"xtó\", com \"x\". O preço é só exemplo."
+  },
+  {
+   "numero": 3,
+   "titulo": "a rotina",
+   "semana": 3,
+   "falas": [
+    {
+     "quem": "Па́вел",
+     "voce": false,
+     "texto": "Во ско́лько ты встаёшь?",
+     "som": "",
+     "traducao": "A que horas você se levanta?"
+    },
+    {
+     "quem": "Вы",
+     "voce": true,
+     "texto": "Я встаю́ в семь часо́в. А ты?",
+     "som": "",
+     "traducao": "Eu me levanto às sete. E você?"
+    },
+    {
+     "quem": "Па́вел",
+     "voce": false,
+     "texto": "В полови́не девя́того. Я начина́ю рабо́тать в де́сять.",
+     "som": "",
+     "traducao": "Às oito e meia. Começo a trabalhar às dez."
+    },
+    {
+     "quem": "Вы",
+     "voce": true,
+     "texto": "Что ты де́лаешь ве́чером?",
+     "som": "",
+     "traducao": "O que você faz à noite?"
+    },
+    {
+     "quem": "Па́вел",
+     "voce": false,
+     "texto": "Я у́жинаю, смотрю́ фильм и ложу́сь спать в двена́дцать.",
+     "som": "",
+     "traducao": "Janto, vejo um filme e vou dormir à meia-noite."
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "numero": 4,
+   "titulo": "viagem",
+   "semana": 4,
+   "falas": [
+    {
+     "quem": "Вы",
+     "voce": true,
+     "texto": "Извини́те, где вокза́л?",
+     "som": "",
+     "traducao": "Com licença, onde fica a estação de trem?"
+    },
+    {
+     "quem": "Прохо́жий",
+     "voce": false,
+     "texto": "Иди́те пря́мо, пото́м нале́во.",
+     "som": "",
+     "traducao": "Siga em frente, depois à esquerda."
+    },
+    {
+     "quem": "Вы",
+     "voce": true,
+     "texto": "Э́то далеко́?",
+     "som": "",
+     "traducao": "É longe?"
+    },
+    {
+     "quem": "Прохо́жий",
+     "voce": false,
+     "texto": "Нет, пять мину́т пешко́м.",
+     "som": "",
+     "traducao": "Não, cinco minutos a pé."
+    },
+    {
+     "quem": "Вы (на вокза́ле)",
+     "voce": true,
+     "texto": "Здра́вствуйте! Мо́жно биле́т до Каза́ни, туда́ и обра́тно?",
+     "som": "",
+     "traducao": "Olá! Uma passagem para Kazan, ida e volta, por favor?"
+    },
+    {
+     "quem": "Касси́р",
+     "voce": false,
+     "texto": "На како́е число́?",
+     "som": "",
+     "traducao": "Para que data?"
+    },
+    {
+     "quem": "Вы",
+     "voce": true,
+     "texto": "На за́втра. Я хочу́ пое́хать у́тром.",
+     "som": "",
+     "traducao": "Para amanhã. Quero ir de manhã."
+    }
+   ],
+   "nota": ""
+  }
+ ],
+ "socorro": {
+  "frases": [
+   {
+    "texto": "Я не понима́ю.",
+    "som": "iá ni pa-ni-MÁ-iu",
+    "traducao": "Não entendo."
+   },
+   {
+    "texto": "Повтори́те, пожа́луйста.",
+    "som": "paf-ta-RI-tie, pa-JÁ-lus-ta",
+    "traducao": "Repita, por favor."
+   },
+   {
+    "texto": "Ме́дленнее, пожа́луйста.",
+    "som": "MIÉD-li-ni-ie, pa-JÁ-lus-ta",
+    "traducao": "Mais devagar, por favor."
+   },
+   {
+    "texto": "Как по-ру́сски...?",
+    "som": "kak pa-RUS-ki",
+    "traducao": "Como se diz em russo...?"
+   },
+   {
+    "texto": "Вы говори́те по-англи́йски?",
+    "som": "vï ga-va-RI-tie pa-an-GLI-ski",
+    "traducao": "Fala inglês?"
+   },
+   {
+    "texto": "Где туале́т?",
+    "som": "gdié tua-LIÉT",
+    "traducao": "Onde fica o banheiro?"
+   },
+   {
+    "texto": "Ско́лько э́то сто́ит?",
+    "som": "SKÓL-ka É-ta STÓ-it",
+    "traducao": "Quanto custa?"
+   },
+   {
+    "texto": "У меня́ бронь.",
+    "som": "u mi-NIÁ bróñ",
+    "traducao": "Tenho uma reserva."
+   },
+   {
+    "texto": "У меня́ аллерги́я на оре́хи.",
+    "som": "u mi-NIÁ a-lir-GUI-ia na a-RIÉ-rri",
+    "traducao": "Tenho alergia a nozes e castanhas."
+   },
+   {
+    "texto": "Помоги́те!",
+    "som": "pa-ma-GUI-tie",
+    "traducao": "Socorro!"
+   },
+   {
+    "texto": "Вы́зовите ско́рую!",
+    "som": "VÏ-za-vi-tie SKÓ-ru-iu",
+    "traducao": "Chame uma ambulância!"
+   }
+  ],
+  "nota": "O 112 é o número único de emergência na Rússia."
+ },
+ "vocabulario": [
+  {
+   "tema": "Cumprimentos e cortesia",
+   "nota": "",
+   "palavras": [
+    {
+     "termo": "здравствуйте",
+     "exibir": "здра́вствуйте",
+     "traducao": "olá (formal)",
+     "nota": "здра́вствуйте · \"ZDRÁST-vui-tie\""
+    },
+    {
+     "termo": "привет",
+     "exibir": "приве́т",
+     "traducao": "oi",
+     "nota": "приве́т · \"pri-VIÉT\""
+    },
+    {
+     "termo": "доброе утро",
+     "exibir": "до́брое у́тро",
+     "traducao": "bom dia (de manhã)",
+     "nota": "до́брое у́тро · \"DÓ-bra-ie U-tra\""
+    },
+    {
+     "termo": "добрый день",
+     "exibir": "до́брый день",
+     "traducao": "bom dia, boa tarde",
+     "nota": "до́брый день · \"DÓ-brï diéñ\""
+    },
+    {
+     "termo": "добрый вечер",
+     "exibir": "до́брый ве́чер",
+     "traducao": "boa noite (ao chegar)",
+     "nota": "до́брый ве́чер · \"DÓ-brï VIÉ-tchir\""
+    },
+    {
+     "termo": "спокойной ночи",
+     "exibir": "споко́йной но́чи",
+     "traducao": "boa noite (ao dormir)",
+     "nota": "споко́йной но́чи · \"spa-KÓI-nai NÓ-tchi\""
+    },
+    {
+     "termo": "до свидания",
+     "exibir": "до свида́ния",
+     "traducao": "até logo",
+     "nota": "до свида́ния · \"da svi-DÁ-nia\""
+    },
+    {
+     "termo": "пока",
+     "exibir": "пока́",
+     "traducao": "tchau",
+     "nota": "пока́ · \"pa-KÁ\""
+    },
+    {
+     "termo": "до завтра",
+     "exibir": "до за́втра",
+     "traducao": "até amanhã",
+     "nota": "до за́втра · \"da ZÁF-tra\""
+    },
+    {
+     "termo": "спасибо",
+     "exibir": "спаси́бо",
+     "traducao": "obrigado(a)",
+     "nota": "спаси́бо · \"spa-SSI-ba\""
+    },
+    {
+     "termo": "большое спасибо",
+     "exibir": "большо́е спаси́бо",
+     "traducao": "muito obrigado(a)",
+     "nota": "большо́е спаси́бо · \"bal-XÓ-ie spa-SSI-ba\""
+    },
+    {
+     "termo": "пожалуйста",
+     "exibir": "пожа́луйста",
+     "traducao": "por favor; de nada",
+     "nota": "пожа́луйста · \"pa-JÁ-lus-ta\""
+    },
+    {
+     "termo": "извините",
+     "exibir": "извини́те",
+     "traducao": "desculpe, com licença",
+     "nota": "извини́те · \"iz-vi-NI-tie\""
+    },
+    {
+     "termo": "очень приятно",
+     "exibir": "о́чень прия́тно",
+     "traducao": "muito prazer",
+     "nota": "о́чень прия́тно · \"Ó-tchiñ pri-IÁT-na\""
+    },
+    {
+     "termo": "как дела?",
+     "exibir": "как дела́?",
+     "traducao": "tudo bem?",
+     "nota": "как дела́? · \"kak di-LÁ\""
+    },
+    {
+     "termo": "хорошо",
+     "exibir": "хорошо́",
+     "traducao": "bem, está bem",
+     "nota": "хорошо́ · \"rra-ra-XÓ\""
+    },
+    {
+     "termo": "да",
+     "exibir": "да",
+     "traducao": "sim",
+     "nota": "да · \"da\""
+    },
+    {
+     "termo": "нет",
+     "exibir": "нет",
+     "traducao": "não",
+     "nota": "нет · \"niét\""
+    }
+   ]
+  },
+  {
+   "tema": "Pessoas e família",
+   "nota": "",
+   "palavras": [
+    {
+     "termo": "человек",
+     "exibir": "челове́к",
+     "traducao": "a pessoa",
+     "nota": "челове́к"
+    },
+    {
+     "termo": "люди",
+     "exibir": "лю́ди",
+     "traducao": "as pessoas",
+     "nota": "лю́ди · só plural"
+    },
+    {
+     "termo": "мужчина",
+     "exibir": "мужчи́на",
+     "traducao": "o homem",
+     "nota": "мужчи́на · masculino"
+    },
+    {
+     "termo": "женщина",
+     "exibir": "же́нщина",
+     "traducao": "a mulher",
+     "nota": "же́нщина"
+    },
+    {
+     "termo": "ребёнок",
+     "exibir": "ребёнок",
+     "traducao": "a criança",
+     "nota": "ребёнок"
+    },
+    {
+     "termo": "дети",
+     "exibir": "де́ти",
+     "traducao": "as crianças, os filhos",
+     "nota": "де́ти · só plural"
+    },
+    {
+     "termo": "мальчик",
+     "exibir": "ма́льчик",
+     "traducao": "o menino",
+     "nota": "ма́льчик"
+    },
+    {
+     "termo": "девочка",
+     "exibir": "де́вочка",
+     "traducao": "a menina",
+     "nota": "де́вочка"
+    },
+    {
+     "termo": "семья",
+     "exibir": "семья́",
+     "traducao": "a família",
+     "nota": "семья́"
+    },
+    {
+     "termo": "родители",
+     "exibir": "роди́тели",
+     "traducao": "os pais",
+     "nota": "роди́тели · só plural"
+    },
+    {
+     "termo": "мама, мать",
+     "exibir": "ма́ма, мать",
+     "traducao": "mamãe, a mãe",
+     "nota": "ма́ма, мать · feminino"
+    },
+    {
+     "termo": "папа, отец",
+     "exibir": "па́па, оте́ц",
+     "traducao": "papai, o pai",
+     "nota": "па́па, оте́ц · masculino"
+    },
+    {
+     "termo": "сын",
+     "exibir": "сын",
+     "traducao": "o filho",
+     "nota": "сын"
+    },
+    {
+     "termo": "дочь",
+     "exibir": "дочь",
+     "traducao": "a filha",
+     "nota": "дочь · feminino"
+    },
+    {
+     "termo": "брат",
+     "exibir": "брат",
+     "traducao": "o irmão",
+     "nota": "брат"
+    },
+    {
+     "termo": "сестра",
+     "exibir": "сестра́",
+     "traducao": "a irmã",
+     "nota": "сестра́"
+    },
+    {
+     "termo": "муж",
+     "exibir": "муж",
+     "traducao": "o marido",
+     "nota": "муж"
+    },
+    {
+     "termo": "жена",
+     "exibir": "жена́",
+     "traducao": "a esposa",
+     "nota": "жена́"
+    },
+    {
+     "termo": "дедушка",
+     "exibir": "де́душка",
+     "traducao": "o avô",
+     "nota": "де́душка · masculino"
+    },
+    {
+     "termo": "бабушка",
+     "exibir": "ба́бушка",
+     "traducao": "a avó",
+     "nota": "ба́бушка"
+    },
+    {
+     "termo": "дядя",
+     "exibir": "дя́дя",
+     "traducao": "o tio",
+     "nota": "дя́дя · masculino"
+    },
+    {
+     "termo": "тётя",
+     "exibir": "тётя",
+     "traducao": "a tia",
+     "nota": "тётя"
+    },
+    {
+     "termo": "друг",
+     "exibir": "друг",
+     "traducao": "o amigo",
+     "nota": "друг"
+    },
+    {
+     "termo": "подруга",
+     "exibir": "подру́га",
+     "traducao": "a amiga",
+     "nota": "подру́га"
+    },
+    {
+     "termo": "имя",
+     "exibir": "и́мя",
+     "traducao": "o nome",
+     "nota": "и́мя · neutro"
+    },
+    {
+     "termo": "фамилия",
+     "exibir": "фами́лия",
+     "traducao": "o sobrenome",
+     "nota": "фами́лия"
+    }
+   ]
+  },
+  {
+   "tema": "Comida e bebida",
+   "nota": "",
+   "palavras": [
+    {
+     "termo": "хлеб",
+     "exibir": "хлеб",
+     "traducao": "o pão",
+     "nota": "хлеб"
+    },
+    {
+     "termo": "масло",
+     "exibir": "ма́сло",
+     "traducao": "a manteiga, o óleo",
+     "nota": "ма́сло"
+    },
+    {
+     "termo": "сыр",
+     "exibir": "сыр",
+     "traducao": "o queijo",
+     "nota": "сыр"
+    },
+    {
+     "termo": "колбаса",
+     "exibir": "колбаса́",
+     "traducao": "o embutido, o salame",
+     "nota": "колбаса́"
+    },
+    {
+     "termo": "яйцо",
+     "exibir": "яйцо́",
+     "traducao": "o ovo",
+     "nota": "яйцо́"
+    },
+    {
+     "termo": "мясо",
+     "exibir": "мя́со",
+     "traducao": "a carne",
+     "nota": "мя́со"
+    },
+    {
+     "termo": "курица",
+     "exibir": "ку́рица",
+     "traducao": "o frango",
+     "nota": "ку́рица"
+    },
+    {
+     "termo": "рыба",
+     "exibir": "ры́ба",
+     "traducao": "o peixe",
+     "nota": "ры́ба"
+    },
+    {
+     "termo": "рис",
+     "exibir": "рис",
+     "traducao": "o arroz",
+     "nota": "рис"
+    },
+    {
+     "termo": "фасоль",
+     "exibir": "фасо́ль",
+     "traducao": "o feijão",
+     "nota": "фасо́ль · feminino"
+    },
+    {
+     "termo": "макароны",
+     "exibir": "макаро́ны",
+     "traducao": "o macarrão",
+     "nota": "макаро́ны · só plural"
+    },
+    {
+     "termo": "картошка",
+     "exibir": "карто́шка",
+     "traducao": "a batata",
+     "nota": "карто́шка"
+    },
+    {
+     "termo": "помидор",
+     "exibir": "помидо́р",
+     "traducao": "o tomate",
+     "nota": "помидо́р"
+    },
+    {
+     "termo": "огурец",
+     "exibir": "огуре́ц",
+     "traducao": "o pepino",
+     "nota": "огуре́ц"
+    },
+    {
+     "termo": "лук",
+     "exibir": "лук",
+     "traducao": "a cebola",
+     "nota": "лук"
+    },
+    {
+     "termo": "морковь",
+     "exibir": "морко́вь",
+     "traducao": "a cenoura",
+     "nota": "морко́вь · feminino"
+    },
+    {
+     "termo": "овощи",
+     "exibir": "о́вощи",
+     "traducao": "as verduras, os legumes",
+     "nota": "о́вощи · só plural"
+    },
+    {
+     "termo": "фрукты",
+     "exibir": "фру́кты",
+     "traducao": "as frutas",
+     "nota": "фру́кты · só plural"
+    },
+    {
+     "termo": "яблоко",
+     "exibir": "я́блоко",
+     "traducao": "a maçã",
+     "nota": "я́блоко"
+    },
+    {
+     "termo": "апельсин",
+     "exibir": "апельси́н",
+     "traducao": "a laranja",
+     "nota": "апельси́н"
+    },
+    {
+     "termo": "банан",
+     "exibir": "бана́н",
+     "traducao": "a banana",
+     "nota": "бана́н"
+    },
+    {
+     "termo": "лимон",
+     "exibir": "лимо́н",
+     "traducao": "o limão",
+     "nota": "лимо́н"
+    },
+    {
+     "termo": "сахар",
+     "exibir": "са́хар",
+     "traducao": "o açúcar",
+     "nota": "са́хар"
+    },
+    {
+     "termo": "соль",
+     "exibir": "соль",
+     "traducao": "o sal",
+     "nota": "соль · feminino"
+    },
+    {
+     "termo": "суп",
+     "exibir": "суп",
+     "traducao": "a sopa",
+     "nota": "суп"
+    },
+    {
+     "termo": "салат",
+     "exibir": "сала́т",
+     "traducao": "a salada",
+     "nota": "сала́т"
+    },
+    {
+     "termo": "блины",
+     "exibir": "блины́",
+     "traducao": "as panquecas",
+     "nota": "блины́ · só plural"
+    },
+    {
+     "termo": "пельмени",
+     "exibir": "пельме́ни",
+     "traducao": "massa recheada com carne",
+     "nota": "пельме́ни · só plural"
+    },
+    {
+     "termo": "мороженое",
+     "exibir": "моро́женое",
+     "traducao": "o sorvete",
+     "nota": "моро́женое"
+    },
+    {
+     "termo": "торт",
+     "exibir": "торт",
+     "traducao": "o bolo, a torta doce",
+     "nota": "торт"
+    },
+    {
+     "termo": "вода",
+     "exibir": "вода́",
+     "traducao": "a água",
+     "nota": "вода́"
+    },
+    {
+     "termo": "кофе",
+     "exibir": "ко́фе",
+     "traducao": "o café",
+     "nota": "ко́фе · masculino"
+    },
+    {
+     "termo": "чай",
+     "exibir": "чай",
+     "traducao": "o chá",
+     "nota": "чай"
+    },
+    {
+     "termo": "молоко",
+     "exibir": "молоко́",
+     "traducao": "o leite",
+     "nota": "молоко́"
+    },
+    {
+     "termo": "сок",
+     "exibir": "сок",
+     "traducao": "o suco",
+     "nota": "сок"
+    },
+    {
+     "termo": "вино",
+     "exibir": "вино́",
+     "traducao": "o vinho",
+     "nota": "вино́"
+    },
+    {
+     "termo": "пиво",
+     "exibir": "пи́во",
+     "traducao": "a cerveja",
+     "nota": "пи́во"
+    },
+    {
+     "termo": "завтрак",
+     "exibir": "за́втрак",
+     "traducao": "o café da manhã",
+     "nota": "за́втрак"
+    },
+    {
+     "termo": "обед",
+     "exibir": "обе́д",
+     "traducao": "o almoço",
+     "nota": "обе́д"
+    },
+    {
+     "termo": "ужин",
+     "exibir": "у́жин",
+     "traducao": "o jantar",
+     "nota": "у́жин"
+    },
+    {
+     "termo": "меню",
+     "exibir": "меню́",
+     "traducao": "o cardápio",
+     "nota": "меню́ · neutro"
+    },
+    {
+     "termo": "счёт",
+     "exibir": "счёт",
+     "traducao": "a conta",
+     "nota": "счёт"
+    }
+   ]
+  },
+  {
+   "tema": "Casa e objetos",
+   "nota": "",
+   "palavras": [
+    {
+     "termo": "дом",
+     "exibir": "дом",
+     "traducao": "a casa, o prédio",
+     "nota": "дом"
+    },
+    {
+     "termo": "квартира",
+     "exibir": "кварти́ра",
+     "traducao": "o apartamento",
+     "nota": "кварти́ра"
+    },
+    {
+     "termo": "комната",
+     "exibir": "ко́мната",
+     "traducao": "o cômodo, o quarto",
+     "nota": "ко́мната"
+    },
+    {
+     "termo": "кухня",
+     "exibir": "ку́хня",
+     "traducao": "a cozinha",
+     "nota": "ку́хня"
+    },
+    {
+     "termo": "туалет",
+     "exibir": "туале́т",
+     "traducao": "o banheiro",
+     "nota": "туале́т"
+    },
+    {
+     "termo": "душ",
+     "exibir": "душ",
+     "traducao": "o chuveiro",
+     "nota": "душ"
+    },
+    {
+     "termo": "дверь",
+     "exibir": "дверь",
+     "traducao": "a porta",
+     "nota": "дверь · feminino"
+    },
+    {
+     "termo": "окно",
+     "exibir": "окно́",
+     "traducao": "a janela",
+     "nota": "окно́"
+    },
+    {
+     "termo": "стол",
+     "exibir": "стол",
+     "traducao": "a mesa",
+     "nota": "стол"
+    },
+    {
+     "termo": "стул",
+     "exibir": "стул",
+     "traducao": "a cadeira",
+     "nota": "стул"
+    },
+    {
+     "termo": "кровать",
+     "exibir": "крова́ть",
+     "traducao": "a cama",
+     "nota": "крова́ть · feminino"
+    },
+    {
+     "termo": "лампа",
+     "exibir": "ла́мпа",
+     "traducao": "a lâmpada, a luminária",
+     "nota": "ла́мпа"
+    },
+    {
+     "termo": "ключ",
+     "exibir": "ключ",
+     "traducao": "a chave",
+     "nota": "ключ"
+    },
+    {
+     "termo": "книга",
+     "exibir": "кни́га",
+     "traducao": "o livro",
+     "nota": "кни́га"
+    },
+    {
+     "termo": "ручка",
+     "exibir": "ру́чка",
+     "traducao": "a caneta",
+     "nota": "ру́чка"
+    },
+    {
+     "termo": "компьютер",
+     "exibir": "компью́тер",
+     "traducao": "o computador",
+     "nota": "компью́тер"
+    },
+    {
+     "termo": "телефон",
+     "exibir": "телефо́н",
+     "traducao": "o telefone",
+     "nota": "телефо́н"
+    },
+    {
+     "termo": "сумка",
+     "exibir": "су́мка",
+     "traducao": "a bolsa",
+     "nota": "су́мка"
+    },
+    {
+     "termo": "стакан",
+     "exibir": "стака́н",
+     "traducao": "o copo",
+     "nota": "стака́н"
+    },
+    {
+     "termo": "тарелка",
+     "exibir": "таре́лка",
+     "traducao": "o prato (louça)",
+     "nota": "таре́лка"
+    },
+    {
+     "termo": "вилка",
+     "exibir": "ви́лка",
+     "traducao": "o garfo",
+     "nota": "ви́лка"
+    },
+    {
+     "termo": "нож",
+     "exibir": "нож",
+     "traducao": "a faca",
+     "nota": "нож"
+    },
+    {
+     "termo": "ложка",
+     "exibir": "ло́жка",
+     "traducao": "a colher",
+     "nota": "ло́жка"
+    },
+    {
+     "termo": "одежда",
+     "exibir": "оде́жда",
+     "traducao": "a roupa",
+     "nota": "оде́жда"
+    }
+   ]
+  },
+  {
+   "tema": "Cidade e transporte",
+   "nota": "",
+   "palavras": [
+    {
+     "termo": "город",
+     "exibir": "го́род",
+     "traducao": "a cidade",
+     "nota": "го́род"
+    },
+    {
+     "termo": "улица",
+     "exibir": "у́лица",
+     "traducao": "a rua",
+     "nota": "у́лица"
+    },
+    {
+     "termo": "площадь",
+     "exibir": "пло́щадь",
+     "traducao": "a praça",
+     "nota": "пло́щадь · feminino"
+    },
+    {
+     "termo": "мост",
+     "exibir": "мост",
+     "traducao": "a ponte",
+     "nota": "мост"
+    },
+    {
+     "termo": "вокзал",
+     "exibir": "вокза́л",
+     "traducao": "a estação de trem",
+     "nota": "вокза́л"
+    },
+    {
+     "termo": "станция",
+     "exibir": "ста́нция",
+     "traducao": "a estação (de metrô)",
+     "nota": "ста́нция"
+    },
+    {
+     "termo": "аэропорт",
+     "exibir": "аэропо́рт",
+     "traducao": "o aeroporto",
+     "nota": "аэропо́рт"
+    },
+    {
+     "termo": "остановка",
+     "exibir": "остано́вка",
+     "traducao": "o ponto, a parada",
+     "nota": "остано́вка"
+    },
+    {
+     "termo": "поезд",
+     "exibir": "по́езд",
+     "traducao": "o trem",
+     "nota": "по́езд"
+    },
+    {
+     "termo": "метро",
+     "exibir": "метро́",
+     "traducao": "o metrô",
+     "nota": "метро́"
+    },
+    {
+     "termo": "автобус",
+     "exibir": "авто́бус",
+     "traducao": "o ônibus",
+     "nota": "авто́бус"
+    },
+    {
+     "termo": "самолёт",
+     "exibir": "самолёт",
+     "traducao": "o avião",
+     "nota": "самолёт"
+    },
+    {
+     "termo": "машина",
+     "exibir": "маши́на",
+     "traducao": "o carro",
+     "nota": "маши́на"
+    },
+    {
+     "termo": "такси",
+     "exibir": "такси́",
+     "traducao": "o táxi",
+     "nota": "такси́ · neutro"
+    },
+    {
+     "termo": "велосипед",
+     "exibir": "велосипе́д",
+     "traducao": "a bicicleta",
+     "nota": "велосипе́д"
+    },
+    {
+     "termo": "билет",
+     "exibir": "биле́т",
+     "traducao": "a passagem, o ingresso",
+     "nota": "биле́т"
+    },
+    {
+     "termo": "магазин",
+     "exibir": "магази́н",
+     "traducao": "a loja",
+     "nota": "магази́н"
+    },
+    {
+     "termo": "рынок",
+     "exibir": "ры́нок",
+     "traducao": "a feira, o mercado",
+     "nota": "ры́нок"
+    },
+    {
+     "termo": "банк",
+     "exibir": "банк",
+     "traducao": "o banco",
+     "nota": "банк"
+    },
+    {
+     "termo": "почта",
+     "exibir": "по́чта",
+     "traducao": "o correio",
+     "nota": "по́чта"
+    },
+    {
+     "termo": "школа",
+     "exibir": "шко́ла",
+     "traducao": "a escola",
+     "nota": "шко́ла"
+    },
+    {
+     "termo": "музей",
+     "exibir": "музе́й",
+     "traducao": "o museu",
+     "nota": "музе́й"
+    },
+    {
+     "termo": "церковь",
+     "exibir": "це́рковь",
+     "traducao": "a igreja",
+     "nota": "це́рковь · feminino"
+    },
+    {
+     "termo": "парк",
+     "exibir": "парк",
+     "traducao": "o parque",
+     "nota": "парк"
+    },
+    {
+     "termo": "налево",
+     "exibir": "нале́во",
+     "traducao": "à esquerda (direção)",
+     "nota": "нале́во"
+    },
+    {
+     "termo": "направо",
+     "exibir": "напра́во",
+     "traducao": "à direita (direção)",
+     "nota": "напра́во"
+    },
+    {
+     "termo": "прямо",
+     "exibir": "пря́мо",
+     "traducao": "em frente, reto",
+     "nota": "пря́мо"
+    },
+    {
+     "termo": "близко",
+     "exibir": "бли́зко",
+     "traducao": "perto",
+     "nota": "бли́зко"
+    },
+    {
+     "termo": "далеко",
+     "exibir": "далеко́",
+     "traducao": "longe",
+     "nota": "далеко́"
+    },
+    {
+     "termo": "здесь",
+     "exibir": "здесь",
+     "traducao": "aqui",
+     "nota": "здесь"
+    }
+   ]
+  },
+  {
+   "tema": "Dias, meses e tempo",
+   "nota": "Dias e meses vão com letra minúscula. Os meses são todos masculinos.",
+   "palavras": [
+    {
+     "termo": "понедельник",
+     "exibir": "понеде́льник",
+     "traducao": "segunda-feira",
+     "nota": "понеде́льник"
+    },
+    {
+     "termo": "вторник",
+     "exibir": "вто́рник",
+     "traducao": "terça-feira",
+     "nota": "вто́рник"
+    },
+    {
+     "termo": "среда",
+     "exibir": "среда́",
+     "traducao": "quarta-feira",
+     "nota": "среда́"
+    },
+    {
+     "termo": "четверг",
+     "exibir": "четве́рг",
+     "traducao": "quinta-feira",
+     "nota": "четве́рг"
+    },
+    {
+     "termo": "пятница",
+     "exibir": "пя́тница",
+     "traducao": "sexta-feira",
+     "nota": "пя́тница"
+    },
+    {
+     "termo": "суббота",
+     "exibir": "суббо́та",
+     "traducao": "sábado",
+     "nota": "суббо́та"
+    },
+    {
+     "termo": "воскресенье",
+     "exibir": "воскресе́нье",
+     "traducao": "domingo",
+     "nota": "воскресе́нье"
+    },
+    {
+     "termo": "январь",
+     "exibir": "янва́рь",
+     "traducao": "janeiro",
+     "nota": "янва́рь"
+    },
+    {
+     "termo": "февраль",
+     "exibir": "февра́ль",
+     "traducao": "fevereiro",
+     "nota": "февра́ль"
+    },
+    {
+     "termo": "март",
+     "exibir": "март",
+     "traducao": "março",
+     "nota": "март"
+    },
+    {
+     "termo": "апрель",
+     "exibir": "апре́ль",
+     "traducao": "abril",
+     "nota": "апре́ль"
+    },
+    {
+     "termo": "май",
+     "exibir": "май",
+     "traducao": "maio",
+     "nota": "май"
+    },
+    {
+     "termo": "июнь",
+     "exibir": "ию́нь",
+     "traducao": "junho",
+     "nota": "ию́нь"
+    },
+    {
+     "termo": "июль",
+     "exibir": "ию́ль",
+     "traducao": "julho",
+     "nota": "ию́ль"
+    },
+    {
+     "termo": "август",
+     "exibir": "а́вгуст",
+     "traducao": "agosto",
+     "nota": "а́вгуст"
+    },
+    {
+     "termo": "сентябрь",
+     "exibir": "сентя́брь",
+     "traducao": "setembro",
+     "nota": "сентя́брь"
+    },
+    {
+     "termo": "октябрь",
+     "exibir": "октя́брь",
+     "traducao": "outubro",
+     "nota": "октя́брь"
+    },
+    {
+     "termo": "ноябрь",
+     "exibir": "ноя́брь",
+     "traducao": "novembro",
+     "nota": "ноя́брь"
+    },
+    {
+     "termo": "декабрь",
+     "exibir": "дека́брь",
+     "traducao": "dezembro",
+     "nota": "дека́брь"
+    },
+    {
+     "termo": "сегодня",
+     "exibir": "сего́дня",
+     "traducao": "hoje",
+     "nota": "сего́дня"
+    },
+    {
+     "termo": "завтра",
+     "exibir": "за́втра",
+     "traducao": "amanhã",
+     "nota": "за́втра"
+    },
+    {
+     "termo": "вчера",
+     "exibir": "вчера́",
+     "traducao": "ontem",
+     "nota": "вчера́"
+    },
+    {
+     "termo": "сейчас",
+     "exibir": "сейча́с",
+     "traducao": "agora",
+     "nota": "сейча́с"
+    },
+    {
+     "termo": "утро",
+     "exibir": "у́тро",
+     "traducao": "a manhã",
+     "nota": "у́тро"
+    },
+    {
+     "termo": "день",
+     "exibir": "день",
+     "traducao": "o dia, a tarde",
+     "nota": "день · masculino"
+    },
+    {
+     "termo": "вечер",
+     "exibir": "ве́чер",
+     "traducao": "o fim do dia, a noite",
+     "nota": "ве́чер"
+    },
+    {
+     "termo": "ночь",
+     "exibir": "ночь",
+     "traducao": "a noite, a madrugada",
+     "nota": "ночь · feminino"
+    },
+    {
+     "termo": "неделя",
+     "exibir": "неде́ля",
+     "traducao": "a semana",
+     "nota": "неде́ля"
+    },
+    {
+     "termo": "месяц",
+     "exibir": "ме́сяц",
+     "traducao": "o mês",
+     "nota": "ме́сяц"
+    },
+    {
+     "termo": "год",
+     "exibir": "год",
+     "traducao": "o ano",
+     "nota": "год"
+    }
+   ]
+  },
+  {
+   "tema": "Verbos do dia a dia",
+   "nota": "",
+   "palavras": [
+    {
+     "termo": "говорить",
+     "exibir": "говори́ть",
+     "traducao": "falar",
+     "nota": "говори́ть"
+    },
+    {
+     "termo": "жить",
+     "exibir": "жить",
+     "traducao": "morar, viver",
+     "nota": "жить"
+    },
+    {
+     "termo": "работать",
+     "exibir": "рабо́тать",
+     "traducao": "trabalhar",
+     "nota": "рабо́тать"
+    },
+    {
+     "termo": "изучать",
+     "exibir": "изуча́ть",
+     "traducao": "estudar (uma matéria)",
+     "nota": "изуча́ть"
+    },
+    {
+     "termo": "любить",
+     "exibir": "люби́ть",
+     "traducao": "amar, gostar",
+     "nota": "люби́ть"
+    },
+    {
+     "termo": "есть",
+     "exibir": "есть",
+     "traducao": "comer",
+     "nota": "есть"
+    },
+    {
+     "termo": "пить",
+     "exibir": "пить",
+     "traducao": "beber",
+     "nota": "пить"
+    },
+    {
+     "termo": "покупать",
+     "exibir": "покупа́ть",
+     "traducao": "comprar",
+     "nota": "покупа́ть"
+    },
+    {
+     "termo": "платить",
+     "exibir": "плати́ть",
+     "traducao": "pagar",
+     "nota": "плати́ть"
+    },
+    {
+     "termo": "смотреть",
+     "exibir": "смотре́ть",
+     "traducao": "olhar, assistir",
+     "nota": "смотре́ть"
+    },
+    {
+     "termo": "слушать",
+     "exibir": "слу́шать",
+     "traducao": "escutar",
+     "nota": "слу́шать"
+    },
+    {
+     "termo": "искать",
+     "exibir": "иска́ть",
+     "traducao": "procurar",
+     "nota": "иска́ть"
+    },
+    {
+     "termo": "спрашивать",
+     "exibir": "спра́шивать",
+     "traducao": "perguntar",
+     "nota": "спра́шивать"
+    },
+    {
+     "termo": "отвечать",
+     "exibir": "отвеча́ть",
+     "traducao": "responder",
+     "nota": "отвеча́ть"
+    },
+    {
+     "termo": "давать",
+     "exibir": "дава́ть",
+     "traducao": "dar",
+     "nota": "дава́ть"
+    },
+    {
+     "termo": "брать",
+     "exibir": "брать",
+     "traducao": "pegar",
+     "nota": "брать"
+    },
+    {
+     "termo": "понимать",
+     "exibir": "понима́ть",
+     "traducao": "entender",
+     "nota": "понима́ть"
+    },
+    {
+     "termo": "знать",
+     "exibir": "знать",
+     "traducao": "saber, conhecer",
+     "nota": "знать"
+    },
+    {
+     "termo": "видеть",
+     "exibir": "ви́деть",
+     "traducao": "ver",
+     "nota": "ви́деть"
+    },
+    {
+     "termo": "читать",
+     "exibir": "чита́ть",
+     "traducao": "ler",
+     "nota": "чита́ть"
+    },
+    {
+     "termo": "писать",
+     "exibir": "писа́ть",
+     "traducao": "escrever",
+     "nota": "писа́ть"
+    },
+    {
+     "termo": "спать",
+     "exibir": "спать",
+     "traducao": "dormir",
+     "nota": "спать"
+    },
+    {
+     "termo": "вставать",
+     "exibir": "встава́ть",
+     "traducao": "levantar-se",
+     "nota": "встава́ть"
+    },
+    {
+     "termo": "ложиться",
+     "exibir": "ложи́ться",
+     "traducao": "deitar-se",
+     "nota": "ложи́ться"
+    },
+    {
+     "termo": "просыпаться",
+     "exibir": "просыпа́ться",
+     "traducao": "acordar",
+     "nota": "просыпа́ться"
+    },
+    {
+     "termo": "делать",
+     "exibir": "де́лать",
+     "traducao": "fazer",
+     "nota": "де́лать"
+    },
+    {
+     "termo": "идти",
+     "exibir": "идти́",
+     "traducao": "ir a pé",
+     "nota": "идти́"
+    },
+    {
+     "termo": "ехать",
+     "exibir": "е́хать",
+     "traducao": "ir de transporte",
+     "nota": "е́хать"
+    },
+    {
+     "termo": "открывать",
+     "exibir": "открыва́ть",
+     "traducao": "abrir",
+     "nota": "открыва́ть"
+    },
+    {
+     "termo": "закрывать",
+     "exibir": "закрыва́ть",
+     "traducao": "fechar",
+     "nota": "закрыва́ть"
+    },
+    {
+     "termo": "начинать",
+     "exibir": "начина́ть",
+     "traducao": "começar",
+     "nota": "начина́ть"
+    },
+    {
+     "termo": "думать",
+     "exibir": "ду́мать",
+     "traducao": "pensar",
+     "nota": "ду́мать"
+    }
+   ]
+  },
+  {
+   "tema": "Adjetivos e cores",
+   "nota": "",
+   "palavras": [
+    {
+     "termo": "большой",
+     "exibir": "большо́й",
+     "traducao": "grande",
+     "nota": "большо́й"
+    },
+    {
+     "termo": "маленький",
+     "exibir": "ма́ленький",
+     "traducao": "pequeno",
+     "nota": "ма́ленький"
+    },
+    {
+     "termo": "хороший",
+     "exibir": "хоро́ший",
+     "traducao": "bom",
+     "nota": "хоро́ший"
+    },
+    {
+     "termo": "плохой",
+     "exibir": "плохо́й",
+     "traducao": "ruim",
+     "nota": "плохо́й"
+    },
+    {
+     "termo": "красивый",
+     "exibir": "краси́вый",
+     "traducao": "bonito",
+     "nota": "краси́вый"
+    },
+    {
+     "termo": "новый",
+     "exibir": "но́вый",
+     "traducao": "novo",
+     "nota": "но́вый"
+    },
+    {
+     "termo": "старый",
+     "exibir": "ста́рый",
+     "traducao": "velho",
+     "nota": "ста́рый"
+    },
+    {
+     "termo": "молодой",
+     "exibir": "молодо́й",
+     "traducao": "jovem",
+     "nota": "молодо́й"
+    },
+    {
+     "termo": "горячий",
+     "exibir": "горя́чий",
+     "traducao": "quente",
+     "nota": "горя́чий"
+    },
+    {
+     "termo": "холодный",
+     "exibir": "холо́дный",
+     "traducao": "frio",
+     "nota": "холо́дный"
+    },
+    {
+     "termo": "дорогой",
+     "exibir": "дорого́й",
+     "traducao": "caro; querido",
+     "nota": "дорого́й"
+    },
+    {
+     "termo": "дешёвый",
+     "exibir": "дешёвый",
+     "traducao": "barato",
+     "nota": "дешёвый"
+    },
+    {
+     "termo": "лёгкий",
+     "exibir": "лёгкий",
+     "traducao": "fácil, leve",
+     "nota": "лёгкий"
+    },
+    {
+     "termo": "трудный",
+     "exibir": "тру́дный",
+     "traducao": "difícil",
+     "nota": "тру́дный"
+    },
+    {
+     "termo": "вкусный",
+     "exibir": "вку́сный",
+     "traducao": "gostoso",
+     "nota": "вку́сный"
+    },
+    {
+     "termo": "интересный",
+     "exibir": "интере́сный",
+     "traducao": "interessante",
+     "nota": "интере́сный"
+    },
+    {
+     "termo": "открытый",
+     "exibir": "откры́тый",
+     "traducao": "aberto",
+     "nota": "откры́тый"
+    },
+    {
+     "termo": "закрытый",
+     "exibir": "закры́тый",
+     "traducao": "fechado",
+     "nota": "закры́тый"
+    },
+    {
+     "termo": "белый",
+     "exibir": "бе́лый",
+     "traducao": "branco",
+     "nota": "бе́лый"
+    },
+    {
+     "termo": "чёрный",
+     "exibir": "чёрный",
+     "traducao": "preto",
+     "nota": "чёрный"
+    },
+    {
+     "termo": "красный",
+     "exibir": "кра́сный",
+     "traducao": "vermelho",
+     "nota": "кра́сный"
+    },
+    {
+     "termo": "синий",
+     "exibir": "си́ний",
+     "traducao": "azul-escuro",
+     "nota": "си́ний"
+    },
+    {
+     "termo": "голубой",
+     "exibir": "голубо́й",
+     "traducao": "azul-claro",
+     "nota": "голубо́й"
+    },
+    {
+     "termo": "зелёный",
+     "exibir": "зелёный",
+     "traducao": "verde",
+     "nota": "зелёный"
+    },
+    {
+     "termo": "жёлтый",
+     "exibir": "жёлтый",
+     "traducao": "amarelo",
+     "nota": "жёлтый"
+    },
+    {
+     "termo": "серый",
+     "exibir": "се́рый",
+     "traducao": "cinza",
+     "nota": "се́рый"
+    }
+   ]
+  },
+  {
+   "tema": "Viagem, hotel e saúde",
+   "nota": "\"Estou com dor de cabeça\" é **У меня́ боли́т голова́.**",
+   "palavras": [
+    {
+     "termo": "путешествие",
+     "exibir": "путеше́ствие",
+     "traducao": "a viagem",
+     "nota": "путеше́ствие"
+    },
+    {
+     "termo": "чемодан",
+     "exibir": "чемода́н",
+     "traducao": "a mala",
+     "nota": "чемода́н"
+    },
+    {
+     "termo": "паспорт",
+     "exibir": "па́спорт",
+     "traducao": "o passaporte",
+     "nota": "па́спорт"
+    },
+    {
+     "termo": "виза",
+     "exibir": "ви́за",
+     "traducao": "o visto",
+     "nota": "ви́за"
+    },
+    {
+     "termo": "гостиница",
+     "exibir": "гости́ница",
+     "traducao": "o hotel",
+     "nota": "гости́ница"
+    },
+    {
+     "termo": "номер",
+     "exibir": "но́мер",
+     "traducao": "o quarto de hotel; o número",
+     "nota": "но́мер"
+    },
+    {
+     "termo": "бронь",
+     "exibir": "бронь",
+     "traducao": "a reserva",
+     "nota": "бронь · feminino"
+    },
+    {
+     "termo": "этаж",
+     "exibir": "эта́ж",
+     "traducao": "o andar",
+     "nota": "эта́ж"
+    },
+    {
+     "termo": "лифт",
+     "exibir": "лифт",
+     "traducao": "o elevador",
+     "nota": "лифт"
+    },
+    {
+     "termo": "карта",
+     "exibir": "ка́рта",
+     "traducao": "o mapa, o cartão",
+     "nota": "ка́рта"
+    },
+    {
+     "termo": "деньги",
+     "exibir": "де́ньги",
+     "traducao": "o dinheiro",
+     "nota": "де́ньги · só plural"
+    },
+    {
+     "termo": "цена",
+     "exibir": "цена́",
+     "traducao": "o preço",
+     "nota": "цена́"
+    },
+    {
+     "termo": "вход",
+     "exibir": "вход",
+     "traducao": "a entrada",
+     "nota": "вход"
+    },
+    {
+     "termo": "выход",
+     "exibir": "вы́ход",
+     "traducao": "a saída",
+     "nota": "вы́ход"
+    },
+    {
+     "termo": "платформа",
+     "exibir": "платфо́рма",
+     "traducao": "a plataforma",
+     "nota": "платфо́рма"
+    },
+    {
+     "termo": "аптека",
+     "exibir": "апте́ка",
+     "traducao": "a farmácia",
+     "nota": "апте́ка"
+    },
+    {
+     "termo": "врач",
+     "exibir": "врач",
+     "traducao": "o médico, a médica",
+     "nota": "врач"
+    },
+    {
+     "termo": "больница",
+     "exibir": "больни́ца",
+     "traducao": "o hospital",
+     "nota": "больни́ца"
+    },
+    {
+     "termo": "голова",
+     "exibir": "голова́",
+     "traducao": "a cabeça",
+     "nota": "голова́"
+    },
+    {
+     "termo": "живот",
+     "exibir": "живо́т",
+     "traducao": "a barriga",
+     "nota": "живо́т"
+    },
+    {
+     "termo": "температура",
+     "exibir": "температу́ра",
+     "traducao": "a febre, a temperatura",
+     "nota": "температу́ра"
+    },
+    {
+     "termo": "лекарство",
+     "exibir": "лека́рство",
+     "traducao": "o remédio",
+     "nota": "лека́рство"
+    },
+    {
+     "termo": "болит",
+     "exibir": "боли́т",
+     "traducao": "dói",
+     "nota": "боли́т"
+    },
+    {
+     "termo": "помощь",
+     "exibir": "по́мощь",
+     "traducao": "a ajuda",
+     "nota": "по́мощь · feminino"
+    }
+   ]
+  },
+  {
+   "tema": "Palavras que ligam a conversa",
+   "nota": "",
+   "palavras": [
+    {
+     "termo": "кто",
+     "exibir": "кто",
+     "traducao": "quem",
+     "nota": "кто"
+    },
+    {
+     "termo": "что",
+     "exibir": "что",
+     "traducao": "que, o quê",
+     "nota": "что"
+    },
+    {
+     "termo": "где",
+     "exibir": "где",
+     "traducao": "onde",
+     "nota": "где"
+    },
+    {
+     "termo": "куда",
+     "exibir": "куда́",
+     "traducao": "para onde",
+     "nota": "куда́"
+    },
+    {
+     "termo": "откуда",
+     "exibir": "отку́да",
+     "traducao": "de onde",
+     "nota": "отку́да"
+    },
+    {
+     "termo": "когда",
+     "exibir": "когда́",
+     "traducao": "quando",
+     "nota": "когда́"
+    },
+    {
+     "termo": "как",
+     "exibir": "как",
+     "traducao": "como",
+     "nota": "как"
+    },
+    {
+     "termo": "сколько",
+     "exibir": "ско́лько",
+     "traducao": "quanto(s)",
+     "nota": "ско́лько"
+    },
+    {
+     "termo": "почему",
+     "exibir": "почему́",
+     "traducao": "por que",
+     "nota": "почему́"
+    },
+    {
+     "termo": "потому что",
+     "exibir": "потому́ что",
+     "traducao": "porque",
+     "nota": "потому́ что"
+    },
+    {
+     "termo": "и",
+     "exibir": "и",
+     "traducao": "e",
+     "nota": "и"
+    },
+    {
+     "termo": "или",
+     "exibir": "и́ли",
+     "traducao": "ou",
+     "nota": "и́ли"
+    },
+    {
+     "termo": "но",
+     "exibir": "но",
+     "traducao": "mas",
+     "nota": "но"
+    },
+    {
+     "termo": "а",
+     "exibir": "а",
+     "traducao": "e, já (contraste)",
+     "nota": "а"
+    },
+    {
+     "termo": "с",
+     "exibir": "с",
+     "traducao": "com",
+     "nota": "с"
+    },
+    {
+     "termo": "без",
+     "exibir": "без",
+     "traducao": "sem",
+     "nota": "без"
+    },
+    {
+     "termo": "в",
+     "exibir": "в",
+     "traducao": "em, dentro de",
+     "nota": "в"
+    },
+    {
+     "termo": "на",
+     "exibir": "на",
+     "traducao": "em, em cima de",
+     "nota": "на"
+    },
+    {
+     "termo": "очень",
+     "exibir": "о́чень",
+     "traducao": "muito (intensidade)",
+     "nota": "о́чень"
+    },
+    {
+     "termo": "много",
+     "exibir": "мно́го",
+     "traducao": "muito (quantidade)",
+     "nota": "мно́го"
+    },
+    {
+     "termo": "немного",
+     "exibir": "немно́го",
+     "traducao": "um pouco",
+     "nota": "немно́го"
+    },
+    {
+     "termo": "только",
+     "exibir": "то́лько",
+     "traducao": "só",
+     "nota": "то́лько"
+    },
+    {
+     "termo": "всегда",
+     "exibir": "всегда́",
+     "traducao": "sempre",
+     "nota": "всегда́"
+    },
+    {
+     "termo": "никогда",
+     "exibir": "никогда́",
+     "traducao": "nunca",
+     "nota": "никогда́"
+    },
+    {
+     "termo": "тоже",
+     "exibir": "то́же",
+     "traducao": "também",
+     "nota": "то́же"
+    },
+    {
+     "termo": "может быть",
+     "exibir": "мо́жет быть",
+     "traducao": "talvez",
+     "nota": "мо́жет быть"
+    }
+   ]
+  }
+ ],
+ "falsos_amigos": {
+  "itens": [
+   {
+    "termo": "магази́н",
+    "parece": "magazine",
+    "significa": "loja",
+    "certa": "revista = **журна́л**"
+   },
+   {
+    "termo": "журна́л",
+    "parece": "jornal",
+    "significa": "revista",
+    "certa": "jornal = **газе́та**"
+   },
+   {
+    "termo": "фами́лия",
+    "parece": "família",
+    "significa": "sobrenome",
+    "certa": "família = **семья́**"
+   },
+   {
+    "termo": "ка́рта",
+    "parece": "carta",
+    "significa": "mapa, cartão",
+    "certa": "carta = **письмо́**"
+   },
+   {
+    "termo": "бато́н",
+    "parece": "batom",
+    "significa": "pão comprido",
+    "certa": "batom = **пома́да**"
+   },
+   {
+    "termo": "ба́нка",
+    "parece": "banca, banco",
+    "significa": "pote, lata",
+    "certa": "banco = **банк**"
+   },
+   {
+    "termo": "час",
+    "parece": "chás",
+    "significa": "hora",
+    "certa": "chá = **чай**"
+   },
+   {
+    "termo": "сок",
+    "parece": "soco",
+    "significa": "suco",
+    "certa": "soco = **уда́р**"
+   },
+   {
+    "termo": "но́мер",
+    "parece": "número",
+    "significa": "número, mas também quarto de hotel",
+    "certa": ""
+   },
+   {
+    "termo": "конфе́та",
+    "parece": "confete",
+    "significa": "bala, bombom",
+    "certa": "confete = **конфетти́**"
+   },
+   {
+    "termo": "кабине́т",
+    "parece": "cabine",
+    "significa": "escritório, sala",
+    "certa": "cabine = **каби́на**"
+   },
+   {
+    "termo": "проспе́кт",
+    "parece": "prospecto",
+    "significa": "avenida",
+    "certa": "folheto = **букле́т**"
+   },
+   {
+    "termo": "дека́да",
+    "parece": "década",
+    "significa": "período de dez dias",
+    "certa": "década = **десятиле́тие**"
+   },
+   {
+    "termo": "симпати́чный",
+    "parece": "simpático",
+    "significa": "bonito, atraente",
+    "certa": "simpático = **прия́тный**"
+   },
+   {
+    "termo": "интеллиге́нтный",
+    "parece": "inteligente",
+    "significa": "culto, educado",
+    "certa": "inteligente = **у́мный**"
+   },
+   {
+    "termo": "аккура́тный",
+    "parece": "acurado",
+    "significa": "cuidadoso, arrumado",
+    "certa": "preciso = **то́чный**"
+   },
+   {
+    "termo": "со́да",
+    "parece": "soda",
+    "significa": "bicarbonato de sódio",
+    "certa": "refrigerante = **газиро́вка**"
+   }
+  ],
+  "nota": "Parecem português, mas enganam. Nas portas: **На себя́** é \"puxe\" e **От себя́** é \"empurre\"."
+ },
+ "exercicios": [
+  {
+   "semana": 1,
+   "questoes": [
+    {
+     "numero": 1,
+     "pergunta": "Escreva o som em português: **нет, сок, рестора́н, хорошо́**.",
+     "resposta": "\"niét\", \"sók\", \"ris-ta-RÁN\", \"rra-ra-XÓ\""
+    },
+    {
+     "numero": 2,
+     "pergunta": "Traduza: \"Eu me chamo Ana. Sou do Brasil.\"",
+     "resposta": "**Меня́ зову́т А́на. Я из Брази́лии.**"
+    },
+    {
+     "numero": 3,
+     "pergunta": "Corrija: **Я есть студе́нт.**",
+     "resposta": "**Я студе́нт.** Não se usa \"ser\" no presente."
+    },
+    {
+     "numero": 4,
+     "pergunta": "Você entra numa loja. Diz **приве́т** ou **здра́вствуйте**?",
+     "resposta": "**Здра́вствуйте.** **Приве́т** é só para gente próxima."
+    },
+    {
+     "numero": 5,
+     "pergunta": "Por que **друг** termina com som de \"k\"?",
+     "resposta": "Consoante sonora no fim da palavra fica surda: \"g\" vira \"k\"."
+    }
+   ]
+  },
+  {
+   "semana": 2,
+   "questoes": [
+    {
+     "numero": 1,
+     "pergunta": "Escreva por extenso: 14, 40, 90, 250.",
+     "resposta": "**четы́рнадцать, со́рок, девяно́сто, две́сти пятьдеся́т**"
+    },
+    {
+     "numero": 2,
+     "pergunta": "Complete com **рубль, рубля́** ou **рубле́й**: 1 ___, 3 ___, 12 ___, 100 ___.",
+     "resposta": "**рубль, рубля́, рубле́й, рубле́й**. De 11 a 14, sempre **рубле́й**."
+    },
+    {
+     "numero": 3,
+     "pergunta": "Ponha **мой, моя́, моё** ou **мои́**: ___ **сестра́**, ___ **брат**, ___ **и́мя**, ___ **роди́тели**.",
+     "resposta": "**моя́, мой, моё, мои́**"
+    },
+    {
+     "numero": 4,
+     "pergunta": "Traduza: \"Tenho 30 anos. Tenho uma irmã.\"",
+     "resposta": "**Мне три́дцать лет. У меня́ есть сестра́.**"
+    },
+    {
+     "numero": 5,
+     "pergunta": "Ponha no acusativo: **Я хочу́** ___ (**вода́**).",
+     "resposta": "**Я хочу́ во́ду.** A sílaba forte recua nesta palavra. Também se ouve **воды́**, \"um pouco de água\"."
+    }
+   ]
+  },
+  {
+   "semana": 3,
+   "questoes": [
+    {
+     "numero": 1,
+     "pergunta": "Conjugue: **Мы (рабо́тать)** ___ **здесь. Они́ (говори́ть)** ___ **по-ру́сски. Ты (жить)** ___ **в го́роде?**",
+     "resposta": "**рабо́таем, говоря́т, живёшь**"
+    },
+    {
+     "numero": 2,
+     "pergunta": "Passe para a negativa: **Я понима́ю.**",
+     "resposta": "**Я не понима́ю.**"
+    },
+    {
+     "numero": 3,
+     "pergunta": "Ponha no prepositivo: **Я в** ___ (**рестора́н**). **Она́ в** ___ (**шко́ла**).",
+     "resposta": "**в рестора́не, в шко́ле**"
+    },
+    {
+     "numero": 4,
+     "pergunta": "Escreva por extenso: 7h15, 9h30, 13h00 (como \"uma hora\").",
+     "resposta": "**семь пятна́дцать**; **де́вять три́дцать** ou **полови́на деся́того**; **час**"
+    },
+    {
+     "numero": 5,
+     "pergunta": "Pergunte onde a pessoa mora, usando **вы**.",
+     "resposta": "**Где вы живёте?**"
+    }
+   ]
+  },
+  {
+   "semana": 4,
+   "questoes": [
+    {
+     "numero": 1,
+     "pergunta": "**Идти́** ou **е́хать**? \"Vou de ônibus para o trabalho.\"",
+     "resposta": "**Я е́ду на рабо́ту на авто́бусе.**"
+    },
+    {
+     "numero": 2,
+     "pergunta": "Complete: **Я иду́ в** ___ (**шко́ла**). **Я в** ___ (**шко́ла**).",
+     "resposta": "**в шко́лу** (direção), **в шко́ле** (lugar)"
+    },
+    {
+     "numero": 3,
+     "pergunta": "Passe para o passado, com uma mulher falando: **Я рабо́таю до́ма.**",
+     "resposta": "**Я рабо́тала до́ма.**"
+    },
+    {
+     "numero": 4,
+     "pergunta": "Passe para o futuro: **Мы рабо́таем за́втра.**",
+     "resposta": "**Мы бу́дем рабо́тать за́втра.**"
+    },
+    {
+     "numero": 5,
+     "pergunta": "Traduza: \"Uma passagem para Moscou, por favor.\"",
+     "resposta": "**Оди́н биле́т до Москвы́, пожа́луйста.**"
+    }
+   ]
+  }
+ ],
+ "pronuncia": null
+}
