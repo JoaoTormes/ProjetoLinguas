@@ -275,20 +275,90 @@ export const ALFABETO: GrupoLetras[] = [
   },
 ]
 
-// Duas regras que mudam a leitura de quase toda palavra: acento tônico e "o" fraco.
-export const LEITURA = [
+// Regras de leitura: o russo não se lê letra por letra. A pronúncia entre aspas é aproximada,
+// escrita como um brasileiro leria ("h" = o "r" de "rato"; o apóstrofo marca consoante "mole").
+export type RegraLeitura = { titulo: string; texto: string; exemplo: string; sentido: string }
+export type GrupoRegras = { nome: string; descricao: string; regras: RegraLeitura[] }
+
+export const LEITURA: GrupoRegras[] = [
   {
-    titulo: 'O acento tônico',
-    texto:
-      'O russo não escreve o acento: os livros de estudo e este site marcam a sílaba forte com um traço (á). Decorar o acento junto com a palavra faz diferença.',
-    exemplo: 'молоко́',
-    sentido: 'leite',
+    nome: 'Vogais fracas',
+    descricao: 'Só a sílaba tônica é lida "cheia". As outras vogais enfraquecem: é a regra que mais muda a leitura.',
+    regras: [
+      {
+        titulo: 'O acento tônico',
+        texto:
+          'O russo não escreve o acento: os livros de estudo e este site marcam a sílaba forte com um traço (á). Decorar o acento junto com a palavra faz diferença.',
+        exemplo: 'молоко́',
+        sentido: 'leite',
+      },
+      {
+        titulo: 'O "o" fraco vira "a"',
+        texto: 'Fora da sílaba tônica, o О soa como "a". Por isso молоко́ se lê "malakó": só o último o é "ô".',
+        exemplo: 'хорошо́',
+        sentido: 'bom, bem ("harachó")',
+      },
+      {
+        titulo: 'O "е" e o "я" fracos viram "i"',
+        texto: 'Antes da sílaba tônica, Е e Я soam perto de um "i" curto. сестра́ se lê "sistrá", não "siestrá".',
+        exemplo: 'сестра́',
+        sentido: 'irmã ("sistrá")',
+      },
+      {
+        titulo: 'O "ё" é sempre tônico',
+        texto: 'Onde há Ё, ali está o acento, e ele soa "iô". Muitos textos escrevem Е no lugar de Ё: aí só decorando.',
+        exemplo: 'мёд',
+        sentido: 'mel ("miót")',
+      },
+    ],
   },
   {
-    titulo: 'O "o" fraco',
-    texto: 'Fora da sílaba tônica, o О soa como "a". Por isso молоко́ se lê "malakó", e só o último o é "ô".',
-    exemplo: 'хорошо́',
-    sentido: 'bom, bem ("harachó")',
+    nome: 'Consoantes que mudam',
+    descricao: 'Algumas consoantes trocam de som conforme a posição. Parece difícil, mas é sempre a mesma lógica.',
+    regras: [
+      {
+        titulo: 'No fim da palavra, a consoante "perde a voz"',
+        texto: 'Б, В, Г, Д, Ж, З no fim da palavra soam como П, Ф, К, Т, Ш, С. хлеб se lê "hliép"; год, "gót".',
+        exemplo: 'хлеб',
+        sentido: 'pão ("hliép")',
+      },
+      {
+        titulo: 'Consoantes juntas se igualam',
+        texto: 'Duas consoantes seguidas ficam do mesmo tipo da segunda. В antes de Т vira "f": вто́рник se lê "ftórnik".',
+        exemplo: 'вто́рник',
+        sentido: 'terça-feira ("ftórnik")',
+      },
+      {
+        titulo: 'O "г" de -ого e -его soa "v"',
+        texto: 'Nas terminações -ого e -его (e em сего́дня), o Г se lê "v": его́ é "iivó", сего́дня é "sivódnia".',
+        exemplo: 'сего́дня',
+        sentido: 'hoje ("sivódnia")',
+      },
+      {
+        titulo: '-ться e -тся soam "tsa"',
+        texto: 'O final dos verbos com -ся: учи́ться se lê "uchítsa". O Ь some na fala.',
+        exemplo: 'учи́ться',
+        sentido: 'estudar ("uchítsa")',
+      },
+    ],
+  },
+  {
+    nome: 'Exceções que aparecem todo dia',
+    descricao: 'Poucas, mas em palavras muito usadas: vale decorar como estão.',
+    regras: [
+      {
+        titulo: 'что se lê "chtó"',
+        texto: 'O Ч de что ("o quê") e de чтобы soa como Ш: "chtó". Vale também para коне́чно ("kaniéchna", claro).',
+        exemplo: 'что',
+        sentido: 'o quê ("chtó")',
+      },
+      {
+        titulo: 'здра́вствуйте: o primeiro "в" é mudo',
+        texto: 'A saudação formal se lê "zdrástvuiti": o В depois do primeiro А não é pronunciado.',
+        exemplo: 'здра́вствуйте',
+        sentido: 'olá, formal ("zdrástvuiti")',
+      },
+    ],
   },
 ]
 

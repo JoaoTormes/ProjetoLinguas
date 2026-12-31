@@ -620,3 +620,61 @@ def test_backup_leva_estado_e_historico_das_revisoes(cliente):
     nova = reimportado["palavras"][0]
     assert (nova["repeticoes"], nova["intervalo"], nova["facilidade"]) == (1, 2, 2.6)
     assert reimportado["revisoes"] == [{"palavra_id": nova["id"], "feita_em": HOJE, "nota": 3, "modo": "digitar"}]
+
+
+# ---------- Treino conta para o checklist/streak ----------
+
+def test_terminar_treino_marca_a_atividade_do_dia(cliente):
+    idioma = criar_ingles(cliente)
+    resposta = cliente.post("/api/treino", json={"idioma_id": idioma["id"], "modo": "ouvir"}).json()
+    assert resposta == {"atividade": "Vocabulário", "marcou_agora": True}
+    # Uma segunda rodada no mesmo dia não duplica nem dá erro.
+    de_novo = cliente.post("/api/treino", json={"idioma_id": idioma["id"], "modo": "escolha"}).json()
+    assert de_novo == {"atividade": "Vocabulário", "marcou_agora": False}
+    registros = cliente.get("/api/registros", params={"inicio": HOJE}).json()
+    assert len(registros) == 1 and registros[0]["idioma_id"] == idioma["id"]
+    assert cliente.get("/api/streak").json()["atual"] == 1
+
+
+def test_modos_falar_e_ditado_marcam_outras_atividades(cliente):
+    idioma = criar_ingles(cliente)
+    assert cliente.post("/api/treino", json={"idioma_id": idioma["id"], "modo": "falar"}).json()["atividade"] == "Falar em voz alta"
+    assert cliente.post("/api/treino", json={"idioma_id": idioma["id"], "modo": "ditado"}).json()["atividade"] == "Escrever frases"
+
+
+def test_treino_invalido(cliente):
+    idioma = criar_ingles(cliente)
+    assert cliente.post("/api/treino", json={"idioma_id": idioma["id"], "modo": "x"}).status_code == 422
+    assert cliente.post("/api/treino", json={"idioma_id": 999, "modo": "cartao"}).status_code == 404
+
+
+def test_estatisticas_da_revisao(cliente):
+    antiga = (date.today() - timedelta(days=3)).isoformat()
+    em_dois_dias = (date.today() + timedelta(days=2)).isoformat()
+    cliente.post("/api/importar", json=backup_com_estado([
+        {"termo": "nova"},
+        {"termo": "atrasada", "repeticoes": 1, "intervalo": 1, "proxima_revisao": antiga},
+        {"termo": "logo", "repeticoes": 2, "intervalo": 6, "proxima_revisao": em_dois_dias},
+        {"termo": "madura", "repeticoes": 5, "intervalo": 40, "proxima_revisao": "2099-01-01"},
+    ]))
+    idioma_id = cliente.get("/api/idiomas").json()[0]["id"]
+    ids = {p["termo"]: p["id"] for p in cliente.get("/api/palavras", params={"idioma_id": idioma_id}).json()}
+    cliente.post(f"/api/palavras/{ids['atrasada']}/revisao", json={"nota": 0})
+    cliente.post(f"/api/palavras/{ids['nova']}/revisao", json={"nota": 2})
+
+    e = cliente.get("/api/revisao/estatisticas").json()
+    assert e["por_dia"] == [{"data": HOJE, "idioma_id": idioma_id, "revisoes": 2, "acertos": 1}]
+    # As duas revisadas hoje voltam amanhã; "logo" vence em 2 dias; a madura fica fora dos 14 dias.
+    assert e["previsao"] == [
+        {"data": AMANHA, "idioma_id": idioma_id, "n": 2},
+        {"data": em_dois_dias, "idioma_id": idioma_id, "n": 1},
+    ]
+    assert e["estados"] == [{"idioma_id": idioma_id, "novas": 0, "aprendendo": 3, "maduras": 1}]
+
+
+def test_tracos_de_um_hanzi(cliente):
+    resposta = cliente.get("/api/tracos/人")
+    assert resposta.status_code == 200
+    assert resposta.json()["caractere"] == "人" and len(resposta.json()["tracos"]) == 2
+    assert cliente.get("/api/tracos/龘").status_code == 404  # fora do HSK 1
+    assert cliente.get("/api/tracos/ab").status_code == 422  # mais de um caractere

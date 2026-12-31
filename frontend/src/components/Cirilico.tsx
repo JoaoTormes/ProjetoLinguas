@@ -1,4 +1,4 @@
-import { ALFABETO, LEITURA, semAcento } from '../dados/russo'
+import { ALFABETO, semAcento } from '../dados/russo'
 import { classeQuadro, useTocador } from '../tocador'
 import { AvisoSemVoz, Secao } from './Sons'
 
@@ -46,32 +46,10 @@ export default function Cirilico() {
         </Secao>
       ))}
 
-      <Secao titulo="Duas regras de leitura" descricao="Valem para quase toda palavra: vale ler antes de decorar vocabulário.">
-        <div className="grid grid-cols-[minmax(0,1fr)] gap-2 sm:grid-cols-[repeat(2,minmax(0,1fr))]">
-          {LEITURA.map((r) => {
-            const chave = `regra-${r.exemplo}`
-            return (
-              <button
-                key={r.titulo}
-                type="button"
-                disabled={!voz}
-                onClick={() => tocar(chave, semAcento(r.exemplo))}
-                aria-label={`${r.titulo}: ouvir ${semAcento(r.exemplo)}, ${r.sentido}`}
-                className={classeQuadro(tocando === chave)}
-              >
-                <span className="font-titulo text-base font-bold text-tinta">{r.titulo}</span>
-                <span className="text-sm text-cinza">{r.texto}</span>
-                <span className="text-sm text-marinho">
-                  <span lang="ru" className="text-lg font-semibold">
-                    {r.exemplo}
-                  </span>{' '}
-                  {r.sentido}
-                </span>
-              </button>
-            )
-          })}
-        </div>
-      </Secao>
+      <p className="m-0 rounded-xl bg-creme px-4 py-3 text-sm text-marinho">
+        Conhecer as letras é o primeiro passo: o russo não se lê letra por letra. As regras de leitura (o "o" que vira "a", a consoante que
+        muda no fim da palavra...) estão na aba <b>Pronúncia</b>.
+      </p>
 
       <p className="m-0 text-xs text-cinza">
         As dicas comparam com o português do Brasil e são aproximações. Cada cartão toca a palavra de exemplo, lida pela voz do navegador.
