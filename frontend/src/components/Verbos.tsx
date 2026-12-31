@@ -1,14 +1,15 @@
 import { useState, type FormEvent } from 'react'
 import { type Idioma, type LinguaCurso } from '../api'
 import { linguaDoIdioma } from '../catalogos'
-import { comPronome, PESSOAS, PESSOAS_PT, VERBOS, type Verbo } from '../dados/verbos'
-import { classeCampo } from '../estilos'
+import { comPronome, formasDe, grupoDe, pessoasDe, pessoasPtDe, variantes, VERBOS, type Tempo, type Verbo } from '../dados/verbos'
+import { classeCampo, classePilula } from '../estilos'
 import { avisoTreino, conferir, contar, embaralhar, useMarcarTreino } from '../revisao'
 import { paraFalar } from '../voz'
 import BotaoAudio from './BotaoAudio'
 import { Botao } from './ui'
 
-// Modo "Verbos" da página Treinar: aparece "nous ___ (parler)" e você escreve a forma no presente.
+// Modo "Verbos" da página Treinar: aparece "nous ___ (parler)" e você escreve a forma no presente
+// ou no passado (passé composé no francês; no russo, o passado muda pelo gênero: он знал, она́ зна́ла).
 // A correção é a mesma do Digitar (conferir): acento errado conta como "quase".
 // Também dá para só consultar a tabela de cada verbo. Terminar a rodada marca "Escrever frases".
 
@@ -20,28 +21,42 @@ export default function VerbosTreino({ idioma, lingua }: { idioma: Idioma; lingu
   // Sorteada ao abrir: senão a primeira rodada seria sempre a mesma.
   const [semente] = useState(() => Math.floor(Math.random() * 1_000_000))
   const [tabela, setTabela] = useState(false)
+  const [tempo, setTempo] = useState<Tempo>('presente')
   const verbos = VERBOS[lingua]
   // Todas as combinações verbo × pessoa, embaralhadas; cada rodada pega 10 diferentes.
-  const todas = verbos.flatMap((verbo) => PESSOAS[lingua].map((_, pessoa) => ({ verbo, pessoa })))
+  const todas = verbos.flatMap((verbo) => pessoasDe(lingua, tempo).map((_, pessoa) => ({ verbo, pessoa })))
   const perguntas = embaralhar(todas, semente + numero * 104729).slice(0, POR_RODADA)
+  const trocarTempo = (t: Tempo) => {
+    setTempo(t)
+    setNumero((n) => n + 1) // trocar de tempo começa uma rodada nova
+  }
 
   return (
     <div className="mx-auto flex w-full max-w-xl flex-col gap-4">
-      <div className="flex justify-end">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div role="group" aria-label="Tempo verbal" className="flex gap-2">
+          {(['presente', 'passado'] as const).map((t) => (
+            <button key={t} type="button" aria-pressed={tempo === t} onClick={() => trocarTempo(t)} className={classePilula(tempo === t)}>
+              {t === 'presente' ? 'Presente' : 'Passado'}
+            </button>
+          ))}
+        </div>
         <Botao tamanho="p" onClick={() => setTabela((t) => !t)}>
           {tabela ? 'Voltar ao exercício' : 'Ver as tabelas'}
         </Botao>
       </div>
       {/* As tabelas só escondem a rodada (hidden): ao voltar, você continua de onde parou. */}
-      {tabela && <Tabelas lingua={lingua} codigo={linguaDoIdioma(idioma) ?? ''} />}
+      {tabela && <Tabelas lingua={lingua} tempo={tempo} codigo={linguaDoIdioma(idioma) ?? ''} />}
       <div hidden={tabela}>
-        <Rodada key={numero} idioma={idioma} lingua={lingua} perguntas={perguntas} onNova={() => setNumero((n) => n + 1)} />
+        <Rodada key={numero} idioma={idioma} lingua={lingua} tempo={tempo} perguntas={perguntas} onNova={() => setNumero((n) => n + 1)} />
       </div>
     </div>
   )
 }
 
-function Rodada({ idioma, lingua, perguntas, onNova }: { idioma: Idioma; lingua: LinguaCurso; perguntas: Pergunta[]; onNova: () => void }) {
+type PropsRodada = { idioma: Idioma; lingua: LinguaCurso; tempo: Tempo; perguntas: Pergunta[]; onNova: () => void }
+
+function Rodada({ idioma, lingua, tempo, perguntas, onNova }: PropsRodada) {
   const [indice, setIndice] = useState(0)
   const [certas, setCertas] = useState(0)
   const [texto, setTexto] = useState('')
@@ -67,10 +82,11 @@ function Rodada({ idioma, lingua, perguntas, onNova }: { idioma: Idioma; lingua:
   }
 
   const { verbo, pessoa } = perguntas[indice]
-  const certa = verbo.formas[pessoa]
-  const completa = comPronome(lingua, pessoa, certa)
+  const pessoas = pessoasDe(lingua, tempo)
+  const certa = formasDe(verbo, tempo)[pessoa]
+  const completa = comPronome(lingua, pessoa, certa, pessoas[pessoa])
   // Pronome que aparece antes da lacuna. No francês, "je" vira "j'" antes de vogal: mostramos "je / j'".
-  const pronome = lingua === 'frances' && pessoa === 0 ? "je / j'" : PESSOAS[lingua][pessoa]
+  const pronome = lingua === 'frances' && pessoa === 0 ? "je / j'" : pessoas[pessoa]
 
   const enviar = (e: FormEvent) => {
     e.preventDefault()
@@ -83,8 +99,9 @@ function Rodada({ idioma, lingua, perguntas, onNova }: { idioma: Idioma; lingua:
     if (!texto.trim()) return
     // Aceita a forma sozinha ("parlons") ou com qualquer um dos pronomes ("elle parle", "j'aime").
     // conferir separa as respostas aceitas por ";" e dá 2 (certo), 1 (só o acento errado) ou 0.
-    const comCadaPronome = PESSOAS[lingua][pessoa].split(' / ').map((p) => comPronome(lingua, pessoa, certa, p))
-    const r = conferir(texto, { termo: [certa, ...comCadaPronome].join(';'), nota: '' }, false)
+    // variantes: com être, "allé(e)" aceita "allé" e "allée".
+    const aceitas = variantes(certa).flatMap((f) => [f, ...pessoas[pessoa].split(' / ').map((p) => comPronome(lingua, pessoa, f, p))])
+    const r = conferir(texto, { termo: aceitas.join(';'), nota: '' }, false)
     setResultado(r)
     if (r.nota === 2) setCertas((c) => c + 1)
   }
@@ -98,7 +115,9 @@ function Rodada({ idioma, lingua, perguntas, onNova }: { idioma: Idioma; lingua:
         {indice > 0 && <span>{contar(certas, 'acerto', 'acertos')}</span>}
       </div>
       <div className="flex flex-col items-center gap-1 rounded-2xl bg-creme p-6 text-center">
-        <span className="text-xs font-semibold text-cinza uppercase">Presente · {PESSOAS_PT[pessoa]}</span>
+        <span className="text-xs font-semibold text-cinza uppercase">
+          {tempo === 'presente' ? 'Presente' : 'Passado'} · {pessoasPtDe(lingua, tempo)[pessoa]}
+        </span>
         <span lang={codigo} className="font-titulo text-titulo font-bold">
           {pronome} ___
         </span>
@@ -128,7 +147,7 @@ function Rodada({ idioma, lingua, perguntas, onNova }: { idioma: Idioma; lingua:
             </b>
             <BotaoAudio texto={paraFalar(completa)} lingua={codigo} />
           </p>
-          <p className="m-0 text-sm text-cinza">{verbo.grupo}</p>
+          <p className="m-0 text-sm text-cinza">{grupoDe(verbo, tempo)}</p>
         </div>
       )}
       <Botao variante="destaque" type="submit" className="min-h-12">
@@ -138,7 +157,7 @@ function Rodada({ idioma, lingua, perguntas, onNova }: { idioma: Idioma; lingua:
   )
 }
 
-function Tabelas({ lingua, codigo }: { lingua: LinguaCurso; codigo: string }) {
+function Tabelas({ lingua, tempo, codigo }: { lingua: LinguaCurso; tempo: Tempo; codigo: string }) {
   return (
     <div className="grid gap-3 sm:grid-cols-2">
       {VERBOS[lingua].map((v) => (
@@ -146,10 +165,10 @@ function Tabelas({ lingua, codigo }: { lingua: LinguaCurso; codigo: string }) {
           <h3 className="m-0 font-titulo text-lg">
             <span lang={codigo}>{v.infinitivo}</span> <span className="text-sm font-normal text-cinza">· {v.traducao}</span>
           </h3>
-          <p className="m-0 mb-2 text-xs text-cinza">{v.grupo}</p>
+          <p className="m-0 mb-2 text-xs text-cinza">{grupoDe(v, tempo)}</p>
           <ul lang={codigo} className="m-0 list-none p-0 leading-relaxed">
-            {v.formas.map((f, i) => (
-              <li key={i}>{comPronome(lingua, i, f)}</li>
+            {formasDe(v, tempo).map((f, i) => (
+              <li key={i}>{comPronome(lingua, i, f, pessoasDe(lingua, tempo)[i])}</li>
             ))}
           </ul>
         </section>

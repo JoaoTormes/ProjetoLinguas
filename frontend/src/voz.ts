@@ -38,13 +38,20 @@ export function falar(voz: SpeechSynthesisVoice, texto: string, aoMudar?: (falan
 
 // Fala vários textos em fila (um diálogo inteiro). aoMudar(i) quando começa o texto i e aoMudar(null) no fim.
 // tons: altura da voz de cada texto (1 = normal), para as duas pessoas do diálogo soarem diferentes.
-export function falarEmSequencia(voz: SpeechSynthesisVoice, textos: string[], aoMudar: (i: number | null) => void, tons: number[] = []) {
+// velocidade: como em falar() (a Escuta usa 0.6 no botão "Devagar").
+export function falarEmSequencia(
+  voz: SpeechSynthesisVoice,
+  textos: string[],
+  aoMudar: (i: number | null) => void,
+  tons: number[] = [],
+  velocidade = 0.8,
+) {
   speechSynthesis.cancel()
   textos.forEach((texto, i) => {
     const fala = new SpeechSynthesisUtterance(texto)
     fala.voice = voz
     fala.lang = voz.lang
-    fala.rate = 0.8
+    fala.rate = velocidade
     fala.pitch = tons[i] ?? 1
     fala.onstart = () => aoMudar(i)
     fala.onerror = () => aoMudar(null) // inclui o cancel() de outra fala: para de marcar

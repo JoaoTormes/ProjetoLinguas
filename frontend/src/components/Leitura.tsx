@@ -2,18 +2,18 @@ import { useState } from 'react'
 import { type Idioma, type Palavra } from '../api'
 import { linguaDoIdioma } from '../catalogos'
 import { classePilula } from '../estilos'
-import { LEITURAS, NOMES, type Leitura as Texto } from '../dados/leituras'
+import { LEITURAS, NOMES, type Leitura as Texto, type LinguaLeitura } from '../dados/leituras'
 import { avisoTreino, useMarcarTreino } from '../revisao'
 import { falar, paraFalar, useVoz } from '../voz'
 import { Clicavel, PalavraEscolhida, ProvedorClicavel } from './Clicavel'
 import Cotidiano from './Cotidiano'
 import { Botao } from './ui'
 
-// Aba "Leitura" do Vocabulário (francês e russo), em dois grupos:
+// Aba "Leitura" do Vocabulário. Francês e russo têm dois grupos (o chinês, por enquanto, só os Textos):
 // - Textos: textos curtos A1 com cada palavra clicável; "Terminei de ler" marca "Ler um texto curto".
 // - Dia a dia: cardápio, mensagens, horário de trem... com perguntas práticas (components/Cotidiano.tsx).
 
-type Props = { idioma: Idioma; lingua: 'frances' | 'russo'; minhas: Palavra[] }
+type Props = { idioma: Idioma; lingua: LinguaLeitura; minhas: Palavra[] }
 type Grupo = 'textos' | 'cotidiano'
 
 const GRUPOS: [Grupo, string][] = [
@@ -23,6 +23,7 @@ const GRUPOS: [Grupo, string][] = [
 
 export default function Leitura({ idioma, lingua, minhas }: Props) {
   const [grupo, setGrupo] = useState<Grupo>('textos')
+  if (lingua === 'chines') return <Textos idioma={idioma} lingua={lingua} minhas={minhas} />
   return (
     <div className="flex flex-col gap-5">
       <div role="tablist" aria-label="Tipo de leitura" className="flex gap-1 self-start rounded-full bg-creme p-1">
@@ -65,7 +66,7 @@ function Textos({ idioma, lingua, minhas }: Props) {
             onClick={() => setIndice(i)}
             className={classePilula(i === indice)}
           >
-            <span lang={lingua === 'frances' ? 'fr' : 'ru'}>{t.titulo}</span>
+            <span lang={{ frances: 'fr', russo: 'ru', chines: 'zh' }[lingua]}>{t.titulo}</span>
           </button>
         ))}
       </div>

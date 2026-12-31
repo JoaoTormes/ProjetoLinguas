@@ -36,6 +36,7 @@ export const doCatalogo = (p: PalavraCatalogo, i: number, fonte: string): ItemTr
   ...p,
   id: -(i + 1),
   idioma_id: 0,
+  exemplo: '',
   criada_em: '',
   repeticoes: 0,
   intervalo: 0,

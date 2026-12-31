@@ -4,6 +4,7 @@ import type { Idioma } from '../api'
 import { linguaDoIdioma } from '../catalogos'
 import { avisoTreino, BOTOES, contar, quando, useFilaRevisao, useMarcarTreino } from '../revisao'
 import BotaoAudio from './BotaoAudio'
+import Exemplo from './Exemplo'
 import { Botao } from './ui'
 
 // Cartão de revisão espaçada: mostra a palavra, você tenta lembrar, revela a tradução e se avalia.
@@ -75,6 +76,11 @@ export default function Revisao({ idioma }: { idioma: Idioma }) {
               </span>
             )}
             {atual.nota && <span className="text-cinza">{atual.nota}</span>}
+            {atual.exemplo && (
+              <span className="mt-1">
+                <Exemplo frase={atual.exemplo} lingua={lingua ?? undefined} />
+              </span>
+            )}
             {revelado && (
               <span className="mt-3 border-t border-dashed border-borda pt-3 font-titulo text-secao font-bold text-coral-escuro">
                 {atual.traducao || '(sem tradução cadastrada)'}

@@ -26,6 +26,8 @@ import { useHsk } from '../hsk'
 import { falar, paraFalar, useVoz } from '../voz'
 import BotaoAudio from '../components/BotaoAudio'
 import Ditado from '../components/Ditado'
+import Escuta from '../components/Escuta'
+import Exemplo from '../components/Exemplo'
 import GeneroTreino from '../components/Genero'
 import VerbosTreino from '../components/Verbos'
 import { temReconhecimento, useReconhecimento } from '../reconhecimento'
@@ -43,9 +45,10 @@ import { Botao, Carregando, Erro, MensagemErro, SeletorIdioma, TituloPagina } fr
 // - Ditado (francês e russo): frases do Curso A1, em components/Ditado.tsx.
 // - Gênero (francês e russo): masculino, feminino ou neutro, em components/Genero.tsx.
 // - Verbos (francês e russo): conjugação no presente, em components/Verbos.tsx.
+// - Escuta (francês e russo): ouvir um diálogo sem texto e responder, em components/Escuta.tsx.
 // Terminar uma rodada marca a atividade do dia no checklist (Vocabulário, Falar em voz alta ou Escrever frases).
 
-type ModoPagina = ModoRodada | 'ditado' | 'genero' | 'verbos'
+type ModoPagina = ModoRodada | 'ditado' | 'escuta' | 'genero' | 'verbos'
 
 const MODOS: { id: ModoPagina; rotulo: string }[] = [
   { id: 'cartao', rotulo: 'Cartão' },
@@ -54,12 +57,13 @@ const MODOS: { id: ModoPagina; rotulo: string }[] = [
   { id: 'ouvir', rotulo: 'Ouvir' },
   { id: 'falar', rotulo: 'Falar' },
   { id: 'ditado', rotulo: 'Ditado' },
+  { id: 'escuta', rotulo: 'Escuta' },
   { id: 'genero', rotulo: 'Gênero' },
   { id: 'verbos', rotulo: 'Verbos' },
 ]
 
-// Ditado, Gênero e Verbos usam dados do Curso A1: só existem no francês e no russo.
-const SO_NO_CURSO: ModoPagina[] = ['ditado', 'genero', 'verbos']
+// Ditado, Escuta, Gênero e Verbos usam dados do Curso A1: só existem no francês e no russo.
+const SO_NO_CURSO: ModoPagina[] = ['ditado', 'escuta', 'genero', 'verbos']
 const linguaDoCurso = (idioma: Idioma): LinguaCurso | null => (ehFrances(idioma) ? 'frances' : ehRusso(idioma) ? 'russo' : null)
 const modosDo = (idioma: Idioma) => MODOS.filter((m) => !SO_NO_CURSO.includes(m.id) || linguaDoCurso(idioma))
 
@@ -113,6 +117,8 @@ function Modos({ idioma, modo }: { idioma: Idioma; modo: ModoPagina }) {
         <div key={m.id} hidden={m.id !== modo}>
           {m.id === 'ditado' ? (
             lingua && <Ditado idioma={idioma} lingua={lingua} codigo={linguaDoIdioma(idioma) ?? ''} />
+          ) : m.id === 'escuta' ? (
+            lingua && <Escuta idioma={idioma} lingua={lingua} codigo={linguaDoIdioma(idioma) ?? ''} />
           ) : m.id === 'genero' ? (
             lingua && <GeneroTreino idioma={idioma} lingua={lingua} />
           ) : m.id === 'verbos' ? (
@@ -323,6 +329,7 @@ function Destaque({ item, idioma }: { item: ItemTreino; idioma: Idioma }) {
         {item.termo}
       </span>
       {lingua && <BotaoAudio texto={paraFalar(item.termo)} lingua={lingua} tamanho="g" />}
+      <Exemplo frase={item.exemplo} lingua={lingua ?? undefined} />
     </div>
   )
 }

@@ -102,6 +102,7 @@ export type Palavra = {
   termo: string
   traducao: string
   nota: string
+  exemplo: string // frase onde a palavra apareceu, com a palavra entre ** (vazio = sem exemplo)
   criada_em: string
   // Revisão espaçada (SM-2, api/revisao.py)
   repeticoes: number
@@ -114,7 +115,7 @@ export type Palavra = {
 export type NotaRevisao = 0 | 1 | 2 | 3
 export type ModoTreino = 'cartao' | 'escolha' | 'digitar' | 'ouvir'
 // Modos que marcam atividade no checklist ao terminar (os de palavras + Falar e Ditado, que não usam o SM-2).
-export type ModoAtividade = ModoTreino | 'falar' | 'ditado' | 'genero' | 'verbos' | 'leitura'
+export type ModoAtividade = ModoTreino | 'falar' | 'ditado' | 'genero' | 'verbos' | 'leitura' | 'escuta'
 export type TreinoConcluido = { atividade: string | null; marcou_agora: boolean }
 // previsto: para cada nota, daqui a quantos dias a palavra volta (as chaves chegam como texto no JSON).
 export type ItemRevisao = Palavra & { previsto: Record<string, number> }
@@ -183,7 +184,7 @@ export const api = {
     pedir<TreinoConcluido>('/treino', enviar('POST', { idioma_id: idiomaId, modo })),
   responderRevisao: (id: number, nota: NotaRevisao, modo: ModoTreino) =>
     pedir<Palavra>(`/palavras/${id}/revisao`, enviar('POST', { nota, modo })),
-  criarPalavra: (nova: { idioma_id: number; termo: string; traducao: string; nota: string }) =>
+  criarPalavra: (nova: { idioma_id: number; termo: string; traducao: string; nota: string; exemplo?: string }) =>
     pedir<Palavra>('/palavras', enviar('POST', nova)),
   alterarPalavra: (id: number, mudancas: { termo?: string; traducao?: string; nota?: string }) =>
     pedir<Palavra>(`/palavras/${id}`, enviar('PATCH', mudancas)),
