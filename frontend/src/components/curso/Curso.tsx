@@ -49,7 +49,7 @@ export default function Curso({ idioma, lingua, minhas }: Props) {
   const consulta = useCurso(lingua)
   const [parte, setParte] = useState<Parte>('roteiro')
   const [dialogo, setDialogo] = useState<number | null>(null)
-  const [semana, setSemana] = useState(1)
+  const [dia, setDia] = useState(1) // dia aberto na parte Exercícios
 
   if (consulta.error) return <Erro erro={consulta.error} />
   if (!consulta.data) return <Carregando />
@@ -57,7 +57,7 @@ export default function Curso({ idioma, lingua, minhas }: Props) {
 
   const irPara = (d: Destino) => {
     if (d.parte === 'dialogos') setDialogo(d.numero)
-    else setSemana(d.semana)
+    else setDia(d.dia)
     setParte(d.parte)
   }
   const pilula = (ativo: boolean) =>
@@ -94,7 +94,7 @@ export default function Curso({ idioma, lingua, minhas }: Props) {
         ) : parte === 'falsos' ? (
           <FalsosAmigos curso={curso} />
         ) : (
-          <Exercicios curso={curso} semana={semana} onSemana={setSemana} />
+          <Exercicios curso={curso} dia={dia} onDia={setDia} />
         )}
 
         <p className="m-0 text-xs text-cinza">

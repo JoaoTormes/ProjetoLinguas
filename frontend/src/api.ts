@@ -87,7 +87,7 @@ export type Curso = {
   socorro: { frases: { texto: string; som: string; traducao: string }[]; nota: string }
   vocabulario: { tema: string; nota: string; palavras: PalavraCurso[] }[]
   falsos_amigos: { itens: { termo: string; parece: string; significa: string; certa: string }[]; nota: string }
-  exercicios: { semana: number; questoes: { numero: number; pergunta: string; resposta: string }[] }[]
+  exercicios: { dia: number; questoes: { numero: number; pergunta: string; resposta: string }[] }[] // 15 questões por dia (1 a 28)
   pronuncia: {
     titulo: string
     intro: Bloco[]

@@ -2272,7 +2272,487 @@
  },
  "exercicios": [
   {
-   "semana": 1,
+   "dia": 1,
+   "questoes": [
+    {
+     "numero": 1,
+     "pergunta": "Qual é a diferença de som entre *tu* e *tout*?",
+     "resposta": "*tu* tem o \"ü\" (boca de \"u\", língua de \"i\"); *tout* tem o \"u\" normal. *Tu* é \"você\" e *tout* é \"tudo\"."
+    },
+    {
+     "numero": 2,
+     "pergunta": "Como se pronuncia o *oi* de *moi* e *trois*?",
+     "resposta": "\"uá\": \"muá\", \"truá\"."
+    },
+    {
+     "numero": 3,
+     "pergunta": "Separe em dois grupos, som \"ü\" (*u*) e som \"u\" (*ou*): *rue, vous, tu, rouge, salut, jour*.",
+     "resposta": "\"ü\": *rue, tu, salut*. \"u\": *vous, rouge, jour*."
+    },
+    {
+     "numero": 4,
+     "pergunta": "Em *été* e *mère*, qual vogal é \"ê\" fechado e qual é \"é\" aberto?",
+     "resposta": "*été* \"êtê\" tem \"ê\" fechado; *mère* \"mér\" tem \"é\" aberto."
+    },
+    {
+     "numero": 5,
+     "pergunta": "Como soam o *-er* de *parler* e o *-ez* de *parlez*?",
+     "resposta": "Os dois soam \"ê\" fechado: \"parlê\". O *r* e o *z* finais não aparecem."
+    },
+    {
+     "numero": 6,
+     "pergunta": "Qual destas palavras tem o som \"ö\" (boca de \"ô\", língua de \"ê\"): *deux, doux, dos*?",
+     "resposta": "*deux* \"dö\". *Doux* tem \"u\" e *dos* termina em \"ô\"."
+    },
+    {
+     "numero": 7,
+     "pergunta": "Como soam *au* e *eau*? Dê um exemplo.",
+     "resposta": "\"ô\": *eau* \"ô\", *beau* \"bô\", *au* \"ô\"."
+    },
+    {
+     "numero": 8,
+     "pergunta": "Escreva o som aproximado de *bleu, lait, moi*.",
+     "resposta": "\"blö\", \"lé\", \"muá\"."
+    },
+    {
+     "numero": 9,
+     "pergunta": "Em *lait* e *mais*, como soa o *ai*?",
+     "resposta": "\"é\" aberto: \"lé\", \"mé\"."
+    },
+    {
+     "numero": 10,
+     "pergunta": "O *e* sem acento de *le* e de *petit* é forte ou fraco?",
+     "resposta": "Curto e fraco. Em *petit* ele quase some: \"p'ti\"."
+    },
+    {
+     "numero": 11,
+     "pergunta": "*Roue* (roda) e *rue* (rua): qual tem a boca de \"u\" com a língua de \"i\"?",
+     "resposta": "*rue* \"rü\". *Roue* tem o \"u\" normal."
+    },
+    {
+     "numero": 12,
+     "pergunta": "Complete com *é* ou *è*: *caf_*, *m_re*, *_t_*.",
+     "resposta": "*café, mère, été*."
+    },
+    {
+     "numero": 13,
+     "pergunta": "Como soa *voiture* (carro)?",
+     "resposta": "\"vuatür\": o *oi* é \"uá\" e o *u* é \"ü\"."
+    },
+    {
+     "numero": 14,
+     "pergunta": "Em *douze* (doze) e *deux* (dois), que vogais aparecem?",
+     "resposta": "*douze* \"duz\" tem \"u\" (*ou*); *deux* \"dö\" tem \"ö\" (*eu*)."
+    },
+    {
+     "numero": 15,
+     "pergunta": "Escreva o som aproximado de *Tu vois la rue ?*",
+     "resposta": "\"tü vuá la rü?\""
+    }
+   ]
+  },
+  {
+   "dia": 2,
+   "questoes": [
+    {
+     "numero": 1,
+     "pergunta": "Em *bon* e *bonne*, qual tem som nasal?",
+     "resposta": "*bon* \"bõ\" é nasal. *bonne* \"bón\" não é, porque o *nn* vem antes de vogal."
+    },
+    {
+     "numero": 2,
+     "pergunta": "Quais letras são mudas em *Paris, grand, prix, petit*?",
+     "resposta": "O *s* de *Paris*, o *d* de *grand*, o *x* de *prix* e o *t* de *petit*."
+    },
+    {
+     "numero": 3,
+     "pergunta": "Quais destas letras finais são pronunciadas: *avec, hiver, neuf, hôtel*?",
+     "resposta": "Todas: *c, r, f, l* costumam soar. \"avék\", \"ivér\", \"nöf\", \"ôtél\"."
+    },
+    {
+     "numero": 4,
+     "pergunta": "Qual é a diferença de som entre *parle, parles* e *parlent*?",
+     "resposta": "Nenhuma: as três soam \"parl\"."
+    },
+    {
+     "numero": 5,
+     "pergunta": "Como se diz *pain* (pão): \"pãin\", \"pẽi\" ou \"pẽ\"?",
+     "resposta": "\"pẽ\": é nasal, não vira \"ẽi\" e o *n* não é pronunciado."
+    },
+    {
+     "numero": 6,
+     "pergunta": "Em *France* e *enfant*, que som têm *an* e *en*?",
+     "resposta": "O mesmo \"ã\" nasal, com a boca mais aberta e arredondada: \"frãs\", \"ãfã\"."
+    },
+    {
+     "numero": 7,
+     "pergunta": "*Vin* (vinho) e *vent* (vento): qual tem \"é\" nasal e qual tem \"ã\" nasal?",
+     "resposta": "*vin* \"vẽ\" tem \"é\" nasal (*in*); *vent* \"vã\" tem \"ã\" nasal (*en*)."
+    },
+    {
+     "numero": 8,
+     "pergunta": "Faça a ligação e escreva o som: *les amis*.",
+     "resposta": "\"lê-za-mi\": o *s* mudo volta como \"z\"."
+    },
+    {
+     "numero": 9,
+     "pergunta": "Faça a ligação e escreva o som: *vous avez*.",
+     "resposta": "\"vu-za-vê\"."
+    },
+    {
+     "numero": 10,
+     "pergunta": "Há ligação em *et un café*?",
+     "resposta": "Não. Depois de *et* nunca há ligação: \"ê ẽ café\"."
+    },
+    {
+     "numero": 11,
+     "pergunta": "Como se pronuncia *nom* (nome)?",
+     "resposta": "\"nõ\": não vira \"nõu\" e o *m* não soa."
+    },
+    {
+     "numero": 12,
+     "pergunta": "Qual destas termina com som de \"t\": *chat, sept, petit*?",
+     "resposta": "*sept* \"sét\". Em *chat* \"xá\" e *petit* \"p'ti\", o *t* é mudo."
+    },
+    {
+     "numero": 13,
+     "pergunta": "Escreva o som aproximado de *un hôtel*, com a ligação.",
+     "resposta": "\"ẽ-nô-tél\": o *h* é mudo e o *n* de *un* liga."
+    },
+    {
+     "numero": 14,
+     "pergunta": "Por que *Paris* em francês soa \"pa-ri\"?",
+     "resposta": "O *s* final é mudo e o *r* é feito na garganta."
+    },
+    {
+     "numero": 15,
+     "pergunta": "Que erro de brasileiro há em dizer \"bõn\" para *bon*?",
+     "resposta": "Pronunciar o *n* da nasal. *Bon* termina na vogal: \"bõ\"."
+    }
+   ]
+  },
+  {
+   "dia": 3,
+   "questoes": [
+    {
+     "numero": 1,
+     "pergunta": "Você encontra a vizinha idosa de manhã. Como cumprimenta?",
+     "resposta": "*Bonjour, madame.*"
+    },
+    {
+     "numero": 2,
+     "pergunta": "E um amigo da sua idade?",
+     "resposta": "*Salut !* (ou *Bonjour*). *Salut* é informal."
+    },
+    {
+     "numero": 3,
+     "pergunta": "*Tu* ou *vous* com o garçom de um café?",
+     "resposta": "*Vous*: é um desconhecido."
+    },
+    {
+     "numero": 4,
+     "pergunta": "*Tu* ou *vous* com uma criança de 8 anos?",
+     "resposta": "*Tu*."
+    },
+    {
+     "numero": 5,
+     "pergunta": "Traduza: \"Obrigado.\" \"De nada.\"",
+     "resposta": "*Merci. — De rien.*"
+    },
+    {
+     "numero": 6,
+     "pergunta": "Como se diz \"por favor\" falando com *vous*? E com *tu*?",
+     "resposta": "*s'il vous plaît*; *s'il te plaît*."
+    },
+    {
+     "numero": 7,
+     "pergunta": "Pergunte \"Tudo bem?\" a um amigo.",
+     "resposta": "*Ça va ?* Resposta: *Ça va bien, merci.*"
+    },
+    {
+     "numero": 8,
+     "pergunta": "Pergunte \"Como vai o senhor?\" de forma educada.",
+     "resposta": "*Comment allez-vous ?*"
+    },
+    {
+     "numero": 9,
+     "pergunta": "Você esbarra em alguém na rua. O que diz?",
+     "resposta": "*Pardon !* ou *Excusez-moi !*"
+    },
+    {
+     "numero": 10,
+     "pergunta": "Como chamar a atenção de uma senhora para fazer uma pergunta?",
+     "resposta": "*Excusez-moi, madame...*"
+    },
+    {
+     "numero": 11,
+     "pergunta": "Você sai de uma loja às 15h. Como se despede?",
+     "resposta": "*Au revoir, bonne journée !*"
+    },
+    {
+     "numero": 12,
+     "pergunta": "Você chega a um restaurante às 20h. Que cumprimento usa?",
+     "resposta": "*Bonsoir.*"
+    },
+    {
+     "numero": 13,
+     "pergunta": "Qual é a diferença entre *bonsoir* e *bonne nuit*?",
+     "resposta": "*Bonsoir* cumprimenta à noite; *bonne nuit* é só para quem vai dormir."
+    },
+    {
+     "numero": 14,
+     "pergunta": "Traduza: \"Até logo!\" (vamos nos ver em breve).",
+     "resposta": "*À bientôt !* Entre amigos: *À plus !*"
+    },
+    {
+     "numero": 15,
+     "pergunta": "Alguém diz *Je m'appelle Léa.* Como responder \"Prazer\"?",
+     "resposta": "*Enchanté* (homem) ou *Enchantée* (mulher). O som é o mesmo."
+    }
+   ]
+  },
+  {
+   "dia": 4,
+   "questoes": [
+    {
+     "numero": 1,
+     "pergunta": "Traduza: \"Eu me chamo Pedro.\"",
+     "resposta": "*Je m'appelle Pedro.*"
+    },
+    {
+     "numero": 2,
+     "pergunta": "Traduza: \"Sou brasileiro.\" e \"Sou brasileira.\"",
+     "resposta": "*Je suis brésilien.* / *Je suis brésilienne.*"
+    },
+    {
+     "numero": 3,
+     "pergunta": "Traduza: \"Moro em São Paulo.\"",
+     "resposta": "*J'habite à São Paulo.*"
+    },
+    {
+     "numero": 4,
+     "pergunta": "Traduza: \"Venho do Brasil.\"",
+     "resposta": "*Je viens du Brésil.* *Du* = *de* + *le*, porque *Brésil* é masculino."
+    },
+    {
+     "numero": 5,
+     "pergunta": "Por que se escreve *j'habite* e não *je habite*?",
+     "resposta": "*Je* vira *j'* antes de vogal ou de *h* mudo."
+    },
+    {
+     "numero": 6,
+     "pergunta": "Complete: *Je ___ étudiant.*",
+     "resposta": "*suis*"
+    },
+    {
+     "numero": 7,
+     "pergunta": "Complete: *J'habite ___ Lyon.*",
+     "resposta": "*à* (com cidade)."
+    },
+    {
+     "numero": 8,
+     "pergunta": "Pergunte o nome de alguém usando *vous*.",
+     "resposta": "*Comment vous appelez-vous ?* ou *Vous vous appelez comment ?*"
+    },
+    {
+     "numero": 9,
+     "pergunta": "Pergunte de onde a pessoa vem, usando *vous*.",
+     "resposta": "*Vous venez d'où ?*"
+    },
+    {
+     "numero": 10,
+     "pergunta": "Corrija: *Je m'appelle est Ana.*",
+     "resposta": "*Je m'appelle Ana.* *Appelle* já é o verbo."
+    },
+    {
+     "numero": 11,
+     "pergunta": "Traduza: \"Ela é francesa. Ela mora em Paris.\"",
+     "resposta": "*Elle est française. Elle habite à Paris.*"
+    },
+    {
+     "numero": 12,
+     "pergunta": "Traduza: \"Sou estudante.\" (homem e mulher)",
+     "resposta": "*Je suis étudiant.* / *Je suis étudiante.*"
+    },
+    {
+     "numero": 13,
+     "pergunta": "Escreva 3 frases sobre você: nome, cidade e país de origem.",
+     "resposta": "Modelo: *Je m'appelle Marina. J'habite à Recife. Je viens du Brésil.*"
+    },
+    {
+     "numero": 14,
+     "pergunta": "Complete com *je* ou *j'*: ___ m'appelle Tom. ___ habite à Nice. ___ suis anglais.",
+     "resposta": "*Je, J', Je*"
+    },
+    {
+     "numero": 15,
+     "pergunta": "Traduza: \"Olá! Eu me chamo Lucas, venho do Brasil e moro em Lyon.\"",
+     "resposta": "*Bonjour ! Je m'appelle Lucas, je viens du Brésil et j'habite à Lyon.*"
+    }
+   ]
+  },
+  {
+   "dia": 5,
+   "questoes": [
+    {
+     "numero": 1,
+     "pergunta": "Escreva por extenso: 0, 1, 2, 3.",
+     "resposta": "*zéro, un, deux, trois*"
+    },
+    {
+     "numero": 2,
+     "pergunta": "Escreva por extenso: 11, 12, 13.",
+     "resposta": "*onze, douze, treize*"
+    },
+    {
+     "numero": 3,
+     "pergunta": "Escreva por extenso: 14, 15, 16.",
+     "resposta": "*quatorze, quinze, seize*"
+    },
+    {
+     "numero": 4,
+     "pergunta": "Escreva por extenso: 17, 18, 19.",
+     "resposta": "*dix-sept, dix-huit, dix-neuf*: *dix* + o número, com hífen."
+    },
+    {
+     "numero": 5,
+     "pergunta": "Que número é *huit*?",
+     "resposta": "8"
+    },
+    {
+     "numero": 6,
+     "pergunta": "Como se pronunciam *six* e *dix* sozinhos?",
+     "resposta": "\"siss\" e \"diss\"."
+    },
+    {
+     "numero": 7,
+     "pergunta": "Escreva 20 e diga como se pronuncia.",
+     "resposta": "*vingt*, \"vẽ\": o *g* e o *t* são mudos."
+    },
+    {
+     "numero": 8,
+     "pergunta": "Calcule e responda em francês: *trois + quatre*.",
+     "resposta": "*sept* (7)"
+    },
+    {
+     "numero": 9,
+     "pergunta": "Calcule e responda em francês: *dix - deux*.",
+     "resposta": "*huit* (8)"
+    },
+    {
+     "numero": 10,
+     "pergunta": "Diga este telefone dígito por dígito: 9 8 7 0 5.",
+     "resposta": "*neuf, huit, sept, zéro, cinq*"
+    },
+    {
+     "numero": 11,
+     "pergunta": "Quais destes números têm som nasal: *cinq, six, un, onze, dix*?",
+     "resposta": "*cinq* \"sẽk\", *un* \"ẽ\" e *onze* \"õz\"."
+    },
+    {
+     "numero": 12,
+     "pergunta": "Que número vem depois de *quinze*?",
+     "resposta": "*seize* (16)"
+    },
+    {
+     "numero": 13,
+     "pergunta": "Escreva em francês: \"4 cafés\".",
+     "resposta": "*quatre cafés*"
+    },
+    {
+     "numero": 14,
+     "pergunta": "Qual é a diferença de som entre *deux* e *douze*?",
+     "resposta": "*deux* \"dö\" tem \"ö\"; *douze* \"duz\" tem \"u\" e o *z* soa."
+    },
+    {
+     "numero": 15,
+     "pergunta": "Escreva por extenso: 5, 9, 10, 20.",
+     "resposta": "*cinq, neuf, dix, vingt*"
+    }
+   ]
+  },
+  {
+   "dia": 6,
+   "questoes": [
+    {
+     "numero": 1,
+     "pergunta": "Escreva por extenso: 21 e 22.",
+     "resposta": "*vingt et un, vingt-deux*"
+    },
+    {
+     "numero": 2,
+     "pergunta": "Escreva por extenso: 30, 40, 50, 60.",
+     "resposta": "*trente, quarante, cinquante, soixante*"
+    },
+    {
+     "numero": 3,
+     "pergunta": "Escreva 70 e explique a lógica.",
+     "resposta": "*soixante-dix*: 60 + 10."
+    },
+    {
+     "numero": 4,
+     "pergunta": "Escreva 71 e 75.",
+     "resposta": "*soixante et onze, soixante-quinze*"
+    },
+    {
+     "numero": 5,
+     "pergunta": "Escreva 80. Por que tem *s*?",
+     "resposta": "*quatre-vingts*: 4 × 20. O *s* só aparece no 80 redondo."
+    },
+    {
+     "numero": 6,
+     "pergunta": "Escreva 81 e 90.",
+     "resposta": "*quatre-vingt-un, quatre-vingt-dix*"
+    },
+    {
+     "numero": 7,
+     "pergunta": "Escreva 99 e 100.",
+     "resposta": "*quatre-vingt-dix-neuf, cent*"
+    },
+    {
+     "numero": 8,
+     "pergunta": "Traduza: \"Tenho 25 anos.\"",
+     "resposta": "*J'ai vingt-cinq ans.*"
+    },
+    {
+     "numero": 9,
+     "pergunta": "Corrija: *Je suis 40 ans.*",
+     "resposta": "*J'ai quarante ans.* Idade usa *avoir*."
+    },
+    {
+     "numero": 10,
+     "pergunta": "Pergunte a idade de alguém usando *vous*.",
+     "resposta": "*Quel âge avez-vous ?* ou *Vous avez quel âge ?*"
+    },
+    {
+     "numero": 11,
+     "pergunta": "Escreva o preço: 35 €.",
+     "resposta": "*trente-cinq euros*"
+    },
+    {
+     "numero": 12,
+     "pergunta": "Escreva o preço: 68 €.",
+     "resposta": "*soixante-huit euros*"
+    },
+    {
+     "numero": 13,
+     "pergunta": "Que número é *quatre-vingt-quatorze*?",
+     "resposta": "94 (80 + 14)"
+    },
+    {
+     "numero": 14,
+     "pergunta": "Que número é *soixante-dix-sept*?",
+     "resposta": "77 (60 + 17)"
+    },
+    {
+     "numero": 15,
+     "pergunta": "Traduza: \"Ela tem 31 anos.\"",
+     "resposta": "*Elle a trente et un ans.*"
+    }
+   ]
+  },
+  {
+   "dia": 7,
    "questoes": [
     {
      "numero": 1,
@@ -2298,11 +2778,541 @@
      "numero": 5,
      "pergunta": "Quais letras finais são mudas em *petit, avec, Paris, vous*?",
      "resposta": "O *t* de *petit*, o *s* de *Paris* e o *s* de *vous*. Em *avec*, o *c* é pronunciado."
+    },
+    {
+     "numero": 6,
+     "pergunta": "Separe pelo som, \"ü\" ou \"u\": *tu, vous, rue, rouge*.",
+     "resposta": "\"ü\": *tu, rue*. \"u\": *vous, rouge*."
+    },
+    {
+     "numero": 7,
+     "pergunta": "Qual tem som nasal: *bon* ou *bonne*?",
+     "resposta": "*bon*."
+    },
+    {
+     "numero": 8,
+     "pergunta": "Faça a ligação e escreva o som: *vous habitez*.",
+     "resposta": "\"vu-za-bi-tê\": o *h* é mudo."
+    },
+    {
+     "numero": 9,
+     "pergunta": "*Tu* ou *vous* com o recepcionista do hotel?",
+     "resposta": "*Vous*."
+    },
+    {
+     "numero": 10,
+     "pergunta": "Pergunte de forma educada: \"Como o senhor se chama?\"",
+     "resposta": "*Comment vous appelez-vous ?*"
+    },
+    {
+     "numero": 11,
+     "pergunta": "Escreva por extenso: 16, 46, 66, 76.",
+     "resposta": "*seize, quarante-six, soixante-six, soixante-seize*"
+    },
+    {
+     "numero": 12,
+     "pergunta": "Traduza: \"Ela tem 19 anos e mora em Lyon.\"",
+     "resposta": "*Elle a dix-neuf ans et elle habite à Lyon.*"
+    },
+    {
+     "numero": 13,
+     "pergunta": "Responda em francês a *Ça va ?*",
+     "resposta": "*Ça va bien, merci. Et toi ?* (ou *Et vous ?*)"
+    },
+    {
+     "numero": 14,
+     "pergunta": "Escreva por extenso: 84 e 91.",
+     "resposta": "*quatre-vingt-quatre, quatre-vingt-onze*"
+    },
+    {
+     "numero": 15,
+     "pergunta": "Apresente-se em 4 frases: nome, idade, cidade e país.",
+     "resposta": "Modelo: *Je m'appelle Ana. J'ai trente ans. J'habite à Recife. Je viens du Brésil.*"
     }
    ]
   },
   {
-   "semana": 2,
+   "dia": 8,
+   "questoes": [
+    {
+     "numero": 1,
+     "pergunta": "Conjugue *être* com *je, tu, il*.",
+     "resposta": "*je suis, tu es, il est*"
+    },
+    {
+     "numero": 2,
+     "pergunta": "Conjugue *être* com *nous, vous, ils*.",
+     "resposta": "*nous sommes, vous êtes, ils sont*"
+    },
+    {
+     "numero": 3,
+     "pergunta": "Complete: *Nous ___ brésiliens.*",
+     "resposta": "*sommes*"
+    },
+    {
+     "numero": 4,
+     "pergunta": "Complete: *Vous ___ français ?*",
+     "resposta": "*êtes*"
+    },
+    {
+     "numero": 5,
+     "pergunta": "Traduza: \"Ele é médico.\"",
+     "resposta": "*Il est médecin.* Profissão depois de *être* vai sem artigo."
+    },
+    {
+     "numero": 6,
+     "pergunta": "Corrija: *Elle est une professeure.*",
+     "resposta": "*Elle est professeure.* Sem artigo depois de *être*."
+    },
+    {
+     "numero": 7,
+     "pergunta": "Traduza: \"Somos estudantes.\"",
+     "resposta": "*Nous sommes étudiants.*"
+    },
+    {
+     "numero": 8,
+     "pergunta": "Traduza: \"Eles estão em Paris.\"",
+     "resposta": "*Ils sont à Paris.* *Être* também é \"estar\"."
+    },
+    {
+     "numero": 9,
+     "pergunta": "Complete com o pronome: ___ es fatigué ? ___ sont contents.",
+     "resposta": "*Tu es fatigué ? Ils sont contents.* (ou *Elles sont contentes*)"
+    },
+    {
+     "numero": 10,
+     "pergunta": "Traduza com *on*: \"A gente está cansado.\"",
+     "resposta": "*On est fatigués.* *On* usa o verbo de *il*."
+    },
+    {
+     "numero": 11,
+     "pergunta": "*Ils sont* e *ils ont*: qual é a diferença de som e de sentido?",
+     "resposta": "*ils sont* \"il sõ\" = são, estão; *ils ont* \"il-zõ\" = têm (com ligação)."
+    },
+    {
+     "numero": 12,
+     "pergunta": "Traduza: \"Você é brasileira?\" (informal)",
+     "resposta": "*Tu es brésilienne ?*"
+    },
+    {
+     "numero": 13,
+     "pergunta": "Traduza: \"Paul é engenheiro e mora em Lyon.\"",
+     "resposta": "*Paul est ingénieur et il habite à Lyon.*"
+    },
+    {
+     "numero": 14,
+     "pergunta": "Complete: *Je ___ content et elle ___ contente.*",
+     "resposta": "*suis, est*"
+    },
+    {
+     "numero": 15,
+     "pergunta": "Traduza: \"O senhor é professor?\"",
+     "resposta": "*Vous êtes professeur ?*"
+    }
+   ]
+  },
+  {
+   "dia": 9,
+   "questoes": [
+    {
+     "numero": 1,
+     "pergunta": "Conjugue *avoir* com *je, tu, il*.",
+     "resposta": "*j'ai, tu as, il a*"
+    },
+    {
+     "numero": 2,
+     "pergunta": "Conjugue *avoir* com *nous, vous, ils*.",
+     "resposta": "*nous avons, vous avez, ils ont*"
+    },
+    {
+     "numero": 3,
+     "pergunta": "Traduza: \"Estou com fome.\"",
+     "resposta": "*J'ai faim.*"
+    },
+    {
+     "numero": 4,
+     "pergunta": "Traduza: \"Você está com sede?\" (com *tu*)",
+     "resposta": "*Tu as soif ?*"
+    },
+    {
+     "numero": 5,
+     "pergunta": "Traduza: \"Estamos com frio.\"",
+     "resposta": "*Nous avons froid.*"
+    },
+    {
+     "numero": 6,
+     "pergunta": "Traduza: \"Preciso de um táxi.\"",
+     "resposta": "*J'ai besoin d'un taxi.*"
+    },
+    {
+     "numero": 7,
+     "pergunta": "Complete: *Ils ___ deux enfants.*",
+     "resposta": "*ont*"
+    },
+    {
+     "numero": 8,
+     "pergunta": "Complete: *Vous ___ un stylo ?*",
+     "resposta": "*avez*"
+    },
+    {
+     "numero": 9,
+     "pergunta": "Corrija: *Je suis faim.*",
+     "resposta": "*J'ai faim.* Fome, sede, frio e idade usam *avoir*."
+    },
+    {
+     "numero": 10,
+     "pergunta": "Traduza: \"Ela tem 40 anos.\"",
+     "resposta": "*Elle a quarante ans.*"
+    },
+    {
+     "numero": 11,
+     "pergunta": "Traduza: \"Tem metrô aqui?\"",
+     "resposta": "*Il y a un métro ici ?*"
+    },
+    {
+     "numero": 12,
+     "pergunta": "Complete com *être* ou *avoir*: *Je ___ fatigué et j'___ faim.*",
+     "resposta": "*suis, ai*"
+    },
+    {
+     "numero": 13,
+     "pergunta": "Por que se escreve *j'ai* e não *je ai*?",
+     "resposta": "Elisão: *je* vira *j'* antes de vogal."
+    },
+    {
+     "numero": 14,
+     "pergunta": "Traduza: \"Vocês têm um quarto?\"",
+     "resposta": "*Vous avez une chambre ?*"
+    },
+    {
+     "numero": 15,
+     "pergunta": "Traduza: \"Ele precisa de água.\"",
+     "resposta": "*Il a besoin d'eau.*"
+    }
+   ]
+  },
+  {
+   "dia": 10,
+   "questoes": [
+    {
+     "numero": 1,
+     "pergunta": "Ponha *le* ou *la*: ___ voiture, ___ fromage.",
+     "resposta": "*la voiture, le fromage*. Carro é feminino em francês."
+    },
+    {
+     "numero": 2,
+     "pergunta": "Ponha *le, la* ou *l'*: ___ hôtel, ___ eau, ___ banque.",
+     "resposta": "*l'hôtel, l'eau, la banque*"
+    },
+    {
+     "numero": 3,
+     "pergunta": "Ponha *un* ou *une*: ___ voyage, ___ tomate.",
+     "resposta": "*un voyage, une tomate*. O gênero é o contrário do português."
+    },
+    {
+     "numero": 4,
+     "pergunta": "Passe para o plural: *le livre*, *un ami*.",
+     "resposta": "*les livres*, *des amis*"
+    },
+    {
+     "numero": 5,
+     "pergunta": "Pela terminação, qual é o gênero: *station, fromage, santé, gâteau*?",
+     "resposta": "*la station, le fromage, la santé, le gâteau*"
+    },
+    {
+     "numero": 6,
+     "pergunta": "*La plage* e *l'eau* são exceções a qual regra?",
+     "resposta": "*-age* e *-eau* costumam ser masculinos, mas *plage* e *eau* são femininos."
+    },
+    {
+     "numero": 7,
+     "pergunta": "Traduza: \"a cama\" e \"a manteiga\".",
+     "resposta": "*le lit, le beurre* (masculinos em francês)."
+    },
+    {
+     "numero": 8,
+     "pergunta": "Traduza: \"o carro\" e \"o banco\".",
+     "resposta": "*la voiture, la banque* (femininos em francês)."
+    },
+    {
+     "numero": 9,
+     "pergunta": "Qual é o plural de *le gâteau*?",
+     "resposta": "*les gâteaux*: *-eau* faz *-eaux*."
+    },
+    {
+     "numero": 10,
+     "pergunta": "Complete: *J'aime ___ café et ___ musique.*",
+     "resposta": "*le café, la musique*. Gostos usam *le, la, les*."
+    },
+    {
+     "numero": 11,
+     "pergunta": "Ponha *un* ou *une*: ___ station de métro, ___ restaurant.",
+     "resposta": "*une station, un restaurant*"
+    },
+    {
+     "numero": 12,
+     "pergunta": "Como se lê *les amis*?",
+     "resposta": "\"lê-za-mi\", com ligação."
+    },
+    {
+     "numero": 13,
+     "pergunta": "Por que se escreve *l'école* e não *la école*?",
+     "resposta": "*Le* e *la* viram *l'* antes de vogal."
+    },
+    {
+     "numero": 14,
+     "pergunta": "Traduza: \"um homem e uma mulher\".",
+     "resposta": "*un homme et une femme*"
+    },
+    {
+     "numero": 15,
+     "pergunta": "Complete: *Il y a ___ hôtel et ___ gare ici.*",
+     "resposta": "*un hôtel, une gare*"
+    }
+   ]
+  },
+  {
+   "dia": 11,
+   "questoes": [
+    {
+     "numero": 1,
+     "pergunta": "Traduza: \"meu pai, minha mãe, meus pais\".",
+     "resposta": "*mon père, ma mère, mes parents*"
+    },
+    {
+     "numero": 2,
+     "pergunta": "Traduza: \"minha irmã e meu irmão\".",
+     "resposta": "*ma sœur et mon frère*"
+    },
+    {
+     "numero": 3,
+     "pergunta": "Por que se diz *mon amie* e não *ma amie*?",
+     "resposta": "Antes de vogal, usa-se *mon* mesmo no feminino."
+    },
+    {
+     "numero": 4,
+     "pergunta": "Ponha *mon, ma* ou *mes*: ___ fille, ___ fils, ___ enfants.",
+     "resposta": "*ma fille, mon fils, mes enfants*"
+    },
+    {
+     "numero": 5,
+     "pergunta": "Ponha *ton, ta* ou *tes*: ___ famille, ___ grand-père, ___ amis.",
+     "resposta": "*ta famille, ton grand-père, tes amis*"
+    },
+    {
+     "numero": 6,
+     "pergunta": "Traduza: \"o irmão dela\" e \"a irmã dele\".",
+     "resposta": "*son frère, sa sœur*. O possessivo concorda com a coisa possuída, não com o dono."
+    },
+    {
+     "numero": 7,
+     "pergunta": "Traduza: \"nossa casa\" e \"nossos filhos\".",
+     "resposta": "*notre maison, nos enfants*"
+    },
+    {
+     "numero": 8,
+     "pergunta": "Traduza: \"Seu marido?\" (com *vous*)",
+     "resposta": "*Votre mari ?*"
+    },
+    {
+     "numero": 9,
+     "pergunta": "Traduza: \"Os pais deles moram em Lyon.\"",
+     "resposta": "*Leurs parents habitent à Lyon.*"
+    },
+    {
+     "numero": 10,
+     "pergunta": "Traduza: \"Tenho um irmão e duas irmãs.\"",
+     "resposta": "*J'ai un frère et deux sœurs.*"
+    },
+    {
+     "numero": 11,
+     "pergunta": "Traduza: \"Minha mulher se chama Julie.\"",
+     "resposta": "*Ma femme s'appelle Julie.*"
+    },
+    {
+     "numero": 12,
+     "pergunta": "Corrija: *Ma ami est française.*",
+     "resposta": "*Mon amie est française.*"
+    },
+    {
+     "numero": 13,
+     "pergunta": "O que significam *grand-mère* e *petit-fils*?",
+     "resposta": "avó; neto."
+    },
+    {
+     "numero": 14,
+     "pergunta": "Pergunte: \"Você tem filhos?\" (com *vous*)",
+     "resposta": "*Vous avez des enfants ?*"
+    },
+    {
+     "numero": 15,
+     "pergunta": "Traduza: \"Meu pai é médico e minha mãe é professora.\"",
+     "resposta": "*Mon père est médecin et ma mère est professeure.*"
+    }
+   ]
+  },
+  {
+   "dia": 12,
+   "questoes": [
+    {
+     "numero": 1,
+     "pergunta": "Complete: *Je mange ___ pain.*",
+     "resposta": "*du pain*"
+    },
+    {
+     "numero": 2,
+     "pergunta": "Complete: *Je bois ___ eau.*",
+     "resposta": "*de l'eau*"
+    },
+    {
+     "numero": 3,
+     "pergunta": "Complete: *Il y a ___ salade.*",
+     "resposta": "*de la salade*"
+    },
+    {
+     "numero": 4,
+     "pergunta": "Complete: *Il mange ___ pommes.*",
+     "resposta": "*des pommes*"
+    },
+    {
+     "numero": 5,
+     "pergunta": "Por que \"Como pão\" é *Je mange du pain* e não *Je mange pain*?",
+     "resposta": "O partitivo é obrigatório: indica \"um pouco de\", uma quantidade que não se conta."
+    },
+    {
+     "numero": 6,
+     "pergunta": "*J'aime le fromage* ou *J'aime du fromage*?",
+     "resposta": "*J'aime le fromage*. Com gostos, usa-se *le, la, les*."
+    },
+    {
+     "numero": 7,
+     "pergunta": "Traduza: \"Bebo café com leite.\"",
+     "resposta": "*Je bois du café avec du lait.*"
+    },
+    {
+     "numero": 8,
+     "pergunta": "Traduza: \"Tem frango?\"",
+     "resposta": "*Il y a du poulet ?*"
+    },
+    {
+     "numero": 9,
+     "pergunta": "Ponha o partitivo: ___ riz, ___ viande, ___ huile.",
+     "resposta": "*du riz, de la viande, de l'huile*"
+    },
+    {
+     "numero": 10,
+     "pergunta": "Traduza: \"Como frutas e legumes.\"",
+     "resposta": "*Je mange des fruits et des légumes.*"
+    },
+    {
+     "numero": 11,
+     "pergunta": "No café, peça um café e um croissant.",
+     "resposta": "*Un café et un croissant, s'il vous plaît.*"
+    },
+    {
+     "numero": 12,
+     "pergunta": "Qual é a diferença entre *le vin* e *du vin*?",
+     "resposta": "*le vin* é o vinho em geral (gostos); *du vin* é \"um pouco de vinho\"."
+    },
+    {
+     "numero": 13,
+     "pergunta": "Traduza: \"No café da manhã, como pão com manteiga.\"",
+     "resposta": "*Au petit-déjeuner, je mange du pain avec du beurre.*"
+    },
+    {
+     "numero": 14,
+     "pergunta": "Traduza: \"Ela gosta de chocolate.\"",
+     "resposta": "*Elle aime le chocolat.*"
+    },
+    {
+     "numero": 15,
+     "pergunta": "Complete: *Il boit ___ jus d'orange et ___ eau.*",
+     "resposta": "*du jus d'orange, de l'eau*"
+    }
+   ]
+  },
+  {
+   "dia": 13,
+   "questoes": [
+    {
+     "numero": 1,
+     "pergunta": "Passe para a negativa: *Je parle anglais.*",
+     "resposta": "*Je ne parle pas anglais.*"
+    },
+    {
+     "numero": 2,
+     "pergunta": "Passe para a negativa: *J'ai faim.*",
+     "resposta": "*Je n'ai pas faim.* *Ne* vira *n'* antes de vogal."
+    },
+    {
+     "numero": 3,
+     "pergunta": "Passe para a negativa: *Il a une voiture.*",
+     "resposta": "*Il n'a pas de voiture.* Na negação, *une* vira *de*."
+    },
+    {
+     "numero": 4,
+     "pergunta": "Passe para a negativa: *Je mange du pain.*",
+     "resposta": "*Je ne mange pas de pain.*"
+    },
+    {
+     "numero": 5,
+     "pergunta": "Passe para a negativa: *Elle est française.*",
+     "resposta": "*Elle n'est pas française.*"
+    },
+    {
+     "numero": 6,
+     "pergunta": "Na fala do dia a dia, como costuma ficar *Je ne parle pas*?",
+     "resposta": "*Je parle pas*: o *ne* some."
+    },
+    {
+     "numero": 7,
+     "pergunta": "Peça educadamente: \"Eu queria um café.\"",
+     "resposta": "*Je voudrais un café, s'il vous plaît.*"
+    },
+    {
+     "numero": 8,
+     "pergunta": "Qual é a diferença entre *je veux* e *je voudrais*?",
+     "resposta": "*Je voudrais* é mais educado: \"eu queria, eu gostaria\"."
+    },
+    {
+     "numero": 9,
+     "pergunta": "Peça a conta educadamente.",
+     "resposta": "*Je voudrais l'addition, s'il vous plaît.*"
+    },
+    {
+     "numero": 10,
+     "pergunta": "Passe para a negativa: *Nous avons des enfants.*",
+     "resposta": "*Nous n'avons pas d'enfants.*"
+    },
+    {
+     "numero": 11,
+     "pergunta": "Traduza: \"Não sou francês, sou brasileiro.\"",
+     "resposta": "*Je ne suis pas français, je suis brésilien.*"
+    },
+    {
+     "numero": 12,
+     "pergunta": "Corrija: *Je ne mange pas du fromage.*",
+     "resposta": "*Je ne mange pas de fromage.*"
+    },
+    {
+     "numero": 13,
+     "pergunta": "Traduza: \"Não bebo vinho.\"",
+     "resposta": "*Je ne bois pas de vin.*"
+    },
+    {
+     "numero": 14,
+     "pergunta": "Complete com *le* ou *de*: *Je n'aime pas ___ café.*",
+     "resposta": "*le café*. Com *aimer*, o artigo *le* continua na negação."
+    },
+    {
+     "numero": 15,
+     "pergunta": "Peça um croissant e uma água sem gás (*eau plate*).",
+     "resposta": "*Je voudrais un croissant et une eau plate, s'il vous plaît.*"
+    }
+   ]
+  },
+  {
+   "dia": 14,
    "questoes": [
     {
      "numero": 1,
@@ -2328,11 +3338,541 @@
      "numero": 5,
      "pergunta": "Traduza: \"Minha mãe e meus irmãos.\"",
      "resposta": "*Ma mère et mes frères.*"
+    },
+    {
+     "numero": 6,
+     "pergunta": "Conjugue *être* e *avoir* com *vous*.",
+     "resposta": "*vous êtes, vous avez*"
+    },
+    {
+     "numero": 7,
+     "pergunta": "Corrija: *Il est un médecin.*",
+     "resposta": "*Il est médecin.*"
+    },
+    {
+     "numero": 8,
+     "pergunta": "Ponha o artigo: ___ voiture, ___ lit, ___ eau.",
+     "resposta": "*la voiture, le lit, l'eau*"
+    },
+    {
+     "numero": 9,
+     "pergunta": "Ponha *mon, ma* ou *mes*: ___ amie, ___ parents.",
+     "resposta": "*mon amie, mes parents*"
+    },
+    {
+     "numero": 10,
+     "pergunta": "Complete: *Je voudrais ___ eau et ___ fromage.*",
+     "resposta": "*de l'eau, du fromage*"
+    },
+    {
+     "numero": 11,
+     "pergunta": "Passe para a negativa: *Je bois du café.*",
+     "resposta": "*Je ne bois pas de café.*"
+    },
+    {
+     "numero": 12,
+     "pergunta": "Traduza: \"Estou com sede e preciso de água.\"",
+     "resposta": "*J'ai soif et j'ai besoin d'eau.*"
+    },
+    {
+     "numero": 13,
+     "pergunta": "Traduza: \"A irmã dele tem 20 anos.\"",
+     "resposta": "*Sa sœur a vingt ans.*"
+    },
+    {
+     "numero": 14,
+     "pergunta": "Traduza: \"Não temos carro.\"",
+     "resposta": "*Nous n'avons pas de voiture.*"
+    },
+    {
+     "numero": 15,
+     "pergunta": "Traduza: \"Gosto de queijo, mas não como carne.\"",
+     "resposta": "*J'aime le fromage, mais je ne mange pas de viande.*"
     }
    ]
   },
   {
-   "semana": 3,
+   "dia": 15,
+   "questoes": [
+    {
+     "numero": 1,
+     "pergunta": "Conjugue *parler* em todas as pessoas.",
+     "resposta": "*je parle, tu parles, il parle, nous parlons, vous parlez, ils parlent*"
+    },
+    {
+     "numero": 2,
+     "pergunta": "Conjugue *habiter* com *je, nous, ils*.",
+     "resposta": "*j'habite, nous habitons, ils habitent*"
+    },
+    {
+     "numero": 3,
+     "pergunta": "Conjugue *aimer* com *tu* e *vous*.",
+     "resposta": "*tu aimes, vous aimez*"
+    },
+    {
+     "numero": 4,
+     "pergunta": "Complete: *Elles (travailler) ___ ici.*",
+     "resposta": "*travaillent*"
+    },
+    {
+     "numero": 5,
+     "pergunta": "Complete: *Vous (parler) ___ portugais ?*",
+     "resposta": "*parlez*"
+    },
+    {
+     "numero": 6,
+     "pergunta": "Traduza: \"Falo francês e português.\"",
+     "resposta": "*Je parle français et portugais.*"
+    },
+    {
+     "numero": 7,
+     "pergunta": "Traduza: \"Nós moramos em Recife.\"",
+     "resposta": "*Nous habitons à Recife.*"
+    },
+    {
+     "numero": 8,
+     "pergunta": "Quais formas de *parler* têm o mesmo som?",
+     "resposta": "*parle, parles, parlent*: as três soam \"parl\"."
+    },
+    {
+     "numero": 9,
+     "pergunta": "Traduza: \"Ela gosta de música.\"",
+     "resposta": "*Elle aime la musique.*"
+    },
+    {
+     "numero": 10,
+     "pergunta": "Complete: *On (regarder) ___ un film.*",
+     "resposta": "*regarde*. *On* usa o verbo de *il*."
+    },
+    {
+     "numero": 11,
+     "pergunta": "Traduza: \"Eles trabalham em Paris.\"",
+     "resposta": "*Ils travaillent à Paris.*"
+    },
+    {
+     "numero": 12,
+     "pergunta": "Corrija: *Nous parlez anglais.*",
+     "resposta": "*Nous parlons anglais.*"
+    },
+    {
+     "numero": 13,
+     "pergunta": "Traduza: \"Você escuta música?\" (com *tu*)",
+     "resposta": "*Tu écoutes de la musique ?*"
+    },
+    {
+     "numero": 14,
+     "pergunta": "Como soam *vous parlez* e *vous habitez*?",
+     "resposta": "\"vu parlê\"; \"vu-za-bi-tê\", com ligação."
+    },
+    {
+     "numero": 15,
+     "pergunta": "Traduza: \"Eu adoro dançar.\" (*adorer, danser*)",
+     "resposta": "*J'adore danser.*"
+    }
+   ]
+  },
+  {
+   "dia": 16,
+   "questoes": [
+    {
+     "numero": 1,
+     "pergunta": "Complete: *Nous (manger) ___.*",
+     "resposta": "*mangeons*"
+    },
+    {
+     "numero": 2,
+     "pergunta": "Complete: *Nous (commencer) ___.*",
+     "resposta": "*commençons*"
+    },
+    {
+     "numero": 3,
+     "pergunta": "Complete: *J'(acheter) ___.*",
+     "resposta": "*j'achète*"
+    },
+    {
+     "numero": 4,
+     "pergunta": "Complete: *Nous (acheter) ___.*",
+     "resposta": "*achetons*"
+    },
+    {
+     "numero": 5,
+     "pergunta": "Complete: *Je (préférer) ___.*",
+     "resposta": "*préfère*"
+    },
+    {
+     "numero": 6,
+     "pergunta": "Complete: *Vous (préférer) ___.*",
+     "resposta": "*préférez*"
+    },
+    {
+     "numero": 7,
+     "pergunta": "Por que *mangeons* tem um *e* a mais?",
+     "resposta": "Sem ele, o *g* antes de *o* soaria \"g\" de \"gato\". O *e* mantém o som \"j\"."
+    },
+    {
+     "numero": 8,
+     "pergunta": "Por que *commençons* tem *ç*?",
+     "resposta": "Sem a cedilha, o *c* antes de *o* soaria \"k\". O *ç* mantém o som \"s\"."
+    },
+    {
+     "numero": 9,
+     "pergunta": "Traduza: \"Prefiro o chá.\"",
+     "resposta": "*Je préfère le thé.*"
+    },
+    {
+     "numero": 10,
+     "pergunta": "Traduza: \"Compramos pão.\"",
+     "resposta": "*Nous achetons du pain.*"
+    },
+    {
+     "numero": 11,
+     "pergunta": "Traduza: \"Eles comem muito queijo.\"",
+     "resposta": "*Ils mangent beaucoup de fromage.* Depois de *beaucoup*, só *de*."
+    },
+    {
+     "numero": 12,
+     "pergunta": "Corrija: *Nous mangons à midi.*",
+     "resposta": "*Nous mangeons à midi.*"
+    },
+    {
+     "numero": 13,
+     "pergunta": "Complete: *Tu (acheter) ___ des fruits ?*",
+     "resposta": "*achètes*"
+    },
+    {
+     "numero": 14,
+     "pergunta": "Traduza: \"Gosto de café, mas prefiro chá.\"",
+     "resposta": "*J'aime le café, mais je préfère le thé.*"
+    },
+    {
+     "numero": 15,
+     "pergunta": "Complete: *Elles (préférer) ___ la plage.*",
+     "resposta": "*préfèrent*"
+    }
+   ]
+  },
+  {
+   "dia": 17,
+   "questoes": [
+    {
+     "numero": 1,
+     "pergunta": "Faça uma pergunta só com a entonação: *Vous parlez portugais.*",
+     "resposta": "*Vous parlez portugais ?* A voz sobe no fim."
+    },
+    {
+     "numero": 2,
+     "pergunta": "Pergunte com *est-ce que*: *Tu parles français.*",
+     "resposta": "*Est-ce que tu parles français ?*"
+    },
+    {
+     "numero": 3,
+     "pergunta": "Pergunte com inversão: *Vous parlez anglais.*",
+     "resposta": "*Parlez-vous anglais ?*"
+    },
+    {
+     "numero": 4,
+     "pergunta": "Pergunte com *est-ce que*: *Il habite à Lyon.*",
+     "resposta": "*Est-ce qu'il habite à Lyon ?* *Que* vira *qu'* antes de vogal."
+    },
+    {
+     "numero": 5,
+     "pergunta": "Qual dos três jeitos de perguntar é o mais formal?",
+     "resposta": "A inversão."
+    },
+    {
+     "numero": 6,
+     "pergunta": "Qual dos três jeitos serve em qualquer situação?",
+     "resposta": "*Est-ce que*."
+    },
+    {
+     "numero": 7,
+     "pergunta": "Pergunte com *est-ce que*: \"Vocês têm um quarto?\"",
+     "resposta": "*Est-ce que vous avez une chambre ?*"
+    },
+    {
+     "numero": 8,
+     "pergunta": "Pergunte com inversão: *Vous avez faim.*",
+     "resposta": "*Avez-vous faim ?*"
+    },
+    {
+     "numero": 9,
+     "pergunta": "Transforme em pergunta pela entonação: *C'est loin.*",
+     "resposta": "*C'est loin ?*"
+    },
+    {
+     "numero": 10,
+     "pergunta": "Pergunte: \"Tem banheiro aqui?\"",
+     "resposta": "*Il y a des toilettes ici ?* ou *Est-ce qu'il y a des toilettes ici ?*"
+    },
+    {
+     "numero": 11,
+     "pergunta": "Traduza: \"Você gosta de cinema?\" (com *tu*, pela entonação)",
+     "resposta": "*Tu aimes le cinéma ?*"
+    },
+    {
+     "numero": 12,
+     "pergunta": "Corrija: *Est-ce que il parle anglais ?*",
+     "resposta": "*Est-ce qu'il parle anglais ?*"
+    },
+    {
+     "numero": 13,
+     "pergunta": "Pergunte com *est-ce que*: *Elle est française.*",
+     "resposta": "*Est-ce qu'elle est française ?*"
+    },
+    {
+     "numero": 14,
+     "pergunta": "Responda que não: *Tu as faim ?*",
+     "resposta": "*Non, je n'ai pas faim.*"
+    },
+    {
+     "numero": 15,
+     "pergunta": "Pergunte com inversão: *Vous êtes brésilien.*",
+     "resposta": "*Êtes-vous brésilien ?*"
+    }
+   ]
+  },
+  {
+   "dia": 18,
+   "questoes": [
+    {
+     "numero": 1,
+     "pergunta": "Traduza: *où, quand, comment*.",
+     "resposta": "onde, quando, como"
+    },
+    {
+     "numero": 2,
+     "pergunta": "Traduza: *combien, pourquoi*.",
+     "resposta": "quanto(s), por quê"
+    },
+    {
+     "numero": 3,
+     "pergunta": "Pergunte onde a pessoa mora, usando *vous*.",
+     "resposta": "*Où est-ce que vous habitez ?* ou *Vous habitez où ?*"
+    },
+    {
+     "numero": 4,
+     "pergunta": "Pergunte quanto custa.",
+     "resposta": "*Combien ça coûte ?* ou *C'est combien ?*"
+    },
+    {
+     "numero": 5,
+     "pergunta": "Pergunte \"Como você se chama?\" com *tu*.",
+     "resposta": "*Comment tu t'appelles ?*"
+    },
+    {
+     "numero": 6,
+     "pergunta": "Pergunte \"Por que você estuda francês?\" com *tu*.",
+     "resposta": "*Pourquoi est-ce que tu étudies le français ?*"
+    },
+    {
+     "numero": 7,
+     "pergunta": "Como se começa a resposta \"Porque...\"?",
+     "resposta": "*Parce que...* Ex.: *Parce que j'aime la France.*"
+    },
+    {
+     "numero": 8,
+     "pergunta": "Pergunte \"Quando o senhor trabalha?\"",
+     "resposta": "*Quand est-ce que vous travaillez ?*"
+    },
+    {
+     "numero": 9,
+     "pergunta": "Pergunte \"Onde fica a estação?\"",
+     "resposta": "*Où est la gare ?*"
+    },
+    {
+     "numero": 10,
+     "pergunta": "Complete: *___ coûte le billet ? — Dix euros.*",
+     "resposta": "*Combien*"
+    },
+    {
+     "numero": 11,
+     "pergunta": "Complete: *___ allez-vous ? — Bien, merci.*",
+     "resposta": "*Comment*"
+    },
+    {
+     "numero": 12,
+     "pergunta": "Complete: *___ est le métro ? — Là-bas.*",
+     "resposta": "*Où*"
+    },
+    {
+     "numero": 13,
+     "pergunta": "Pergunte \"Quantos irmãos o senhor tem?\"",
+     "resposta": "*Combien de frères est-ce que vous avez ?* ou *Vous avez combien de frères ?*"
+    },
+    {
+     "numero": 14,
+     "pergunta": "Qual é a diferença entre *où* e *ou*?",
+     "resposta": "*où*, com acento, é \"onde\"; *ou* é \"ou\"."
+    },
+    {
+     "numero": 15,
+     "pergunta": "Pergunte \"Quando começa o filme?\"",
+     "resposta": "*Quand est-ce que le film commence ?* ou *Le film commence quand ?*"
+    }
+   ]
+  },
+  {
+   "dia": 19,
+   "questoes": [
+    {
+     "numero": 1,
+     "pergunta": "Escreva: 8h00.",
+     "resposta": "*Il est huit heures.*"
+    },
+    {
+     "numero": 2,
+     "pergunta": "Escreva: 8h15.",
+     "resposta": "*Il est huit heures et quart.*"
+    },
+    {
+     "numero": 3,
+     "pergunta": "Escreva: 8h30.",
+     "resposta": "*Il est huit heures et demie.*"
+    },
+    {
+     "numero": 4,
+     "pergunta": "Escreva: 8h45.",
+     "resposta": "*Il est neuf heures moins le quart.*"
+    },
+    {
+     "numero": 5,
+     "pergunta": "Como se diz 12h e 0h?",
+     "resposta": "*midi* e *minuit*."
+    },
+    {
+     "numero": 6,
+     "pergunta": "Pergunte \"Que horas são?\"",
+     "resposta": "*Quelle heure est-il ?*"
+    },
+    {
+     "numero": 7,
+     "pergunta": "Diga 15h30 como num horário de trem.",
+     "resposta": "*quinze heures trente*"
+    },
+    {
+     "numero": 8,
+     "pergunta": "Diga os dias da semana, de segunda a domingo.",
+     "resposta": "*lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche*"
+    },
+    {
+     "numero": 9,
+     "pergunta": "Traduza: \"Na segunda-feira, trabalho.\"",
+     "resposta": "*Lundi, je travaille.* Para \"toda segunda\": *Le lundi, je travaille.*"
+    },
+    {
+     "numero": 10,
+     "pergunta": "Traduza os meses: janeiro, julho e dezembro.",
+     "resposta": "*janvier, juillet, décembre*"
+    },
+    {
+     "numero": 11,
+     "pergunta": "Traduza: \"às sete horas\".",
+     "resposta": "*à sept heures*"
+    },
+    {
+     "numero": 12,
+     "pergunta": "Escreva: 10h45.",
+     "resposta": "*Il est onze heures moins le quart.*"
+    },
+    {
+     "numero": 13,
+     "pergunta": "Escreva: 1h00. Atenção ao singular.",
+     "resposta": "*Il est une heure.* *Heure* fica no singular."
+    },
+    {
+     "numero": 14,
+     "pergunta": "Traduza: \"A loja fecha às 19h.\" (*fermer*)",
+     "resposta": "*Le magasin ferme à dix-neuf heures.*"
+    },
+    {
+     "numero": 15,
+     "pergunta": "Traduza: \"Meu aniversário é em maio.\"",
+     "resposta": "*Mon anniversaire est en mai.*"
+    }
+   ]
+  },
+  {
+   "dia": 20,
+   "questoes": [
+    {
+     "numero": 1,
+     "pergunta": "Conjugue *se lever* com *je, tu, il*.",
+     "resposta": "*je me lève, tu te lèves, il se lève*"
+    },
+    {
+     "numero": 2,
+     "pergunta": "Conjugue *se lever* com *nous, vous, ils*.",
+     "resposta": "*nous nous levons, vous vous levez, ils se lèvent*"
+    },
+    {
+     "numero": 3,
+     "pergunta": "Traduza: \"Eu me levanto às seis horas.\"",
+     "resposta": "*Je me lève à six heures.*"
+    },
+    {
+     "numero": 4,
+     "pergunta": "Complete: *Tu ___ appelles comment ?*",
+     "resposta": "*t'*: *te* vira *t'* antes de vogal."
+    },
+    {
+     "numero": 5,
+     "pergunta": "Traduza: \"Ela se chama Marie.\"",
+     "resposta": "*Elle s'appelle Marie.*"
+    },
+    {
+     "numero": 6,
+     "pergunta": "Traduza: \"Nós nos levantamos cedo.\" (*tôt*)",
+     "resposta": "*Nous nous levons tôt.*"
+    },
+    {
+     "numero": 7,
+     "pergunta": "Traduza: \"Tomo banho e me visto.\" (*se doucher, s'habiller*)",
+     "resposta": "*Je me douche et je m'habille.*"
+    },
+    {
+     "numero": 8,
+     "pergunta": "Traduza: \"Ele se deita às onze.\" (*se coucher*)",
+     "resposta": "*Il se couche à onze heures.*"
+    },
+    {
+     "numero": 9,
+     "pergunta": "Corrija: *Je lève à sept heures.*",
+     "resposta": "*Je me lève à sept heures.* Falta o *me*."
+    },
+    {
+     "numero": 10,
+     "pergunta": "Ponha a rotina na ordem: *je me couche / je me lève / je déjeune*.",
+     "resposta": "*Je me lève, je déjeune, je me couche.*"
+    },
+    {
+     "numero": 11,
+     "pergunta": "Traduza: \"A que horas você se levanta?\" (com *tu*)",
+     "resposta": "*Tu te lèves à quelle heure ?* ou *À quelle heure est-ce que tu te lèves ?*"
+    },
+    {
+     "numero": 12,
+     "pergunta": "Traduza: \"De manhã, como pão.\"",
+     "resposta": "*Le matin, je mange du pain.*"
+    },
+    {
+     "numero": 13,
+     "pergunta": "Complete: *Vous ___ couchez tard ?*",
+     "resposta": "*vous*: *Vous vous couchez tard ?*"
+    },
+    {
+     "numero": 14,
+     "pergunta": "Traduza: \"Eles se levantam às sete e meia.\"",
+     "resposta": "*Ils se lèvent à sept heures et demie.*"
+    },
+    {
+     "numero": 15,
+     "pergunta": "Escreva seu dia em 3 frases.",
+     "resposta": "Modelo: *Je me lève à sept heures. Je travaille de neuf heures à dix-huit heures. Je me couche à onze heures.*"
+    }
+   ]
+  },
+  {
+   "dia": 21,
    "questoes": [
     {
      "numero": 1,
@@ -2358,11 +3898,541 @@
      "numero": 5,
      "pergunta": "Pergunte onde a pessoa mora, usando *vous*.",
      "resposta": "*Où est-ce que vous habitez ?* ou *Vous habitez où ?*"
+    },
+    {
+     "numero": 6,
+     "pergunta": "Conjugue *parler* com *nous* e *ils*.",
+     "resposta": "*nous parlons, ils parlent*"
+    },
+    {
+     "numero": 7,
+     "pergunta": "Complete: *Nous (commencer) ___.*",
+     "resposta": "*commençons*"
+    },
+    {
+     "numero": 8,
+     "pergunta": "Pergunte com inversão: *Vous habitez ici.*",
+     "resposta": "*Habitez-vous ici ?*"
+    },
+    {
+     "numero": 9,
+     "pergunta": "Pergunte quanto custa a passagem (*le billet*).",
+     "resposta": "*Combien coûte le billet ?*"
+    },
+    {
+     "numero": 10,
+     "pergunta": "Escreva: 12h30.",
+     "resposta": "*Il est midi et demi.* Com *midi*, é *demi*, sem *e*."
+    },
+    {
+     "numero": 11,
+     "pergunta": "Traduza: \"Na sexta-feira, eu me levanto tarde.\"",
+     "resposta": "*Vendredi, je me lève tard.*"
+    },
+    {
+     "numero": 12,
+     "pergunta": "Corrija: *Tu te appelles Paul ?*",
+     "resposta": "*Tu t'appelles Paul ?*"
+    },
+    {
+     "numero": 13,
+     "pergunta": "Traduza: \"Por que o senhor prefere chá?\"",
+     "resposta": "*Pourquoi est-ce que vous préférez le thé ?*"
+    },
+    {
+     "numero": 14,
+     "pergunta": "Diga 20h45 de dois jeitos.",
+     "resposta": "*vingt heures quarante-cinq* (horário oficial) ou *neuf heures moins le quart* (na conversa)."
+    },
+    {
+     "numero": 15,
+     "pergunta": "Traduza: \"Ela compra frutas no sábado.\"",
+     "resposta": "*Elle achète des fruits samedi.* Se for todo sábado: *le samedi*."
     }
    ]
   },
   {
-   "semana": 4,
+   "dia": 22,
+   "questoes": [
+    {
+     "numero": 1,
+     "pergunta": "Conjugue *aller* em todas as pessoas.",
+     "resposta": "*je vais, tu vas, il va, nous allons, vous allez, ils vont*"
+    },
+    {
+     "numero": 2,
+     "pergunta": "Complete: *Je vais ___ restaurant.*",
+     "resposta": "*au* (*à* + *le*)"
+    },
+    {
+     "numero": 3,
+     "pergunta": "Complete: *Je vais ___ gare.*",
+     "resposta": "*à la*"
+    },
+    {
+     "numero": 4,
+     "pergunta": "Complete: *Je vais ___ hôtel.*",
+     "resposta": "*à l'*"
+    },
+    {
+     "numero": 5,
+     "pergunta": "Complete: *Je vais ___ toilettes.*",
+     "resposta": "*aux*"
+    },
+    {
+     "numero": 6,
+     "pergunta": "Traduza: \"Vou a Paris.\"",
+     "resposta": "*Je vais à Paris.*"
+    },
+    {
+     "numero": 7,
+     "pergunta": "Traduza: \"Vamos para a França.\"",
+     "resposta": "*Nous allons en France.* País feminino usa *en*."
+    },
+    {
+     "numero": 8,
+     "pergunta": "Traduza: \"Eles vão ao Brasil.\"",
+     "resposta": "*Ils vont au Brésil.* País masculino usa *au*."
+    },
+    {
+     "numero": 9,
+     "pergunta": "Pergunte \"Aonde você vai?\" com *tu*.",
+     "resposta": "*Où est-ce que tu vas ?* ou *Tu vas où ?*"
+    },
+    {
+     "numero": 10,
+     "pergunta": "Complete: *Elle ___ au cinéma ce soir.*",
+     "resposta": "*va*"
+    },
+    {
+     "numero": 11,
+     "pergunta": "Corrija: *Je vais à le musée.*",
+     "resposta": "*Je vais au musée.*"
+    },
+    {
+     "numero": 12,
+     "pergunta": "Complete: *On va ___ plage ?*",
+     "resposta": "*à la*"
+    },
+    {
+     "numero": 13,
+     "pergunta": "Traduza: \"Vocês vão ao mercado?\"",
+     "resposta": "*Vous allez au marché ?*"
+    },
+    {
+     "numero": 14,
+     "pergunta": "Complete: *Je viens ___ Brésil.*",
+     "resposta": "*du* (*de* + *le*)"
+    },
+    {
+     "numero": 15,
+     "pergunta": "Traduza: \"Vou para a escola de ônibus.\" (*en bus*)",
+     "resposta": "*Je vais à l'école en bus.*"
+    }
+   ]
+  },
+  {
+   "dia": 23,
+   "questoes": [
+    {
+     "numero": 1,
+     "pergunta": "Conjugue *faire* em todas as pessoas.",
+     "resposta": "*je fais, tu fais, il fait, nous faisons, vous faites, ils font*"
+    },
+    {
+     "numero": 2,
+     "pergunta": "Qual é a forma de *faire* com *vous*?",
+     "resposta": "*vous faites*. Não existe \"vous faisez\"."
+    },
+    {
+     "numero": 3,
+     "pergunta": "Traduza: \"Faço compras no sábado.\"",
+     "resposta": "*Je fais les courses samedi.*"
+    },
+    {
+     "numero": 4,
+     "pergunta": "Traduza: \"Ele cozinha bem.\"",
+     "resposta": "*Il fait bien la cuisine.*"
+    },
+    {
+     "numero": 5,
+     "pergunta": "Traduza: \"O tempo está bom.\"",
+     "resposta": "*Il fait beau.*"
+    },
+    {
+     "numero": 6,
+     "pergunta": "Traduza: \"Está frio.\"",
+     "resposta": "*Il fait froid.*"
+    },
+    {
+     "numero": 7,
+     "pergunta": "Qual é a diferença entre *il fait froid* e *j'ai froid*?",
+     "resposta": "*Il fait froid*: o tempo está frio. *J'ai froid*: eu sinto frio."
+    },
+    {
+     "numero": 8,
+     "pergunta": "Pergunte \"O que o senhor faz?\"",
+     "resposta": "*Qu'est-ce que vous faites ?*"
+    },
+    {
+     "numero": 9,
+     "pergunta": "Traduza: \"Nós praticamos esporte.\"",
+     "resposta": "*Nous faisons du sport.*"
+    },
+    {
+     "numero": 10,
+     "pergunta": "Complete: *Ils ___ un voyage en Italie.*",
+     "resposta": "*font*"
+    },
+    {
+     "numero": 11,
+     "pergunta": "Traduza: \"Está calor hoje.\"",
+     "resposta": "*Il fait chaud aujourd'hui.*"
+    },
+    {
+     "numero": 12,
+     "pergunta": "Complete: *Tu ___ quoi ce soir ?*",
+     "resposta": "*fais*"
+    },
+    {
+     "numero": 13,
+     "pergunta": "Corrija, falando do tempo: *Il est beau aujourd'hui.*",
+     "resposta": "*Il fait beau aujourd'hui.*"
+    },
+    {
+     "numero": 14,
+     "pergunta": "Traduza: \"Ela faz a lição de casa.\"",
+     "resposta": "*Elle fait ses devoirs.*"
+    },
+    {
+     "numero": 15,
+     "pergunta": "Traduza: \"Não faço compras hoje.\"",
+     "resposta": "*Je ne fais pas les courses aujourd'hui.*"
+    }
+   ]
+  },
+  {
+   "dia": 24,
+   "questoes": [
+    {
+     "numero": 1,
+     "pergunta": "Conjugue *vouloir* em todas as pessoas.",
+     "resposta": "*je veux, tu veux, il veut, nous voulons, vous voulez, ils veulent*"
+    },
+    {
+     "numero": 2,
+     "pergunta": "Conjugue *pouvoir* em todas as pessoas.",
+     "resposta": "*je peux, tu peux, il peut, nous pouvons, vous pouvez, ils peuvent*"
+    },
+    {
+     "numero": 3,
+     "pergunta": "Traduza: \"Quero um café.\"",
+     "resposta": "*Je veux un café.* Mais educado: *Je voudrais un café.*"
+    },
+    {
+     "numero": 4,
+     "pergunta": "Pergunte: \"Posso pagar com cartão?\"",
+     "resposta": "*Je peux payer par carte ?*"
+    },
+    {
+     "numero": 5,
+     "pergunta": "Pergunte: \"O senhor pode me ajudar?\"",
+     "resposta": "*Vous pouvez m'aider ?* ou *Pouvez-vous m'aider ?*"
+    },
+    {
+     "numero": 6,
+     "pergunta": "Traduza: \"Vocês querem comer?\"",
+     "resposta": "*Vous voulez manger ?*"
+    },
+    {
+     "numero": 7,
+     "pergunta": "Complete com *vouloir*: *Ils ___ partir.*",
+     "resposta": "*veulent*"
+    },
+    {
+     "numero": 8,
+     "pergunta": "Complete com *pouvoir*: *Nous ___ venir demain.*",
+     "resposta": "*pouvons*"
+    },
+    {
+     "numero": 9,
+     "pergunta": "Depois de *vouloir* e *pouvoir*, em que forma fica o outro verbo?",
+     "resposta": "No infinitivo: *Je peux venir.*"
+    },
+    {
+     "numero": 10,
+     "pergunta": "Peça: \"Pode repetir, por favor?\"",
+     "resposta": "*Vous pouvez répéter, s'il vous plaît ?*"
+    },
+    {
+     "numero": 11,
+     "pergunta": "Traduza: \"Não posso vir hoje.\"",
+     "resposta": "*Je ne peux pas venir aujourd'hui.*"
+    },
+    {
+     "numero": 12,
+     "pergunta": "Peça: \"Eu queria um quarto para duas pessoas.\"",
+     "resposta": "*Je voudrais une chambre pour deux personnes.*"
+    },
+    {
+     "numero": 13,
+     "pergunta": "Peça: \"Pode falar mais devagar?\"",
+     "resposta": "*Vous pouvez parler plus lentement ?*"
+    },
+    {
+     "numero": 14,
+     "pergunta": "Corrija: *Je peux parle français.*",
+     "resposta": "*Je peux parler français.*"
+    },
+    {
+     "numero": 15,
+     "pergunta": "Traduza: \"Ela quer ir a Paris.\"",
+     "resposta": "*Elle veut aller à Paris.*"
+    }
+   ]
+  },
+  {
+   "dia": 25,
+   "questoes": [
+    {
+     "numero": 1,
+     "pergunta": "Passe para o futuro próximo: *Je mange.*",
+     "resposta": "*Je vais manger.*"
+    },
+    {
+     "numero": 2,
+     "pergunta": "Passe para o futuro próximo: *Nous visitons Paris.*",
+     "resposta": "*Nous allons visiter Paris.*"
+    },
+    {
+     "numero": 3,
+     "pergunta": "Passe para o futuro próximo: *Ils partent demain.*",
+     "resposta": "*Ils vont partir demain.*"
+    },
+    {
+     "numero": 4,
+     "pergunta": "Passe para a negativa: *Je vais travailler.*",
+     "resposta": "*Je ne vais pas travailler.*"
+    },
+    {
+     "numero": 5,
+     "pergunta": "Traduza: \"Vou estudar francês amanhã.\"",
+     "resposta": "*Je vais étudier le français demain.*"
+    },
+    {
+     "numero": 6,
+     "pergunta": "Traduza: \"Vai chover.\"",
+     "resposta": "*Il va pleuvoir.*"
+    },
+    {
+     "numero": 7,
+     "pergunta": "Traduza: \"Vocês vão gostar.\"",
+     "resposta": "*Vous allez aimer.*"
+    },
+    {
+     "numero": 8,
+     "pergunta": "Traduza com *on*: \"A gente vai jantar no restaurante.\"",
+     "resposta": "*On va dîner au restaurant.*"
+    },
+    {
+     "numero": 9,
+     "pergunta": "Pergunte \"O que você vai fazer no sábado?\" com *tu*.",
+     "resposta": "*Qu'est-ce que tu vas faire samedi ?*"
+    },
+    {
+     "numero": 10,
+     "pergunta": "Corrija: *Je vais mange.*",
+     "resposta": "*Je vais manger.*"
+    },
+    {
+     "numero": 11,
+     "pergunta": "Traduza: \"Ela vai comprar pão.\"",
+     "resposta": "*Elle va acheter du pain.*"
+    },
+    {
+     "numero": 12,
+     "pergunta": "Traduza: \"Não vamos comer agora.\"",
+     "resposta": "*Nous n'allons pas manger maintenant.*"
+    },
+    {
+     "numero": 13,
+     "pergunta": "Conte dois planos para amanhã.",
+     "resposta": "Modelo: *Demain, je vais me lever tôt et je vais faire les courses.*"
+    },
+    {
+     "numero": 14,
+     "pergunta": "Qual é a diferença entre *Je vais à Paris* e *Je vais visiter Paris*?",
+     "resposta": "A primeira é movimento (\"vou a Paris\"); a segunda é futuro próximo (\"vou visitar Paris\")."
+    },
+    {
+     "numero": 15,
+     "pergunta": "Traduza: \"O trem vai partir às 10h.\"",
+     "resposta": "*Le train va partir à dix heures.*"
+    }
+   ]
+  },
+  {
+   "dia": 26,
+   "questoes": [
+    {
+     "numero": 1,
+     "pergunta": "Traduza: \"Tenho uma reserva.\"",
+     "resposta": "*J'ai une réservation.*"
+    },
+    {
+     "numero": 2,
+     "pergunta": "Peça um quarto para duas noites.",
+     "resposta": "*Une chambre pour deux nuits, s'il vous plaît.*"
+    },
+    {
+     "numero": 3,
+     "pergunta": "Pergunte: \"O café da manhã está incluído?\"",
+     "resposta": "*Le petit-déjeuner est compris ?*"
+    },
+    {
+     "numero": 4,
+     "pergunta": "Pergunte: \"Onde fica a estação de metrô?\"",
+     "resposta": "*Où est la station de métro ?*"
+    },
+    {
+     "numero": 5,
+     "pergunta": "Traduza: *à gauche, à droite, tout droit*.",
+     "resposta": "à esquerda, à direita, em frente"
+    },
+    {
+     "numero": 6,
+     "pergunta": "Traduza: \"É longe?\" e \"É perto.\"",
+     "resposta": "*C'est loin ? — C'est près.*"
+    },
+    {
+     "numero": 7,
+     "pergunta": "Peça: \"Uma passagem para Lyon, por favor.\"",
+     "resposta": "*Un billet pour Lyon, s'il vous plaît.*"
+    },
+    {
+     "numero": 8,
+     "pergunta": "Qual é a diferença entre *un aller simple* e *un aller-retour*?",
+     "resposta": "Só ida; ida e volta."
+    },
+    {
+     "numero": 9,
+     "pergunta": "Pergunte: \"A que horas sai o trem?\"",
+     "resposta": "*À quelle heure part le train ?*"
+    },
+    {
+     "numero": 10,
+     "pergunta": "Traduza: \"Vire à esquerda e siga em frente.\"",
+     "resposta": "*Tournez à gauche et allez tout droit.*"
+    },
+    {
+     "numero": 11,
+     "pergunta": "Pergunte: \"Qual ônibus vai para o centro?\"",
+     "resposta": "*Quel bus va au centre-ville ?*"
+    },
+    {
+     "numero": 12,
+     "pergunta": "Peça: \"A chave do quarto 12, por favor.\"",
+     "resposta": "*La clé de la chambre douze, s'il vous plaît.*"
+    },
+    {
+     "numero": 13,
+     "pergunta": "Pergunte: \"Tem wi-fi?\"",
+     "resposta": "*Il y a le wifi ?*"
+    },
+    {
+     "numero": 14,
+     "pergunta": "Traduza: \"O hotel fica perto da estação.\"",
+     "resposta": "*L'hôtel est près de la gare.*"
+    },
+    {
+     "numero": 15,
+     "pergunta": "Traduza: \"Estou perdido.\"",
+     "resposta": "*Je suis perdu.* Mulher: *Je suis perdue.*"
+    }
+   ]
+  },
+  {
+   "dia": 27,
+   "questoes": [
+    {
+     "numero": 1,
+     "pergunta": "Peça uma mesa para dois.",
+     "resposta": "*Une table pour deux, s'il vous plaît.*"
+    },
+    {
+     "numero": 2,
+     "pergunta": "Peça o cardápio.",
+     "resposta": "*La carte, s'il vous plaît.*"
+    },
+    {
+     "numero": 3,
+     "pergunta": "Peça a conta.",
+     "resposta": "*L'addition, s'il vous plaît.*"
+    },
+    {
+     "numero": 4,
+     "pergunta": "Traduza: \"Sou alérgico a amendoim.\"",
+     "resposta": "*Je suis allergique aux cacahuètes.*"
+    },
+    {
+     "numero": 5,
+     "pergunta": "Traduza: \"Sou vegetariano.\" (homem e mulher)",
+     "resposta": "*Je suis végétarien.* / *Je suis végétarienne.*"
+    },
+    {
+     "numero": 6,
+     "pergunta": "Na farmácia: \"Estou com dor de cabeça.\"",
+     "resposta": "*J'ai mal à la tête.*"
+    },
+    {
+     "numero": 7,
+     "pergunta": "Na farmácia: \"Estou com dor de barriga.\"",
+     "resposta": "*J'ai mal au ventre.*"
+    },
+    {
+     "numero": 8,
+     "pergunta": "Pergunte: \"O senhor tem alguma coisa para tosse?\"",
+     "resposta": "*Vous avez quelque chose contre la toux ?*"
+    },
+    {
+     "numero": 9,
+     "pergunta": "Peça socorro numa emergência.",
+     "resposta": "*Au secours !* ou *À l'aide !*"
+    },
+    {
+     "numero": 10,
+     "pergunta": "Traduza: \"Chame uma ambulância!\"",
+     "resposta": "*Appelez une ambulance !*"
+    },
+    {
+     "numero": 11,
+     "pergunta": "Qual é o número de emergência na Europa? Diga em francês.",
+     "resposta": "112: *cent douze*."
+    },
+    {
+     "numero": 12,
+     "pergunta": "Traduza: \"Perdi meu passaporte.\"",
+     "resposta": "*J'ai perdu mon passeport.* É passado: guarde a frase pronta."
+    },
+    {
+     "numero": 13,
+     "pergunta": "Pergunte: \"Onde fica o hospital?\"",
+     "resposta": "*Où est l'hôpital ?*"
+    },
+    {
+     "numero": 14,
+     "pergunta": "Diga ao garçom: \"Estava delicioso!\"",
+     "resposta": "*C'était délicieux !*"
+    },
+    {
+     "numero": 15,
+     "pergunta": "Pergunte ao garçom: \"O que o senhor recomenda?\"",
+     "resposta": "*Qu'est-ce que vous recommandez ?*"
+    }
+   ]
+  },
+  {
+   "dia": 28,
    "questoes": [
     {
      "numero": 1,
@@ -2388,6 +4458,56 @@
      "numero": 5,
      "pergunta": "Traduza: \"Não vamos comer agora.\"",
      "resposta": "*Nous n'allons pas manger maintenant.* ou *On ne va pas manger maintenant.*"
+    },
+    {
+     "numero": 6,
+     "pergunta": "Corrija: *Je vais à le cinéma.*",
+     "resposta": "*Je vais au cinéma.*"
+    },
+    {
+     "numero": 7,
+     "pergunta": "Traduza: \"Está frio, mas vou sair.\"",
+     "resposta": "*Il fait froid, mais je vais sortir.*"
+    },
+    {
+     "numero": 8,
+     "pergunta": "Traduza: \"Vocês podem me ajudar?\"",
+     "resposta": "*Vous pouvez m'aider ?*"
+    },
+    {
+     "numero": 9,
+     "pergunta": "Pergunte o preço de uma passagem para Paris.",
+     "resposta": "*Combien coûte un billet pour Paris ?*"
+    },
+    {
+     "numero": 10,
+     "pergunta": "Traduza: \"Amanhã vamos visitar o museu.\"",
+     "resposta": "*Demain, nous allons visiter le musée.*"
+    },
+    {
+     "numero": 11,
+     "pergunta": "Peça a conta educadamente.",
+     "resposta": "*L'addition, s'il vous plaît.*"
+    },
+    {
+     "numero": 12,
+     "pergunta": "Traduza: \"Estou com dor de cabeça e com frio.\"",
+     "resposta": "*J'ai mal à la tête et j'ai froid.*"
+    },
+    {
+     "numero": 13,
+     "pergunta": "Conjugue *faire* com *nous* e *vous*.",
+     "resposta": "*nous faisons, vous faites*"
+    },
+    {
+     "numero": 14,
+     "pergunta": "Traduza: \"Onde fica o hotel? — À direita.\"",
+     "resposta": "*Où est l'hôtel ? — À droite.*"
+    },
+    {
+     "numero": 15,
+     "pergunta": "Prova final: apresente-se e conte um plano para amanhã.",
+     "resposta": "Modelo: *Je m'appelle Ana, j'ai trente ans et je viens du Brésil. Demain, je vais visiter Lyon.*"
     }
    ]
   }
