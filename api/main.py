@@ -16,12 +16,13 @@ from pathlib import Path
 
 import psycopg
 from fastapi import APIRouter, Depends, FastAPI, HTTPException, Query, Request, Response
+from fastapi import Path as FastApiPath  # "Path" já é o caminho de arquivo (pathlib)
 from fastapi.middleware.trustedhost import TrustedHostMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from api import frances, hsk, russo
+from api import curso, frances, hsk, russo
 from api.cedict import pinyin_de_busca
 from api.openrussian import de_busca as busca_russo
 from api.db import conectar, criar_tabelas
@@ -112,11 +113,18 @@ class PalavraBackup(Entrada):
     criada_em: date
 
 
+class CursoDiaBackup(Entrada):
+    idioma_id: str | int
+    dia: int = Field(ge=1, le=28)
+    concluido_em: date
+
+
 class Backup(Entrada):
     idiomas: list[IdiomaBackup]
     atividades: list[AtividadeBackup] = Field(min_length=1)
     registros: list[RegistroBackup]
     palavras: list[PalavraBackup] = []  # backups das fases 1 a 3 não têm palavras
+    curso: list[CursoDiaBackup] = []  # backups antes do Curso A1 não têm
 
 
 # ---------- Ajudantes ----------
@@ -336,6 +344,40 @@ def buscar_dicionario_russo(q: str = Query(min_length=1, max_length=40), limite:
     return db.execute(sql, {"trecho": f"%{termo}%", "comeco": termo + "%", "limite": limite}).fetchall()
 
 
+@rotas.get("/curso/{lingua}")
+def ver_curso(lingua: curso.Lingua):
+    """Curso A1 (roteiro, diálogos, vocabulário por tema, falsos amigos, exercícios e, no francês, pronúncia).
+
+    Vem do dados/<lingua>/curso-a1.json, gerado pelo `python -m api.curso` a partir de docs/planos/.
+    """
+    return curso.ler(lingua)
+
+
+@rotas.get("/curso-progresso")
+def listar_dias_concluidos(idioma_id: int, db: psycopg.Connection = Depends(obter_db)):
+    """Os dias do roteiro que você já marcou como concluídos nesse idioma."""
+    return db.execute(
+        "SELECT dia, concluido_em FROM curso_dia WHERE idioma_id = %s ORDER BY dia", (idioma_id,)
+    ).fetchall()
+
+
+@rotas.put("/curso-progresso/{idioma_id}/{dia}", status_code=204)
+def concluir_dia(idioma_id: int, dia: int = FastApiPath(ge=1, le=28), db: psycopg.Connection = Depends(obter_db)):
+    """Marca o dia como concluído. PUT é idempotente: marcar de novo não muda nada (nem a data)."""
+    buscar_idioma(db, idioma_id)
+    db.execute(
+        "INSERT INTO curso_dia (idioma_id, dia, concluido_em) VALUES (%s, %s, %s) ON CONFLICT DO NOTHING",
+        (idioma_id, dia, date.today()),
+    )
+    return Response(status_code=204)
+
+
+@rotas.delete("/curso-progresso/{idioma_id}/{dia}", status_code=204)
+def desmarcar_dia(idioma_id: int, dia: int = FastApiPath(ge=1, le=28), db: psycopg.Connection = Depends(obter_db)):
+    db.execute("DELETE FROM curso_dia WHERE idioma_id = %s AND dia = %s", (idioma_id, dia))
+    return Response(status_code=204)
+
+
 @rotas.get("/palavras")
 def listar_palavras(idioma_id: int | None = None, busca: str | None = None,
                     db: psycopg.Connection = Depends(obter_db)):
@@ -411,11 +453,12 @@ def ver_metas(db: psycopg.Connection = Depends(obter_db)):
 @rotas.get("/exportar")
 def exportar(db: psycopg.Connection = Depends(obter_db)):
     return {
-        "versao": 3,
+        "versao": 4,
         "idiomas": listar_idiomas(db),
         "atividades": listar_atividades(db),
         "registros": listar_registros(None, None, db),
         "palavras": listar_palavras(None, None, db),
+        "curso": db.execute("SELECT idioma_id, dia, concluido_em FROM curso_dia ORDER BY idioma_id, dia").fetchall(),
     }
 
 
@@ -427,6 +470,7 @@ def importar(backup: Backup, db: psycopg.Connection = Depends(obter_db)):
         with db.transaction():  # tudo ou nada: se algo falhar, nada é apagado
             db.execute("DELETE FROM registro")
             db.execute("DELETE FROM palavra")
+            db.execute("DELETE FROM curso_dia")  # antes do idioma: a chave estrangeira aponta para ele
             db.execute("DELETE FROM idioma")
             db.execute("DELETE FROM atividade")
             novo_idioma = {}
@@ -462,6 +506,15 @@ def importar(backup: Backup, db: psycopg.Connection = Depends(obter_db)):
                     "INSERT INTO palavra (idioma_id, termo, traducao, nota, criada_em) VALUES (%s, %s, %s, %s, %s)"
                     " ON CONFLICT DO NOTHING",
                     (idioma_id, p.termo, p.traducao, p.nota, p.criada_em),
+                )
+            for d in backup.curso:
+                idioma_id = novo_idioma.get(str(d.idioma_id))
+                if idioma_id is None:
+                    ignorados += 1
+                    continue
+                db.execute(
+                    "INSERT INTO curso_dia (idioma_id, dia, concluido_em) VALUES (%s, %s, %s) ON CONFLICT DO NOTHING",
+                    (idioma_id, d.dia, d.concluido_em),
                 )
     except psycopg.IntegrityError as erro:
         raise HTTPException(400, f"Backup com dados repetidos ou inválidos ({erro.diag.message_primary}).")

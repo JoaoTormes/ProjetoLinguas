@@ -26,7 +26,7 @@ def cliente(tmp_path):
     (tmp_path / "index.html").write_text("<!DOCTYPE html><title>LINGUAS</title>", encoding="utf-8")
     try:
         with psycopg.connect(URL_TESTE, autocommit=True, connect_timeout=3) as conn:
-            conn.execute("DROP TABLE IF EXISTS registro, palavra, idioma, atividade, hsk, lista_frances, lista_russo, dicionario_zh, dicionario_ru CASCADE")
+            conn.execute("DROP TABLE IF EXISTS registro, palavra, curso_dia, idioma, atividade, hsk, lista_frances, lista_russo, dicionario_zh, dicionario_ru CASCADE")
     except psycopg.OperationalError:
         if os.environ.get("CI"):  # o GitHub Actions define CI=true: lá, banco fora do ar é erro
             pytest.fail("Postgres de teste fora do ar no CI.")
@@ -489,3 +489,44 @@ def test_carregar_russo_de_novo_nao_duplica(cliente):
     with conectar(URL_TESTE) as conn:
         russo.carregar(conn)
     assert len(cliente.get("/api/russo").json()) == 1000
+
+
+# ---------- Curso A1 ----------
+
+def test_curso_devolve_o_plano_da_lingua(cliente):
+    frances = cliente.get("/api/curso/frances").json()
+    assert frances["lingua"] == "frances" and len(frances["dialogos"]) == 4
+    assert frances["pronuncia"]["secoes"]
+    assert cliente.get("/api/curso/russo").json()["pronuncia"] is None
+    assert cliente.get("/api/curso/alemao").status_code == 422  # só existem os dois cursos
+
+
+def test_marcar_e_desmarcar_dia_do_curso(cliente):
+    idioma = criar_ingles(cliente)
+    url = f"/api/curso-progresso/{idioma['id']}"
+    assert cliente.put(f"{url}/3").status_code == 204
+    assert cliente.put(f"{url}/3").status_code == 204  # de novo: idempotente, não duplica
+    assert cliente.put(f"{url}/1").status_code == 204
+    dias = cliente.get(f"/api/curso-progresso?idioma_id={idioma['id']}").json()
+    assert dias == [{"dia": 1, "concluido_em": HOJE}, {"dia": 3, "concluido_em": HOJE}]
+
+    assert cliente.delete(f"{url}/3").status_code == 204
+    assert [d["dia"] for d in cliente.get(f"/api/curso-progresso?idioma_id={idioma['id']}").json()] == [1]
+
+
+def test_dia_do_curso_invalido(cliente):
+    idioma = criar_ingles(cliente)
+    assert cliente.put(f"/api/curso-progresso/{idioma['id']}/29").status_code == 422
+    assert cliente.put(f"/api/curso-progresso/{idioma['id']}/0").status_code == 422
+    assert cliente.put("/api/curso-progresso/999/1").status_code == 404  # idioma que não existe
+
+
+def test_backup_leva_o_progresso_do_curso(cliente):
+    idioma = criar_ingles(cliente)
+    cliente.put(f"/api/curso-progresso/{idioma['id']}/5")
+    exportado = cliente.get("/api/exportar").json()
+    assert exportado["curso"] == [{"idioma_id": idioma["id"], "dia": 5, "concluido_em": HOJE}]
+
+    cliente.post("/api/importar", json=exportado)  # apaga tudo e recria (o idioma ganha id novo)
+    novo_id = cliente.get("/api/idiomas").json()[0]["id"]
+    assert [d["dia"] for d in cliente.get(f"/api/curso-progresso?idioma_id={novo_id}").json()] == [5]

@@ -67,6 +67,35 @@ export type VerbeteRu = {
   posicao: number | null
 }
 
+// ---------- Curso A1 (api/curso.py). Os textos vêm com *itálico* e **negrito** do Markdown. ----------
+export type LinguaCurso = 'frances' | 'russo'
+export type Fala = { quem: string; voce: boolean; texto: string; som: string; traducao: string }
+export type Dialogo = { numero: number; titulo: string; semana: number; falas: Fala[]; nota: string }
+export type PalavraCurso = { termo: string; exibir: string; traducao: string; nota: string }
+export type Bloco =
+  { tipo: 'texto'; texto: string } | { tipo: 'lista'; itens: string[] } | { tipo: 'tabela'; colunas: string[]; linhas: string[][] }
+export type Curso = {
+  lingua: LinguaCurso
+  titulo: string
+  roteiro: {
+    intro: string
+    semanas: { numero: number; titulo: string; dias: { dia: number; conteudo: string; pratica: string }[] }[]
+    curto_intro: string
+    curto: { dia: number; foco: string }[]
+  }
+  dialogos: Dialogo[]
+  socorro: { frases: { texto: string; som: string; traducao: string }[]; nota: string }
+  vocabulario: { tema: string; nota: string; palavras: PalavraCurso[] }[]
+  falsos_amigos: { itens: { termo: string; parece: string; significa: string; certa: string }[]; nota: string }
+  exercicios: { semana: number; questoes: { numero: number; pergunta: string; resposta: string }[] }[]
+  pronuncia: {
+    titulo: string
+    intro: Bloco[]
+    secoes: { titulo: string; blocos: Bloco[]; subsecoes: { titulo: string; blocos: Bloco[] }[] }[]
+  } | null
+}
+export type DiaConcluido = { dia: number; concluido_em: string }
+
 export type Palavra = {
   id: number
   idioma_id: number
@@ -121,6 +150,10 @@ export const api = {
   hsk: (nivel: number) => pedir<PalavraHsk[]>(`/hsk?nivel=${nivel}`),
   russo: () => pedir<PalavraRusso[]>('/russo'),
   frances: (nivel: string) => pedir<PalavraFrances[]>(`/frances?nivel=${nivel}`),
+  curso: (lingua: LinguaCurso) => pedir<Curso>(`/curso/${lingua}`),
+  diasConcluidos: (idiomaId: number) => pedir<DiaConcluido[]>(`/curso-progresso?idioma_id=${idiomaId}`),
+  concluirDia: (idiomaId: number, dia: number) => pedir<void>(`/curso-progresso/${idiomaId}/${dia}`, enviar('PUT')),
+  desmarcarDia: (idiomaId: number, dia: number) => pedir<void>(`/curso-progresso/${idiomaId}/${dia}`, enviar('DELETE')),
   criarPalavra: (nova: { idioma_id: number; termo: string; traducao: string; nota: string }) =>
     pedir<Palavra>('/palavras', enviar('POST', nova)),
   alterarPalavra: (id: number, mudancas: { termo?: string; traducao?: string; nota?: string }) =>

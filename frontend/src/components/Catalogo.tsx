@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { api, type Idioma, type Palavra } from '../api'
+import { api, type Curso, type Idioma, type Palavra } from '../api'
 import { chave } from '../catalogos'
 import { classeCampo } from '../estilos'
 import BotaoAudio from './BotaoAudio'
@@ -77,6 +77,28 @@ export function CatalogoRusso(props: PropsComuns) {
   )
 }
 
+// Vocabulário por tema do Curso A1: os dados já vieram com o curso (não busca nada).
+export function CatalogoCurso({ curso, ...props }: PropsComuns & { curso: Curso }) {
+  const russo = curso.lingua === 'russo'
+  const itens = curso.vocabulario.flatMap((t) =>
+    t.palavras.map((p) => ({ termo: p.termo, exibir: p.exibir || undefined, apoio: t.tema, traducao: p.traducao, nota: p.nota })),
+  )
+  return (
+    <Catalogo
+      {...props}
+      nome="curso A1"
+      lingua={russo ? 'ru' : 'fr-FR'}
+      itens={itens}
+      erro={null}
+      grupos={curso.vocabulario.map((t) => t.tema)}
+      placeholder={russo ? 'Buscar em russo ou português' : 'Buscar em francês ou português'}
+      fonte={`Vocabulário do plano de estudo (docs/planos/plano-${curso.lingua}-a1.md). ${
+        russo ? 'A nota guarda a palavra com o acento tônico.' : 'A nota guarda o gênero, quando o artigo não mostra.'
+      }`}
+    />
+  )
+}
+
 // ---------- A tela comum ----------
 
 type Props = PropsComuns & {
@@ -86,10 +108,12 @@ type Props = PropsComuns & {
   erro: Error | null
   placeholder: string
   fonte: string
+  grupos?: string[] // temas para filtrar (o "apoio" de cada item); sem grupos, não há filtro
 }
 
-function Catalogo({ idioma, minhas, nome, lingua, itens, erro, placeholder, fonte }: Props) {
+function Catalogo({ idioma, minhas, nome, lingua, itens, erro, placeholder, fonte, grupos }: Props) {
   const [soFaltam, setSoFaltam] = useState(false)
+  const [grupo, setGrupo] = useState<string | null>(null)
   const [busca, setBusca] = useState('')
 
   if (erro) return <Erro erro={erro} />
@@ -100,7 +124,10 @@ function Catalogo({ idioma, minhas, nome, lingua, itens, erro, placeholder, font
   const total = itens.length
   const procura = busca.trim().toLowerCase()
   const lista = itens.filter(
-    (p) => (!soFaltam || !tenho.has(chave(p.termo))) && (!procura || `${p.termo} ${p.apoio} ${p.traducao}`.toLowerCase().includes(procura)),
+    (p) =>
+      (!soFaltam || !tenho.has(chave(p.termo))) &&
+      (!grupo || p.apoio === grupo) &&
+      (!procura || `${p.termo} ${p.apoio} ${p.traducao}`.toLowerCase().includes(procura)),
   )
 
   const pilula = (ativo: boolean) =>
@@ -138,6 +165,22 @@ function Catalogo({ idioma, minhas, nome, lingua, itens, erro, placeholder, font
           className={`${classeCampo} rounded-full sm:max-w-xs! sm:flex-1`}
         />
       </div>
+
+      {grupos && (
+        <div role="group" aria-label="Tema" className="flex flex-wrap gap-1.5">
+          {[null, ...grupos].map((g) => (
+            <button
+              key={g ?? 'todos'}
+              type="button"
+              aria-pressed={grupo === g}
+              onClick={() => setGrupo(g)}
+              className={`${pilula(grupo === g)} min-h-8! px-3! text-xs! whitespace-nowrap`}
+            >
+              {g ?? 'Todos os temas'}
+            </button>
+          ))}
+        </div>
+      )}
 
       <ul className="m-0 grid list-none grid-cols-[minmax(0,1fr)] gap-2.5 p-0 sm:grid-cols-[repeat(2,minmax(0,1fr))]">
         {lista.map((p) => (

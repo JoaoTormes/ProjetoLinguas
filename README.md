@@ -17,7 +17,7 @@ Site local para acompanhar meu estudo de idiomas: checklist diário e contador d
 - [x] 5. Automação: GitHub Actions e backup do banco
 - [x] 6. Site novo em React + TypeScript (Vite, Tailwind, TanStack Query, React Router)
 - [x] 7. Visual de "passaporte": carimbos em SVG com símbolo por idioma (ex.: 中), gráficos revisados e ajustes para celular
-- [ ] 8. Estudo: catálogos HSK 1 (mandarim) e A1 (francês), áudio com a voz do navegador e abas de pinyin e radicais (feitos); dicionário CC-CEDICT com sugestões ao digitar (feito); russo: alfabeto cirílico, dicionário OpenRussian e catálogo das 1000 palavras mais usadas (feitos); depois ordem dos traços e revisão espaçada
+- [ ] 8. Estudo: catálogos HSK 1 (mandarim) e A1 (francês), áudio com a voz do navegador e abas de pinyin e radicais (feitos); dicionário CC-CEDICT com sugestões ao digitar (feito); russo: alfabeto cirílico, dicionário OpenRussian e catálogo das 1000 palavras mais usadas (feitos); Curso A1 de francês e russo: roteiro de 28 dias, diálogos com áudio, vocabulário por tema, falsos amigos, exercícios e guia de pronúncia do francês (feito); depois ordem dos traços e revisão espaçada
 
 O escopo completo está em [docs/escopo.md](docs/escopo.md).
 
@@ -74,6 +74,23 @@ python -m api.openrussian
 Os arquivos vão para `dados/openrussian/` (ignorado pelo Git). O mesmo comando gera o catálogo
 `dados/russo/top1000.json` (as 1000 palavras mais usadas), que **vai** para o Git e é carregado quando a API sobe:
 o catálogo funciona mesmo sem rodar a carga do dicionário. Detalhes e créditos em `dados/russo/FONTE.md`.
+
+## Curso A1 (francês e russo)
+
+A aba **Curso A1** do Vocabulário vem de planos de estudo escritos em Markdown, em `docs/planos/`
+(os mesmos usados como contexto no Claude Projects, junto com os `instrucoes-*.md`).
+Um ETL transforma cada plano num JSON que vai para o Git:
+
+```powershell
+python -m api.curso
+```
+
+- `docs/planos/plano-frances-a1.md` e `pronuncia-francesa.md` → `dados/frances/curso-a1.json`
+- `docs/planos/plano-russo-a1.md` → `dados/russo/curso-a1.json`
+
+A API só lê o JSON (`GET /api/curso/frances`); no banco fica apenas o seu progresso no roteiro
+(tabela `curso_dia`, que também vai no backup). Editou um plano? Rode o comando de novo: o teste
+`test_json_do_git_esta_atualizado` falha se o JSON ficar desatualizado.
 
 ## Desenvolvimento sem Docker na API
 
@@ -147,6 +164,7 @@ Dockerfile          a imagem: estágio Node (compila o React) + estágio Python 
 .env.example        modelo de senhas
 db/init.sql         cria o banco de testes na 1ª subida
 docs/               escopo do projeto
+  planos/           planos de estudo do Curso A1 (Markdown, também usados no Claude Projects)
 api/                a API
   main.py           rotas da API e servidor do site
   db.py             conexão com o PostgreSQL
@@ -158,10 +176,11 @@ api/                a API
   cedict.py         ETL do dicionário CC-CEDICT (python -m api.cedict baixa e carrega)
   openrussian.py    ETL do dicionário russo com frequência (python -m api.openrussian)
   russo.py          carga do catálogo Top 1000 do russo (python -m api.russo mostra a lista)
+  curso.py          ETL do Curso A1: docs/planos/*.md -> dados/*/curso-a1.json (python -m api.curso)
   tests/            testes do pytest
 dados/hsk/          lista do HSK (arquivo bruto + FONTE.md com origem e licenças)
-dados/frances/      lista A1 de francês (escrita para o projeto, não oficial)
-dados/russo/        top 1000 do russo (gerado pelo api/openrussian.py + FONTE.md com créditos)
+dados/frances/      lista A1 de francês (escrita para o projeto, não oficial) e curso-a1.json
+dados/russo/        top 1000 do russo (gerado pelo api/openrussian.py + FONTE.md com créditos) e curso-a1.json
 frontend/           o site em React + TypeScript (Vite)
   vite.config.ts    plugins e proxy /api → porta 8000
   src/main.tsx      ponto de entrada: rotas e cache das consultas

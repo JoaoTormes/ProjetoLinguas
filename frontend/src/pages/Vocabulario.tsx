@@ -5,13 +5,14 @@ import { CatalogoFrances, CatalogoHsk, CatalogoRusso } from '../components/Catal
 import LinhaPalavra from '../components/LinhaPalavra'
 import { Pinyin, Radicais } from '../components/Sons'
 import Cirilico from '../components/Cirilico'
+import Curso, { Pronuncia } from '../components/curso/Curso'
 import SugestoesDicionario, { type LinguaDicionario, type Preenchimento } from '../components/SugestoesDicionario'
 import { ehChines, ehFrances, ehRusso, linguaDoIdioma } from '../catalogos'
 import Revisao from '../components/Revisao'
 import { BarraProgresso, Botao, Carregando, Erro, MensagemErro, SeletorIdioma } from '../components/ui'
 import { classeCampo } from '../estilos'
 
-type Aba = 'minhas' | 'catalogo' | 'pinyin' | 'radicais' | 'alfabeto'
+type Aba = 'minhas' | 'catalogo' | 'curso' | 'pronuncia' | 'pinyin' | 'radicais' | 'alfabeto'
 
 const dataCurta = (iso: string) => iso.slice(8) + '/' + iso.slice(5, 7)
 
@@ -58,13 +59,18 @@ export default function Vocabulario() {
   // Cada idioma com catálogo ganha a aba; os outros só têm "Minhas palavras".
   const chines = ehChines(idioma)
   const russo = ehRusso(idioma)
+  const frances = ehFrances(idioma)
+  // Idiomas com o Curso A1 (plano de 28 dias, diálogos, exercícios): docs/planos/.
+  const linguaCurso = frances ? 'frances' : russo ? 'russo' : null
   // Idiomas com dicionário local (sugestões ao digitar no campo Palavra).
   const dicionario: LinguaDicionario | null = chines ? 'zh' : russo ? 'ru' : null
-  const catalogo = chines ? 'HSK 1' : ehFrances(idioma) ? 'Francês A1' : russo ? 'Top 1000' : null
+  const catalogo = chines ? 'HSK 1' : frances ? 'Francês A1' : russo ? 'Top 1000' : null
   // As abas que este idioma tem; Pinyin e Radicais só existem no chinês.
   const abas: { id: Aba; rotulo: string; curto?: string }[] = [
     { id: 'minhas', rotulo: 'Minhas palavras', curto: 'Minhas' },
     ...(catalogo ? [{ id: 'catalogo' as const, rotulo: `Catálogo ${catalogo}`, curto: catalogo }] : []),
+    ...(linguaCurso ? [{ id: 'curso' as const, rotulo: 'Curso A1', curto: 'Curso' }] : []),
+    ...(frances ? [{ id: 'pronuncia' as const, rotulo: 'Pronúncia', curto: 'Sons' }] : []),
     ...(chines
       ? [
           { id: 'pinyin' as const, rotulo: 'Pinyin' },
@@ -119,7 +125,7 @@ export default function Vocabulario() {
           className="flex min-w-0 flex-[999_1_560px] flex-col gap-3.5 rounded-2xl border border-borda bg-white p-6"
         >
           {abas.length > 1 && (
-            <div role="tablist" aria-label="O que mostrar" className="-mx-1 flex gap-4 overflow-x-auto border-b border-areia px-1 sm:gap-6">
+            <div role="tablist" aria-label="O que mostrar" className="-mx-1 flex gap-4 overflow-x-auto overflow-y-hidden border-b border-areia px-1 sm:gap-6">
               {abas.map((a) => (
                 <button
                   key={a.id}
@@ -150,6 +156,10 @@ export default function Vocabulario() {
             ) : (
               <CatalogoFrances idioma={idioma} minhas={doIdioma} />
             )
+          ) : abaAtual === 'curso' && linguaCurso ? (
+            <Curso key={idioma.id} idioma={idioma} lingua={linguaCurso} minhas={doIdioma} />
+          ) : abaAtual === 'pronuncia' ? (
+            <Pronuncia />
           ) : abaAtual === 'pinyin' ? (
             <Pinyin />
           ) : abaAtual === 'radicais' ? (

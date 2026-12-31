@@ -34,3 +34,28 @@ export function falar(voz: SpeechSynthesisVoice, texto: string, aoMudar?: (falan
   fala.onend = fala.onerror = () => aoMudar?.(false)
   speechSynthesis.speak(fala)
 }
+
+// Fala vários textos em fila (um diálogo inteiro). aoMudar(i) quando começa o texto i e aoMudar(null) no fim.
+// tons: altura da voz de cada texto (1 = normal), para as duas pessoas do diálogo soarem diferentes.
+export function falarEmSequencia(voz: SpeechSynthesisVoice, textos: string[], aoMudar: (i: number | null) => void, tons: number[] = []) {
+  speechSynthesis.cancel()
+  textos.forEach((texto, i) => {
+    const fala = new SpeechSynthesisUtterance(texto)
+    fala.voice = voz
+    fala.lang = voz.lang
+    fala.rate = 0.8
+    fala.pitch = tons[i] ?? 1
+    fala.onstart = () => aoMudar(i)
+    fala.onerror = () => aoMudar(null) // inclui o cancel() de outra fala: para de marcar
+    if (i === textos.length - 1) fala.onend = () => aoMudar(null)
+    speechSynthesis.speak(fala) // o navegador enfileira: cada uma começa quando a anterior acaba
+  })
+}
+
+// Prepara o texto para a voz: tira a marcação do Markdown, as lacunas "___" e o acento tônico do russo.
+export const paraFalar = (texto: string) =>
+  texto
+    .replace(/\*+/g, '')
+    .replace(/_{2,}/g, ' ')
+    .replace(/\u0301/g, '')
+    .trim()
