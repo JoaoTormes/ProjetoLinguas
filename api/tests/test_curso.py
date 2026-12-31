@@ -82,8 +82,8 @@ def test_plano_completo(lingua):
     assert dias == list(range(1, 29))
     assert [d["numero"] for d in c["dialogos"]] == [1, 2, 3, 4]
     assert all(f["traducao"] for d in c["dialogos"] for f in d["falas"])
-    assert [e["semana"] for e in c["exercicios"]] == [1, 2, 3, 4]
-    assert all(len(e["questoes"]) == 5 for e in c["exercicios"])
+    assert [e["dia"] for e in c["exercicios"]] == list(range(1, 29))  # um bloco por dia do roteiro
+    assert all(len(e["questoes"]) == 15 for e in c["exercicios"])
     assert len(c["vocabulario"]) == 10
     termos = [p["termo"].lower() for t in c["vocabulario"] for p in t["palavras"]]
     assert len(termos) == len(set(termos)) > 250

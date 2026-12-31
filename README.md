@@ -17,7 +17,7 @@ Site local para acompanhar meu estudo de idiomas: checklist diário e contador d
 - [x] 5. Automação: GitHub Actions e backup do banco
 - [x] 6. Site novo em React + TypeScript (Vite, Tailwind, TanStack Query, React Router)
 - [x] 7. Visual de "passaporte": carimbos em SVG com símbolo por idioma (ex.: 中), gráficos revisados e ajustes para celular
-- [ ] 8. Estudo: catálogos HSK 1 (mandarim) e A1 (francês), áudio com a voz do navegador e abas de pinyin e radicais (feitos); dicionário CC-CEDICT com sugestões ao digitar (feito); russo: alfabeto cirílico, dicionário OpenRussian e catálogo das 1000 palavras mais usadas (feitos); Curso A1 de francês e russo: roteiro de 28 dias, diálogos com áudio, vocabulário por tema, falsos amigos, exercícios e guia de pronúncia do francês (feito); depois ordem dos traços e revisão espaçada
+- [ ] 8. Estudo: catálogos HSK 1 (mandarim) e A1 (francês), áudio com a voz do navegador e abas de pinyin e radicais (feitos); dicionário CC-CEDICT com sugestões ao digitar (feito); russo: alfabeto cirílico, dicionário OpenRussian e catálogo das 1000 palavras mais usadas (feitos); Curso A1 de francês e russo: roteiro de 28 dias, diálogos com áudio, vocabulário por tema, falsos amigos, exercícios (15 por dia, nos 28 dias) e guia de pronúncia do francês (feito); depois ordem dos traços e revisão espaçada
 
 O escopo completo está em [docs/escopo.md](docs/escopo.md).
 

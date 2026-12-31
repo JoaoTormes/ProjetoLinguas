@@ -4,9 +4,9 @@ import { BarraProgresso, Botao, Carregando, Erro, MensagemErro } from '../ui'
 import TextoRico from './TextoRico'
 
 // Roteiro de 28 dias: você marca o dia concluído e o progresso fica no banco (tabela curso_dia).
-// irPara: atalho para outra parte do curso ("Diálogo 2" abre o diálogo; "Exercícios da semana 1" abre os exercícios).
+// irPara: atalho para outra parte do curso ("Diálogo 2" abre o diálogo; "Exercícios" abre as 15 questões do dia).
 
-export type Destino = { parte: 'dialogos'; numero: number } | { parte: 'exercicios'; semana: number }
+export type Destino = { parte: 'dialogos'; numero: number } | { parte: 'exercicios'; dia: number }
 
 type Props = { curso: Curso; idioma: Idioma; irPara: (d: Destino) => void }
 
@@ -59,7 +59,6 @@ export default function Roteiro({ curso, idioma, irPara }: Props) {
             {s.dias.map((d) => {
               const feito = feitos.has(d.dia)
               const dialogo = d.pratica.match(/Diálogo (\d)/)
-              const revisao = /Exercícios da semana/.test(d.pratica)
               return (
                 <li
                   key={d.dia}
@@ -105,11 +104,10 @@ export default function Roteiro({ curso, idioma, irPara }: Props) {
                       Diálogo {dialogo[1]}
                     </Botao>
                   )}
-                  {revisao && (
-                    <Botao tamanho="p" onClick={() => irPara({ parte: 'exercicios', semana: s.numero })}>
-                      Exercícios
-                    </Botao>
-                  )}
+                  {/* Todo dia tem o seu bloco de 15 questões */}
+                  <Botao tamanho="p" onClick={() => irPara({ parte: 'exercicios', dia: d.dia })}>
+                    Exercícios
+                  </Botao>
                 </li>
               )
             })}

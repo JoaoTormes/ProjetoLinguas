@@ -2295,7 +2295,487 @@
  },
  "exercicios": [
   {
-   "semana": 1,
+   "dia": 1,
+   "questoes": [
+    {
+     "numero": 1,
+     "pergunta": "Leia e escreva o som aproximado: **ма́ма**.",
+     "resposta": "\"MÁ-ma\" (mamãe)."
+    },
+    {
+     "numero": 2,
+     "pergunta": "Leia e escreva o som aproximado: **кот**.",
+     "resposta": "\"kót\" (gato)."
+    },
+    {
+     "numero": 3,
+     "pergunta": "Que som tem a letra **В**?",
+     "resposta": "\"v\". Parece B, mas é \"v\": **вот** \"vót\" (eis, aqui está)."
+    },
+    {
+     "numero": 4,
+     "pergunta": "Que som tem a letra **Н**?",
+     "resposta": "\"n\". Parece H, mas é \"n\": **он** \"ón\" (ele)."
+    },
+    {
+     "numero": 5,
+     "pergunta": "Que som tem a letra **Р**?",
+     "resposta": "\"r\" vibrado, como em \"caro\". Parece P: **рот** \"rót\" (boca)."
+    },
+    {
+     "numero": 6,
+     "pergunta": "Que som tem a letra **С**?",
+     "resposta": "\"ss\", nunca \"k\": **сок** \"sók\" (suco)."
+    },
+    {
+     "numero": 7,
+     "pergunta": "Que som tem a letra **У**?",
+     "resposta": "\"u\". Parece Y: **у́хо** \"U-rra\" (orelha)."
+    },
+    {
+     "numero": 8,
+     "pergunta": "Que som tem a letra **Х**?",
+     "resposta": "\"rr\" de \"carro\". Parece X: **у́хо** \"U-rra\"."
+    },
+    {
+     "numero": 9,
+     "pergunta": "Que som tem a letra **Е**?",
+     "resposta": "\"ié\": **нет** \"niét\" (não)."
+    },
+    {
+     "numero": 10,
+     "pergunta": "Leia: **нет, вот, там**.",
+     "resposta": "\"niét\", \"vót\", \"tam\": não, eis, lá."
+    },
+    {
+     "numero": 11,
+     "pergunta": "Leia **рестора́н**. Por que um brasileiro erra essa palavra?",
+     "resposta": "\"ris-ta-RÁN\". Quem lê com letras latinas vê \"PECTOPAH\": **Р** é \"r\", **С** é \"s\" e **Н** é \"n\"."
+    },
+    {
+     "numero": 12,
+     "pergunta": "Cite três letras que enganam quem lê como português.",
+     "resposta": "Qualquer três destas: **В** (v), **Е** (ié), **Н** (n), **Р** (r), **С** (s), **У** (u), **Х** (rr)."
+    },
+    {
+     "numero": 13,
+     "pergunta": "Leia: **текст**.",
+     "resposta": "\"tiékst\" (texto)."
+    },
+    {
+     "numero": 14,
+     "pergunta": "Leia: **ма́ска**.",
+     "resposta": "\"MÁS-ka\" (máscara). Só letras dos grupos 1 e 2."
+    },
+    {
+     "numero": 15,
+     "pergunta": "Escreva em cirílico: \"mamãe\" e \"gato\".",
+     "resposta": "**ма́ма, кот**"
+    }
+   ]
+  },
+  {
+   "dia": 2,
+   "questoes": [
+    {
+     "numero": 1,
+     "pergunta": "Leia: **брат**.",
+     "resposta": "\"brat\" (irmão)."
+    },
+    {
+     "numero": 2,
+     "pergunta": "Leia: **да**.",
+     "resposta": "\"da\" (sim)."
+    },
+    {
+     "numero": 3,
+     "pergunta": "Leia: **за́втра**.",
+     "resposta": "\"ZÁF-tra\" (amanhã)."
+    },
+    {
+     "numero": 4,
+     "pergunta": "Leia: **и́ли**.",
+     "resposta": "\"I-li\" (ou)."
+    },
+    {
+     "numero": 5,
+     "pergunta": "Leia: **май**.",
+     "resposta": "\"mái\" (maio). O **й** é um \"i\" curto."
+    },
+    {
+     "numero": 6,
+     "pergunta": "Leia: **па́па**.",
+     "resposta": "\"PÁ-pa\" (papai)."
+    },
+    {
+     "numero": 7,
+     "pergunta": "Leia: **ко́фе**.",
+     "resposta": "\"KÓ-fie\" (café)."
+    },
+    {
+     "numero": 8,
+     "pergunta": "Leia: **э́то**.",
+     "resposta": "\"É-ta\" (isto, isto é)."
+    },
+    {
+     "numero": 9,
+     "pergunta": "Qual é a diferença entre **и** e **й**?",
+     "resposta": "**и** é a vogal \"i\"; **й** é um \"i\" curto que forma ditongo, como em \"pai\": **май**."
+    },
+    {
+     "numero": 10,
+     "pergunta": "Que letra parece o \"pi\" grego e soa \"p\"?",
+     "resposta": "**П**."
+    },
+    {
+     "numero": 11,
+     "pergunta": "Leia: **лифт**.",
+     "resposta": "\"lift\" (elevador). O **л** se faz com a língua nos dentes."
+    },
+    {
+     "numero": 12,
+     "pergunta": "Leia: **па́спорт**.",
+     "resposta": "\"PÁS-part\" (passaporte)."
+    },
+    {
+     "numero": 13,
+     "pergunta": "Leia: **го́род**.",
+     "resposta": "\"GÓ-rat\" (cidade). O **д** do fim soa \"t\" (você verá a regra no dia 4)."
+    },
+    {
+     "numero": 14,
+     "pergunta": "Qual destas letras soa \"z\": **З** ou **Э**?",
+     "resposta": "**З**. O **Э** soa \"é\": **э́то**."
+    },
+    {
+     "numero": 15,
+     "pergunta": "Escreva em cirílico: Ana, Lara.",
+     "resposta": "**А́на, Ла́ра**"
+    }
+   ]
+  },
+  {
+   "dia": 3,
+   "questoes": [
+    {
+     "numero": 1,
+     "pergunta": "Leia: **жена́**.",
+     "resposta": "\"ji-NÁ\" (esposa)."
+    },
+    {
+     "numero": 2,
+     "pergunta": "Leia: **центр**.",
+     "resposta": "\"tséntr\" (centro)."
+    },
+    {
+     "numero": 3,
+     "pergunta": "Leia: **час**.",
+     "resposta": "\"tchás\" (hora)."
+    },
+    {
+     "numero": 4,
+     "pergunta": "Leia: **шко́ла**.",
+     "resposta": "\"XKÓ-la\" (escola)."
+    },
+    {
+     "numero": 5,
+     "pergunta": "Leia: **борщ**.",
+     "resposta": "\"bórxx\" (sopa de beterraba)."
+    },
+    {
+     "numero": 6,
+     "pergunta": "Leia: **ты**.",
+     "resposta": "\"tï\" (você). O **ы** é um \"i\" com a língua puxada para trás."
+    },
+    {
+     "numero": 7,
+     "pergunta": "Leia: **ёлка**. Qual é a regra do **ё**?",
+     "resposta": "\"IÓL-ka\" (pinheiro de Natal). O **ё** é sempre a sílaba forte."
+    },
+    {
+     "numero": 8,
+     "pergunta": "Leia: **юг**.",
+     "resposta": "\"iuk\" (sul)."
+    },
+    {
+     "numero": 9,
+     "pergunta": "Leia: **я**.",
+     "resposta": "\"iá\" (eu)."
+    },
+    {
+     "numero": 10,
+     "pergunta": "O que faz o **ь**?",
+     "resposta": "Não tem som: amolece a consoante anterior. **день** \"diéñ\" (dia)."
+    },
+    {
+     "numero": 11,
+     "pergunta": "Qual é a diferença entre **брат** e **брать**?",
+     "resposta": "**брат** é \"irmão\"; **брать** é \"pegar\". O **ь** amolece o **т**."
+    },
+    {
+     "numero": 12,
+     "pergunta": "Qual é a diferença de som entre **Ш** e **Щ**?",
+     "resposta": "**Ш** é um \"x\" duro, com a língua para trás; **Щ** é um \"x\" longo e suave, quase sorrindo."
+    },
+    {
+     "numero": 13,
+     "pergunta": "Leia: **чай**.",
+     "resposta": "\"tchái\" (chá)."
+    },
+    {
+     "numero": 14,
+     "pergunta": "Por que você pode ver **еще** em vez de **ещё**?",
+     "resposta": "Muitos livros e placas trocam **ё** por **е**. A pronúncia continua \"ii-XXÓ\" (ainda)."
+    },
+    {
+     "numero": 15,
+     "pergunta": "Escreva em cirílico: Marina, Sacha.",
+     "resposta": "**Мари́на, Са́ша**"
+    }
+   ]
+  },
+  {
+   "dia": 4,
+   "questoes": [
+    {
+     "numero": 1,
+     "pergunta": "Leia: **окно́**.",
+     "resposta": "\"ak-NÓ\" (janela): o **о** sem força soa \"a\"."
+    },
+    {
+     "numero": 2,
+     "pergunta": "Leia: **хорошо́**.",
+     "resposta": "\"rra-ra-XÓ\" (bem): os dois primeiros **о** não têm força."
+    },
+    {
+     "numero": 3,
+     "pergunta": "Leia: **молоко́**.",
+     "resposta": "\"ma-la-KÓ\" (leite)."
+    },
+    {
+     "numero": 4,
+     "pergunta": "Leia: **сестра́**.",
+     "resposta": "\"sis-TRÁ\" (irmã): o **е** sem força soa perto de \"i\"."
+    },
+    {
+     "numero": 5,
+     "pergunta": "Leia: **язы́к**.",
+     "resposta": "\"i-ZÏK\" (língua): o **я** sem força soa perto de \"i\"."
+    },
+    {
+     "numero": 6,
+     "pergunta": "Por que **друг** soa \"druk\"?",
+     "resposta": "Consoante sonora no fim da palavra fica surda: \"g\" vira \"k\"."
+    },
+    {
+     "numero": 7,
+     "pergunta": "Leia: **хлеб**.",
+     "resposta": "\"rrliép\" (pão): o **б** final soa \"p\"."
+    },
+    {
+     "numero": 8,
+     "pergunta": "Leia: **го́род** e explique os dois sons do fim.",
+     "resposta": "\"GÓ-rat\": o segundo **о** não tem força e soa \"a\"; o **д** final soa \"t\"."
+    },
+    {
+     "numero": 9,
+     "pergunta": "Leia: **сего́дня**.",
+     "resposta": "\"si-VÓD-nia\" (hoje): o **г** soa \"v\"."
+    },
+    {
+     "numero": 10,
+     "pergunta": "Leia: **его́**.",
+     "resposta": "\"i-VÓ\" (dele): em **-его**, o **г** soa \"v\"."
+    },
+    {
+     "numero": 11,
+     "pergunta": "Qual é a diferença entre **за́мок** e **замо́к**?",
+     "resposta": "**за́мок** é \"castelo\" e **замо́к** é \"cadeado\". A sílaba forte muda o sentido."
+    },
+    {
+     "numero": 12,
+     "pergunta": "Em **Москва́**, onde está a força e como soa o **о**?",
+     "resposta": "A força está no último **а**: \"mas-KVÁ\". O **о** sem força soa \"a\"."
+    },
+    {
+     "numero": 13,
+     "pergunta": "Leia: **сло́во**.",
+     "resposta": "\"SLÓ-va\" (palavra)."
+    },
+    {
+     "numero": 14,
+     "pergunta": "Leia: **гара́ж**.",
+     "resposta": "\"ga-RÁX\" (garagem): o **ж** final fica surdo e soa como **ш**."
+    },
+    {
+     "numero": 15,
+     "pergunta": "Por que é importante aprender cada palavra com o acento?",
+     "resposta": "A sílaba forte não tem regra fixa e muda o som das vogais. Às vezes muda até o sentido."
+    }
+   ]
+  },
+  {
+   "dia": 5,
+   "questoes": [
+    {
+     "numero": 1,
+     "pergunta": "Cumprimente de forma formal.",
+     "resposta": "**Здра́вствуйте!**"
+    },
+    {
+     "numero": 2,
+     "pergunta": "Cumprimente um amigo.",
+     "resposta": "**Приве́т!**"
+    },
+    {
+     "numero": 3,
+     "pergunta": "Traduza: \"Obrigado.\" \"De nada.\"",
+     "resposta": "**Спаси́бо. — Пожа́луйста.**"
+    },
+    {
+     "numero": 4,
+     "pergunta": "Como se diz \"por favor\"?",
+     "resposta": "**Пожа́луйста.** É a mesma palavra de \"de nada\"."
+    },
+    {
+     "numero": 5,
+     "pergunta": "Peça desculpas a um desconhecido e a um amigo.",
+     "resposta": "**Извини́те!** (formal) e **Извини́!** (informal)."
+    },
+    {
+     "numero": 6,
+     "pergunta": "**Ты** ou **вы** com um policial?",
+     "resposta": "**Вы**."
+    },
+    {
+     "numero": 7,
+     "pergunta": "**Ты** ou **вы** com seu irmão?",
+     "resposta": "**Ты**."
+    },
+    {
+     "numero": 8,
+     "pergunta": "Como se diz \"tchau\" entre amigos e \"até logo\" formal?",
+     "resposta": "**Пока́!** e **До свида́ния!**"
+    },
+    {
+     "numero": 9,
+     "pergunta": "Pergunte \"Tudo bem?\" a um amigo.",
+     "resposta": "**Как дела́?**"
+    },
+    {
+     "numero": 10,
+     "pergunta": "Responda: \"Bem, obrigado.\"",
+     "resposta": "**Хорошо́, спаси́бо.**"
+    },
+    {
+     "numero": 11,
+     "pergunta": "Diga \"Bom dia!\" de manhã.",
+     "resposta": "**До́брое у́тро!**"
+    },
+    {
+     "numero": 12,
+     "pergunta": "Diga \"Boa noite!\" ao chegar num lugar à noite.",
+     "resposta": "**До́брый ве́чер!**"
+    },
+    {
+     "numero": 13,
+     "pergunta": "Diga \"Muito prazer.\"",
+     "resposta": "**О́чень прия́тно.**"
+    },
+    {
+     "numero": 14,
+     "pergunta": "Qual é a diferença entre **До́брый ве́чер** e **Споко́йной но́чи**?",
+     "resposta": "**До́брый ве́чер** cumprimenta à noite; **Споко́йной но́чи** é \"boa noite\" para quem vai dormir."
+    },
+    {
+     "numero": 15,
+     "pergunta": "Como se diz \"sim\" e \"não\"?",
+     "resposta": "**да, нет**"
+    }
+   ]
+  },
+  {
+   "dia": 6,
+   "questoes": [
+    {
+     "numero": 1,
+     "pergunta": "Traduza: \"Eu me chamo Pedro.\"",
+     "resposta": "**Меня́ зову́т Пе́дро.**"
+    },
+    {
+     "numero": 2,
+     "pergunta": "Traduza: \"Sou do Brasil.\"",
+     "resposta": "**Я из Брази́лии.**"
+    },
+    {
+     "numero": 3,
+     "pergunta": "Traduza: \"Moro em São Paulo.\"",
+     "resposta": "**Я живу́ в Сан-Па́улу.** Nomes estrangeiros terminados em vogal costumam não mudar."
+    },
+    {
+     "numero": 4,
+     "pergunta": "Traduza: \"Sou estudante.\" (homem e mulher)",
+     "resposta": "**Я студе́нт.** / **Я студе́нтка.**"
+    },
+    {
+     "numero": 5,
+     "pergunta": "Por que não há \"sou\" em **Я студе́нт**?",
+     "resposta": "No presente, o russo não usa \"ser\" nem \"estar\"."
+    },
+    {
+     "numero": 6,
+     "pergunta": "Pergunte o nome de alguém usando **вы**.",
+     "resposta": "**Как вас зову́т?**"
+    },
+    {
+     "numero": 7,
+     "pergunta": "Pergunte o nome de alguém usando **ты**.",
+     "resposta": "**Как тебя́ зову́т?**"
+    },
+    {
+     "numero": 8,
+     "pergunta": "Pergunte de onde a pessoa é, usando **вы**.",
+     "resposta": "**Отку́да вы?**"
+    },
+    {
+     "numero": 9,
+     "pergunta": "Traduza: \"Ela está em casa.\"",
+     "resposta": "**Она́ до́ма.**"
+    },
+    {
+     "numero": 10,
+     "pergunta": "Traduza: \"Ele é médico.\"",
+     "resposta": "**Он врач.**"
+    },
+    {
+     "numero": 11,
+     "pergunta": "Traduza: \"Moro em Moscou.\"",
+     "resposta": "**Я живу́ в Москве́.** **Москва́** vira **Москве́** depois de **в** (lugar)."
+    },
+    {
+     "numero": 12,
+     "pergunta": "Traduza: \"Sou brasileira.\" e \"Sou brasileiro.\"",
+     "resposta": "**Я бразилья́нка.** / **Я бразилья́нец.**"
+    },
+    {
+     "numero": 13,
+     "pergunta": "Pergunte \"Onde você mora?\" usando **ты**.",
+     "resposta": "**Где ты живёшь?**"
+    },
+    {
+     "numero": 14,
+     "pergunta": "Traduza: \"Moscou é uma cidade.\"",
+     "resposta": "**Москва́ — го́род.** Entre dois substantivos, a escrita usa travessão."
+    },
+    {
+     "numero": 15,
+     "pergunta": "Apresente-se em 3 frases: nome, país e cidade.",
+     "resposta": "Modelo: **Меня́ зову́т А́на. Я из Брази́лии. Я живу́ в Реси́фи.**"
+    }
+   ]
+  },
+  {
+   "dia": 7,
    "questoes": [
     {
      "numero": 1,
@@ -2321,11 +2801,541 @@
      "numero": 5,
      "pergunta": "Por que **друг** termina com som de \"k\"?",
      "resposta": "Consoante sonora no fim da palavra fica surda: \"g\" vira \"k\"."
+    },
+    {
+     "numero": 6,
+     "pergunta": "Que som têm as letras **Р** e **С**?",
+     "resposta": "**Р** é \"r\" vibrado e **С** é \"ss\"."
+    },
+    {
+     "numero": 7,
+     "pergunta": "Leia: **шко́ла, час**.",
+     "resposta": "\"XKÓ-la\", \"tchás\""
+    },
+    {
+     "numero": 8,
+     "pergunta": "O que faz o **ь** em **день**?",
+     "resposta": "Amolece o **н**: \"diéñ\"."
+    },
+    {
+     "numero": 9,
+     "pergunta": "Como soa o **о** sem força em **окно́**?",
+     "resposta": "\"a\": \"ak-NÓ\"."
+    },
+    {
+     "numero": 10,
+     "pergunta": "**Ты** ou **вы** com o professor?",
+     "resposta": "**Вы**."
+    },
+    {
+     "numero": 11,
+     "pergunta": "Diga \"Muito prazer.\"",
+     "resposta": "**О́чень прия́тно.**"
+    },
+    {
+     "numero": 12,
+     "pergunta": "Diga \"Obrigado!\" e responda \"De nada.\"",
+     "resposta": "**Спаси́бо! — Пожа́луйста.**"
+    },
+    {
+     "numero": 13,
+     "pergunta": "Traduza: \"Ele é estudante e mora em Moscou.\"",
+     "resposta": "**Он студе́нт и живёт в Москве́.**"
+    },
+    {
+     "numero": 14,
+     "pergunta": "Pergunte \"Como o senhor se chama?\"",
+     "resposta": "**Как вас зову́т?**"
+    },
+    {
+     "numero": 15,
+     "pergunta": "Despeça-se de forma formal.",
+     "resposta": "**До свида́ния!**"
     }
    ]
   },
   {
-   "semana": 2,
+   "dia": 8,
+   "questoes": [
+    {
+     "numero": 1,
+     "pergunta": "Escreva por extenso: 0, 1, 2, 3.",
+     "resposta": "**ноль, оди́н, два, три**"
+    },
+    {
+     "numero": 2,
+     "pergunta": "Escreva por extenso: 4, 5, 6.",
+     "resposta": "**четы́ре, пять, шесть**"
+    },
+    {
+     "numero": 3,
+     "pergunta": "Escreva por extenso: 7, 8, 9, 10.",
+     "resposta": "**семь, во́семь, де́вять, де́сять**"
+    },
+    {
+     "numero": 4,
+     "pergunta": "Escreva por extenso: 11 e 12.",
+     "resposta": "**оди́ннадцать, двена́дцать**"
+    },
+    {
+     "numero": 5,
+     "pergunta": "Escreva por extenso: 13, 14, 15.",
+     "resposta": "**трина́дцать, четы́рнадцать, пятна́дцать**"
+    },
+    {
+     "numero": 6,
+     "pergunta": "Escreva por extenso: 16 e 17.",
+     "resposta": "**шестна́дцать, семна́дцать**"
+    },
+    {
+     "numero": 7,
+     "pergunta": "Escreva por extenso: 18, 19, 20.",
+     "resposta": "**восемна́дцать, девятна́дцать, два́дцать**"
+    },
+    {
+     "numero": 8,
+     "pergunta": "Qual é a terminação dos números de 11 a 19?",
+     "resposta": "**-надцать**, que quer dizer \"sobre dez\"."
+    },
+    {
+     "numero": 9,
+     "pergunta": "Calcule e responda em russo: **три + четы́ре**.",
+     "resposta": "**семь** (7)"
+    },
+    {
+     "numero": 10,
+     "pergunta": "Calcule e responda em russo: **де́сять − два**.",
+     "resposta": "**во́семь** (8)"
+    },
+    {
+     "numero": 11,
+     "pergunta": "Diga este telefone dígito por dígito: 9 8 1 0 5.",
+     "resposta": "**де́вять, во́семь, оди́н, ноль, пять**"
+    },
+    {
+     "numero": 12,
+     "pergunta": "Que números são **шесть** e **семь**?",
+     "resposta": "6 e 7."
+    },
+    {
+     "numero": 13,
+     "pergunta": "Leia **оди́ннадцать** e diga onde está a força.",
+     "resposta": "\"a-DÍ-na-tsat\": a força está no **и** e o primeiro **о** soa \"a\"."
+    },
+    {
+     "numero": 14,
+     "pergunta": "Que número é **пятна́дцать**?",
+     "resposta": "15"
+    },
+    {
+     "numero": 15,
+     "pergunta": "Escreva por extenso: 2, 12, 20.",
+     "resposta": "**два, двена́дцать, два́дцать**"
+    }
+   ]
+  },
+  {
+   "dia": 9,
+   "questoes": [
+    {
+     "numero": 1,
+     "pergunta": "Escreva por extenso: 21 e 22.",
+     "resposta": "**два́дцать оди́н, два́дцать два**"
+    },
+    {
+     "numero": 2,
+     "pergunta": "Escreva por extenso: 30, 40, 50.",
+     "resposta": "**три́дцать, со́рок, пятьдеся́т**"
+    },
+    {
+     "numero": 3,
+     "pergunta": "Escreva por extenso: 60, 70, 80, 90.",
+     "resposta": "**шестьдеся́т, се́мьдесят, во́семьдесят, девяно́сто**"
+    },
+    {
+     "numero": 4,
+     "pergunta": "Escreva por extenso: 100, 200, 300.",
+     "resposta": "**сто, две́сти, три́ста**"
+    },
+    {
+     "numero": 5,
+     "pergunta": "Escreva por extenso: 400, 500, 1000.",
+     "resposta": "**четы́реста, пятьсо́т, ты́сяча**"
+    },
+    {
+     "numero": 6,
+     "pergunta": "Escreva por extenso: 145.",
+     "resposta": "**сто со́рок пять**: basta juntar."
+    },
+    {
+     "numero": 7,
+     "pergunta": "Complete: 1 ___, 2 ___, 5 ___ (rublos).",
+     "resposta": "**рубль, рубля́, рубле́й**"
+    },
+    {
+     "numero": 8,
+     "pergunta": "Escreva o preço: 21 ₽.",
+     "resposta": "**два́дцать оди́н рубль**: termina em 1."
+    },
+    {
+     "numero": 9,
+     "pergunta": "Escreva o preço: 34 ₽.",
+     "resposta": "**три́дцать четы́ре рубля́**: termina em 4."
+    },
+    {
+     "numero": 10,
+     "pergunta": "Escreva o preço: 11 ₽.",
+     "resposta": "**оди́ннадцать рубле́й**: de 11 a 14, sempre **рубле́й**."
+    },
+    {
+     "numero": 11,
+     "pergunta": "Traduza: \"Tenho 25 anos.\"",
+     "resposta": "**Мне два́дцать пять лет.**"
+    },
+    {
+     "numero": 12,
+     "pergunta": "Traduza: \"Ele tem 21 anos.\"",
+     "resposta": "**Ему́ два́дцать оди́н год.**"
+    },
+    {
+     "numero": 13,
+     "pergunta": "Traduza: \"Ela tem 33 anos.\"",
+     "resposta": "**Ей три́дцать три го́да.**"
+    },
+    {
+     "numero": 14,
+     "pergunta": "Pergunte a idade de alguém usando **вы**.",
+     "resposta": "**Ско́лько вам лет?**"
+    },
+    {
+     "numero": 15,
+     "pergunta": "Pergunte \"Quanto custa?\"",
+     "resposta": "**Ско́лько э́то сто́ит?**"
+    }
+   ]
+  },
+  {
+   "dia": 10,
+   "questoes": [
+    {
+     "numero": 1,
+     "pergunta": "Diga o gênero: **стол, ка́рта, окно́**.",
+     "resposta": "masculino, feminino, neutro."
+    },
+    {
+     "numero": 2,
+     "pergunta": "Diga o gênero: **музе́й, неде́ля, мо́ре**.",
+     "resposta": "masculino, feminino, neutro."
+    },
+    {
+     "numero": 3,
+     "pergunta": "Passe para o plural: **стол, ка́рта**.",
+     "resposta": "**столы́, ка́рты**"
+    },
+    {
+     "numero": 4,
+     "pergunta": "Qual é o plural de **кни́га**? Por que termina assim?",
+     "resposta": "**кни́ги**: depois de **к**, o plural leva **-и**, nunca **-ы**."
+    },
+    {
+     "numero": 5,
+     "pergunta": "**Па́па** é masculino ou feminino?",
+     "resposta": "Masculino: é homem, mesmo terminando em **-а**."
+    },
+    {
+     "numero": 6,
+     "pergunta": "Qual é o gênero de **и́мя**?",
+     "resposta": "Neutro: as palavras em **-мя** são neutras."
+    },
+    {
+     "numero": 7,
+     "pergunta": "Qual é o gênero de **день** e de **ночь**?",
+     "resposta": "**день** é masculino e **ночь** é feminino. Em **-ь**, é preciso decorar."
+    },
+    {
+     "numero": 8,
+     "pergunta": "Qual é o plural de **друг** e de **челове́к**?",
+     "resposta": "**друзья́** e **лю́ди** (irregulares)."
+    },
+    {
+     "numero": 9,
+     "pergunta": "Traduza: \"Isto é um livro.\"",
+     "resposta": "**Э́то кни́га.**"
+    },
+    {
+     "numero": 10,
+     "pergunta": "Traduza: \"Isto é Moscou.\"",
+     "resposta": "**Э́то Москва́.**"
+    },
+    {
+     "numero": 11,
+     "pergunta": "Pergunte: \"O que é isto?\"",
+     "resposta": "**Что э́то?**"
+    },
+    {
+     "numero": 12,
+     "pergunta": "Pergunte: \"Quem é este?\" e responda \"É o Ivan.\"",
+     "resposta": "**Кто э́то? — Э́то Ива́н.**"
+    },
+    {
+     "numero": 13,
+     "pergunta": "Qual é o plural de **окно́**?",
+     "resposta": "**о́кна**. A força muda de lugar."
+    },
+    {
+     "numero": 14,
+     "pergunta": "Qual é o gênero de **ко́фе**?",
+     "resposta": "Masculino. É uma exceção e não muda de forma."
+    },
+    {
+     "numero": 15,
+     "pergunta": "Concorde **но́вый** com **кни́га** e com **окно́**.",
+     "resposta": "**но́вая кни́га, но́вое окно́**"
+    }
+   ]
+  },
+  {
+   "dia": 11,
+   "questoes": [
+    {
+     "numero": 1,
+     "pergunta": "Traduza: \"minha mãe, meu pai\".",
+     "resposta": "**моя́ ма́ма, мой па́па**"
+    },
+    {
+     "numero": 2,
+     "pergunta": "Ponha **мой, моя́** ou **мои́**: ___ **сын**, ___ **дочь**, ___ **де́ти**.",
+     "resposta": "**мой сын, моя́ дочь, мои́ де́ти**"
+    },
+    {
+     "numero": 3,
+     "pergunta": "Traduza: \"nosso irmão, nossa avó\".",
+     "resposta": "**наш брат, на́ша ба́бушка**"
+    },
+    {
+     "numero": 4,
+     "pergunta": "Traduza: \"sua irmã\" (com **ты**).",
+     "resposta": "**твоя́ сестра́**"
+    },
+    {
+     "numero": 5,
+     "pergunta": "Traduza: \"sua família\" (com **вы**).",
+     "resposta": "**ва́ша семья́**"
+    },
+    {
+     "numero": 6,
+     "pergunta": "Traduza: \"o livro dele, a casa dela\".",
+     "resposta": "**его́ кни́га, её дом**. **Его́** e **её** não mudam."
+    },
+    {
+     "numero": 7,
+     "pergunta": "Traduza: \"Esta é a minha esposa.\"",
+     "resposta": "**Э́то моя́ жена́.**"
+    },
+    {
+     "numero": 8,
+     "pergunta": "Traduza: \"Meu marido é médico.\"",
+     "resposta": "**Мой муж — врач.**"
+    },
+    {
+     "numero": 9,
+     "pergunta": "Por que se diz **мой па́па** e não **моя́ па́па**?",
+     "resposta": "**Па́па** é masculino, porque é homem."
+    },
+    {
+     "numero": 10,
+     "pergunta": "O que é **де́душка**? Qual é o gênero?",
+     "resposta": "Avô. É masculino, apesar do **-а**."
+    },
+    {
+     "numero": 11,
+     "pergunta": "Traduza: \"Os pais deles moram em Moscou.\"",
+     "resposta": "**Их роди́тели живу́т в Москве́.**"
+    },
+    {
+     "numero": 12,
+     "pergunta": "Traduza: \"meus amigos\".",
+     "resposta": "**мои́ друзья́**"
+    },
+    {
+     "numero": 13,
+     "pergunta": "Traduza: **Э́то её брат.**",
+     "resposta": "Este é o irmão dela."
+    },
+    {
+     "numero": 14,
+     "pergunta": "Traduza: \"Nossa família é grande.\"",
+     "resposta": "**На́ша семья́ больша́я.**"
+    },
+    {
+     "numero": 15,
+     "pergunta": "Traduza: \"Minha irmã é estudante.\"",
+     "resposta": "**Моя́ сестра́ — студе́нтка.**"
+    }
+   ]
+  },
+  {
+   "dia": 12,
+   "questoes": [
+    {
+     "numero": 1,
+     "pergunta": "Traduza: \"Tenho um irmão.\"",
+     "resposta": "**У меня́ есть брат.**"
+    },
+    {
+     "numero": 2,
+     "pergunta": "Traduza: \"Não tenho irmão.\"",
+     "resposta": "**У меня́ нет бра́та.** Depois de **нет**, vem o genitivo."
+    },
+    {
+     "numero": 3,
+     "pergunta": "Pergunte: \"Você tem carro?\" (com **ты**)",
+     "resposta": "**У тебя́ есть маши́на?**"
+    },
+    {
+     "numero": 4,
+     "pergunta": "Traduza: \"Não tenho carro.\"",
+     "resposta": "**У меня́ нет маши́ны.**"
+    },
+    {
+     "numero": 5,
+     "pergunta": "Traduza: \"Ela tem uma filha.\"",
+     "resposta": "**У неё есть дочь.**"
+    },
+    {
+     "numero": 6,
+     "pergunta": "Traduza: \"Nós temos tempo.\"",
+     "resposta": "**У нас есть вре́мя.**"
+    },
+    {
+     "numero": 7,
+     "pergunta": "Traduza: \"Eles têm um cachorro.\"",
+     "resposta": "**У них есть соба́ка.**"
+    },
+    {
+     "numero": 8,
+     "pergunta": "Ponha no genitivo: **нет** + **сестра́**.",
+     "resposta": "**нет сестры́**"
+    },
+    {
+     "numero": 9,
+     "pergunta": "Ponha no genitivo: **нет** + **биле́т**.",
+     "resposta": "**нет биле́та**"
+    },
+    {
+     "numero": 10,
+     "pergunta": "Pergunte no hotel: \"Vocês têm um quarto?\"",
+     "resposta": "**У вас есть но́мер?**"
+    },
+    {
+     "numero": 11,
+     "pergunta": "O que significa **У меня́ есть** ao pé da letra?",
+     "resposta": "\"Junto a mim há.\""
+    },
+    {
+     "numero": 12,
+     "pergunta": "Responda à pergunta **У вас есть де́ти?**",
+     "resposta": "**Да, у меня́ есть сын.** ou **Нет, у меня́ нет дете́й.**"
+    },
+    {
+     "numero": 13,
+     "pergunta": "Traduza: \"Ele tem um irmão e uma irmã.\"",
+     "resposta": "**У него́ есть брат и сестра́.**"
+    },
+    {
+     "numero": 14,
+     "pergunta": "Corrija: **Я име́ю брат.**",
+     "resposta": "**У меня́ есть брат.** Para \"ter\", o russo usa **у** + pronome."
+    },
+    {
+     "numero": 15,
+     "pergunta": "Traduza: \"Não tenho dinheiro.\"",
+     "resposta": "**У меня́ нет де́нег.** (**де́ньги** → **де́нег**, irregular)"
+    }
+   ]
+  },
+  {
+   "dia": 13,
+   "questoes": [
+    {
+     "numero": 1,
+     "pergunta": "Conjugue **хоте́ть** com **я, ты, он**.",
+     "resposta": "**хочу́, хо́чешь, хо́чет**"
+    },
+    {
+     "numero": 2,
+     "pergunta": "Conjugue **хоте́ть** com **мы, вы, они́**.",
+     "resposta": "**хоти́м, хоти́те, хотя́т**"
+    },
+    {
+     "numero": 3,
+     "pergunta": "Traduza: \"Quero café.\"",
+     "resposta": "**Я хочу́ ко́фе.** **Ко́фе** não muda."
+    },
+    {
+     "numero": 4,
+     "pergunta": "Traduza: \"Quero uma pizza.\"",
+     "resposta": "**Я хочу́ пи́ццу.** No acusativo, **-а** vira **-у**."
+    },
+    {
+     "numero": 5,
+     "pergunta": "Traduza: \"Quero chá.\"",
+     "resposta": "**Я хочу́ чай.** Masculino não muda no acusativo."
+    },
+    {
+     "numero": 6,
+     "pergunta": "Ponha no acusativo: **ры́ба**.",
+     "resposta": "**ры́бу**"
+    },
+    {
+     "numero": 7,
+     "pergunta": "Ponha no acusativo: **колбаса́**.",
+     "resposta": "**колбасу́**"
+    },
+    {
+     "numero": 8,
+     "pergunta": "Pergunte \"Posso?\" (pedindo permissão).",
+     "resposta": "**Мо́жно?**"
+    },
+    {
+     "numero": 9,
+     "pergunta": "Peça a conta.",
+     "resposta": "**Мо́жно счёт, пожа́луйста?**"
+    },
+    {
+     "numero": 10,
+     "pergunta": "Peça o cardápio.",
+     "resposta": "**Мо́жно меню́?**"
+    },
+    {
+     "numero": 11,
+     "pergunta": "Pergunte: \"Você quer chá?\" (com **ты**)",
+     "resposta": "**Ты хо́чешь чай?**"
+    },
+    {
+     "numero": 12,
+     "pergunta": "Traduza: \"Eu leio um livro.\"",
+     "resposta": "**Я чита́ю кни́гу.**"
+    },
+    {
+     "numero": 13,
+     "pergunta": "Traduza: \"Ela quer sopa.\"",
+     "resposta": "**Она́ хо́чет суп.**"
+    },
+    {
+     "numero": 14,
+     "pergunta": "Traduza: \"Nós queremos pão.\"",
+     "resposta": "**Мы хоти́м хлеб.**"
+    },
+    {
+     "numero": 15,
+     "pergunta": "Peça um café com leite.",
+     "resposta": "**Мо́жно ко́фе с молоко́м?**"
+    }
+   ]
+  },
+  {
+   "dia": 14,
    "questoes": [
     {
      "numero": 1,
@@ -2351,11 +3361,541 @@
      "numero": 5,
      "pergunta": "Ponha no acusativo: **Я хочу́** ___ (**вода́**).",
      "resposta": "**Я хочу́ во́ду.** A sílaba forte recua nesta palavra. Também se ouve **воды́**, \"um pouco de água\"."
+    },
+    {
+     "numero": 6,
+     "pergunta": "Diga o gênero: **мо́ре, ночь, па́па**.",
+     "resposta": "neutro, feminino, masculino."
+    },
+    {
+     "numero": 7,
+     "pergunta": "Passe para o plural: **кни́га, стол**.",
+     "resposta": "**кни́ги, столы́**"
+    },
+    {
+     "numero": 8,
+     "pergunta": "Traduza: \"Este é o meu marido.\"",
+     "resposta": "**Э́то мой муж.**"
+    },
+    {
+     "numero": 9,
+     "pergunta": "Traduza: \"Não tenho irmã.\"",
+     "resposta": "**У меня́ нет сестры́.**"
+    },
+    {
+     "numero": 10,
+     "pergunta": "Traduza: \"Ela tem 22 anos.\"",
+     "resposta": "**Ей два́дцать два го́да.**"
+    },
+    {
+     "numero": 11,
+     "pergunta": "Escreva por extenso: 300 e 500.",
+     "resposta": "**три́ста, пятьсо́т**"
+    },
+    {
+     "numero": 12,
+     "pergunta": "Traduza: \"Quero um chá e uma pizza.\"",
+     "resposta": "**Я хочу́ чай и пи́ццу.**"
+    },
+    {
+     "numero": 13,
+     "pergunta": "Pergunte no restaurante: \"Vocês têm peixe?\"",
+     "resposta": "**У вас есть ры́ба?**"
+    },
+    {
+     "numero": 14,
+     "pergunta": "Ponha **ваш** ou **ва́ша**: ___ **кварти́ра**, ___ **дом**.",
+     "resposta": "**ва́ша кварти́ра, ваш дом**"
+    },
+    {
+     "numero": 15,
+     "pergunta": "Escreva o preço: 1000 ₽.",
+     "resposta": "**ты́сяча рубле́й**"
     }
    ]
   },
   {
-   "semana": 3,
+   "dia": 15,
+   "questoes": [
+    {
+     "numero": 1,
+     "pergunta": "Conjugue **рабо́тать** em todas as pessoas.",
+     "resposta": "**рабо́таю, рабо́таешь, рабо́тает, рабо́таем, рабо́таете, рабо́тают**"
+    },
+    {
+     "numero": 2,
+     "pergunta": "Conjugue **знать** com **я, ты, они́**.",
+     "resposta": "**зна́ю, зна́ешь, зна́ют**"
+    },
+    {
+     "numero": 3,
+     "pergunta": "Conjugue **жить** em todas as pessoas.",
+     "resposta": "**живу́, живёшь, живёт, живём, живёте, живу́т**"
+    },
+    {
+     "numero": 4,
+     "pergunta": "Traduza: \"Trabalho em casa.\"",
+     "resposta": "**Я рабо́таю до́ма.**"
+    },
+    {
+     "numero": 5,
+     "pergunta": "Pergunte: \"Onde o senhor trabalha?\"",
+     "resposta": "**Где вы рабо́таете?**"
+    },
+    {
+     "numero": 6,
+     "pergunta": "Traduza: \"Eu sei.\"",
+     "resposta": "**Я зна́ю.**"
+    },
+    {
+     "numero": 7,
+     "pergunta": "Traduza: \"Eles moram em São Petersburgo.\"",
+     "resposta": "**Они́ живу́т в Санкт-Петербу́рге.**"
+    },
+    {
+     "numero": 8,
+     "pergunta": "Traduza: \"Nós moramos aqui.\"",
+     "resposta": "**Мы живём здесь.**"
+    },
+    {
+     "numero": 9,
+     "pergunta": "Traduza: \"Leio e trabalho.\"",
+     "resposta": "**Я чита́ю и рабо́таю.**"
+    },
+    {
+     "numero": 10,
+     "pergunta": "Complete: **Ты (знать)** ___ **Ива́на?**",
+     "resposta": "**зна́ешь**"
+    },
+    {
+     "numero": 11,
+     "pergunta": "Complete: **Она́ (жить)** ___ **в Москве́.**",
+     "resposta": "**живёт**"
+    },
+    {
+     "numero": 12,
+     "pergunta": "**Я чита́ю** quer dizer \"leio\" ou \"estou lendo\"?",
+     "resposta": "Os dois. O russo tem um só presente."
+    },
+    {
+     "numero": 13,
+     "pergunta": "Pergunte: \"O que vocês fazem?\"",
+     "resposta": "**Что вы де́лаете?**"
+    },
+    {
+     "numero": 14,
+     "pergunta": "Corrija: **Мы рабо́тают.**",
+     "resposta": "**Мы рабо́таем.**"
+    },
+    {
+     "numero": 15,
+     "pergunta": "Traduza: \"Ela entende.\"",
+     "resposta": "**Она́ понима́ет.**"
+    }
+   ]
+  },
+  {
+   "dia": 16,
+   "questoes": [
+    {
+     "numero": 1,
+     "pergunta": "Conjugue **говори́ть** em todas as pessoas.",
+     "resposta": "**говорю́, говори́шь, говори́т, говори́м, говори́те, говоря́т**"
+    },
+    {
+     "numero": 2,
+     "pergunta": "Conjugue **люби́ть** em todas as pessoas.",
+     "resposta": "**люблю́, лю́бишь, лю́бит, лю́бим, лю́бите, лю́бят**"
+    },
+    {
+     "numero": 3,
+     "pergunta": "Por que **люблю́** tem um **л** a mais?",
+     "resposta": "No grupo 2, verbos com **б, п, в, м, ф** antes da terminação ganham um **л** na forma de **я**."
+    },
+    {
+     "numero": 4,
+     "pergunta": "Traduza: \"Falo português.\"",
+     "resposta": "**Я говорю́ по-португа́льски.**"
+    },
+    {
+     "numero": 5,
+     "pergunta": "Pergunte: \"O senhor fala russo?\"",
+     "resposta": "**Вы говори́те по-ру́сски?**"
+    },
+    {
+     "numero": 6,
+     "pergunta": "Traduza: \"Gosto de café.\"",
+     "resposta": "**Я люблю́ ко́фе.**"
+    },
+    {
+     "numero": 7,
+     "pergunta": "Traduza: \"Ela gosta de música.\"",
+     "resposta": "**Она́ лю́бит му́зыку.** **Му́зыка** vai para o acusativo."
+    },
+    {
+     "numero": 8,
+     "pergunta": "Traduza: \"Nós gostamos de ler.\"",
+     "resposta": "**Мы лю́бим чита́ть.** Depois de **люби́ть**, o verbo fica no infinitivo."
+    },
+    {
+     "numero": 9,
+     "pergunta": "Traduza: \"Eles falam inglês.\"",
+     "resposta": "**Они́ говоря́т по-англи́йски.**"
+    },
+    {
+     "numero": 10,
+     "pergunta": "Complete: **Ты (люби́ть)** ___ **чай?**",
+     "resposta": "**лю́бишь**"
+    },
+    {
+     "numero": 11,
+     "pergunta": "Conjugue **смотре́ть** com **я** e **ты**.",
+     "resposta": "**смотрю́, смо́тришь**"
+    },
+    {
+     "numero": 12,
+     "pergunta": "Traduza: \"Gosto de ver filmes.\"",
+     "resposta": "**Я люблю́ смотре́ть фи́льмы.**"
+    },
+    {
+     "numero": 13,
+     "pergunta": "Qual é a diferença entre os grupos 1 e 2 na forma de **ты**?",
+     "resposta": "Grupo 1: **-ешь** (**рабо́таешь**). Grupo 2: **-ишь** (**говори́шь**)."
+    },
+    {
+     "numero": 14,
+     "pergunta": "Corrija: **Они́ говори́ют.**",
+     "resposta": "**Они́ говоря́т.**"
+    },
+    {
+     "numero": 15,
+     "pergunta": "Pergunte: \"Você ama a Rússia?\" (com **ты**)",
+     "resposta": "**Ты лю́бишь Росси́ю?**"
+    }
+   ]
+  },
+  {
+   "dia": 17,
+   "questoes": [
+    {
+     "numero": 1,
+     "pergunta": "Passe para a negativa: **Я зна́ю.**",
+     "resposta": "**Я не зна́ю.**"
+    },
+    {
+     "numero": 2,
+     "pergunta": "Traduza: \"Não falo inglês.\"",
+     "resposta": "**Я не говорю́ по-англи́йски.**"
+    },
+    {
+     "numero": 3,
+     "pergunta": "Transforme em pergunta: **Вы говори́те по-ру́сски.**",
+     "resposta": "A mesma frase, com a voz subindo: **Вы говори́те по-ру́сски?**"
+    },
+    {
+     "numero": 4,
+     "pergunta": "Traduza: **где, кто, что, когда́, почему́**.",
+     "resposta": "onde, quem, o quê, quando, por quê"
+    },
+    {
+     "numero": 5,
+     "pergunta": "Traduza: **как, ско́лько**.",
+     "resposta": "como, quanto"
+    },
+    {
+     "numero": 6,
+     "pergunta": "Pergunte: \"Onde fica o metrô?\"",
+     "resposta": "**Где метро́?**"
+    },
+    {
+     "numero": 7,
+     "pergunta": "Pergunte: \"Quem é ele?\"",
+     "resposta": "**Кто он?**"
+    },
+    {
+     "numero": 8,
+     "pergunta": "Pergunte: \"Quando você trabalha?\" (com **ты**)",
+     "resposta": "**Когда́ ты рабо́таешь?**"
+    },
+    {
+     "numero": 9,
+     "pergunta": "Pergunte: \"Por que você estuda russo?\" (com **ты**)",
+     "resposta": "**Почему́ ты у́чишь ру́сский?**"
+    },
+    {
+     "numero": 10,
+     "pergunta": "Responda: \"Porque gosto da Rússia.\"",
+     "resposta": "**Потому́ что я люблю́ Росси́ю.**"
+    },
+    {
+     "numero": 11,
+     "pergunta": "Traduza: \"Ela não mora aqui.\"",
+     "resposta": "**Она́ не живёт здесь.**"
+    },
+    {
+     "numero": 12,
+     "pergunta": "Onde fica o **не** na frase?",
+     "resposta": "Antes do verbo, ou da palavra que se quer negar."
+    },
+    {
+     "numero": 13,
+     "pergunta": "Pergunte: \"O que o senhor quer?\"",
+     "resposta": "**Что вы хоти́те?**"
+    },
+    {
+     "numero": 14,
+     "pergunta": "Traduza: \"Isto não é café, é chá.\"",
+     "resposta": "**Э́то не ко́фе, э́то чай.**"
+    },
+    {
+     "numero": 15,
+     "pergunta": "Pergunte: \"Você não entende?\" (com **ты**)",
+     "resposta": "**Ты не понима́ешь?**"
+    }
+   ]
+  },
+  {
+   "dia": 18,
+   "questoes": [
+    {
+     "numero": 1,
+     "pergunta": "Ponha no prepositivo: **в** ___ (**магази́н**).",
+     "resposta": "**в магази́не**"
+    },
+    {
+     "numero": 2,
+     "pergunta": "Ponha no prepositivo: **в** ___ (**кварти́ра**).",
+     "resposta": "**в кварти́ре**"
+    },
+    {
+     "numero": 3,
+     "pergunta": "Ponha no prepositivo: **на** ___ (**рабо́та**).",
+     "resposta": "**на рабо́те**"
+    },
+    {
+     "numero": 4,
+     "pergunta": "Ponha no prepositivo: **в** ___ (**Брази́лия**).",
+     "resposta": "**в Брази́лии**: **-ия** vira **-ии**."
+    },
+    {
+     "numero": 5,
+     "pergunta": "Ponha no prepositivo: **в** ___ (**метро́**).",
+     "resposta": "**в метро́**: palavra estrangeira em **-о** não muda."
+    },
+    {
+     "numero": 6,
+     "pergunta": "Traduza: \"Estou em casa.\"",
+     "resposta": "**Я до́ма.**"
+    },
+    {
+     "numero": 7,
+     "pergunta": "Traduza: \"Ela está no trabalho.\"",
+     "resposta": "**Она́ на рабо́те.**"
+    },
+    {
+     "numero": 8,
+     "pergunta": "Traduza: \"Moro em Moscou.\"",
+     "resposta": "**Я живу́ в Москве́.**"
+    },
+    {
+     "numero": 9,
+     "pergunta": "Traduza: \"O livro está na mesa.\"",
+     "resposta": "**Кни́га на столе́.**"
+    },
+    {
+     "numero": 10,
+     "pergunta": "Pergunte: \"Onde você está?\" (com **ты**)",
+     "resposta": "**Где ты?**"
+    },
+    {
+     "numero": 11,
+     "pergunta": "**В** ou **на**: ___ **по́чта** (correio)?",
+     "resposta": "**на по́чте**. Alguns lugares pedem **на**: é preciso decorar."
+    },
+    {
+     "numero": 12,
+     "pergunta": "Traduza: \"O carro está na rua.\"",
+     "resposta": "**Маши́на на у́лице.**"
+    },
+    {
+     "numero": 13,
+     "pergunta": "Traduza: \"Estamos no hotel.\"",
+     "resposta": "**Мы в гости́нице.**"
+    },
+    {
+     "numero": 14,
+     "pergunta": "Traduza: \"Ele mora no Brasil.\"",
+     "resposta": "**Он живёт в Брази́лии.**"
+    },
+    {
+     "numero": 15,
+     "pergunta": "Traduza: \"As crianças estão na escola.\"",
+     "resposta": "**Де́ти в шко́ле.**"
+    }
+   ]
+  },
+  {
+   "dia": 19,
+   "questoes": [
+    {
+     "numero": 1,
+     "pergunta": "Pergunte \"Que horas são?\" de dois jeitos.",
+     "resposta": "**Кото́рый час?** ou **Ско́лько вре́мени?**"
+    },
+    {
+     "numero": 2,
+     "pergunta": "Como se diz 1h00?",
+     "resposta": "**час**"
+    },
+    {
+     "numero": 3,
+     "pergunta": "Como se diz 2h, 3h e 4h?",
+     "resposta": "**два часа́, три часа́, четы́ре часа́**"
+    },
+    {
+     "numero": 4,
+     "pergunta": "Como se diz 5h e 8h?",
+     "resposta": "**пять часо́в, во́семь часо́в**"
+    },
+    {
+     "numero": 5,
+     "pergunta": "Como se diz 8h15?",
+     "resposta": "**во́семь пятна́дцать**"
+    },
+    {
+     "numero": 6,
+     "pergunta": "Como se diz 8h30, de dois jeitos?",
+     "resposta": "**во́семь три́дцать** ou **полови́на девя́того** (\"metade da nona\")."
+    },
+    {
+     "numero": 7,
+     "pergunta": "Como se diz 12h e 0h?",
+     "resposta": "**по́лдень** e **по́лночь**."
+    },
+    {
+     "numero": 8,
+     "pergunta": "Traduza: \"às oito horas\".",
+     "resposta": "**в во́семь часо́в**"
+    },
+    {
+     "numero": 9,
+     "pergunta": "Diga os dias da semana, de segunda a domingo.",
+     "resposta": "**понеде́льник, вто́рник, среда́, четве́рг, пя́тница, суббо́та, воскресе́нье**"
+    },
+    {
+     "numero": 10,
+     "pergunta": "Traduza: \"na segunda-feira\".",
+     "resposta": "**в понеде́льник**"
+    },
+    {
+     "numero": 11,
+     "pergunta": "Traduza: \"no sábado\".",
+     "resposta": "**в суббо́ту**: depois de **в**, o dia vai para o acusativo."
+    },
+    {
+     "numero": 12,
+     "pergunta": "Traduza os meses: janeiro, maio e dezembro.",
+     "resposta": "**янва́рь, май, дека́брь**"
+    },
+    {
+     "numero": 13,
+     "pergunta": "Traduza: \"em julho\".",
+     "resposta": "**в ию́ле**"
+    },
+    {
+     "numero": 14,
+     "pergunta": "Como se diz 10h45?",
+     "resposta": "**де́сять со́рок пять**"
+    },
+    {
+     "numero": 15,
+     "pergunta": "Traduza: \"Às sete horas, eu trabalho.\"",
+     "resposta": "**В семь часо́в я рабо́таю.**"
+    }
+   ]
+  },
+  {
+   "dia": 20,
+   "questoes": [
+    {
+     "numero": 1,
+     "pergunta": "Conjugue **просыпа́ться** em todas as pessoas.",
+     "resposta": "**просыпа́юсь, просыпа́ешься, просыпа́ется, просыпа́емся, просыпа́етесь, просыпа́ются**"
+    },
+    {
+     "numero": 2,
+     "pergunta": "Quando se usa **-ся** e quando se usa **-сь**?",
+     "resposta": "Depois de consoante, **-ся**; depois de vogal, **-сь**."
+    },
+    {
+     "numero": 3,
+     "pergunta": "Como soam **-ться** e **-тся**?",
+     "resposta": "\"tsa\"."
+    },
+    {
+     "numero": 4,
+     "pergunta": "Traduza: \"Acordo às sete.\"",
+     "resposta": "**Я просыпа́юсь в семь часо́в.**"
+    },
+    {
+     "numero": 5,
+     "pergunta": "Traduza: \"Ela acorda cedo.\" (**ра́но**)",
+     "resposta": "**Она́ просыпа́ется ра́но.**"
+    },
+    {
+     "numero": 6,
+     "pergunta": "Conjugue **занима́ться** (estudar, praticar) com **я**.",
+     "resposta": "**я занима́юсь**"
+    },
+    {
+     "numero": 7,
+     "pergunta": "Traduza: \"Eu me lavo.\" (**умыва́ться**)",
+     "resposta": "**Я умыва́юсь.**"
+    },
+    {
+     "numero": 8,
+     "pergunta": "Traduza: \"Eu me visto.\" (**одева́ться**)",
+     "resposta": "**Я одева́юсь.**"
+    },
+    {
+     "numero": 9,
+     "pergunta": "Traduza: \"Eles acordam às seis.\"",
+     "resposta": "**Они́ просыпа́ются в шесть часо́в.**"
+    },
+    {
+     "numero": 10,
+     "pergunta": "Traduza: \"O filme começa às nove.\" (**начина́ться**)",
+     "resposta": "**Фильм начина́ется в де́вять.**"
+    },
+    {
+     "numero": 11,
+     "pergunta": "Traduza: \"Tomo café da manhã.\" (**за́втракать**)",
+     "resposta": "**Я за́втракаю.**"
+    },
+    {
+     "numero": 12,
+     "pergunta": "Traduza: \"À noite, vejo televisão.\"",
+     "resposta": "**Ве́чером я смотрю́ телеви́зор.**"
+    },
+    {
+     "numero": 13,
+     "pergunta": "Traduza: \"De manhã, eu trabalho.\"",
+     "resposta": "**У́тром я рабо́таю.**"
+    },
+    {
+     "numero": 14,
+     "pergunta": "Corrija: **Я просыпа́юся.**",
+     "resposta": "**Я просыпа́юсь.** Depois de vogal, **-сь**."
+    },
+    {
+     "numero": 15,
+     "pergunta": "Escreva seu dia em 3 frases.",
+     "resposta": "Modelo: **Я просыпа́юсь в семь часо́в. Я рабо́таю до́ма. Ве́чером я смотрю́ телеви́зор.**"
+    }
+   ]
+  },
+  {
+   "dia": 21,
    "questoes": [
     {
      "numero": 1,
@@ -2381,11 +3921,541 @@
      "numero": 5,
      "pergunta": "Pergunte onde a pessoa mora, usando **вы**.",
      "resposta": "**Где вы живёте?**"
+    },
+    {
+     "numero": 6,
+     "pergunta": "Conjugue **люби́ть** com **я** e **ты**.",
+     "resposta": "**люблю́, лю́бишь**"
+    },
+    {
+     "numero": 7,
+     "pergunta": "Pergunte: \"Onde fica o banco?\"",
+     "resposta": "**Где банк?**"
+    },
+    {
+     "numero": 8,
+     "pergunta": "Traduza: \"Eles moram na Rússia.\"",
+     "resposta": "**Они́ живу́т в Росси́и.**"
+    },
+    {
+     "numero": 9,
+     "pergunta": "Como se diz 2h e 5h?",
+     "resposta": "**два часа́, пять часо́в**"
+    },
+    {
+     "numero": 10,
+     "pergunta": "Traduza: \"no domingo\".",
+     "resposta": "**в воскресе́нье**"
+    },
+    {
+     "numero": 11,
+     "pergunta": "Diga: \"Não entendo. Repita, por favor.\"",
+     "resposta": "**Я не понима́ю. Повтори́те, пожа́луйста.**"
+    },
+    {
+     "numero": 12,
+     "pergunta": "Corrija: **Она́ говори́ет.**",
+     "resposta": "**Она́ говори́т.**"
+    },
+    {
+     "numero": 13,
+     "pergunta": "Traduza: \"Ela acorda às oito.\"",
+     "resposta": "**Она́ просыпа́ется в во́семь часо́в.**"
+    },
+    {
+     "numero": 14,
+     "pergunta": "**В** ou **на**: **Я** ___ **рабо́те.**",
+     "resposta": "**на**"
+    },
+    {
+     "numero": 15,
+     "pergunta": "Pergunte: \"Por que você não trabalha hoje?\" (com **ты**)",
+     "resposta": "**Почему́ ты не рабо́таешь сего́дня?**"
     }
    ]
   },
   {
-   "semana": 4,
+   "dia": 22,
+   "questoes": [
+    {
+     "numero": 1,
+     "pergunta": "Conjugue **идти́** em todas as pessoas.",
+     "resposta": "**иду́, идёшь, идёт, идём, идёте, иду́т**"
+    },
+    {
+     "numero": 2,
+     "pergunta": "Conjugue **е́хать** em todas as pessoas.",
+     "resposta": "**е́ду, е́дешь, е́дет, е́дем, е́дете, е́дут**"
+    },
+    {
+     "numero": 3,
+     "pergunta": "Qual é a diferença entre **идти́** e **е́хать**?",
+     "resposta": "**Идти́** é ir a pé; **е́хать** é ir de transporte."
+    },
+    {
+     "numero": 4,
+     "pergunta": "Traduza: \"Vou para a escola (a pé).\"",
+     "resposta": "**Я иду́ в шко́лу.** Direção usa o acusativo."
+    },
+    {
+     "numero": 5,
+     "pergunta": "Traduza: \"Vou para casa.\"",
+     "resposta": "**Я иду́ домо́й.**"
+    },
+    {
+     "numero": 6,
+     "pergunta": "Traduza: \"Vou para o trabalho de metrô.\"",
+     "resposta": "**Я е́ду на рабо́ту на метро́.**"
+    },
+    {
+     "numero": 7,
+     "pergunta": "Pergunte: \"Para onde você vai?\" (com **ты**, a pé)",
+     "resposta": "**Куда́ ты идёшь?**"
+    },
+    {
+     "numero": 8,
+     "pergunta": "**Где** ou **Куда́**: ___ **ты живёшь?**",
+     "resposta": "**Где**: é lugar, não direção."
+    },
+    {
+     "numero": 9,
+     "pergunta": "**Где** ou **Куда́**: ___ **вы е́дете?**",
+     "resposta": "**Куда́**: é direção."
+    },
+    {
+     "numero": 10,
+     "pergunta": "Traduza: \"Vamos a Moscou.\" (de transporte)",
+     "resposta": "**Мы е́дем в Москву́.**"
+    },
+    {
+     "numero": 11,
+     "pergunta": "Traduza: \"Ela vai ao parque.\" (a pé)",
+     "resposta": "**Она́ идёт в парк.** Masculino não muda no acusativo."
+    },
+    {
+     "numero": 12,
+     "pergunta": "Traduza: \"Eles vão de ônibus.\"",
+     "resposta": "**Они́ е́дут на авто́бусе.**"
+    },
+    {
+     "numero": 13,
+     "pergunta": "Complete: **Я в** ___ (**Москва́**). **Я е́ду в** ___ (**Москва́**).",
+     "resposta": "**в Москве́** (lugar), **в Москву́** (direção)"
+    },
+    {
+     "numero": 14,
+     "pergunta": "Traduza: \"Vou ao cinema.\" (a pé)",
+     "resposta": "**Я иду́ в кино́.** **Кино́** não muda."
+    },
+    {
+     "numero": 15,
+     "pergunta": "Corrija: **Я е́ду в шко́ле.**",
+     "resposta": "**Я е́ду в шко́лу.** Com verbo de movimento, a direção pede o acusativo."
+    }
+   ]
+  },
+  {
+   "dia": 23,
+   "questoes": [
+    {
+     "numero": 1,
+     "pergunta": "Passe **рабо́тать** para o passado: ele, ela, eles.",
+     "resposta": "**рабо́тал, рабо́тала, рабо́тали**"
+    },
+    {
+     "numero": 2,
+     "pergunta": "Traduza: \"Eu li.\" (homem)",
+     "resposta": "**Я чита́л.**"
+    },
+    {
+     "numero": 3,
+     "pergunta": "Traduza: \"Eu li.\" (mulher)",
+     "resposta": "**Я чита́ла.**"
+    },
+    {
+     "numero": 4,
+     "pergunta": "Passe **быть** para o passado: ele, ela, neutro, eles.",
+     "resposta": "**был, была́, бы́ло, бы́ли**"
+    },
+    {
+     "numero": 5,
+     "pergunta": "Traduza: \"Estive em Moscou.\" (homem e mulher)",
+     "resposta": "**Я был в Москве́.** / **Я была́ в Москве́.**"
+    },
+    {
+     "numero": 6,
+     "pergunta": "Traduza: \"Ontem nós trabalhamos.\"",
+     "resposta": "**Вчера́ мы рабо́тали.**"
+    },
+    {
+     "numero": 7,
+     "pergunta": "Traduza: \"Ela morou no Brasil.\"",
+     "resposta": "**Она́ жила́ в Брази́лии.**"
+    },
+    {
+     "numero": 8,
+     "pergunta": "Com **вы**, que forma o passado usa?",
+     "resposta": "A do plural, mesmo falando com uma só pessoa: **Вы рабо́тали?**"
+    },
+    {
+     "numero": 9,
+     "pergunta": "Pergunte a um amigo: \"O que você fez ontem?\"",
+     "resposta": "**Что ты де́лал вчера́?** (para uma amiga: **де́лала**)"
+    },
+    {
+     "numero": 10,
+     "pergunta": "Qual é o passado de **идти́**, para ele e para ela?",
+     "resposta": "**шёл, шла**: é irregular."
+    },
+    {
+     "numero": 11,
+     "pergunta": "Traduza: \"Ele queria.\" (**хоте́ть**)",
+     "resposta": "**Он хоте́л.**"
+    },
+    {
+     "numero": 12,
+     "pergunta": "Traduza: \"Eu não sabia.\" (mulher)",
+     "resposta": "**Я не зна́ла.**"
+    },
+    {
+     "numero": 13,
+     "pergunta": "Corrija: **Она́ рабо́тал.**",
+     "resposta": "**Она́ рабо́тала.**"
+    },
+    {
+     "numero": 14,
+     "pergunta": "Traduza: \"Ontem estava frio.\"",
+     "resposta": "**Вчера́ бы́ло хо́лодно.**"
+    },
+    {
+     "numero": 15,
+     "pergunta": "Pergunte: \"Onde o senhor esteve?\"",
+     "resposta": "**Где вы бы́ли?**"
+    }
+   ]
+  },
+  {
+   "dia": 24,
+   "questoes": [
+    {
+     "numero": 1,
+     "pergunta": "Conjugue **быть** no futuro.",
+     "resposta": "**бу́ду, бу́дешь, бу́дет, бу́дем, бу́дете, бу́дут**"
+    },
+    {
+     "numero": 2,
+     "pergunta": "Traduza: \"Amanhã vou trabalhar.\"",
+     "resposta": "**За́втра я бу́ду рабо́тать.**"
+    },
+    {
+     "numero": 3,
+     "pergunta": "Traduza: \"Nós vamos ler.\"",
+     "resposta": "**Мы бу́дем чита́ть.**"
+    },
+    {
+     "numero": 4,
+     "pergunta": "Traduza: \"Ela vai estudar russo.\"",
+     "resposta": "**Она́ бу́дет учи́ть ру́сский.**"
+    },
+    {
+     "numero": 5,
+     "pergunta": "Pergunte: \"O que você vai fazer?\" (com **ты**)",
+     "resposta": "**Что ты бу́дешь де́лать?**"
+    },
+    {
+     "numero": 6,
+     "pergunta": "Traduza: \"Eles vão ver um filme.\"",
+     "resposta": "**Они́ бу́дут смотре́ть фильм.**"
+    },
+    {
+     "numero": 7,
+     "pergunta": "Traduza: \"Amanhã estarei em casa.\"",
+     "resposta": "**За́втра я бу́ду до́ма.**"
+    },
+    {
+     "numero": 8,
+     "pergunta": "Traduza: \"Não vou trabalhar.\"",
+     "resposta": "**Я не бу́ду рабо́тать.**"
+    },
+    {
+     "numero": 9,
+     "pergunta": "Passe para o futuro: **Я чита́ю.**",
+     "resposta": "**Я бу́ду чита́ть.**"
+    },
+    {
+     "numero": 10,
+     "pergunta": "**Я бу́ду купи́ть** está certo?",
+     "resposta": "Não. **Бу́ду** só vai com o verbo de ação em curso: **Я бу́ду покупа́ть.**"
+    },
+    {
+     "numero": 11,
+     "pergunta": "Pergunte: \"Onde o senhor vai estar?\"",
+     "resposta": "**Где вы бу́дете?**"
+    },
+    {
+     "numero": 12,
+     "pergunta": "Traduza: \"No sábado, vamos passear.\" (**гуля́ть**)",
+     "resposta": "**В суббо́ту мы бу́дем гуля́ть.**"
+    },
+    {
+     "numero": 13,
+     "pergunta": "Complete: **Вы** ___ **говори́ть по-ру́сски?**",
+     "resposta": "**бу́дете**"
+    },
+    {
+     "numero": 14,
+     "pergunta": "Diga \"eu trabalho\" no passado, no presente e no futuro (homem).",
+     "resposta": "**я рабо́тал, я рабо́таю, я бу́ду рабо́тать**"
+    },
+    {
+     "numero": 15,
+     "pergunta": "Conte dois planos para amanhã.",
+     "resposta": "Modelo: **За́втра я бу́ду рабо́тать. Ве́чером я бу́ду смотре́ть фильм.**"
+    }
+   ]
+  },
+  {
+   "dia": 25,
+   "questoes": [
+    {
+     "numero": 1,
+     "pergunta": "Conjugue **мочь** em todas as pessoas.",
+     "resposta": "**могу́, мо́жешь, мо́жет, мо́жем, мо́жете, мо́гут**"
+    },
+    {
+     "numero": 2,
+     "pergunta": "Pergunte: \"Posso pagar com cartão?\"",
+     "resposta": "**Мо́жно ка́ртой?** ou **Я могу́ заплати́ть ка́ртой?**"
+    },
+    {
+     "numero": 3,
+     "pergunta": "Pergunte: \"O senhor pode me ajudar?\"",
+     "resposta": "**Вы мо́жете мне помо́чь?**"
+    },
+    {
+     "numero": 4,
+     "pergunta": "Traduza: \"Preciso trabalhar.\"",
+     "resposta": "**Мне ну́жно рабо́тать.**"
+    },
+    {
+     "numero": 5,
+     "pergunta": "Traduza: \"Ela precisa ir.\"",
+     "resposta": "**Ей ну́жно идти́.**"
+    },
+    {
+     "numero": 6,
+     "pergunta": "Traduza: \"Aqui é proibido fumar.\"",
+     "resposta": "**Здесь нельзя́ кури́ть.**"
+    },
+    {
+     "numero": 7,
+     "pergunta": "Qual é a diferença entre **мо́жно** e **нельзя́**?",
+     "resposta": "**Мо́жно**: pode, é permitido. **Нельзя́**: não pode, é proibido."
+    },
+    {
+     "numero": 8,
+     "pergunta": "Traduza: \"Não posso vir hoje.\"",
+     "resposta": "**Я не могу́ прийти́ сего́дня.**"
+    },
+    {
+     "numero": 9,
+     "pergunta": "Traduza: \"Eles querem comer.\"",
+     "resposta": "**Они́ хотя́т есть.**"
+    },
+    {
+     "numero": 10,
+     "pergunta": "Peça: \"Pode falar mais devagar?\"",
+     "resposta": "**Вы мо́жете говори́ть ме́дленнее?**"
+    },
+    {
+     "numero": 11,
+     "pergunta": "Complete com **мочь**: **Мы не** ___ **сего́дня.**",
+     "resposta": "**мо́жем**"
+    },
+    {
+     "numero": 12,
+     "pergunta": "Pergunte: \"Do que o senhor precisa?\"",
+     "resposta": "**Что вам ну́жно?**"
+    },
+    {
+     "numero": 13,
+     "pergunta": "Pergunte, na porta: \"Posso entrar?\"",
+     "resposta": "**Мо́жно?** ou **Мо́жно войти́?**"
+    },
+    {
+     "numero": 14,
+     "pergunta": "Traduza: \"Vocês querem chá?\"",
+     "resposta": "**Вы хоти́те чай?**"
+    },
+    {
+     "numero": 15,
+     "pergunta": "Corrija: **Я могу́ говорю́ по-ру́сски.**",
+     "resposta": "**Я могу́ говори́ть по-ру́сски.** Depois de **мочь**, o verbo fica no infinitivo."
+    }
+   ]
+  },
+  {
+   "dia": 26,
+   "questoes": [
+    {
+     "numero": 1,
+     "pergunta": "Traduza: \"Tenho uma reserva.\"",
+     "resposta": "**У меня́ бронь.** (ou **У меня́ есть бронь.**)"
+    },
+    {
+     "numero": 2,
+     "pergunta": "Peça um quarto para duas noites.",
+     "resposta": "**Но́мер на две но́чи, пожа́луйста.**"
+    },
+    {
+     "numero": 3,
+     "pergunta": "Pergunte: \"O café da manhã está incluído?\"",
+     "resposta": "**За́втрак включён?**"
+    },
+    {
+     "numero": 4,
+     "pergunta": "Pergunte: \"Onde fica o metrô?\"",
+     "resposta": "**Где метро́?**"
+    },
+    {
+     "numero": 5,
+     "pergunta": "Traduza: **нале́во, напра́во, пря́мо**.",
+     "resposta": "à esquerda, à direita, em frente"
+    },
+    {
+     "numero": 6,
+     "pergunta": "Traduza: \"É longe?\" e \"É perto.\"",
+     "resposta": "**Э́то далеко́? — Бли́зко.**"
+    },
+    {
+     "numero": 7,
+     "pergunta": "Peça uma passagem para São Petersburgo.",
+     "resposta": "**Оди́н биле́т до Санкт-Петербу́рга, пожа́луйста.**"
+    },
+    {
+     "numero": 8,
+     "pergunta": "Pergunte: \"A que horas sai o trem?\"",
+     "resposta": "**Во ско́лько отправля́ется по́езд?**"
+    },
+    {
+     "numero": 9,
+     "pergunta": "Pergunte: \"Qual ônibus vai para o centro?\"",
+     "resposta": "**Како́й авто́бус идёт в центр?**"
+    },
+    {
+     "numero": 10,
+     "pergunta": "Diga: \"Vire à direita.\"",
+     "resposta": "**Поверни́те напра́во.**"
+    },
+    {
+     "numero": 11,
+     "pergunta": "Pergunte: \"Onde fica a estação de trem?\"",
+     "resposta": "**Где вокза́л?**"
+    },
+    {
+     "numero": 12,
+     "pergunta": "Peça: \"A chave, por favor.\"",
+     "resposta": "**Ключ, пожа́луйста.**"
+    },
+    {
+     "numero": 13,
+     "pergunta": "Pergunte: \"Aqui tem wi-fi?\"",
+     "resposta": "**Здесь есть вайфа́й?**"
+    },
+    {
+     "numero": 14,
+     "pergunta": "Traduza: \"Estou perdido.\" (homem e mulher)",
+     "resposta": "**Я заблуди́лся.** / **Я заблуди́лась.**"
+    },
+    {
+     "numero": 15,
+     "pergunta": "Pergunte: \"Quanto custa a passagem?\"",
+     "resposta": "**Ско́лько сто́ит биле́т?**"
+    }
+   ]
+  },
+  {
+   "dia": 27,
+   "questoes": [
+    {
+     "numero": 1,
+     "pergunta": "Peça uma mesa para dois.",
+     "resposta": "**Сто́лик на двои́х, пожа́луйста.**"
+    },
+    {
+     "numero": 2,
+     "pergunta": "Peça o cardápio.",
+     "resposta": "**Меню́, пожа́луйста.**"
+    },
+    {
+     "numero": 3,
+     "pergunta": "Peça a conta.",
+     "resposta": "**Счёт, пожа́луйста.**"
+    },
+    {
+     "numero": 4,
+     "pergunta": "Traduza: \"Sou vegetariano.\" (homem e mulher)",
+     "resposta": "**Я вегетариа́нец.** / **Я вегетариа́нка.**"
+    },
+    {
+     "numero": 5,
+     "pergunta": "Traduza: \"Tenho alergia a nozes.\"",
+     "resposta": "**У меня́ аллерги́я на оре́хи.**"
+    },
+    {
+     "numero": 6,
+     "pergunta": "Na farmácia: \"Estou com dor de cabeça.\"",
+     "resposta": "**У меня́ боли́т голова́.** Ao pé da letra, \"em mim dói a cabeça\"."
+    },
+    {
+     "numero": 7,
+     "pergunta": "Na farmácia: \"Estou com dor de garganta.\"",
+     "resposta": "**У меня́ боли́т го́рло.**"
+    },
+    {
+     "numero": 8,
+     "pergunta": "Pergunte: \"O senhor tem algo para dor de cabeça?\"",
+     "resposta": "**У вас есть что́-нибудь от головно́й бо́ли?**"
+    },
+    {
+     "numero": 9,
+     "pergunta": "Peça socorro.",
+     "resposta": "**Помоги́те!**"
+    },
+    {
+     "numero": 10,
+     "pergunta": "Diga: \"Chamem uma ambulância!\"",
+     "resposta": "**Вы́зовите ско́рую!**"
+    },
+    {
+     "numero": 11,
+     "pergunta": "Qual é o número de emergência na Rússia?",
+     "resposta": "112 (também funciona o 103, da ambulância)."
+    },
+    {
+     "numero": 12,
+     "pergunta": "Pergunte: \"Onde fica o hospital?\"",
+     "resposta": "**Где больни́ца?**"
+    },
+    {
+     "numero": 13,
+     "pergunta": "Traduza: \"Perdi meu passaporte.\" (homem e mulher)",
+     "resposta": "**Я потеря́л па́спорт.** / **Я потеря́ла па́спорт.**"
+    },
+    {
+     "numero": 14,
+     "pergunta": "Diga ao garçom: \"Estava muito gostoso!\"",
+     "resposta": "**Бы́ло о́чень вку́сно!**"
+    },
+    {
+     "numero": 15,
+     "pergunta": "Pergunte: \"Onde fica a farmácia?\"",
+     "resposta": "**Где апте́ка?**"
+    }
+   ]
+  },
+  {
+   "dia": 28,
    "questoes": [
     {
      "numero": 1,
@@ -2411,6 +4481,56 @@
      "numero": 5,
      "pergunta": "Traduza: \"Uma passagem para Moscou, por favor.\"",
      "resposta": "**Оди́н биле́т до Москвы́, пожа́луйста.**"
+    },
+    {
+     "numero": 6,
+     "pergunta": "Corrija: **Я иду́ в шко́ле.**",
+     "resposta": "**Я иду́ в шко́лу.**"
+    },
+    {
+     "numero": 7,
+     "pergunta": "Passe para o passado, com um homem falando: **Я живу́ в Москве́.**",
+     "resposta": "**Я жил в Москве́.**"
+    },
+    {
+     "numero": 8,
+     "pergunta": "Passe para o futuro: **Она́ чита́ет.**",
+     "resposta": "**Она́ бу́дет чита́ть.**"
+    },
+    {
+     "numero": 9,
+     "pergunta": "Pergunte: \"Posso pagar em dinheiro?\"",
+     "resposta": "**Мо́жно нали́чными?**"
+    },
+    {
+     "numero": 10,
+     "pergunta": "Traduza: \"Onde fica o hotel? — À direita.\"",
+     "resposta": "**Где гости́ница? — Напра́во.**"
+    },
+    {
+     "numero": 11,
+     "pergunta": "Traduza: \"Ontem estive no museu.\" (mulher)",
+     "resposta": "**Вчера́ я была́ в музе́е.**"
+    },
+    {
+     "numero": 12,
+     "pergunta": "Conjugue **мочь** com **они́**.",
+     "resposta": "**они́ мо́гут**"
+    },
+    {
+     "numero": 13,
+     "pergunta": "Traduza: \"Preciso trabalhar amanhã.\"",
+     "resposta": "**Мне ну́жно рабо́тать за́втра.**"
+    },
+    {
+     "numero": 14,
+     "pergunta": "Escreva o que fez ontem e o que vai fazer amanhã (homem).",
+     "resposta": "Modelo: **Вчера́ я рабо́тал. За́втра я бу́ду отдыха́ть.**"
+    },
+    {
+     "numero": 15,
+     "pergunta": "Prova final: apresente-se e conte um plano para amanhã.",
+     "resposta": "Modelo: **Меня́ зову́т А́на. Мне три́дцать лет. Я из Брази́лии. За́втра я бу́ду гуля́ть по Москве́.**"
     }
    ]
   }

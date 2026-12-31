@@ -120,7 +120,7 @@ class Questao(BaseModel):
 
 
 class Exercicios(BaseModel):
-    semana: int
+    dia: int = Field(ge=1, le=28)  # um bloco de questões por dia do roteiro
     questoes: list[Questao] = Field(min_length=1)
 
 
@@ -347,19 +347,20 @@ def ler_falsos_amigos(linhas: list[str]) -> dict:
 
 
 def ler_exercicios(linhas: list[str]) -> list[dict]:
-    semanas = []
+    """Cada "### Dia N" tem a lista de perguntas e, dentro do <details>, a lista de respostas na mesma ordem."""
+    dias = []
     for titulo, corpo in secoes(linhas, 3)[1:]:
         corte = next(i for i, l in enumerate(corpo) if l.startswith("<details"))
         perguntas = next(b["itens"] for b in blocos(corpo[:corte]) if b["tipo"] == "lista")
         respostas = next(b["itens"] for b in blocos(corpo[corte:]) if b["tipo"] == "lista")
         if len(perguntas) != len(respostas):
             raise ValueError(f"{titulo}: {len(perguntas)} perguntas e {len(respostas)} respostas.")
-        semanas.append({
-            "semana": int(re.search(r"\d+", titulo)[0]),
+        dias.append({
+            "dia": int(re.search(r"\d+", titulo)[0]),
             "questoes": [{"numero": n, "pergunta": p, "resposta": r}
                          for n, (p, r) in enumerate(zip(perguntas, respostas), start=1)],
         })
-    return semanas
+    return dias
 
 
 def ler_pronuncia(texto: str) -> dict:

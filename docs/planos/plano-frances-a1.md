@@ -664,15 +664,253 @@ Nas portas: ***Tirez*** é "puxe" e ***Poussez*** é "empurre".
 
 ## 7. Exercícios com gabarito
 
-Faça sem olhar e depois abra o gabarito.
+Um bloco de 15 questões para cada dia do roteiro. Faça sem olhar e depois abra o gabarito.
 
-### Semana 1
+### Dia 1
+
+1. Qual é a diferença de som entre *tu* e *tout*?
+2. Como se pronuncia o *oi* de *moi* e *trois*?
+3. Separe em dois grupos, som "ü" (*u*) e som "u" (*ou*): *rue, vous, tu, rouge, salut, jour*.
+4. Em *été* e *mère*, qual vogal é "ê" fechado e qual é "é" aberto?
+5. Como soam o *-er* de *parler* e o *-ez* de *parlez*?
+6. Qual destas palavras tem o som "ö" (boca de "ô", língua de "ê"): *deux, doux, dos*?
+7. Como soam *au* e *eau*? Dê um exemplo.
+8. Escreva o som aproximado de *bleu, lait, moi*.
+9. Em *lait* e *mais*, como soa o *ai*?
+10. O *e* sem acento de *le* e de *petit* é forte ou fraco?
+11. *Roue* (roda) e *rue* (rua): qual tem a boca de "u" com a língua de "i"?
+12. Complete com *é* ou *è*: *caf_*, *m_re*, *_t_*.
+13. Como soa *voiture* (carro)?
+14. Em *douze* (doze) e *deux* (dois), que vogais aparecem?
+15. Escreva o som aproximado de *Tu vois la rue ?*
+
+<details><summary>Gabarito</summary>
+
+1. *tu* tem o "ü" (boca de "u", língua de "i"); *tout* tem o "u" normal. *Tu* é "você" e *tout* é "tudo".
+2. "uá": "muá", "truá".
+3. "ü": *rue, tu, salut*. "u": *vous, rouge, jour*.
+4. *été* "êtê" tem "ê" fechado; *mère* "mér" tem "é" aberto.
+5. Os dois soam "ê" fechado: "parlê". O *r* e o *z* finais não aparecem.
+6. *deux* "dö". *Doux* tem "u" e *dos* termina em "ô".
+7. "ô": *eau* "ô", *beau* "bô", *au* "ô".
+8. "blö", "lé", "muá".
+9. "é" aberto: "lé", "mé".
+10. Curto e fraco. Em *petit* ele quase some: "p'ti".
+11. *rue* "rü". *Roue* tem o "u" normal.
+12. *café, mère, été*.
+13. "vuatür": o *oi* é "uá" e o *u* é "ü".
+14. *douze* "duz" tem "u" (*ou*); *deux* "dö" tem "ö" (*eu*).
+15. "tü vuá la rü?"
+
+</details>
+
+### Dia 2
+
+1. Em *bon* e *bonne*, qual tem som nasal?
+2. Quais letras são mudas em *Paris, grand, prix, petit*?
+3. Quais destas letras finais são pronunciadas: *avec, hiver, neuf, hôtel*?
+4. Qual é a diferença de som entre *parle, parles* e *parlent*?
+5. Como se diz *pain* (pão): "pãin", "pẽi" ou "pẽ"?
+6. Em *France* e *enfant*, que som têm *an* e *en*?
+7. *Vin* (vinho) e *vent* (vento): qual tem "é" nasal e qual tem "ã" nasal?
+8. Faça a ligação e escreva o som: *les amis*.
+9. Faça a ligação e escreva o som: *vous avez*.
+10. Há ligação em *et un café*?
+11. Como se pronuncia *nom* (nome)?
+12. Qual destas termina com som de "t": *chat, sept, petit*?
+13. Escreva o som aproximado de *un hôtel*, com a ligação.
+14. Por que *Paris* em francês soa "pa-ri"?
+15. Que erro de brasileiro há em dizer "bõn" para *bon*?
+
+<details><summary>Gabarito</summary>
+
+1. *bon* "bõ" é nasal. *bonne* "bón" não é, porque o *nn* vem antes de vogal.
+2. O *s* de *Paris*, o *d* de *grand*, o *x* de *prix* e o *t* de *petit*.
+3. Todas: *c, r, f, l* costumam soar. "avék", "ivér", "nöf", "ôtél".
+4. Nenhuma: as três soam "parl".
+5. "pẽ": é nasal, não vira "ẽi" e o *n* não é pronunciado.
+6. O mesmo "ã" nasal, com a boca mais aberta e arredondada: "frãs", "ãfã".
+7. *vin* "vẽ" tem "é" nasal (*in*); *vent* "vã" tem "ã" nasal (*en*).
+8. "lê-za-mi": o *s* mudo volta como "z".
+9. "vu-za-vê".
+10. Não. Depois de *et* nunca há ligação: "ê ẽ café".
+11. "nõ": não vira "nõu" e o *m* não soa.
+12. *sept* "sét". Em *chat* "xá" e *petit* "p'ti", o *t* é mudo.
+13. "ẽ-nô-tél": o *h* é mudo e o *n* de *un* liga.
+14. O *s* final é mudo e o *r* é feito na garganta.
+15. Pronunciar o *n* da nasal. *Bon* termina na vogal: "bõ".
+
+</details>
+
+### Dia 3
+
+1. Você encontra a vizinha idosa de manhã. Como cumprimenta?
+2. E um amigo da sua idade?
+3. *Tu* ou *vous* com o garçom de um café?
+4. *Tu* ou *vous* com uma criança de 8 anos?
+5. Traduza: "Obrigado." "De nada."
+6. Como se diz "por favor" falando com *vous*? E com *tu*?
+7. Pergunte "Tudo bem?" a um amigo.
+8. Pergunte "Como vai o senhor?" de forma educada.
+9. Você esbarra em alguém na rua. O que diz?
+10. Como chamar a atenção de uma senhora para fazer uma pergunta?
+11. Você sai de uma loja às 15h. Como se despede?
+12. Você chega a um restaurante às 20h. Que cumprimento usa?
+13. Qual é a diferença entre *bonsoir* e *bonne nuit*?
+14. Traduza: "Até logo!" (vamos nos ver em breve).
+15. Alguém diz *Je m'appelle Léa.* Como responder "Prazer"?
+
+<details><summary>Gabarito</summary>
+
+1. *Bonjour, madame.*
+2. *Salut !* (ou *Bonjour*). *Salut* é informal.
+3. *Vous*: é um desconhecido.
+4. *Tu*.
+5. *Merci. — De rien.*
+6. *s'il vous plaît*; *s'il te plaît*.
+7. *Ça va ?* Resposta: *Ça va bien, merci.*
+8. *Comment allez-vous ?*
+9. *Pardon !* ou *Excusez-moi !*
+10. *Excusez-moi, madame...*
+11. *Au revoir, bonne journée !*
+12. *Bonsoir.*
+13. *Bonsoir* cumprimenta à noite; *bonne nuit* é só para quem vai dormir.
+14. *À bientôt !* Entre amigos: *À plus !*
+15. *Enchanté* (homem) ou *Enchantée* (mulher). O som é o mesmo.
+
+</details>
+
+### Dia 4
+
+1. Traduza: "Eu me chamo Pedro."
+2. Traduza: "Sou brasileiro." e "Sou brasileira."
+3. Traduza: "Moro em São Paulo."
+4. Traduza: "Venho do Brasil."
+5. Por que se escreve *j'habite* e não *je habite*?
+6. Complete: *Je ___ étudiant.*
+7. Complete: *J'habite ___ Lyon.*
+8. Pergunte o nome de alguém usando *vous*.
+9. Pergunte de onde a pessoa vem, usando *vous*.
+10. Corrija: *Je m'appelle est Ana.*
+11. Traduza: "Ela é francesa. Ela mora em Paris."
+12. Traduza: "Sou estudante." (homem e mulher)
+13. Escreva 3 frases sobre você: nome, cidade e país de origem.
+14. Complete com *je* ou *j'*: ___ m'appelle Tom. ___ habite à Nice. ___ suis anglais.
+15. Traduza: "Olá! Eu me chamo Lucas, venho do Brasil e moro em Lyon."
+
+<details><summary>Gabarito</summary>
+
+1. *Je m'appelle Pedro.*
+2. *Je suis brésilien.* / *Je suis brésilienne.*
+3. *J'habite à São Paulo.*
+4. *Je viens du Brésil.* *Du* = *de* + *le*, porque *Brésil* é masculino.
+5. *Je* vira *j'* antes de vogal ou de *h* mudo.
+6. *suis*
+7. *à* (com cidade).
+8. *Comment vous appelez-vous ?* ou *Vous vous appelez comment ?*
+9. *Vous venez d'où ?*
+10. *Je m'appelle Ana.* *Appelle* já é o verbo.
+11. *Elle est française. Elle habite à Paris.*
+12. *Je suis étudiant.* / *Je suis étudiante.*
+13. Modelo: *Je m'appelle Marina. J'habite à Recife. Je viens du Brésil.*
+14. *Je, J', Je*
+15. *Bonjour ! Je m'appelle Lucas, je viens du Brésil et j'habite à Lyon.*
+
+</details>
+
+### Dia 5
+
+1. Escreva por extenso: 0, 1, 2, 3.
+2. Escreva por extenso: 11, 12, 13.
+3. Escreva por extenso: 14, 15, 16.
+4. Escreva por extenso: 17, 18, 19.
+5. Que número é *huit*?
+6. Como se pronunciam *six* e *dix* sozinhos?
+7. Escreva 20 e diga como se pronuncia.
+8. Calcule e responda em francês: *trois + quatre*.
+9. Calcule e responda em francês: *dix - deux*.
+10. Diga este telefone dígito por dígito: 9 8 7 0 5.
+11. Quais destes números têm som nasal: *cinq, six, un, onze, dix*?
+12. Que número vem depois de *quinze*?
+13. Escreva em francês: "4 cafés".
+14. Qual é a diferença de som entre *deux* e *douze*?
+15. Escreva por extenso: 5, 9, 10, 20.
+
+<details><summary>Gabarito</summary>
+
+1. *zéro, un, deux, trois*
+2. *onze, douze, treize*
+3. *quatorze, quinze, seize*
+4. *dix-sept, dix-huit, dix-neuf*: *dix* + o número, com hífen.
+5. 8
+6. "siss" e "diss".
+7. *vingt*, "vẽ": o *g* e o *t* são mudos.
+8. *sept* (7)
+9. *huit* (8)
+10. *neuf, huit, sept, zéro, cinq*
+11. *cinq* "sẽk", *un* "ẽ" e *onze* "õz".
+12. *seize* (16)
+13. *quatre cafés*
+14. *deux* "dö" tem "ö"; *douze* "duz" tem "u" e o *z* soa.
+15. *cinq, neuf, dix, vingt*
+
+</details>
+
+### Dia 6
+
+1. Escreva por extenso: 21 e 22.
+2. Escreva por extenso: 30, 40, 50, 60.
+3. Escreva 70 e explique a lógica.
+4. Escreva 71 e 75.
+5. Escreva 80. Por que tem *s*?
+6. Escreva 81 e 90.
+7. Escreva 99 e 100.
+8. Traduza: "Tenho 25 anos."
+9. Corrija: *Je suis 40 ans.*
+10. Pergunte a idade de alguém usando *vous*.
+11. Escreva o preço: 35 €.
+12. Escreva o preço: 68 €.
+13. Que número é *quatre-vingt-quatorze*?
+14. Que número é *soixante-dix-sept*?
+15. Traduza: "Ela tem 31 anos."
+
+<details><summary>Gabarito</summary>
+
+1. *vingt et un, vingt-deux*
+2. *trente, quarante, cinquante, soixante*
+3. *soixante-dix*: 60 + 10.
+4. *soixante et onze, soixante-quinze*
+5. *quatre-vingts*: 4 × 20. O *s* só aparece no 80 redondo.
+6. *quatre-vingt-un, quatre-vingt-dix*
+7. *quatre-vingt-dix-neuf, cent*
+8. *J'ai vingt-cinq ans.*
+9. *J'ai quarante ans.* Idade usa *avoir*.
+10. *Quel âge avez-vous ?* ou *Vous avez quel âge ?*
+11. *trente-cinq euros*
+12. *soixante-huit euros*
+13. 94 (80 + 14)
+14. 77 (60 + 17)
+15. *Elle a trente et un ans.*
+
+</details>
+
+### Dia 7
 
 1. Traduza: "Eu me chamo Ana. Moro em Recife."
 2. Escreva por extenso: 17, 71, 80, 95.
 3. Corrija: *Je suis 30 ans.*
 4. Você entra numa loja às 19h. Que cumprimento usa?
 5. Quais letras finais são mudas em *petit, avec, Paris, vous*?
+6. Separe pelo som, "ü" ou "u": *tu, vous, rue, rouge*.
+7. Qual tem som nasal: *bon* ou *bonne*?
+8. Faça a ligação e escreva o som: *vous habitez*.
+9. *Tu* ou *vous* com o recepcionista do hotel?
+10. Pergunte de forma educada: "Como o senhor se chama?"
+11. Escreva por extenso: 16, 46, 66, 76.
+12. Traduza: "Ela tem 19 anos e mora em Lyon."
+13. Responda em francês a *Ça va ?*
+14. Escreva por extenso: 84 e 91.
+15. Apresente-se em 4 frases: nome, idade, cidade e país.
 
 <details><summary>Gabarito</summary>
 
@@ -681,16 +919,264 @@ Faça sem olhar e depois abra o gabarito.
 3. *J'ai 30 ans.* Idade usa *avoir*.
 4. *Bonsoir.* *Bonne nuit* é só para quem vai dormir.
 5. O *t* de *petit*, o *s* de *Paris* e o *s* de *vous*. Em *avec*, o *c* é pronunciado.
+6. "ü": *tu, rue*. "u": *vous, rouge*.
+7. *bon*.
+8. "vu-za-bi-tê": o *h* é mudo.
+9. *Vous*.
+10. *Comment vous appelez-vous ?*
+11. *seize, quarante-six, soixante-six, soixante-seize*
+12. *Elle a dix-neuf ans et elle habite à Lyon.*
+13. *Ça va bien, merci. Et toi ?* (ou *Et vous ?*)
+14. *quatre-vingt-quatre, quatre-vingt-onze*
+15. Modelo: *Je m'appelle Ana. J'ai trente ans. J'habite à Recife. Je viens du Brésil.*
 
 </details>
 
-### Semana 2
+### Dia 8
+
+1. Conjugue *être* com *je, tu, il*.
+2. Conjugue *être* com *nous, vous, ils*.
+3. Complete: *Nous ___ brésiliens.*
+4. Complete: *Vous ___ français ?*
+5. Traduza: "Ele é médico."
+6. Corrija: *Elle est une professeure.*
+7. Traduza: "Somos estudantes."
+8. Traduza: "Eles estão em Paris."
+9. Complete com o pronome: ___ es fatigué ? ___ sont contents.
+10. Traduza com *on*: "A gente está cansado."
+11. *Ils sont* e *ils ont*: qual é a diferença de som e de sentido?
+12. Traduza: "Você é brasileira?" (informal)
+13. Traduza: "Paul é engenheiro e mora em Lyon."
+14. Complete: *Je ___ content et elle ___ contente.*
+15. Traduza: "O senhor é professor?"
+
+<details><summary>Gabarito</summary>
+
+1. *je suis, tu es, il est*
+2. *nous sommes, vous êtes, ils sont*
+3. *sommes*
+4. *êtes*
+5. *Il est médecin.* Profissão depois de *être* vai sem artigo.
+6. *Elle est professeure.* Sem artigo depois de *être*.
+7. *Nous sommes étudiants.*
+8. *Ils sont à Paris.* *Être* também é "estar".
+9. *Tu es fatigué ? Ils sont contents.* (ou *Elles sont contentes*)
+10. *On est fatigués.* *On* usa o verbo de *il*.
+11. *ils sont* "il sõ" = são, estão; *ils ont* "il-zõ" = têm (com ligação).
+12. *Tu es brésilienne ?*
+13. *Paul est ingénieur et il habite à Lyon.*
+14. *suis, est*
+15. *Vous êtes professeur ?*
+
+</details>
+
+### Dia 9
+
+1. Conjugue *avoir* com *je, tu, il*.
+2. Conjugue *avoir* com *nous, vous, ils*.
+3. Traduza: "Estou com fome."
+4. Traduza: "Você está com sede?" (com *tu*)
+5. Traduza: "Estamos com frio."
+6. Traduza: "Preciso de um táxi."
+7. Complete: *Ils ___ deux enfants.*
+8. Complete: *Vous ___ un stylo ?*
+9. Corrija: *Je suis faim.*
+10. Traduza: "Ela tem 40 anos."
+11. Traduza: "Tem metrô aqui?"
+12. Complete com *être* ou *avoir*: *Je ___ fatigué et j'___ faim.*
+13. Por que se escreve *j'ai* e não *je ai*?
+14. Traduza: "Vocês têm um quarto?"
+15. Traduza: "Ele precisa de água."
+
+<details><summary>Gabarito</summary>
+
+1. *j'ai, tu as, il a*
+2. *nous avons, vous avez, ils ont*
+3. *J'ai faim.*
+4. *Tu as soif ?*
+5. *Nous avons froid.*
+6. *J'ai besoin d'un taxi.*
+7. *ont*
+8. *avez*
+9. *J'ai faim.* Fome, sede, frio e idade usam *avoir*.
+10. *Elle a quarante ans.*
+11. *Il y a un métro ici ?*
+12. *suis, ai*
+13. Elisão: *je* vira *j'* antes de vogal.
+14. *Vous avez une chambre ?*
+15. *Il a besoin d'eau.*
+
+</details>
+
+### Dia 10
+
+1. Ponha *le* ou *la*: ___ voiture, ___ fromage.
+2. Ponha *le, la* ou *l'*: ___ hôtel, ___ eau, ___ banque.
+3. Ponha *un* ou *une*: ___ voyage, ___ tomate.
+4. Passe para o plural: *le livre*, *un ami*.
+5. Pela terminação, qual é o gênero: *station, fromage, santé, gâteau*?
+6. *La plage* e *l'eau* são exceções a qual regra?
+7. Traduza: "a cama" e "a manteiga".
+8. Traduza: "o carro" e "o banco".
+9. Qual é o plural de *le gâteau*?
+10. Complete: *J'aime ___ café et ___ musique.*
+11. Ponha *un* ou *une*: ___ station de métro, ___ restaurant.
+12. Como se lê *les amis*?
+13. Por que se escreve *l'école* e não *la école*?
+14. Traduza: "um homem e uma mulher".
+15. Complete: *Il y a ___ hôtel et ___ gare ici.*
+
+<details><summary>Gabarito</summary>
+
+1. *la voiture, le fromage*. Carro é feminino em francês.
+2. *l'hôtel, l'eau, la banque*
+3. *un voyage, une tomate*. O gênero é o contrário do português.
+4. *les livres*, *des amis*
+5. *la station, le fromage, la santé, le gâteau*
+6. *-age* e *-eau* costumam ser masculinos, mas *plage* e *eau* são femininos.
+7. *le lit, le beurre* (masculinos em francês).
+8. *la voiture, la banque* (femininos em francês).
+9. *les gâteaux*: *-eau* faz *-eaux*.
+10. *le café, la musique*. Gostos usam *le, la, les*.
+11. *une station, un restaurant*
+12. "lê-za-mi", com ligação.
+13. *Le* e *la* viram *l'* antes de vogal.
+14. *un homme et une femme*
+15. *un hôtel, une gare*
+
+</details>
+
+### Dia 11
+
+1. Traduza: "meu pai, minha mãe, meus pais".
+2. Traduza: "minha irmã e meu irmão".
+3. Por que se diz *mon amie* e não *ma amie*?
+4. Ponha *mon, ma* ou *mes*: ___ fille, ___ fils, ___ enfants.
+5. Ponha *ton, ta* ou *tes*: ___ famille, ___ grand-père, ___ amis.
+6. Traduza: "o irmão dela" e "a irmã dele".
+7. Traduza: "nossa casa" e "nossos filhos".
+8. Traduza: "Seu marido?" (com *vous*)
+9. Traduza: "Os pais deles moram em Lyon."
+10. Traduza: "Tenho um irmão e duas irmãs."
+11. Traduza: "Minha mulher se chama Julie."
+12. Corrija: *Ma ami est française.*
+13. O que significam *grand-mère* e *petit-fils*?
+14. Pergunte: "Você tem filhos?" (com *vous*)
+15. Traduza: "Meu pai é médico e minha mãe é professora."
+
+<details><summary>Gabarito</summary>
+
+1. *mon père, ma mère, mes parents*
+2. *ma sœur et mon frère*
+3. Antes de vogal, usa-se *mon* mesmo no feminino.
+4. *ma fille, mon fils, mes enfants*
+5. *ta famille, ton grand-père, tes amis*
+6. *son frère, sa sœur*. O possessivo concorda com a coisa possuída, não com o dono.
+7. *notre maison, nos enfants*
+8. *Votre mari ?*
+9. *Leurs parents habitent à Lyon.*
+10. *J'ai un frère et deux sœurs.*
+11. *Ma femme s'appelle Julie.*
+12. *Mon amie est française.*
+13. avó; neto.
+14. *Vous avez des enfants ?*
+15. *Mon père est médecin et ma mère est professeure.*
+
+</details>
+
+### Dia 12
+
+1. Complete: *Je mange ___ pain.*
+2. Complete: *Je bois ___ eau.*
+3. Complete: *Il y a ___ salade.*
+4. Complete: *Il mange ___ pommes.*
+5. Por que "Como pão" é *Je mange du pain* e não *Je mange pain*?
+6. *J'aime le fromage* ou *J'aime du fromage*?
+7. Traduza: "Bebo café com leite."
+8. Traduza: "Tem frango?"
+9. Ponha o partitivo: ___ riz, ___ viande, ___ huile.
+10. Traduza: "Como frutas e legumes."
+11. No café, peça um café e um croissant.
+12. Qual é a diferença entre *le vin* e *du vin*?
+13. Traduza: "No café da manhã, como pão com manteiga."
+14. Traduza: "Ela gosta de chocolate."
+15. Complete: *Il boit ___ jus d'orange et ___ eau.*
+
+<details><summary>Gabarito</summary>
+
+1. *du pain*
+2. *de l'eau*
+3. *de la salade*
+4. *des pommes*
+5. O partitivo é obrigatório: indica "um pouco de", uma quantidade que não se conta.
+6. *J'aime le fromage*. Com gostos, usa-se *le, la, les*.
+7. *Je bois du café avec du lait.*
+8. *Il y a du poulet ?*
+9. *du riz, de la viande, de l'huile*
+10. *Je mange des fruits et des légumes.*
+11. *Un café et un croissant, s'il vous plaît.*
+12. *le vin* é o vinho em geral (gostos); *du vin* é "um pouco de vinho".
+13. *Au petit-déjeuner, je mange du pain avec du beurre.*
+14. *Elle aime le chocolat.*
+15. *du jus d'orange, de l'eau*
+
+</details>
+
+### Dia 13
+
+1. Passe para a negativa: *Je parle anglais.*
+2. Passe para a negativa: *J'ai faim.*
+3. Passe para a negativa: *Il a une voiture.*
+4. Passe para a negativa: *Je mange du pain.*
+5. Passe para a negativa: *Elle est française.*
+6. Na fala do dia a dia, como costuma ficar *Je ne parle pas*?
+7. Peça educadamente: "Eu queria um café."
+8. Qual é a diferença entre *je veux* e *je voudrais*?
+9. Peça a conta educadamente.
+10. Passe para a negativa: *Nous avons des enfants.*
+11. Traduza: "Não sou francês, sou brasileiro."
+12. Corrija: *Je ne mange pas du fromage.*
+13. Traduza: "Não bebo vinho."
+14. Complete com *le* ou *de*: *Je n'aime pas ___ café.*
+15. Peça um croissant e uma água sem gás (*eau plate*).
+
+<details><summary>Gabarito</summary>
+
+1. *Je ne parle pas anglais.*
+2. *Je n'ai pas faim.* *Ne* vira *n'* antes de vogal.
+3. *Il n'a pas de voiture.* Na negação, *une* vira *de*.
+4. *Je ne mange pas de pain.*
+5. *Elle n'est pas française.*
+6. *Je parle pas*: o *ne* some.
+7. *Je voudrais un café, s'il vous plaît.*
+8. *Je voudrais* é mais educado: "eu queria, eu gostaria".
+9. *Je voudrais l'addition, s'il vous plaît.*
+10. *Nous n'avons pas d'enfants.*
+11. *Je ne suis pas français, je suis brésilien.*
+12. *Je ne mange pas de fromage.*
+13. *Je ne bois pas de vin.*
+14. *le café*. Com *aimer*, o artigo *le* continua na negação.
+15. *Je voudrais un croissant et une eau plate, s'il vous plaît.*
+
+</details>
+
+### Dia 14
 
 1. Complete com *être* ou *avoir*: *Nous ___ brésiliens. Ils ___ deux enfants. J'___ faim.*
 2. Ponha *le, la* ou *l'*: *___ voiture, ___ fromage, ___ eau, ___ voyage.*
 3. Complete: *Je mange ___ pain et je bois ___ eau.*
 4. Passe para a negativa: *J'ai une sœur.*
 5. Traduza: "Minha mãe e meus irmãos."
+6. Conjugue *être* e *avoir* com *vous*.
+7. Corrija: *Il est un médecin.*
+8. Ponha o artigo: ___ voiture, ___ lit, ___ eau.
+9. Ponha *mon, ma* ou *mes*: ___ amie, ___ parents.
+10. Complete: *Je voudrais ___ eau et ___ fromage.*
+11. Passe para a negativa: *Je bois du café.*
+12. Traduza: "Estou com sede e preciso de água."
+13. Traduza: "A irmã dele tem 20 anos."
+14. Traduza: "Não temos carro."
+15. Traduza: "Gosto de queijo, mas não como carne."
 
 <details><summary>Gabarito</summary>
 
@@ -699,16 +1185,264 @@ Faça sem olhar e depois abra o gabarito.
 3. *du pain, de l'eau*
 4. *Je n'ai pas de sœur.* Na negação, *une* vira *de*.
 5. *Ma mère et mes frères.*
+6. *vous êtes, vous avez*
+7. *Il est médecin.*
+8. *la voiture, le lit, l'eau*
+9. *mon amie, mes parents*
+10. *de l'eau, du fromage*
+11. *Je ne bois pas de café.*
+12. *J'ai soif et j'ai besoin d'eau.*
+13. *Sa sœur a vingt ans.*
+14. *Nous n'avons pas de voiture.*
+15. *J'aime le fromage, mais je ne mange pas de viande.*
 
 </details>
 
-### Semana 3
+### Dia 15
+
+1. Conjugue *parler* em todas as pessoas.
+2. Conjugue *habiter* com *je, nous, ils*.
+3. Conjugue *aimer* com *tu* e *vous*.
+4. Complete: *Elles (travailler) ___ ici.*
+5. Complete: *Vous (parler) ___ portugais ?*
+6. Traduza: "Falo francês e português."
+7. Traduza: "Nós moramos em Recife."
+8. Quais formas de *parler* têm o mesmo som?
+9. Traduza: "Ela gosta de música."
+10. Complete: *On (regarder) ___ un film.*
+11. Traduza: "Eles trabalham em Paris."
+12. Corrija: *Nous parlez anglais.*
+13. Traduza: "Você escuta música?" (com *tu*)
+14. Como soam *vous parlez* e *vous habitez*?
+15. Traduza: "Eu adoro dançar." (*adorer, danser*)
+
+<details><summary>Gabarito</summary>
+
+1. *je parle, tu parles, il parle, nous parlons, vous parlez, ils parlent*
+2. *j'habite, nous habitons, ils habitent*
+3. *tu aimes, vous aimez*
+4. *travaillent*
+5. *parlez*
+6. *Je parle français et portugais.*
+7. *Nous habitons à Recife.*
+8. *parle, parles, parlent*: as três soam "parl".
+9. *Elle aime la musique.*
+10. *regarde*. *On* usa o verbo de *il*.
+11. *Ils travaillent à Paris.*
+12. *Nous parlons anglais.*
+13. *Tu écoutes de la musique ?*
+14. "vu parlê"; "vu-za-bi-tê", com ligação.
+15. *J'adore danser.*
+
+</details>
+
+### Dia 16
+
+1. Complete: *Nous (manger) ___.*
+2. Complete: *Nous (commencer) ___.*
+3. Complete: *J'(acheter) ___.*
+4. Complete: *Nous (acheter) ___.*
+5. Complete: *Je (préférer) ___.*
+6. Complete: *Vous (préférer) ___.*
+7. Por que *mangeons* tem um *e* a mais?
+8. Por que *commençons* tem *ç*?
+9. Traduza: "Prefiro o chá."
+10. Traduza: "Compramos pão."
+11. Traduza: "Eles comem muito queijo."
+12. Corrija: *Nous mangons à midi.*
+13. Complete: *Tu (acheter) ___ des fruits ?*
+14. Traduza: "Gosto de café, mas prefiro chá."
+15. Complete: *Elles (préférer) ___ la plage.*
+
+<details><summary>Gabarito</summary>
+
+1. *mangeons*
+2. *commençons*
+3. *j'achète*
+4. *achetons*
+5. *préfère*
+6. *préférez*
+7. Sem ele, o *g* antes de *o* soaria "g" de "gato". O *e* mantém o som "j".
+8. Sem a cedilha, o *c* antes de *o* soaria "k". O *ç* mantém o som "s".
+9. *Je préfère le thé.*
+10. *Nous achetons du pain.*
+11. *Ils mangent beaucoup de fromage.* Depois de *beaucoup*, só *de*.
+12. *Nous mangeons à midi.*
+13. *achètes*
+14. *J'aime le café, mais je préfère le thé.*
+15. *préfèrent*
+
+</details>
+
+### Dia 17
+
+1. Faça uma pergunta só com a entonação: *Vous parlez portugais.*
+2. Pergunte com *est-ce que*: *Tu parles français.*
+3. Pergunte com inversão: *Vous parlez anglais.*
+4. Pergunte com *est-ce que*: *Il habite à Lyon.*
+5. Qual dos três jeitos de perguntar é o mais formal?
+6. Qual dos três jeitos serve em qualquer situação?
+7. Pergunte com *est-ce que*: "Vocês têm um quarto?"
+8. Pergunte com inversão: *Vous avez faim.*
+9. Transforme em pergunta pela entonação: *C'est loin.*
+10. Pergunte: "Tem banheiro aqui?"
+11. Traduza: "Você gosta de cinema?" (com *tu*, pela entonação)
+12. Corrija: *Est-ce que il parle anglais ?*
+13. Pergunte com *est-ce que*: *Elle est française.*
+14. Responda que não: *Tu as faim ?*
+15. Pergunte com inversão: *Vous êtes brésilien.*
+
+<details><summary>Gabarito</summary>
+
+1. *Vous parlez portugais ?* A voz sobe no fim.
+2. *Est-ce que tu parles français ?*
+3. *Parlez-vous anglais ?*
+4. *Est-ce qu'il habite à Lyon ?* *Que* vira *qu'* antes de vogal.
+5. A inversão.
+6. *Est-ce que*.
+7. *Est-ce que vous avez une chambre ?*
+8. *Avez-vous faim ?*
+9. *C'est loin ?*
+10. *Il y a des toilettes ici ?* ou *Est-ce qu'il y a des toilettes ici ?*
+11. *Tu aimes le cinéma ?*
+12. *Est-ce qu'il parle anglais ?*
+13. *Est-ce qu'elle est française ?*
+14. *Non, je n'ai pas faim.*
+15. *Êtes-vous brésilien ?*
+
+</details>
+
+### Dia 18
+
+1. Traduza: *où, quand, comment*.
+2. Traduza: *combien, pourquoi*.
+3. Pergunte onde a pessoa mora, usando *vous*.
+4. Pergunte quanto custa.
+5. Pergunte "Como você se chama?" com *tu*.
+6. Pergunte "Por que você estuda francês?" com *tu*.
+7. Como se começa a resposta "Porque..."?
+8. Pergunte "Quando o senhor trabalha?"
+9. Pergunte "Onde fica a estação?"
+10. Complete: *___ coûte le billet ? — Dix euros.*
+11. Complete: *___ allez-vous ? — Bien, merci.*
+12. Complete: *___ est le métro ? — Là-bas.*
+13. Pergunte "Quantos irmãos o senhor tem?"
+14. Qual é a diferença entre *où* e *ou*?
+15. Pergunte "Quando começa o filme?"
+
+<details><summary>Gabarito</summary>
+
+1. onde, quando, como
+2. quanto(s), por quê
+3. *Où est-ce que vous habitez ?* ou *Vous habitez où ?*
+4. *Combien ça coûte ?* ou *C'est combien ?*
+5. *Comment tu t'appelles ?*
+6. *Pourquoi est-ce que tu étudies le français ?*
+7. *Parce que...* Ex.: *Parce que j'aime la France.*
+8. *Quand est-ce que vous travaillez ?*
+9. *Où est la gare ?*
+10. *Combien*
+11. *Comment*
+12. *Où*
+13. *Combien de frères est-ce que vous avez ?* ou *Vous avez combien de frères ?*
+14. *où*, com acento, é "onde"; *ou* é "ou".
+15. *Quand est-ce que le film commence ?* ou *Le film commence quand ?*
+
+</details>
+
+### Dia 19
+
+1. Escreva: 8h00.
+2. Escreva: 8h15.
+3. Escreva: 8h30.
+4. Escreva: 8h45.
+5. Como se diz 12h e 0h?
+6. Pergunte "Que horas são?"
+7. Diga 15h30 como num horário de trem.
+8. Diga os dias da semana, de segunda a domingo.
+9. Traduza: "Na segunda-feira, trabalho."
+10. Traduza os meses: janeiro, julho e dezembro.
+11. Traduza: "às sete horas".
+12. Escreva: 10h45.
+13. Escreva: 1h00. Atenção ao singular.
+14. Traduza: "A loja fecha às 19h." (*fermer*)
+15. Traduza: "Meu aniversário é em maio."
+
+<details><summary>Gabarito</summary>
+
+1. *Il est huit heures.*
+2. *Il est huit heures et quart.*
+3. *Il est huit heures et demie.*
+4. *Il est neuf heures moins le quart.*
+5. *midi* e *minuit*.
+6. *Quelle heure est-il ?*
+7. *quinze heures trente*
+8. *lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche*
+9. *Lundi, je travaille.* Para "toda segunda": *Le lundi, je travaille.*
+10. *janvier, juillet, décembre*
+11. *à sept heures*
+12. *Il est onze heures moins le quart.*
+13. *Il est une heure.* *Heure* fica no singular.
+14. *Le magasin ferme à dix-neuf heures.*
+15. *Mon anniversaire est en mai.*
+
+</details>
+
+### Dia 20
+
+1. Conjugue *se lever* com *je, tu, il*.
+2. Conjugue *se lever* com *nous, vous, ils*.
+3. Traduza: "Eu me levanto às seis horas."
+4. Complete: *Tu ___ appelles comment ?*
+5. Traduza: "Ela se chama Marie."
+6. Traduza: "Nós nos levantamos cedo." (*tôt*)
+7. Traduza: "Tomo banho e me visto." (*se doucher, s'habiller*)
+8. Traduza: "Ele se deita às onze." (*se coucher*)
+9. Corrija: *Je lève à sept heures.*
+10. Ponha a rotina na ordem: *je me couche / je me lève / je déjeune*.
+11. Traduza: "A que horas você se levanta?" (com *tu*)
+12. Traduza: "De manhã, como pão."
+13. Complete: *Vous ___ couchez tard ?*
+14. Traduza: "Eles se levantam às sete e meia."
+15. Escreva seu dia em 3 frases.
+
+<details><summary>Gabarito</summary>
+
+1. *je me lève, tu te lèves, il se lève*
+2. *nous nous levons, vous vous levez, ils se lèvent*
+3. *Je me lève à six heures.*
+4. *t'*: *te* vira *t'* antes de vogal.
+5. *Elle s'appelle Marie.*
+6. *Nous nous levons tôt.*
+7. *Je me douche et je m'habille.*
+8. *Il se couche à onze heures.*
+9. *Je me lève à sept heures.* Falta o *me*.
+10. *Je me lève, je déjeune, je me couche.*
+11. *Tu te lèves à quelle heure ?* ou *À quelle heure est-ce que tu te lèves ?*
+12. *Le matin, je mange du pain.*
+13. *vous*: *Vous vous couchez tard ?*
+14. *Ils se lèvent à sept heures et demie.*
+15. Modelo: *Je me lève à sept heures. Je travaille de neuf heures à dix-huit heures. Je me couche à onze heures.*
+
+</details>
+
+### Dia 21
 
 1. Conjugue: *Nous (manger) ___ à midi. Elles (travailler) ___ ici. Tu (acheter) ___ du pain.*
 2. Pergunte com *est-ce que*: *Tu parles français.*
 3. Escreva por extenso: 7h15, 9h30, 10h45.
 4. Traduza: "Eu me levanto às seis horas."
 5. Pergunte onde a pessoa mora, usando *vous*.
+6. Conjugue *parler* com *nous* e *ils*.
+7. Complete: *Nous (commencer) ___.*
+8. Pergunte com inversão: *Vous habitez ici.*
+9. Pergunte quanto custa a passagem (*le billet*).
+10. Escreva: 12h30.
+11. Traduza: "Na sexta-feira, eu me levanto tarde."
+12. Corrija: *Tu te appelles Paul ?*
+13. Traduza: "Por que o senhor prefere chá?"
+14. Diga 20h45 de dois jeitos.
+15. Traduza: "Ela compra frutas no sábado."
 
 <details><summary>Gabarito</summary>
 
@@ -717,16 +1451,264 @@ Faça sem olhar e depois abra o gabarito.
 3. *sept heures et quart, neuf heures et demie, onze heures moins le quart*
 4. *Je me lève à six heures.*
 5. *Où est-ce que vous habitez ?* ou *Vous habitez où ?*
+6. *nous parlons, ils parlent*
+7. *commençons*
+8. *Habitez-vous ici ?*
+9. *Combien coûte le billet ?*
+10. *Il est midi et demi.* Com *midi*, é *demi*, sem *e*.
+11. *Vendredi, je me lève tard.*
+12. *Tu t'appelles Paul ?*
+13. *Pourquoi est-ce que vous préférez le thé ?*
+14. *vingt heures quarante-cinq* (horário oficial) ou *neuf heures moins le quart* (na conversa).
+15. *Elle achète des fruits samedi.* Se for todo sábado: *le samedi*.
 
 </details>
 
-### Semana 4
+### Dia 22
+
+1. Conjugue *aller* em todas as pessoas.
+2. Complete: *Je vais ___ restaurant.*
+3. Complete: *Je vais ___ gare.*
+4. Complete: *Je vais ___ hôtel.*
+5. Complete: *Je vais ___ toilettes.*
+6. Traduza: "Vou a Paris."
+7. Traduza: "Vamos para a França."
+8. Traduza: "Eles vão ao Brasil."
+9. Pergunte "Aonde você vai?" com *tu*.
+10. Complete: *Elle ___ au cinéma ce soir.*
+11. Corrija: *Je vais à le musée.*
+12. Complete: *On va ___ plage ?*
+13. Traduza: "Vocês vão ao mercado?"
+14. Complete: *Je viens ___ Brésil.*
+15. Traduza: "Vou para a escola de ônibus." (*en bus*)
+
+<details><summary>Gabarito</summary>
+
+1. *je vais, tu vas, il va, nous allons, vous allez, ils vont*
+2. *au* (*à* + *le*)
+3. *à la*
+4. *à l'*
+5. *aux*
+6. *Je vais à Paris.*
+7. *Nous allons en France.* País feminino usa *en*.
+8. *Ils vont au Brésil.* País masculino usa *au*.
+9. *Où est-ce que tu vas ?* ou *Tu vas où ?*
+10. *va*
+11. *Je vais au musée.*
+12. *à la*
+13. *Vous allez au marché ?*
+14. *du* (*de* + *le*)
+15. *Je vais à l'école en bus.*
+
+</details>
+
+### Dia 23
+
+1. Conjugue *faire* em todas as pessoas.
+2. Qual é a forma de *faire* com *vous*?
+3. Traduza: "Faço compras no sábado."
+4. Traduza: "Ele cozinha bem."
+5. Traduza: "O tempo está bom."
+6. Traduza: "Está frio."
+7. Qual é a diferença entre *il fait froid* e *j'ai froid*?
+8. Pergunte "O que o senhor faz?"
+9. Traduza: "Nós praticamos esporte."
+10. Complete: *Ils ___ un voyage en Italie.*
+11. Traduza: "Está calor hoje."
+12. Complete: *Tu ___ quoi ce soir ?*
+13. Corrija, falando do tempo: *Il est beau aujourd'hui.*
+14. Traduza: "Ela faz a lição de casa."
+15. Traduza: "Não faço compras hoje."
+
+<details><summary>Gabarito</summary>
+
+1. *je fais, tu fais, il fait, nous faisons, vous faites, ils font*
+2. *vous faites*. Não existe "vous faisez".
+3. *Je fais les courses samedi.*
+4. *Il fait bien la cuisine.*
+5. *Il fait beau.*
+6. *Il fait froid.*
+7. *Il fait froid*: o tempo está frio. *J'ai froid*: eu sinto frio.
+8. *Qu'est-ce que vous faites ?*
+9. *Nous faisons du sport.*
+10. *font*
+11. *Il fait chaud aujourd'hui.*
+12. *fais*
+13. *Il fait beau aujourd'hui.*
+14. *Elle fait ses devoirs.*
+15. *Je ne fais pas les courses aujourd'hui.*
+
+</details>
+
+### Dia 24
+
+1. Conjugue *vouloir* em todas as pessoas.
+2. Conjugue *pouvoir* em todas as pessoas.
+3. Traduza: "Quero um café."
+4. Pergunte: "Posso pagar com cartão?"
+5. Pergunte: "O senhor pode me ajudar?"
+6. Traduza: "Vocês querem comer?"
+7. Complete com *vouloir*: *Ils ___ partir.*
+8. Complete com *pouvoir*: *Nous ___ venir demain.*
+9. Depois de *vouloir* e *pouvoir*, em que forma fica o outro verbo?
+10. Peça: "Pode repetir, por favor?"
+11. Traduza: "Não posso vir hoje."
+12. Peça: "Eu queria um quarto para duas pessoas."
+13. Peça: "Pode falar mais devagar?"
+14. Corrija: *Je peux parle français.*
+15. Traduza: "Ela quer ir a Paris."
+
+<details><summary>Gabarito</summary>
+
+1. *je veux, tu veux, il veut, nous voulons, vous voulez, ils veulent*
+2. *je peux, tu peux, il peut, nous pouvons, vous pouvez, ils peuvent*
+3. *Je veux un café.* Mais educado: *Je voudrais un café.*
+4. *Je peux payer par carte ?*
+5. *Vous pouvez m'aider ?* ou *Pouvez-vous m'aider ?*
+6. *Vous voulez manger ?*
+7. *veulent*
+8. *pouvons*
+9. No infinitivo: *Je peux venir.*
+10. *Vous pouvez répéter, s'il vous plaît ?*
+11. *Je ne peux pas venir aujourd'hui.*
+12. *Je voudrais une chambre pour deux personnes.*
+13. *Vous pouvez parler plus lentement ?*
+14. *Je peux parler français.*
+15. *Elle veut aller à Paris.*
+
+</details>
+
+### Dia 25
+
+1. Passe para o futuro próximo: *Je mange.*
+2. Passe para o futuro próximo: *Nous visitons Paris.*
+3. Passe para o futuro próximo: *Ils partent demain.*
+4. Passe para a negativa: *Je vais travailler.*
+5. Traduza: "Vou estudar francês amanhã."
+6. Traduza: "Vai chover."
+7. Traduza: "Vocês vão gostar."
+8. Traduza com *on*: "A gente vai jantar no restaurante."
+9. Pergunte "O que você vai fazer no sábado?" com *tu*.
+10. Corrija: *Je vais mange.*
+11. Traduza: "Ela vai comprar pão."
+12. Traduza: "Não vamos comer agora."
+13. Conte dois planos para amanhã.
+14. Qual é a diferença entre *Je vais à Paris* e *Je vais visiter Paris*?
+15. Traduza: "O trem vai partir às 10h."
+
+<details><summary>Gabarito</summary>
+
+1. *Je vais manger.*
+2. *Nous allons visiter Paris.*
+3. *Ils vont partir demain.*
+4. *Je ne vais pas travailler.*
+5. *Je vais étudier le français demain.*
+6. *Il va pleuvoir.*
+7. *Vous allez aimer.*
+8. *On va dîner au restaurant.*
+9. *Qu'est-ce que tu vas faire samedi ?*
+10. *Je vais manger.*
+11. *Elle va acheter du pain.*
+12. *Nous n'allons pas manger maintenant.*
+13. Modelo: *Demain, je vais me lever tôt et je vais faire les courses.*
+14. A primeira é movimento ("vou a Paris"); a segunda é futuro próximo ("vou visitar Paris").
+15. *Le train va partir à dix heures.*
+
+</details>
+
+### Dia 26
+
+1. Traduza: "Tenho uma reserva."
+2. Peça um quarto para duas noites.
+3. Pergunte: "O café da manhã está incluído?"
+4. Pergunte: "Onde fica a estação de metrô?"
+5. Traduza: *à gauche, à droite, tout droit*.
+6. Traduza: "É longe?" e "É perto."
+7. Peça: "Uma passagem para Lyon, por favor."
+8. Qual é a diferença entre *un aller simple* e *un aller-retour*?
+9. Pergunte: "A que horas sai o trem?"
+10. Traduza: "Vire à esquerda e siga em frente."
+11. Pergunte: "Qual ônibus vai para o centro?"
+12. Peça: "A chave do quarto 12, por favor."
+13. Pergunte: "Tem wi-fi?"
+14. Traduza: "O hotel fica perto da estação."
+15. Traduza: "Estou perdido."
+
+<details><summary>Gabarito</summary>
+
+1. *J'ai une réservation.*
+2. *Une chambre pour deux nuits, s'il vous plaît.*
+3. *Le petit-déjeuner est compris ?*
+4. *Où est la station de métro ?*
+5. à esquerda, à direita, em frente
+6. *C'est loin ? — C'est près.*
+7. *Un billet pour Lyon, s'il vous plaît.*
+8. Só ida; ida e volta.
+9. *À quelle heure part le train ?*
+10. *Tournez à gauche et allez tout droit.*
+11. *Quel bus va au centre-ville ?*
+12. *La clé de la chambre douze, s'il vous plaît.*
+13. *Il y a le wifi ?*
+14. *L'hôtel est près de la gare.*
+15. *Je suis perdu.* Mulher: *Je suis perdue.*
+
+</details>
+
+### Dia 27
+
+1. Peça uma mesa para dois.
+2. Peça o cardápio.
+3. Peça a conta.
+4. Traduza: "Sou alérgico a amendoim."
+5. Traduza: "Sou vegetariano." (homem e mulher)
+6. Na farmácia: "Estou com dor de cabeça."
+7. Na farmácia: "Estou com dor de barriga."
+8. Pergunte: "O senhor tem alguma coisa para tosse?"
+9. Peça socorro numa emergência.
+10. Traduza: "Chame uma ambulância!"
+11. Qual é o número de emergência na Europa? Diga em francês.
+12. Traduza: "Perdi meu passaporte."
+13. Pergunte: "Onde fica o hospital?"
+14. Diga ao garçom: "Estava delicioso!"
+15. Pergunte ao garçom: "O que o senhor recomenda?"
+
+<details><summary>Gabarito</summary>
+
+1. *Une table pour deux, s'il vous plaît.*
+2. *La carte, s'il vous plaît.*
+3. *L'addition, s'il vous plaît.*
+4. *Je suis allergique aux cacahuètes.*
+5. *Je suis végétarien.* / *Je suis végétarienne.*
+6. *J'ai mal à la tête.*
+7. *J'ai mal au ventre.*
+8. *Vous avez quelque chose contre la toux ?*
+9. *Au secours !* ou *À l'aide !*
+10. *Appelez une ambulance !*
+11. 112: *cent douze*.
+12. *J'ai perdu mon passeport.* É passado: guarde a frase pronta.
+13. *Où est l'hôpital ?*
+14. *C'était délicieux !*
+15. *Qu'est-ce que vous recommandez ?*
+
+</details>
+
+### Dia 28
 
 1. Complete com *au, à la, à l'* ou *aux*: *Je vais ___ gare, ___ musée, ___ hôtel, ___ toilettes.*
 2. Passe para o futuro próximo: *Je visite Paris.*
 3. Conjugue *vouloir*: *Je ___, vous ___, ils ___.*
 4. Traduza: "Eu queria um quarto para duas pessoas, por favor."
 5. Traduza: "Não vamos comer agora."
+6. Corrija: *Je vais à le cinéma.*
+7. Traduza: "Está frio, mas vou sair."
+8. Traduza: "Vocês podem me ajudar?"
+9. Pergunte o preço de uma passagem para Paris.
+10. Traduza: "Amanhã vamos visitar o museu."
+11. Peça a conta educadamente.
+12. Traduza: "Estou com dor de cabeça e com frio."
+13. Conjugue *faire* com *nous* e *vous*.
+14. Traduza: "Onde fica o hotel? — À direita."
+15. Prova final: apresente-se e conte um plano para amanhã.
 
 <details><summary>Gabarito</summary>
 
@@ -735,6 +1717,16 @@ Faça sem olhar e depois abra o gabarito.
 3. *veux, voulez, veulent*
 4. *Je voudrais une chambre pour deux personnes, s'il vous plaît.*
 5. *Nous n'allons pas manger maintenant.* ou *On ne va pas manger maintenant.*
+6. *Je vais au cinéma.*
+7. *Il fait froid, mais je vais sortir.*
+8. *Vous pouvez m'aider ?*
+9. *Combien coûte un billet pour Paris ?*
+10. *Demain, nous allons visiter le musée.*
+11. *L'addition, s'il vous plaît.*
+12. *J'ai mal à la tête et j'ai froid.*
+13. *nous faisons, vous faites*
+14. *Où est l'hôtel ? — À droite.*
+15. Modelo: *Je m'appelle Ana, j'ai trente ans et je viens du Brésil. Demain, je vais visiter Lyon.*
 
 </details>
 
