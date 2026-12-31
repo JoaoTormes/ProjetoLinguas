@@ -379,6 +379,20 @@ def test_backup_leva_palavras_e_meta(cliente):
     assert cliente.get("/api/palavras").json()[0]["traducao"] == "livro"
 
 
+def test_palavra_guarda_a_frase_de_exemplo(cliente):
+    idioma = criar_ingles(cliente)
+    criada = cliente.post("/api/palavras", json={"idioma_id": idioma["id"], "termo": "book", "exemplo": "I read a book."}).json()
+    assert criada["exemplo"] == "I read a book."
+    sem = nova_palavra(cliente, idioma["id"], "cat").json()
+    assert sem["exemplo"] == ""  # sem exemplo: texto vazio
+    alterada = cliente.patch(f"/api/palavras/{sem['id']}", json={"exemplo": "The cat sleeps."}).json()
+    assert alterada["exemplo"] == "The cat sleeps."
+    # vai e volta no backup
+    cliente.post("/api/importar", json=cliente.get("/api/exportar").json())
+    assert {p["termo"]: p["exemplo"] for p in cliente.get("/api/palavras").json()} == {"book": "I read a book.", "cat": "The cat sleeps."}
+    assert cliente.post("/api/palavras", json={"idioma_id": idioma["id"], "termo": "x", "exemplo": "a" * 301}).status_code == 422
+
+
 # ---------- Fase 7: símbolo do carimbo ----------
 
 def test_simbolo_do_carimbo(cliente):
@@ -654,6 +668,7 @@ def test_modos_falar_e_ditado_marcam_outras_atividades(cliente):
     assert cliente.post("/api/treino", json={"idioma_id": idioma["id"], "modo": "leitura"}).json()["atividade"] == "Ler um texto curto"
     assert cliente.post("/api/treino", json={"idioma_id": idioma["id"], "modo": "verbos"}).json()["atividade"] == "Escrever frases"
     assert cliente.post("/api/treino", json={"idioma_id": idioma["id"], "modo": "genero"}).json()["atividade"] == "Vocabulário"
+    assert cliente.post("/api/treino", json={"idioma_id": idioma["id"], "modo": "escuta"}).json()["atividade"] == "Ouvir áudio ou podcast"
 
 
 def test_treino_invalido(cliente):

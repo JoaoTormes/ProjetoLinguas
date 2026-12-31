@@ -92,12 +92,17 @@ A API só lê o JSON (`GET /api/curso/frances`); no banco fica apenas o seu prog
 (tabela `curso_dia`, que também vai no backup). Editou um plano? Rode o comando de novo: o teste
 `test_json_do_git_esta_atualizado` falha se o JSON ficar desatualizado.
 
-A aba **Leitura** (francês e russo) tem textos curtos A1 escritos para o projeto (`frontend/src/dados/leituras.ts`).
-Toque numa palavra para ver a forma de dicionário, a tradução e o botão de adicionar ao vocabulário;
+A aba **Leitura** (francês, russo e mandarim) tem textos curtos A1 escritos para o projeto (`frontend/src/dados/leituras.ts`;
+no mandarim, 5 textos com o vocabulário do HSK 1 e 2 em `leituras-chines.ts`, cortados em palavras pelo glossário).
+Toque numa palavra para ver a forma de dicionário (e o pinyin, no mandarim), a tradução e o botão de adicionar ao vocabulário.
+A palavra entra junto com a **frase do texto** onde estava, e essa frase aparece no cartão da revisão;
 "Terminei de ler" marca "Ler um texto curto" no checklist. Um script de conferência garante que toda palavra
 dos textos tem glosa.
 
-No grupo **Dia a dia** da mesma aba ficam 10 documentos por idioma, desenhados como são de verdade: cardápio,
+A aba **Números 1–100** mostra os números de 1 a 100 nas três línguas lado a lado, com áudio e as regras de formação.
+Os números são gerados pelas regras de cada língua (`frontend/src/dados/numeros.ts`), não digitados um a um.
+
+No grupo **Dia a dia** da aba Leitura ficam 10 documentos por idioma, desenhados como são de verdade: cardápio,
 conversa de WhatsApp, horário de trem, anúncio de apartamento, cartão-postal, ficha de hotel, folheto de
 mercado, previsão do tempo, horário de farmácia e placas do metrô. As palavras são clicáveis, e cada documento
 termina com 3 perguntas práticas ("Você tem 5 €. Dá para pedir...?"); responder todas marca "Ler um texto curto".
@@ -132,14 +137,16 @@ responde, o algoritmo **SM-2** (o mesmo do Anki, com pequenos ajustes) decide qu
     navegador envia o áudio para o serviço dele (Google no Chrome, Microsoft no Edge); o microfone só liga no botão.
   - **Ditado** (francês e russo): a voz lê uma frase do Curso A1, você escreve e o site marca palavra por palavra
     (certa, só o acento, faltou). Tem o botão "Devagar".
+  - **Escuta** (francês e russo): a voz lê um diálogo inteiro (os 4 do Curso A1 + 4 de `frontend/src/dados/escuta.ts`)
+    sem mostrar o texto; você ouve cada fala de novo e escolhe a tradução certa, e só no fim vê o diálogo escrito.
   - **Gênero** (francês e russo): a palavra aparece sem artigo e você escolhe masculino, feminino (ou neutro, no
     russo). No francês o gênero vem do artigo do Curso A1; no russo, da terminação, com as exceções marcadas
     na nota (мужчи́на, ко́фе, palavras em -ь). Regras em `frontend/src/genero.ts`.
-  - **Verbos** (francês e russo): conjugação no presente de 13 verbos essenciais em cada idioma
+  - **Verbos** (francês e russo): conjugação no presente e no passado (passé composé; no russo, por gênero) de 13 verbos essenciais em cada idioma
     (`frontend/src/dados/verbos.ts`), com exercício de completar e as tabelas para consulta.
 - Terminar uma rodada (ou toda a Revisão rápida do dia) **marca a atividade no checklist** e conta para o streak
   (`POST /api/treino`): os modos de palavras e o Gênero marcam "Vocabulário"; Falar, "Falar em voz alta"; Ditado e Verbos, "Escrever frases";
-  a Leitura, "Ler um texto curto".
+  a Leitura, "Ler um texto curto"; a Escuta, "Ouvir áudio ou podcast".
 - Na página **Estatísticas**, o bloco da revisão mostra as revisões dos próximos 14 dias, a % de acerto e quantas
   palavras estão novas, aprendendo ou maduras (intervalo de 21 dias ou mais) (`GET /api/revisao/estatisticas`).
 

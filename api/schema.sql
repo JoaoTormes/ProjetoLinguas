@@ -158,6 +158,10 @@ CREATE TABLE IF NOT EXISTS revisao (
 );
 CREATE INDEX IF NOT EXISTS revisao_palavra ON revisao (palavra_id, feita_em);
 
+-- Frase de exemplo: a frase do texto onde você achou a palavra (Leitura). Aparece no cartão da revisão.
+-- ADD COLUMN IF NOT EXISTS: bancos antigos ganham a coluna vazia, sem perder nada.
+ALTER TABLE palavra ADD COLUMN IF NOT EXISTS exemplo TEXT NOT NULL DEFAULT '' CHECK (length(exemplo) <= 300);
+
 -- Atividades padrão, só se a tabela estiver vazia (um backup importado pode ter as suas).
 INSERT INTO atividade (nome, ordem)
 SELECT nome, ordem

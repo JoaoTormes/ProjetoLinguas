@@ -5,10 +5,16 @@
 // "termo" é o que vai para o vocabulário se você clicar em "Adicionar" (substantivo com artigo no francês).
 // Nomes próprios (Léa, А́нна...) ficam fora do glossário e não são clicáveis.
 
-export type Glosa = { termo: string; traducao: string; exibir?: string }
+import { LEITURAS_CHINES, NOMES_CHINES } from './leituras-chines'
+
+// leitura: o pinyin, nos textos em chinês (aparece no cartão da palavra e vai para a nota dela).
+export type Glosa = { termo: string; traducao: string; exibir?: string; leitura?: string }
 export type Leitura = { titulo: string; texto: string; traducao: string; glossario: Record<string, Glosa> }
 
-export const LEITURAS: Record<'frances' | 'russo', Leitura[]> = {
+export type LinguaLeitura = 'frances' | 'russo' | 'chines'
+
+export const LEITURAS: Record<LinguaLeitura, Leitura[]> = {
+  chines: LEITURAS_CHINES,
   frances: [
     {
       titulo: 'Je m’appelle Léa',
@@ -252,11 +258,12 @@ export const LEITURAS: Record<'frances' | 'russo', Leitura[]> = {
 }
 
 // Nomes próprios: aparecem nos textos, mas não são clicáveis.
-export const NOMES = new Set(['léa', 'paul', 'lyon', 'анна', 'иван'])
+export const NOMES = new Set(['léa', 'paul', 'lyon', 'анна', 'иван', ...NOMES_CHINES])
 
 // Quebra o texto em pedaços: palavras (letras, apóstrofo, hífen e o acento tônico) e o resto (espaço, pontuação).
 // chave: a palavra em minúsculas e sem o acento tônico, para procurar no glossário.
-export function pedacos(texto: string): { texto: string; chave: string | null }[] {
+export function pedacos(texto: string, glossario?: Record<string, Glosa>, nomes?: Set<string>): { texto: string; chave: string | null }[] {
+  if (glossario && /\p{Script=Han}/u.test(texto)) return pedacosChines(texto, glossario, nomes ?? new Set())
   return (texto.match(/[\p{L}\u0301'’-]+|[^\p{L}\u0301'’-]+/gu) ?? []).map((p) => ({
     texto: p,
     chave: /\p{L}/u.test(p)
@@ -266,4 +273,46 @@ export function pedacos(texto: string): { texto: string; chave: string | null }[
           .replace(/’/g, "'")
       : null,
   }))
+}
+
+// Monta a frase de exemplo: o trecho entre os sinais de fim de frase (. ! ? e os do chinês) que contém
+// a palavra clicada, com a palavra marcada por **. Recebe os pedaços do texto e a posição da palavra.
+export function fraseDe(pedacos: { texto: string }[], posicao: number): string {
+  const fim = (t: string) => /[.!?。！？]/.test(t)
+  let inicio = posicao
+  while (inicio > 0 && !fim(pedacos[inicio - 1].texto)) inicio--
+  let ultimo = posicao
+  while (ultimo < pedacos.length - 1 && !fim(pedacos[ultimo].texto)) ultimo++
+  const partes = pedacos.slice(inicio, ultimo + 1).map((p, i) => (inicio + i === posicao ? `**${p.texto}**` : p.texto))
+  // O pedaço do fim pode trazer o começo da próxima frase (". Je"): corta depois do sinal.
+  const frase = partes
+    .join('')
+    .replace(/([.!?。！？]).*$/s, '$1')
+    .trim()
+  return frase.length <= 300 ? frase : ''
+}
+
+// O chinês não tem espaço entre as palavras. Em cada caractere, procura no glossário (e nos nomes) a palavra
+// MAIS LONGA que começa ali (até 4 caracteres): em 好吃, pega 好吃 e não só 好. Se nada bate, o caractere
+// fica sozinho. Pontuação e números (o que não é hanzi) viram pedaços sem chave.
+const MAIOR_PALAVRA = 4
+
+function pedacosChines(texto: string, glossario: Record<string, Glosa>, nomes: Set<string>) {
+  const saida: { texto: string; chave: string | null }[] = []
+  let i = 0
+  while (i < texto.length) {
+    if (!/\p{Script=Han}/u.test(texto[i])) {
+      let fim = i
+      while (fim < texto.length && !/\p{Script=Han}/u.test(texto[fim])) fim++
+      saida.push({ texto: texto.slice(i, fim), chave: null })
+      i = fim
+      continue
+    }
+    let tamanho = MAIOR_PALAVRA
+    while (tamanho > 1 && !(glossario[texto.slice(i, i + tamanho)] || nomes.has(texto.slice(i, i + tamanho)))) tamanho--
+    const palavra = texto.slice(i, i + tamanho)
+    saida.push({ texto: palavra, chave: palavra })
+    i += tamanho
+  }
+  return saida
 }

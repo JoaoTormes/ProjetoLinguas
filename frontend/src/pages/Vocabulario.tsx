@@ -7,6 +7,7 @@ import { Pinyin, Radicais } from '../components/Sons'
 import Cirilico from '../components/Cirilico'
 import Leitura from '../components/Leitura'
 import LeituraRusso from '../components/LeituraRusso'
+import Numeros from '../components/Numeros'
 import Tracos from '../components/Tracos'
 import Curso, { Pronuncia } from '../components/curso/Curso'
 import SugestoesDicionario, { type LinguaDicionario, type Preenchimento } from '../components/SugestoesDicionario'
@@ -15,7 +16,7 @@ import Revisao from '../components/Revisao'
 import { BarraProgresso, Botao, Carregando, Erro, MensagemErro, SeletorIdioma } from '../components/ui'
 import { classeCampo } from '../estilos'
 
-type Aba = 'minhas' | 'catalogo' | 'curso' | 'leitura' | 'pronuncia' | 'pinyin' | 'radicais' | 'tracos' | 'alfabeto'
+type Aba = 'minhas' | 'catalogo' | 'curso' | 'leitura' | 'numeros' | 'pronuncia' | 'pinyin' | 'radicais' | 'tracos' | 'alfabeto'
 
 const dataCurta = (iso: string) => iso.slice(8) + '/' + iso.slice(5, 7)
 
@@ -73,7 +74,8 @@ export default function Vocabulario() {
     { id: 'minhas', rotulo: 'Minhas palavras', curto: 'Minhas' },
     ...(catalogo ? [{ id: 'catalogo' as const, rotulo: `Catálogo ${catalogo}`, curto: catalogo }] : []),
     ...(linguaCurso ? [{ id: 'curso' as const, rotulo: 'Curso A1', curto: 'Curso' }] : []),
-    ...(linguaCurso ? [{ id: 'leitura' as const, rotulo: 'Leitura' }] : []),
+    ...(linguaCurso || chines ? [{ id: 'leitura' as const, rotulo: 'Leitura' }] : []),
+    ...(linguaDoIdioma(idioma) ? [{ id: 'numeros' as const, rotulo: 'Números 1–100', curto: '1–100' }] : []),
     ...(frances || russo ? [{ id: 'pronuncia' as const, rotulo: 'Pronúncia', curto: 'Sons' }] : []),
     ...(chines
       ? [
@@ -167,8 +169,10 @@ export default function Vocabulario() {
             )
           ) : abaAtual === 'curso' && linguaCurso ? (
             <Curso key={idioma.id} idioma={idioma} lingua={linguaCurso} minhas={doIdioma} />
-          ) : abaAtual === 'leitura' && linguaCurso ? (
-            <Leitura key={idioma.id} idioma={idioma} lingua={linguaCurso} minhas={doIdioma} />
+          ) : abaAtual === 'leitura' && (linguaCurso || chines) ? (
+            <Leitura key={idioma.id} idioma={idioma} lingua={linguaCurso ?? 'chines'} minhas={doIdioma} />
+          ) : abaAtual === 'numeros' ? (
+            <Numeros idioma={idioma} />
           ) : abaAtual === 'pronuncia' ? (
             russo ? (
               <LeituraRusso />

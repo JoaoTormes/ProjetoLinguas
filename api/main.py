@@ -61,6 +61,7 @@ class PalavraNova(Entrada):
     termo: str = Field(min_length=1, max_length=80)
     traducao: str = Field("", max_length=200)
     nota: str = Field("", max_length=500)
+    exemplo: str = Field("", max_length=300)  # a frase onde a palavra apareceu (Leitura)
     criada_em: date | None = None  # vazio = hoje
 
 
@@ -68,6 +69,7 @@ class PalavraAlteracao(Entrada):
     termo: str | None = Field(None, min_length=1, max_length=80)
     traducao: str | None = Field(None, max_length=200)
     nota: str | None = Field(None, max_length=500)
+    exemplo: str | None = Field(None, max_length=300)
 
 
 class RegistroNovo(Entrada):
@@ -111,6 +113,7 @@ class PalavraBackup(Entrada):
     termo: str = Field(min_length=1, max_length=80)
     traducao: str = Field("", max_length=200)
     nota: str = ""
+    exemplo: str = Field("", max_length=300)  # backups antigos não têm
     criada_em: date
     # Estado da revisão espaçada; backups antigos não têm: a palavra volta como "nova".
     repeticoes: int = Field(0, ge=0)
@@ -136,6 +139,7 @@ ATIVIDADE_DO_TREINO = {
     "cartao": "Vocabulário", "escolha": "Vocabulário", "digitar": "Vocabulário", "ouvir": "Vocabulário",
     "falar": "Falar em voz alta", "ditado": "Escrever frases",
     "genero": "Vocabulário", "verbos": "Escrever frases", "leitura": "Ler um texto curto",
+    "escuta": "Ouvir áudio ou podcast",
 }
 
 
@@ -441,8 +445,8 @@ def criar_palavra(nova: PalavraNova, db: psycopg.Connection = Depends(obter_db))
         raise HTTPException(400, "Não dá para adicionar palavra num dia futuro.")
     try:
         return db.execute(
-            "INSERT INTO palavra (idioma_id, termo, traducao, nota, criada_em) VALUES (%s, %s, %s, %s, %s) RETURNING *",
-            (nova.idioma_id, nova.termo, nova.traducao, nova.nota, criada_em),
+            "INSERT INTO palavra (idioma_id, termo, traducao, nota, exemplo, criada_em) VALUES (%s, %s, %s, %s, %s, %s) RETURNING *",
+            (nova.idioma_id, nova.termo, nova.traducao, nova.nota, nova.exemplo, criada_em),
         ).fetchone()
     except psycopg.errors.UniqueViolation:
         raise HTTPException(409, "Essa palavra já está na lista desse idioma.")
@@ -609,7 +613,7 @@ def ver_metas(db: psycopg.Connection = Depends(obter_db)):
 @rotas.get("/exportar")
 def exportar(db: psycopg.Connection = Depends(obter_db)):
     return {
-        "versao": 5,
+        "versao": 6,  # 6: palavras com "exemplo"
         "idiomas": listar_idiomas(db),
         "atividades": listar_atividades(db),
         "registros": listar_registros(None, None, db),
@@ -661,10 +665,10 @@ def importar(backup: Backup, db: psycopg.Connection = Depends(obter_db)):
                     ignorados += 1
                     continue
                 linha = db.execute(
-                    "INSERT INTO palavra (idioma_id, termo, traducao, nota, criada_em,"
+                    "INSERT INTO palavra (idioma_id, termo, traducao, nota, exemplo, criada_em,"
                     " repeticoes, intervalo, facilidade, proxima_revisao)"
-                    " VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s) ON CONFLICT DO NOTHING RETURNING id",
-                    (idioma_id, p.termo, p.traducao, p.nota, p.criada_em,
+                    " VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s) ON CONFLICT DO NOTHING RETURNING id",
+                    (idioma_id, p.termo, p.traducao, p.nota, p.exemplo, p.criada_em,
                      p.repeticoes, p.intervalo, p.facilidade, p.proxima_revisao),
                 ).fetchone()
                 if linha and p.id is not None:  # None: palavra repetida no backup (ficou a primeira)
