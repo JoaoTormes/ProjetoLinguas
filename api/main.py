@@ -22,7 +22,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from api import curso, frances, hanzi, hsk, revisao, russo
+from api import curso, frances, hanzi, hsk, professor, revisao, russo
 from api.cedict import pinyin_de_busca
 from api.openrussian import de_busca as busca_russo
 from api.db import conectar, criar_tabelas
@@ -164,6 +164,11 @@ class QuestaoBackup(Entrada):
 
 class RespostaQuestao(Entrada):
     certa: bool  # o que você marcou: Acertei (true) ou Errei (false)
+
+
+class PedidoCorrecao(Entrada):
+    idioma_id: int
+    frase: str = Field(min_length=1, max_length=300)
 
 
 class Backup(Entrada):
@@ -434,6 +439,28 @@ def concluir_dia(idioma_id: int, dia: int = FastApiPath(ge=1, le=28), db: psycop
 def desmarcar_dia(idioma_id: int, dia: int = FastApiPath(ge=1, le=28), db: psycopg.Connection = Depends(obter_db)):
     db.execute("DELETE FROM curso_dia WHERE idioma_id = %s AND dia = %s", (idioma_id, dia))
     return Response(status_code=204)
+
+
+# ---------- Professor com IA local (Ollama), em api/professor.py ----------
+
+@rotas.get("/professor")
+def situacao_professor():
+    """O Ollama está rodando e o modelo está baixado? (rápido: não roda o modelo)"""
+    return professor.situacao()
+
+
+@rotas.post("/professor/corrigir")
+def corrigir_frase(pedido: PedidoCorrecao, db: psycopg.Connection = Depends(obter_db)):
+    """Manda a frase para o modelo local e devolve a correção. Nada é guardado no banco."""
+    idioma = buscar_idioma(db, pedido.idioma_id)
+    frase = pedido.frase.strip()
+    if not frase:
+        raise HTTPException(422, "Escreva uma frase.")
+    try:
+        return professor.corrigir(idioma["nome"], frase)
+    except professor.ProfessorIndisponivel as erro:
+        # 503 = "serviço indisponível": a API está bem, quem não respondeu foi o Ollama.
+        raise HTTPException(503, str(erro))
 
 
 # ---------- Curso A1: questões dos exercícios (nota do dia e caderno de erros) ----------

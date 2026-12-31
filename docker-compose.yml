@@ -30,6 +30,13 @@ services:
       # Fuso do container. Sem isso ele usa UTC (3h à frente do Brasil) e, depois das 21h,
       # a API acharia que "hoje" já é amanhã.
       TZ: ${TZ:-America/Sao_Paulo}
+      # Professor com IA: o Ollama roda no Windows (fora do Docker, para usar a placa de vídeo sem configuração).
+      # host.docker.internal é o "localhost" do Windows visto de dentro do container.
+      OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
+      OLLAMA_MODELO: ${OLLAMA_MODELO:-qwen3:8b}
+    extra_hosts:
+      # O Docker Desktop (Windows/Mac) já cria esse nome; no Linux, esta linha faz o mesmo.
+      - "host.docker.internal:host-gateway"
     ports:
       # Só o próprio PC: a API não tem login, então não pode ficar aberta para a rede.
       - "127.0.0.1:8000:8000"

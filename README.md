@@ -150,6 +150,12 @@ responde, o algoritmo **SM-2** (o mesmo do Anki, com pequenos ajustes) decide qu
     na nota (мужчи́на, ко́фе, palavras em -ь). Regras em `frontend/src/genero.ts`.
   - **Verbos** (francês e russo): conjugação no presente e no passado (passé composé; no russo, por gênero) de 30 verbos essenciais em cada idioma
     (`frontend/src/dados/verbos.ts`), com exercício de completar e as tabelas para consulta.
+  - **Professor (IA)** (qualquer idioma): você escreve uma frase e uma IA local corrige e explica em português.
+    Roda no **Ollama** do Windows (fora do Docker, para usar a placa de vídeo), com o modelo `qwen3:8b` por padrão;
+    nada vai para a internet e nada é guardado. A API (`api/professor.py`) pede a resposta num JSON de formato fixo,
+    manda junto os erros típicos de cada língua tirados dos planos do curso e **descarta correções que citam palavras
+    que não estão na sua frase** (modelos pequenos inventam). Mesmo assim **pode errar**, principalmente no russo.
+    Para usar: abra o Ollama e baixe o modelo uma vez (`ollama pull qwen3:8b`). Variáveis: `OLLAMA_URL`, `OLLAMA_MODELO`.
   - **Casos** (só russo): a palavra no genitivo, acusativo ou prepositivo dentro de uma frase (**У меня́ нет ___** + сестра́ → сестры́).
     59 substantivos com as formas escritas à mão, com acento tônico (`frontend/src/dados/casos.ts`), e a tabela para consulta.
 - Terminar uma rodada (ou toda a Revisão rápida do dia) **marca a atividade no checklist** e conta para o streak
